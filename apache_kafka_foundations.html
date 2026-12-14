@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<!-- saved from url=(0158)file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/C32B5D93-F9A9-44EB-9713-5A17AC2C11BC/Apache_Kafka_Foundations_and_Interactive_Tutorial-v3.html -->
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apache Kafka: Foundations &amp; Interactive Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --accent-prereq: #7c3aed;
+      --accent-prereq-bg: #ede9fe;
+      --on-accent-prereq: #4c1d95;
+
+      --accent-stream: #0d9488;
+      --accent-stream-bg: #ccfbf1;
+      --on-accent-stream: #115e59;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --accent-prereq: #a78bfa;
+      --accent-prereq-bg: rgba(139, 92, 246, 0.2);
+      --on-accent-prereq: #ede9fe;
+
+      --accent-stream: #2dd4bf;
+      --accent-stream-bg: rgba(20, 184, 166, 0.18);
+      --on-accent-stream: #ccfbf1;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    p { margin: 0; color: var(--on-surface-variant); }
+    code, .mono { font-family: var(--ff-mono); }
+
+    pre.code-block {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      font-family: var(--ff-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--primary-container);
+      color: var(--primary);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 12px; }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-bar-mini {
+      width: 64px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn.is-active,
+    .btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+
+    .layout-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .layout-shell { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 880px) {
+      .toc-sidebar { position: static; max-height: none; }
+    }
+
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+      padding: 4px 8px 2px;
+    }
+
+    .toc-heading.prereq-label { color: var(--accent-prereq); }
+    .toc-heading.stream-label { color: var(--accent-stream); }
+    .toc-divider { height: 1px; background: var(--border-subtle); margin: 4px 0; }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    button.toc-link {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      font-family: var(--ff-sans);
+      cursor: pointer;
+    }
+
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-link.is-prereq.is-current { background: var(--accent-prereq-bg); color: var(--on-accent-prereq); }
+    .toc-link.is-stream.is-current { background: var(--accent-stream-bg); color: var(--on-accent-stream); }
+
+    .toc-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .toc-link.is-done .toc-check {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: #ffffff;
+    }
+
+    .tutorial-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .eyebrow.prereq { color: var(--accent-prereq); }
+    .eyebrow.stream { color: var(--accent-stream); }
+    .hero-title { font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 72ch; }
+
+    .axis-pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .axis-pill-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-card { padding: 20px; border-radius: var(--radius-lg); }
+    }
+
+    .axis-mini-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .axis-mini-card strong { font-size: 13px; color: var(--on-surface); }
+    .axis-mini-card span { font-size: 12px; color: var(--on-surface-variant); line-height: 1.4; }
+
+    .part-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-prereq-bg);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--on-accent-prereq);
+      font-size: 13.5px;
+    }
+
+    .part-banner.kafka-part {
+      background: var(--primary-container);
+      border-color: rgba(37, 99, 235, 0.25);
+      color: var(--on-primary-container);
+    }
+
+    .part-banner.stream-part {
+      background: var(--accent-stream-bg);
+      border-color: rgba(13, 148, 136, 0.28);
+      color: var(--on-accent-stream);
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-margin-top: 84px;
+    }
+
+    .module-card.prereq-card { border-top: 3px solid var(--accent-prereq); }
+    .module-card.stream-card { border-top: 3px solid var(--accent-stream); }
+
+    @media (max-width: 600px) {
+      .module-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .module-title { font-size: 21px; font-weight: 700; margin-top: 4px; }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .concept-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (max-width: 720px) {
+      .concept-grid,
+      .concept-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .concept-box {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .concept-box h4 { font-size: 14px; font-weight: 600; }
+    .concept-box p { font-size: 13px; line-height: 1.5; }
+
+    .callout-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .callout-banner.prereq {
+      background: var(--accent-prereq-bg);
+      color: var(--on-accent-prereq);
+      border-left-color: var(--accent-prereq);
+    }
+
+    .callout-banner.stream {
+      background: var(--accent-stream-bg);
+      color: var(--on-accent-stream);
+      border-left-color: var(--accent-stream);
+    }
+
+    .callout-banner strong { color: inherit; }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.compare-table th,
+    table.compare-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.compare-table th {
+      background: var(--surface-dim);
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 12.5px;
+    }
+
+    table.compare-table tr:last-child td { border-bottom: none; }
+
+    .inspector-badge {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+    }
+
+    .inspector-deck {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .inspector-title { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    @media (max-width: 560px) {
+      .inspector-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .attr-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .attr-cell.full-span { grid-column: 1 / -1; }
+
+    .attr-label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--on-surface-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .attr-value { font-size: 13.5px; color: var(--on-surface); }
+
+    .tradeoff-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .tradeoff-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tradeoff-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tradeoff-pill span:first-child {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--on-surface-muted);
+    }
+
+    .tradeoff-pill span:last-child {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .tier-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .tier-summary-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .tier-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-card h4 { font-size: 14px; }
+    .tier-pattern-list { display: flex; flex-direction: column; gap: 5px; }
+
+    .pattern-chip-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sim-box {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .partition-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .partition-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .partition-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .partition-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-tag.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-tag.stream {
+      background: var(--accent-stream-bg);
+      color: var(--on-accent-stream);
+    }
+
+    .log-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 84px;
+    }
+
+    .log-entry {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface);
+    }
+
+    .quiz-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .quiz-item {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-q { font-size: 14.5px; font-weight: 600; color: var(--on-surface); }
+    .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+
+    .quiz-opt-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      height: auto;
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback {
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible { display: block; }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">KFK</div>
+        <div>
+          <div class="brand-title">Apache Kafka: Foundations &amp; Stream-Processing Architecture</div>
+          <span class="brand-subtitle">Architectural Prerequisites + Kafka Core + Event-Streaming Patterns</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 17 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <nav class="toc-sidebar" aria-label="Tutorial Modules">
+      <div class="toc-heading prereq-label">Part I · Prerequisites</div>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-0" data-target="pre-0"><span>P0. Core Building Blocks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-1" data-target="pre-1"><span>P1. Client-Server vs. P2P</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-2" data-target="pre-2"><span>P2. Asynchronous Mode</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-3" data-target="pre-3"><span>P3. Event-Driven Style (6 Rules)</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-4" data-target="pre-4"><span>P4. Channels, Topics &amp; Pub/Sub</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-prereq" data-mod="pre-5" data-target="pre-5"><span>P5. Message-Driven vs. EDA</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading">Part II · Apache Kafka</div>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link" data-mod="mod-1" data-target="mod-1"><span>1. Kafka's Append-Only Log</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-2" data-target="mod-2"><span>2. Topics, Partitions &amp; Offsets</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-3" data-target="mod-3"><span>3. Producers, Keys &amp; Ordering</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-4" data-target="mod-4"><span>4. Consumers &amp; Groups</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-current" data-mod="mod-5" data-target="mod-5"><span>5. Brokers, Replication &amp; acks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-6" data-target="mod-6"><span>6. Partition &amp; Group Lab</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading stream-label">Part III · Stream Processing</div>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-1" data-target="stream-1"><span>7. Stream-Processing Foundations</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-2" data-target="stream-2"><span>8. Time, Windows &amp; Watermarks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-3" data-target="stream-3"><span>9. Event-Streaming Patterns</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="eda-vs-streaming" data-target="eda-vs-streaming"><span>9b. EDA vs. Streaming Stack</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="mod-7" data-target="mod-7"><span>10. Knowledge Check (23 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+      </ul>
+    </nav>
+
+    <main class="tutorial-stream">
+      <section class="hero-card" aria-labelledby="hero-heading">
+        <span class="eyebrow">Architecture-First Learning Path</span>
+        <h1 class="hero-title" id="hero-heading">From Event-Driven Foundations &amp; Apache Kafka to Stream-Processing Architecture</h1>
+        <p class="hero-lead">
+          Mastering distributed event systems becomes much clearer once you separate <strong>network topology</strong>, <strong>communication mode</strong>, <strong>architectural style</strong>, <strong>Kafka's durable partitioned log</strong>, and <strong>continuous stream-processing &amp; event-streaming patterns</strong>.
+        </p>
+        <div class="axis-pill-row">
+          <div class="axis-mini-card">
+            <strong>P0–P2 · Network &amp; Async</strong>
+            <span>Building blocks, Client-Server vs. P2P, and temporal decoupling via intermediaries.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>P3–P5 · EDA, Channels &amp; MDA</strong>
+            <span>6 EDA rules, channels vs. topics, Pub/Sub vs. P2P queues, and the MDA umbrella.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M1–M6 · Apache Kafka Core</strong>
+            <span>Append-only logs, partitions, offsets, keys, consumer groups, and replication acks.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M7 · Stream Foundations</strong>
+            <span>Unbounded streams, stateless vs. stateful operators, Stream-Table duality &amp; RocksDB.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M8 · Time &amp; Watermarks</strong>
+            <span>Event time vs. processing time, tumbling/hopping/session windows, and late data.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M9 · Streaming Patterns</strong>
+            <span>Transactional Outbox, CDC, Event Sourcing, CQRS, Saga, Stream Enrichment &amp; DLQ.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="part-banner" role="region" aria-label="Part I Prerequisites">
+        <strong>Part I: Architectural Prerequisites</strong>
+        <span class="mono" style="font-size: 12px;">Elements → Topology → Mode → Style → Channels &amp; Pattern → MDA Umbrella</span>
+      </div>
+
+      <section class="module-card prereq-card" id="pre-0" aria-labelledby="pre-0-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 0 of 5 · Foundational Elements</span>
+            <h2 class="module-title" id="pre-0-title">Components, Connectors &amp; Data Elements in Network &amp; EDA Systems</h2>
+          </div>
+          <span class="inspector-badge">3 Core Building Blocks</span>
+        </div>
+
+        <p>
+          Rooted in network-based software architecture theory (including Roy Fielding's REST architectural elements and earlier component-and-connector models), network and event-driven systems are analyzed around three foundational building blocks: <strong>components</strong>, <strong>connectors</strong>, and <strong>data elements</strong>.
+        </p>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Components</h4>
+            <p>
+              Processing and storage units that perform computation or maintain state—such as producers, consumers, stream processors, read-model stores, and user agents.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Connectors</h4>
+            <p>
+              First-class mediators that coordinate communication, routing, buffering, caching, or translation—such as brokers, event channels (topics/queues), consumer-group coordinators, and wire protocols.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Data Elements</h4>
+            <p>
+              Information units carrying state and control context across connectors—such as events, commands, envelopes, schemas, partition keys, offsets, and headers.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner prereq">
+          <strong>Why This Matters for EDA &amp; Kafka:</strong> In asynchronous and event-driven systems, temporal and spatial decoupling lives inside the <strong>connector</strong> (broker/log buffering, retention, replay, and fan-out), while <strong>data elements</strong> split domain facts (<em>events</em>) from intent (<em>commands</em>) and carry essential control metadata (event IDs, partition keys, timestamps, trace IDs). Architectural constraints and operational guarantees (like delivery semantics and eventual consistency) govern how these elements behave at runtime.
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Building Block</th>
+                <th>Network-Based Systems Role</th>
+                <th>EDA &amp; Apache Kafka Mapping</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Components</strong></td>
+                <td>Compute and storage nodes (clients, origin servers, proxies, gateways).</td>
+                <td>Producers, consumers, stream processors, stateful materializers, brokers hosting partition replicas.</td>
+              </tr>
+              <tr>
+                <td><strong>Connectors</strong></td>
+                <td>Communication &amp; mediation mechanisms (client/server links, caches, resolvers, tunnels).</td>
+                <td>Event channels (Kafka topics &amp; partitions), broker replication/transport links, consumer group coordination, DLQ routers.</td>
+              </tr>
+              <tr>
+                <td><strong>Data Elements</strong></td>
+                <td>Resources, identifiers (URIs), representations, representation metadata, and control data.</td>
+                <td>Event/command payloads, schemas, partition keys, record timestamps, offsets, correlation/idempotency headers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Treating connectors and data elements as first-class makes coupling, ordering, and buffering explicit.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-0" aria-pressed="false">Mark Prerequisite 0 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card prereq-card" id="pre-1" aria-labelledby="pre-1-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 1 of 5 · Network Topology &amp; Roles</span>
+            <h2 class="module-title" id="pre-1-title">Client-Server vs. Peer-to-Peer (P2P) Models</h2>
+          </div>
+          <span class="inspector-badge">Asymmetric vs. Symmetric</span>
+        </div>
+
+        <p>
+          Before looking at message patterns, separate <strong>who initiates connections and owns services</strong> (topology) from <strong>how messages are paired</strong>:
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Client-Server Model (Asymmetric)</h4>
+            <p>
+              <strong>Clients</strong> perform <strong>one-way connection initiation</strong> (client → listening server) to request services; <strong>servers</strong> listen passively on known endpoints, provide services, and typically manage shared state or authority. Once connected, a server can stream data or send application updates.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Peer-to-Peer (P2P) Model (Symmetric)</h4>
+            <p>
+              Participating nodes (<strong>peers</strong>) act as equals—each peer can initiate connections/requests to other peers and serve requests from other peers without relying on a single central server.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner prereq">
+          <strong>Client-Server vs. Request-Response (and Network P2P vs. Messaging P2P):</strong>
+          <strong>Client-Server</strong> is about asymmetric connection initiation and service roles, whereas <strong>Request-Response</strong> is about message pairing (request + reply). Also distinguish <em>network P2P</em> (peer-to-peer nodes) from <em>messaging P2P</em> (point-to-point 1-to-1 queue delivery). In Kafka, both Producers and Consumers are <strong>network clients</strong> initiating connections to listening <strong>Kafka Broker servers</strong>.
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Client-Server Model</th>
+                <th>Peer-to-Peer (P2P) Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Connection Initiation</strong></td>
+                <td>One-way connection initiation: clients open connections to listening servers.</td>
+                <td>Multi-way connection initiation: any peer can initiate connections to any other peer.</td>
+              </tr>
+              <tr>
+                <td><strong>State &amp; Authority</strong></td>
+                <td>Often centralized on servers.</td>
+                <td>Distributed across peers.</td>
+              </tr>
+              <tr>
+                <td><strong>Reachability</strong></td>
+                <td>Servers need stable addresses/ports; clients often sit behind NAT/firewalls.</td>
+                <td>Peers often need peer discovery, relays, or NAT traversal.</td>
+              </tr>
+              <tr>
+                <td><strong>Fault Tolerance</strong></td>
+                <td>Central server outage can impact service unless clustered/replicated.</td>
+                <td>Resilient to individual peer churn; no single central point of failure.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Roles apply per connection, and Kafka clients connect to Broker servers.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-1" aria-pressed="false">Mark Prerequisite 1 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card prereq-card" id="pre-2" aria-labelledby="pre-2-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 2 of 5 · Communication Mode</span>
+            <h2 class="module-title" id="pre-2-title">What Is Asynchronous Communication Mode?</h2>
+          </div>
+          <span class="inspector-badge">Temporal Decoupling</span>
+        </div>
+
+        <p>
+          In <strong>asynchronous communication mode</strong>, a sender publishes a message or event to an intermediary and continues working <strong>without waiting</strong> for downstream receivers to process it over that same call. Sender and receiver do not need to be active at the same instant.
+        </p>
+
+        <div class="callout-banner prereq">
+          <strong>Code-Level <code>async/await</code> vs. Architectural Async:</strong> Non-blocking I/O in code frees a thread while waiting on a remote call; architectural async decouples workflows in time through a broker or log.
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Synchronous Mode</th>
+                <th>Asynchronous Mode (e.g., Kafka)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Timing</strong></td>
+                <td>Caller waits for downstream response before proceeding.</td>
+                <td>Sender writes to intermediary and moves on; consumers read later.</td>
+              </tr>
+              <tr>
+                <td><strong>Spike Handling</strong></td>
+                <td>Bursts hit downstream services directly.</td>
+                <td>Broker buffers traffic spikes and smooths consumption.</td>
+              </tr>
+              <tr>
+                <td><strong>Trade-Off</strong></td>
+                <td>Immediate response, tighter coupling.</td>
+                <td>Eventual consistency and idempotent consumers needed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Async mode decouples components in time and availability.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-2" aria-pressed="false">Mark Prerequisite 2 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card prereq-card" id="pre-3" aria-labelledby="pre-3-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 3 of 5 · Architectural Style</span>
+            <h2 class="module-title" id="pre-3-title">Event-Driven Architecture (EDA): 6 Core Principles</h2>
+          </div>
+          <span class="inspector-badge">6 Defining Invariants</span>
+        </div>
+
+        <p>
+          <strong>Event-Driven Architecture (EDA)</strong> structures systems around producing, detecting, and reacting to <strong>events</strong>—immutable facts representing state changes that already occurred (such as <code>OrderPlaced</code>). EDA defines the <em>semantics</em> of interaction and can run over both <strong>Pub/Sub</strong> (1-to-many fan-out) and <strong>Point-to-Point (P2P) queues</strong> (1-to-1 or competing consumers).
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>1. Immutable Past-Tense Events</h4>
+            <p>Events record facts that happened (<code>PaymentSettled</code>), not commands directed at a specific service.</p>
+          </div>
+          <div class="concept-box">
+            <h4>2. Producer Ignorance</h4>
+            <p>Producers emit events without knowing which consumers exist or how they react.</p>
+          </div>
+          <div class="concept-box">
+            <h4>3. Asynchronous Propagation</h4>
+            <p>Producers do not block waiting for downstream reactions to finish.</p>
+          </div>
+          <div class="concept-box">
+            <h4>4. Decoupled Event Channel</h4>
+            <p>Events pass through a broker channel (a Pub/Sub topic or P2P queue) instead of direct service wiring.</p>
+          </div>
+          <div class="concept-box">
+            <h4>5. Eventual Consistency</h4>
+            <p>Independent services update their local state asynchronously and converge over time.</p>
+          </div>
+          <div class="concept-box">
+            <h4>6. Idempotent Consumption</h4>
+            <p>Consumers handle duplicate deliveries safely so reprocessing an event produces the same result.</p>
+          </div>
+        </div>
+
+        <div class="callout-banner prereq">
+          <strong>Pub/Sub + P2P Queues in Production EDA:</strong> Production EDA frequently combines both topologies—a producer publishes <code>OrderPlaced</code> once to a <strong>Pub/Sub topic</strong> (cross-service fan-out), which routes into per-service <strong>P2P queues</strong> or distinct Kafka consumer groups so worker instances inside each service load-balance work without duplicate processing.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Sanity check: Naming a target receiver or waiting for a return value is RPC/Command, not EDA.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-3" aria-pressed="false">Mark Prerequisite 3 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card prereq-card" id="pre-4" aria-labelledby="pre-4-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 4 of 5 · Channels &amp; Messaging Pattern</span>
+            <h2 class="module-title" id="pre-4-title">Event Channels, Topics &amp; Publish–Subscribe (Pub/Sub)</h2>
+          </div>
+          <span class="inspector-badge">Concept vs. Implementation</span>
+        </div>
+
+        <p>
+          In everyday conversation, people often use <strong>event channel</strong> and <strong>topic</strong> interchangeably—but architecturally, <strong>event channel</strong> is the abstract conduit connecting producers and consumers, whereas <strong>topic</strong> is a concrete pub/sub or log-stream implementation (borrowed from general pub/sub messaging, not exclusive to EDA).
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>One Logical Topic, Many Subscribers</h4>
+            <p>
+              Multiple subscribers on a topic do <strong>not</strong> require separate topics. In log brokers (Kafka), one topic holds the events while each consumer group tracks its own <code>offset</code>. In queue-backed pub/sub (SNS + SQS), one topic fans out to independent per-subscriber queues.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Does P2P Use a “Topic”?</h4>
+            <p>
+              <strong>Traditional brokers</strong> (RabbitMQ, SQS, JMS) use a <strong>queue</strong> for P2P (1-to-1) and a <strong>topic</strong> for Pub/Sub (1-to-many). <strong>Unified log brokers</strong> (Kafka) call everything a <strong>topic</strong>: sharing one <code>group.id</code> gives P2P competing consumers; distinct <code>group.id</code>s give Pub/Sub fan-out.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Event Channel Implementation</th>
+                <th>Delivery Style</th>
+                <th>Typical Use Case</th>
+                <th>Key Trade-Off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Topic</strong> (Kafka, SNS, Pub/Sub)</td>
+                <td>Publish/subscribe fan-out; independent readers</td>
+                <td>Shared domain events across multiple services (<code>order.created</code>)</td>
+                <td>Ordering is scoped (e.g., per partition); requires idempotent consumers</td>
+              </tr>
+              <tr>
+                <td><strong>Queue</strong> (SQS, RabbitMQ queue)</td>
+                <td>Point-to-point (P2P) competing consumers</td>
+                <td>Work items or single-consumer events processed once</td>
+                <td>Not built for multi-subscriber fan-out without extra bindings/topics</td>
+              </tr>
+              <tr>
+                <td><strong>Event Bus</strong> (EventBridge, in-process)</td>
+                <td>Rule/attribute-based routing to targets</td>
+                <td>Decoupled conditional routing based on event metadata or payload</td>
+                <td>Routing rules add indirection and can make end-to-end flow harder to trace</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tier-summary-grid">
+          <div class="tier-card">
+            <h4>Pub/Sub &amp; Channel Vocabulary Explorer</h4>
+            <p style="font-size: 12.5px;">Select a term to inspect its role and behavior.</p>
+            <div class="tier-pattern-list">
+              <button type="button" class="btn pattern-chip-btn is-active" data-select-prereq="ps_channel_topic">Event Channel vs. Topic</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_publisher">Publisher (Producer)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_subscriber">Subscriber (Consumer)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_broker">Broker / Event Backbone</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_fanout">Fan-Out vs. Point-to-Point Queue</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_delivery">Delivery Semantics</button>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <h4>When to Create Multiple Topics</h4>
+            <p style="font-size: 12.5px;">Keep one topic per logical event stream; split into separate topics only when events differ in:</p>
+            <div class="concept-box" style="padding: 10px 12px;">
+              <p style="font-size: 12.5px; color: var(--on-surface);">
+                • <strong>Meaning or schema:</strong> <code>order.created</code> vs. <code>payment.settled</code><br>
+                • <strong>Isolation boundaries:</strong> Separate environments or tenants<br>
+                • <strong>Failure handling:</strong> Dedicated retry or dead-letter topics (DLQ)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-deck" id="insp-prereq" aria-live="polite">
+        <div class="inspector-header">
+          <div>
+            <span class="attr-label">CONCEPT VS. IMPLEMENTATION</span>
+            <h3 class="inspector-title">Event Channel vs. Topic</h3>
+          </div>
+          <span class="inspector-badge">Abstract Conduit vs. Concrete Broker Construct</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="attr-cell"><span class="attr-label">Event Channel</span><span class="attr-value">Conceptual named path through which producers emit events and consumers receive them.</span></div>
+          <div class="attr-cell"><span class="attr-label">Topic</span><span class="attr-value">Concrete pub/sub or log-stream implementation grouping messages by subject/name.</span></div>
+          <div class="attr-cell"><span class="attr-label">Origin of "Topic"</span><span class="attr-value">A general pub/sub messaging term (JMS, MQTT, SNS, Kafka) borrowed by EDA—not exclusive to EDA.</span></div>
+          <div class="attr-cell"><span class="attr-label">Multiple Subscribers</span><span class="attr-value">One logical topic serves many subscribers via independent offsets or per-subscriber queues.</span></div>
+          <div class="attr-cell full-span"><span class="attr-label">In Kafka</span><span class="attr-value">A Kafka topic is a partitioned log channel that supports both Pub/Sub and P2P via consumer groups.</span></div>
+        </div>
+        <div class="tradeoff-strip">
+          <div class="tradeoff-pill"><span>Latency</span><span>Broker dependent</span></div>
+          <div class="tradeoff-pill"><span>Scale</span><span>Partition / queue fan-out</span></div>
+          <div class="tradeoff-pill"><span>Availability</span><span>Decoupled endpoints</span></div>
+          <div class="tradeoff-pill"><span>Consistency</span><span>Contract vs. wiring</span></div>
+        </div>
+      </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Bridge: Event channel is the architectural contract; Kafka topics implement both Pub/Sub and P2P via consumer groups.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-4" aria-pressed="false">Mark Prerequisite 4 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card prereq-card" id="pre-5" aria-labelledby="pre-5-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow prereq">Prerequisite 5 of 5 · Messaging Architecture Umbrella</span>
+            <h2 class="module-title" id="pre-5-title">Message-Driven Architecture (MDA) Umbrella &amp; EDA</h2>
+          </div>
+          <span class="inspector-badge">MDA Umbrella + EDA</span>
+        </div>
+
+        <p>
+          <strong>Message-Driven Architecture (MDA)</strong> is the broader architectural umbrella where components communicate asynchronously by sending discrete <strong>messages</strong> over addressable channels instead of synchronous call stacks. <strong>EDA is a specialized style under MDA</strong>—not a "commands-only" opposite: every EDA system is message-driven under the hood, while MDA also encompasses command queues, the Actor Model, CQRS, stream processing, and orchestrated sagas.
+        </p>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Message (Transport Envelope)</h4>
+            <p>
+              The general wire unit sent over a channel—headers, metadata, and payload. Every event, command, or document travels inside a message.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Event (Past Fact · EDA Core)</h4>
+            <p>
+              An immutable record of a state change that already happened (<code>OrderPlaced</code>, <code>VideoChunkUploaded</code>). Can travel over Pub/Sub <em>or</em> a P2P queue if its payload states a fact rather than a directive.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Command (Directive / Intent)</h4>
+            <p>
+              An instruction telling a receiver or worker pool to perform an action (<code>ProcessPayment</code>, <code>ResizeVideo</code>). Calling a queued task directive an "event" blurs intent.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner prereq">
+          <strong>P2P Messages vs. Events &amp; Kafka's Hybrid Role:</strong> A P2P queue message <em>can</em> be called an event if it announces a past fact (for example, when only one service currently subscribes to <code>UserRegistered</code> or a worker pool load-balances event handling). Kafka's durable partitioned log supports the full MDA spectrum: <strong>EDA</strong> via domain event topics + independent consumer groups, and <strong>Command/Workflow MDA</strong> via worker-group topics, correlation/reply headers, and DLQs.
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Architectural Style Under MDA</th>
+                <th>Core Payload / Intent</th>
+                <th>Control &amp; Coupling Model</th>
+                <th>Typical Use Case &amp; Kafka Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Event-Driven Architecture (EDA)</strong></td>
+                <td><strong>Events</strong> (immutable past facts: <code>OrderPlaced</code>)</td>
+                <td>Producers broadcast facts; zero knowledge of downstream consumers.</td>
+                <td>Cross-service choreography, notifications, analytics (topics + separate <code>group.id</code>s).</td>
+              </tr>
+              <tr>
+                <td><strong>Command-Driven / Task Queue</strong></td>
+                <td><strong>Commands</strong> (imperatives: <code>ResizeVideo</code>, <code>SendEmail</code>)</td>
+                <td>Producer directs work to a specific worker pool via a channel/queue.</td>
+                <td>Background jobs, workload leveling (command topic + shared <code>group.id</code> workers).</td>
+              </tr>
+              <tr>
+                <td><strong>Actor Model</strong></td>
+                <td><strong>Private messages</strong> to an addressable actor's mailbox</td>
+                <td>Location-transparent concurrent actors encapsulate state &amp; behavior (no shared memory).</td>
+                <td>High-concurrency stateful entities (Akka, Erlang/Elixir, Orleans; keyed routing parallels).</td>
+              </tr>
+              <tr>
+                <td><strong>CQRS</strong></td>
+                <td><strong>Commands</strong> (write side) + <strong>Events</strong> (syncing read models)</td>
+                <td>Separates state mutation paths from optimized read projections via async messaging.</td>
+                <td>High read/write asymmetry; Kafka event log feeds materialized query views.</td>
+              </tr>
+              <tr>
+                <td><strong>Dataflow / Stream Processing</strong></td>
+                <td><strong>Continuous records / stream tuples</strong></td>
+                <td>DAG of operators transforming, windowing, and joining unbounded streams.</td>
+                <td>Real-time ETL, fraud detection, telemetry pipelines (Kafka Streams, Apache Flink).</td>
+              </tr>
+              <tr>
+                <td><strong>Orchestrated Saga / Process Manager</strong></td>
+                <td><strong>Commands + Reply/Event messages</strong></td>
+                <td>Central orchestrator sends commands to participants and listens for replies/events.</td>
+                <td>Multi-step distributed transactions across services using correlation headers &amp; topics.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: MDA is the async channel foundation; EDA, Command Queues, Actors, CQRS, Streams &amp; Sagas sit under it.</span>
+          <button type="button" class="btn complete-btn" data-complete="pre-5" aria-pressed="false">Mark Prerequisite 5 Complete</button>
+        </div>
+      </section>
+
+      <div class="part-banner kafka-part" role="region" aria-label="Part II Apache Kafka">
+        <strong>Part II: Apache Kafka Mechanics</strong>
+        <span class="mono" style="font-size: 12px;">Durable Partitioned Logs, Producers, Consumers &amp; Replication</span>
+      </div>
+
+      <section class="module-card" id="mod-1" aria-labelledby="mod-1-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 1 of 10 · Kafka Big Picture</span>
+            <h2 class="module-title" id="mod-1-title">Kafka's Core Twist: The Durable, Append-Only Event Log</h2>
+          </div>
+          <span class="inspector-badge">Persistent Log</span>
+        </div>
+
+        <p>
+          Unlike traditional brokers that delete messages right after delivery, <strong>Apache Kafka</strong> appends records to a <strong>durable log on disk</strong> kept for a configured retention window. Consumers <strong>pull</strong> records, track their own <strong>offset</strong>, and can replay historical data.
+        </p>
+
+        <div class="callout-banner">
+          <strong>Why Persisted Logs Matter:</strong> Multiple independent services can read the same stream at their own pace, recover from outages without losing events, or rewind offsets to reprocess history.
+        </div>
+
+        <div class="callout-banner">
+          <strong>Embodies vs. Enables:</strong> At the <em>transport/wire layer</em>, Kafka embodies a <strong>Client-Server</strong> model (producers and consumers open connections to broker servers), a <strong>durable append-only commit log</strong>, <strong>partitioned ordering</strong>, and <strong>Pub/Sub &amp; competing-consumer delivery</strong> via consumer groups. At the <em>application layer</em>, those primitives <strong>enable</strong> Event-Driven Architecture (EDA) and Message-Driven Architecture (MDA) without coupling producers to consumers.
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Producer</h4>
+            <p>Publishes records (key, value, headers, timestamp) to Kafka topics.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Broker &amp; Topic</h4>
+            <p>Brokers store log data on disk; topics implement named event channels.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Consumer</h4>
+            <p>Polls records from assigned partitions and commits processed offsets.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Consumer Groups</h4>
+            <p>Separate groups get independent copies (Pub/Sub); consumers in one group share partitions (P2P competing consumers).</p>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Kafka is a distributed, partitioned, replicated commit log.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-1" aria-pressed="false">Mark Module 1 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card" id="mod-2" aria-labelledby="mod-2-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 2 of 10 · Storage &amp; Ordering</span>
+            <h2 class="module-title" id="mod-2-title">Topics, Partitions &amp; Offsets</h2>
+          </div>
+          <span class="inspector-badge">Click a Concept</span>
+        </div>
+
+        <p>
+          Each topic is split into one or more <strong>partitions</strong>. Within each partition, records are strictly ordered and indexed by a monotonically increasing integer <strong>offset</strong> (<code>0, 1, 2, ...</code>).
+        </p>
+
+        <div class="tier-summary-grid">
+          <div class="tier-card">
+            <h4>Kafka Storage Building Blocks</h4>
+            <p style="font-size: 12.5px;">Click any term to inspect details.</p>
+            <div class="tier-pattern-list">
+              <button type="button" class="btn pattern-chip-btn is-active" data-select-term="term_topic">Topic (Named Event Stream)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-term="term_partition">Partition (Ordered Sub-Log)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-term="term_offset">Offset (Sequence Number per Partition)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-term="term_retention">Retention &amp; Log Compaction</button>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <h4>Anatomy of a Kafka Record</h4>
+            <p style="font-size: 12.5px;">Each record contains:</p>
+            <div class="concept-box" style="padding: 10px 12px;">
+              <p class="mono" style="font-size: 12px; color: var(--on-surface);">
+                • <strong>Key</strong> (optional): e.g., <code>"order-1042"</code><br>
+                • <strong>Value</strong>: serialized event or command payload<br>
+                • <strong>Timestamp</strong>: record timestamp<br>
+                • <strong>Headers</strong>: optional metadata (type, correlation ID)<br>
+                • <strong>Offset</strong>: <code>0, 1, 2, ...</code> within partition
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-deck" id="insp-term" aria-live="polite">
+        <div class="inspector-header">
+          <div>
+            <span class="attr-label">STORAGE ABSTRACTION</span>
+            <h3 class="inspector-title">Topic</h3>
+          </div>
+          <span class="inspector-badge">Named Event Stream</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="attr-cell"><span class="attr-label">Concept</span><span class="attr-value">Logical stream of events in Kafka.</span></div>
+          <div class="attr-cell"><span class="attr-label">Producers</span><span class="attr-value">Write records to a named topic.</span></div>
+          <div class="attr-cell"><span class="attr-label">Consumers</span><span class="attr-value">Subscribe to topics to read records.</span></div>
+          <div class="attr-cell"><span class="attr-label">Structure</span><span class="attr-value">Split into one or more partitions.</span></div>
+          <div class="attr-cell full-span"><span class="attr-label">Naming</span><span class="attr-value">Use clear domain event names.</span></div>
+        </div>
+        <div class="tradeoff-strip">
+          <div class="tradeoff-pill"><span>Latency</span><span>Partition dependent</span></div>
+          <div class="tradeoff-pill"><span>Scale</span><span>Multi-partition</span></div>
+          <div class="tradeoff-pill"><span>Availability</span><span>Replicated log</span></div>
+          <div class="tradeoff-pill"><span>Consistency</span><span>Per-partition order</span></div>
+        </div>
+      </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Crucial rule: Strict ordering applies per partition, not across partitions.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-2" aria-pressed="false">Mark Module 2 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card" id="mod-3" aria-labelledby="mod-3-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 3 of 10 · Writing Data</span>
+            <h2 class="module-title" id="mod-3-title">Producers, Message Keys &amp; Ordering</h2>
+          </div>
+          <span class="inspector-badge">Partition Routing</span>
+        </div>
+
+        <p>
+          Producers route records to partitions using the record <strong>key</strong> when present, or distribute batches across partitions when the key is <code>null</code>.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Keyed Events (<code>key != null</code>)</h4>
+            <p>
+              Records with the same key (such as <code>order-1042</code>) hash to the same partition, keeping events for that entity in order.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Unkeyed Events (<code>key = null</code>)</h4>
+            <p>
+              Records spread across partitions in batches for high throughput when per-key ordering is not needed.
+            </p>
+          </div>
+        </div>
+
+        <pre class="code-block">producer.produce(
+    topic="orders.events",
+    key="order-1042",
+    value='{"event":"OrderPlaced","total":49.99}'
+)
+producer.flush()</pre>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Tip: Changing partition count later changes key-to-partition hash mapping.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-3" aria-pressed="false">Mark Module 3 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card" id="mod-4" aria-labelledby="mod-4-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 4 of 10 · Reading Data</span>
+            <h2 class="module-title" id="mod-4-title">Consumers, Consumer Groups &amp; Rebalancing</h2>
+          </div>
+          <span class="inspector-badge">Scale &amp; Fan-Out</span>
+        </div>
+
+        <p>
+          Consumers poll records from partitions and commit offsets. Consumer groups (<code>group.id</code>) control both parallel scaling (P2P competing consumers) and multi-service fan-out (Pub/Sub):
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Same <code>group.id</code> = Shared Work (P2P)</h4>
+            <p>
+              Partitions are divided among active consumers in the same group so each record is processed once across the group. Extra consumers beyond the partition count stay idle.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Different <code>group.id</code> = Independent Fan-Out (Pub/Sub)</h4>
+            <p>
+              Each consumer group receives its own logical stream of the topic and tracks its own offsets independently.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner">
+          <strong>Rebalancing:</strong> When group membership changes, partition assignments rebalance across active consumers. Keep consumers idempotent in case uncommitted records are re-read.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Rule of thumb: At most one consumer in a group reads a given partition at a time.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-4" aria-pressed="false">Mark Module 4 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card" id="mod-5" aria-labelledby="mod-5-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 5 of 10 · Reliability</span>
+            <h2 class="module-title" id="mod-5-title">Brokers, Replication Factor &amp; Producer acks</h2>
+          </div>
+          <span class="inspector-badge">Durability Tuning</span>
+        </div>
+
+        <p>
+          Each partition has a <strong>leader</strong> broker and follower replicas across brokers. The producer's <code>acks</code> setting controls how many replicas must acknowledge a write before success is reported:
+        </p>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4><code>acks=0</code></h4>
+            <p>Does not wait for broker acknowledgment; lowest latency, lowest durability.</p>
+          </div>
+          <div class="concept-box">
+            <h4><code>acks=1</code></h4>
+            <p>Waits for leader local write; data can be lost if leader fails before replication.</p>
+          </div>
+          <div class="concept-box">
+            <h4><code>acks=all</code></h4>
+            <p>Waits for leader and all in-sync replicas (ISR); strongest crash durability.</p>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Common durability setup: replication.factor=3, min.insync.replicas=2, acks=all.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-5" aria-pressed="false">Mark Module 5 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card" id="mod-6" aria-labelledby="mod-6-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 6 of 10 · Interactive Lab</span>
+            <h2 class="module-title" id="mod-6-title">Topic, Key &amp; Consumer Group Simulator</h2>
+          </div>
+          <span class="inspector-badge">3 Partitions</span>
+        </div>
+
+        <p>
+          Produce keyed or unkeyed events, consume offsets, and adjust the consumer group size from 1 to 4.
+        </p>
+
+        <div class="sim-box">
+          <div class="sim-controls">
+            <button type="button" class="btn btn-primary" id="sim-send-keyed">Produce Keyed Event (key="order-A")</button>
+            <button type="button" class="btn" id="sim-send-unkeyed">Produce Unkeyed Event (key=null)</button>
+            <button type="button" class="btn" id="sim-poll-next">Consume Next Offset</button>
+            <button type="button" class="btn" id="sim-reset">Reset Topic</button>
+          </div>
+
+          <div class="sim-controls">
+            <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Consumers in Group:</span>
+            <button type="button" class="btn sim-c-btn" data-consumers="1">1 Consumer</button>
+            <button type="button" class="btn sim-c-btn is-active" data-consumers="2">2 Consumers</button>
+            <button type="button" class="btn sim-c-btn" data-consumers="3">3 Consumers</button>
+            <button type="button" class="btn sim-c-btn" data-consumers="4">4 Consumers (1 Idle)</button>
+          </div>
+
+          <p id="sim-status" class="mono" style="font-size: 12.5px; color: var(--on-surface);">Group has 2 consumer(s) across 3 partitions.</p>
+          <div class="partition-grid" id="sim-partitions">
+          <div class="partition-card">
+            <div class="partition-head">
+              <span>Partition 0</span>
+              <span class="badge-tag ">Consumer #1</span>
+            </div>
+            <div class="mono" style="font-size: 11px; color: var(--on-surface-muted);">
+              Records: 0 · Committed: 0
+            </div>
+            <div class="log-stream"><span class="mono" style="font-size: 11.5px; color: var(--on-surface-muted);">Empty partition</span></div>
+          </div>
+        
+          <div class="partition-card">
+            <div class="partition-head">
+              <span>Partition 1</span>
+              <span class="badge-tag ">Consumer #2</span>
+            </div>
+            <div class="mono" style="font-size: 11px; color: var(--on-surface-muted);">
+              Records: 0 · Committed: 0
+            </div>
+            <div class="log-stream"><span class="mono" style="font-size: 11.5px; color: var(--on-surface-muted);">Empty partition</span></div>
+          </div>
+        
+          <div class="partition-card">
+            <div class="partition-head">
+              <span>Partition 2</span>
+              <span class="badge-tag warn">Unassigned</span>
+            </div>
+            <div class="mono" style="font-size: 11px; color: var(--on-surface-muted);">
+              Records: 0 · Committed: 0
+            </div>
+            <div class="log-stream"><span class="mono" style="font-size: 11.5px; color: var(--on-surface-muted);">Empty partition</span></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Every "order-A" record lands in the same partition.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-6" aria-pressed="false">Mark Module 6 Complete</button>
+        </div>
+      </section>
+
+      <div class="part-banner stream-part" role="region" aria-label="Part III Stream-Processing and Event-Streaming Architecture">
+        <strong>Part III: Stream-Processing &amp; Event-Streaming Architecture</strong>
+        <span class="mono" style="font-size: 12px;">Continuous Computation, State Stores, Windows &amp; Core Patterns</span>
+      </div>
+
+      <section class="module-card stream-card" id="stream-1" aria-labelledby="stream-1-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow stream">Module 7 of 10 · Continuous Computation</span>
+            <h2 class="module-title" id="stream-1-title">Stream-Processing &amp; Event-Streaming Architecture Foundations</h2>
+          </div>
+          <span class="inspector-badge">Unbounded Data + State</span>
+        </div>
+
+        <p>
+          <strong>Event-Streaming Architecture</strong> elevates the durable, replayable event log into the central nervous system of the enterprise—unifying pub/sub messaging, persistent storage, and real-time computation. <strong>Stream Processing</strong> is a separate <em>compute layer</em> sitting on top of those streams (for example, <strong>Kafka Streams</strong> as a client library or <strong>Apache Flink</strong> as an engine). While Kafka itself <strong>stores, replicates, and moves</strong> event records, stream processors transform, aggregate, and join <strong>unbounded datasets</strong> record-by-record with low latency instead of waiting for periodic batch jobs.
+        </p>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Traditional Batch Processing</th>
+                <th>Stream Processing (Kafka Streams / Flink)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Data Shape</strong></td>
+                <td>Bounded datasets (finite files, yesterday's table dump).</td>
+                <td>Unbounded streams (infinite sequence of events arriving continuously).</td>
+              </tr>
+              <tr>
+                <td><strong>Execution Trigger</strong></td>
+                <td>Scheduled cron / orchestrator runs (hourly, nightly).</td>
+                <td>Event-driven; triggered immediately as each record arrives.</td>
+              </tr>
+              <tr>
+                <td><strong>Latency</strong></td>
+                <td>Minutes to hours.</td>
+                <td>Milliseconds to seconds.</td>
+              </tr>
+              <tr>
+                <td><strong>State &amp; Recovery</strong></td>
+                <td>Re-run failed batch job from input snapshot.</td>
+                <td>Embedded state stores (e.g., RocksDB) backed by Kafka changelog topics &amp; checkpoints.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Stateless vs. Stateful Operators</h4>
+            <p>
+              <strong>Stateless</strong> operators (<code>filter</code>, <code>map</code>, <code>branch</code>) inspect one event in isolation. <strong>Stateful</strong> operators (<code>count</code>, <code>aggregate</code>, <code>join</code>) remember prior events by key using fault-tolerant local state stores backed by compacted Kafka changelog topics.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Stream–Table Duality (<code>KStream</code> vs. <code>KTable</code>)</h4>
+            <p>
+              A <strong>Stream</strong> is an append-only history of facts (every event matters, e.g., <code>+10</code>, <code>-3</code>). A <strong>Table</strong> is the materialized latest state per key (an upsert view, e.g., current balance = <code>7</code>). Replaying a stream builds a table; capturing table changes produces a CDC stream.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout-banner stream">
+          <strong>Co-Partitioning Rule for Joins &amp; State:</strong> Because stateful operations group by key, input topics participating in a stream-stream or stream-table join must be <strong>co-partitioned</strong> (same partition count and same key partitioning strategy) so matching keys land on the same stream processor task. If keys differ, processors perform an automatic <strong>repartition</strong> through an internal topic.
+        </div>
+
+        <pre class="code-block">// Kafka Streams Topology: Stateful Per-User Click Count + Materialized View
+KStream&lt;String, ClickEvent&gt; clicks = builder.stream("user.clicks");
+
+KTable&lt;String, Long&gt; clicksPerUser = clicks
+    .filter((userId, event) -&gt; !event.isBot())          // Stateless operator
+    .groupByKey()                                        // Keyed partition alignment
+    .count(Materialized.as("user-click-counts-store"));  // Stateful RocksDB + changelog topic
+
+clicksPerUser.toStream().to("user.click.totals");        // Emit table updates back as stream</pre>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Insight: Streams are histories of changes; Tables are current snapshots derived from them.</span>
+          <button type="button" class="btn complete-btn" data-complete="stream-1" aria-pressed="false">Mark Module 7 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card stream-card" id="stream-2" aria-labelledby="stream-2-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow stream">Module 8 of 10 · Temporal Semantics</span>
+            <h2 class="module-title" id="stream-2-title">Time Semantics, Windowing &amp; Watermarks</h2>
+          </div>
+          <span class="inspector-badge">Handling Out-of-Order Events</span>
+        </div>
+
+        <p>
+          Because an unbounded stream never "ends," aggregations like <em>"orders per 5 minutes"</em> require slicing time into <strong>windows</strong>—and deciding which clock defines when an event happened when mobile clients or networks deliver events late or out of order.
+        </p>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Event Time (Domain Clock)</h4>
+            <p>
+              Timestamp embedded when the event actually occurred on the source device/service. Deterministic across replays, even if network delays cause out-of-order arrival.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Ingestion Time</h4>
+            <p>
+              Timestamp when the Kafka broker appends the record to the partition log. Useful fallback when source clocks are untrusted.
+            </p>
+          </div>
+          <div class="concept-box">
+            <h4>Processing Time (Wall Clock)</h4>
+            <p>
+              System clock of the stream processor when executing the operator. Lowest latency, but non-deterministic during catch-up or historical replay.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Window Type</th>
+                <th>Behavior &amp; Alignment</th>
+                <th>Example Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tumbling Window</strong></td>
+                <td>Fixed-size, non-overlapping, contiguous buckets (e.g., <code>[12:00–12:05)</code>, <code>[12:05–12:10)</code>).</td>
+                <td>Exact 5-minute billing totals or per-minute metric rollups.</td>
+              </tr>
+              <tr>
+                <td><strong>Hopping (Sliding) Window</strong></td>
+                <td>Fixed-size buckets advancing by a smaller hop interval (e.g., 10-min window advancing every 1 min).</td>
+                <td>Moving averages, rolling error-rate alerts over the last 10 minutes.</td>
+              </tr>
+              <tr>
+                <td><strong>Session Window</strong></td>
+                <td>Dynamic, activity-driven window per key; closes after an <strong>inactivity gap</strong> (e.g., 30 min idle).</td>
+                <td>User clickstream sessions, shopping cart journeys, IoT trip tracking.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-banner stream">
+          <strong>Watermarks &amp; Grace Periods:</strong> A <strong>watermark</strong> is a moving event-time threshold (<code>W(t)</code>) asserting that no more events with timestamp <code>&lt; t</code> are expected. Engines pair watermarks with a configurable <strong>grace period</strong> (allowed lateness) to accept delayed out-of-order events and emit updated window results before discarding stragglers.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Rule of thumb: Always prefer Event Time + Grace Period for reproducible business aggregations.</span>
+          <button type="button" class="btn complete-btn" data-complete="stream-2" aria-pressed="false">Mark Module 8 Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card stream-card" id="stream-3" aria-labelledby="stream-3-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow stream">Module 9 of 10 · Production Architecture Patterns</span>
+            <h2 class="module-title" id="stream-3-title">Associated Event-Streaming &amp; Stream-Processing Patterns</h2>
+          </div>
+          <span class="inspector-badge">Click a Pattern to Inspect</span>
+        </div>
+
+        <p>
+          Building reliable event-streaming systems in production relies on proven architectural patterns that solve <strong>dual-write consistency</strong>, <strong>legacy database integration</strong>, <strong>state reconstruction</strong>, <strong>distributed workflows</strong>, <strong>real-time enrichment</strong>, and <strong>poison-pill failure isolation</strong>.
+        </p>
+
+        <div class="tier-summary-grid">
+          <div class="tier-card">
+            <h4>Data Ingestion &amp; Consistency Patterns</h4>
+            <p style="font-size: 12.5px;">Select a pattern to inspect problem, mechanism, and trade-offs.</p>
+            <div class="tier-pattern-list">
+              <button type="button" class="btn pattern-chip-btn is-active" data-select-pattern="pat_outbox">1. Transactional Outbox + Log Tail</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_cdc">2. Change Data Capture (CDC)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_event_sourcing">3. Event Sourcing</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_cqrs">4. CQRS + Materialized Views</button>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <h4>Processing, Workflow &amp; Resilience Patterns</h4>
+            <p style="font-size: 12.5px;">Select a runtime stream-processing or operational pattern.</p>
+            <div class="tier-pattern-list">
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_enrichment">5. Stream Enrichment (Local Table Join)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_saga">6. Saga (Choreography vs. Orchestration)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_ecst">7. Event-Carried State Transfer (ECST)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-pattern="pat_dlq">8. Non-Blocking Retry Topics &amp; DLQ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-deck" id="insp-pattern" aria-live="polite">
+        <div class="inspector-header">
+          <div>
+            <span class="attr-label">CONSISTENCY PATTERN · DUAL-WRITE FIX</span>
+            <h3 class="inspector-title">Transactional Outbox + Log Tail</h3>
+          </div>
+          <span class="inspector-badge">Atomic Database State + Event Emission</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="attr-cell"><span class="attr-label">Problem Solved</span><span class="attr-value">Updating a local DB and publishing to Kafka in two separate calls can fail halfway, causing lost events or phantom events.</span></div>
+          <div class="attr-cell"><span class="attr-label">How It Works</span><span class="attr-value">Service writes domain state AND an outbox event row inside the SAME local ACID database transaction.</span></div>
+          <div class="attr-cell"><span class="attr-label">Relay Mechanism</span><span class="attr-value">A CDC connector (Debezium) or polling relay reads committed outbox rows and publishes them to Kafka.</span></div>
+          <div class="attr-cell"><span class="attr-label">Delivery Guarantee</span><span class="attr-value">At-least-once event emission guaranteed once the local DB transaction commits.</span></div>
+          <div class="attr-cell full-span"><span class="attr-label">Key Trade-Off</span><span class="attr-value">Requires idempotent consumers (via event_id deduplication) and outbox table cleanup/retention.</span></div>
+        </div>
+        <div class="tradeoff-strip">
+          <div class="tradeoff-pill"><span>Latency</span><span>Near real-time (ms)</span></div>
+          <div class="tradeoff-pill"><span>Scale</span><span>DB write throughput</span></div>
+          <div class="tradeoff-pill"><span>Availability</span><span>Survives broker blips</span></div>
+          <div class="tradeoff-pill"><span>Consistency</span><span>Atomic local ACID + eventual downstream</span></div>
+        </div>
+      </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Pattern</th>
+                <th>Core Problem Solved</th>
+                <th>Key Kafka / Streaming Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Transactional Outbox</strong></td>
+                <td>Prevents dual-write inconsistency between DB commit and Kafka publish.</td>
+                <td>Atomic local DB transaction writes entity + <code>outbox</code> row; connector streams row to Kafka.</td>
+              </tr>
+              <tr>
+                <td><strong>Change Data Capture (CDC)</strong></td>
+                <td>Streams row-level changes from existing OLTP databases without invasive app rewrites.</td>
+                <td>Debezium / Kafka Connect tails DB transaction log (WAL/binlog) into compacted/change topics.</td>
+              </tr>
+              <tr>
+                <td><strong>Event Sourcing</strong></td>
+                <td>Preserves complete audit trail and temporal replayability of domain state.</td>
+                <td>Append-only event stream is the system of record; current state is derived by folding events.</td>
+              </tr>
+              <tr>
+                <td><strong>CQRS</strong></td>
+                <td>Decouples high-throughput write validation from specialized read queries.</td>
+                <td>Write side emits domain events; stream processors materialize read-optimized views (Elasticsearch, Redis, SQL).</td>
+              </tr>
+              <tr>
+                <td><strong>Stream Enrichment</strong></td>
+                <td>Avoids slow per-event synchronous RPC lookups during high-throughput stream processing.</td>
+                <td><code>KStream</code> joins incoming events against a locally cached, compacted <code>KTable</code> / <code>GlobalKTable</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Saga Pattern</strong></td>
+                <td>Coordinates multi-service business transactions without distributed 2PC locks.</td>
+                <td>Choreography via domain event reactions, or Orchestration via command/reply topics + compensating events.</td>
+              </tr>
+              <tr>
+                <td><strong>Event-Carried State Transfer</strong></td>
+                <td>Eliminates runtime callback queries from consumers back to producers.</td>
+                <td>Events include rich entity snapshots so consumers maintain local replicas autonomously.</td>
+              </tr>
+              <tr>
+                <td><strong>Retry Topics &amp; DLQ</strong></td>
+                <td>Stops a single malformed ("poison-pill") record from blocking an entire partition.</td>
+                <td>Transient errors route to delayed retry topics (<code>retry-1m</code>, <code>retry-5m</code>); permanent failures go to <code>*.dlq</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-banner stream">
+          <strong>Infrastructure vs. Application Patterns:</strong> Kafka <strong>enables</strong>—rather than <em>implements</em>—patterns like <strong>Event Sourcing</strong> and <strong>CQRS</strong>. Your application defines aggregates, command handlers, and query read models; Kafka supplies the durable, ordered-per-partition log and offset replay that make those patterns practical.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Design Rule: Never do an uncoordinated dual write (DB + Kafka) without Outbox or Kafka Transactions.</span>
+          <button type="button" class="btn complete-btn" data-complete="stream-3" aria-pressed="false">Mark Module 9 Complete</button>
+        </div>
+      </section>
+
+
+      <section class="module-card stream-card" id="eda-vs-streaming" aria-labelledby="eda-vs-streaming-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow stream">Bonus Comparison · Architecture Stack</span>
+            <h2 class="module-title" id="eda-vs-streaming-title">EDA vs. Event Streaming vs. Stream Processing</h2>
+          </div>
+          <span class="inspector-badge">4-Layer Mental Model</span>
+        </div>
+
+        <p>
+          These terms are layered rather than mutually exclusive: <strong>Event-Streaming Architecture</strong>
+          and <strong>Stream Processing</strong> build on top of <strong>Event-Driven Architecture (EDA)</strong>
+          and <strong>Message-Driven Architecture (MDA)</strong> by adding durable log persistence and continuous
+          real-time computation.
+        </p>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Primary Focus</th>
+                <th>Communication Mode</th>
+                <th>Relationship</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Message-Driven Architecture (MDA)</strong></td>
+                <td>Asynchronous message exchange over addressable channels (events, commands, replies).</td>
+                <td>Async, decoupled in time &amp; space.</td>
+                <td>Broad umbrella covering EDA, task queues, actors, CQRS, streams, and sagas.</td>
+              </tr>
+              <tr>
+                <td><strong>Event-Driven Architecture (EDA)</strong></td>
+                <td>Producing, detecting, and reacting asynchronously to immutable past-tense <em>events</em>.</td>
+                <td>Async, one-way pub/sub or event bus.</td>
+                <td>Specialized style under MDA; defines event semantics and loose coupling.</td>
+              </tr>
+              <tr>
+                <td><strong>Event-Streaming Architecture</strong></td>
+                <td>Append-only, durable, replayable event log as the central backbone for event distribution.</td>
+                <td>Async, partitioned log, consumer-driven pull.</td>
+                <td>Concrete realization of EDA/MDA with retention, offsets, and historical replay.</td>
+              </tr>
+              <tr>
+                <td><strong>Stream Processing</strong></td>
+                <td>Continuously transforming, windowing, joining, and aggregating unbounded streams with low latency.</td>
+                <td>Continuous dataflow over event streams.</td>
+                <td>Computation paradigm layered over streams (e.g., Kafka Streams, Apache Flink).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-banner stream">
+          <strong>What Kafka Embodies vs. Enables:</strong> Kafka directly <em>embodies</em> Client-Server broker connections, a durable append-only commit log, partitioned ordering, and Pub/Sub / consumer-group distribution. From that foundation, it <em>enables</em> EDA and MDA, <em>feeds</em> external stream-processing layers (Kafka Streams, Flink), and <em>supports</em> application-level patterns (Event Sourcing, CQRS).
+        </div>
+
+        <div class="callout-banner stream">
+          <strong>Mental Model — 4-Layer Stack:</strong>
+          <ol style="margin: 8px 0 0 0; padding-left: 20px;">
+            <li><strong>MDA (The Umbrella):</strong> Services talk asynchronously via messages instead of blocking on direct calls.</li>
+            <li><strong>EDA (The Semantics):</strong> Messages represent past-tense facts (<em>"what happened"</em>), decoupling producers from reactions.</li>
+            <li><strong>Event Streaming (The Backbone):</strong> Events live in a durable, ordered, append-only log (like Kafka) so multiple consumer groups can pull, maintain offsets, and replay history.</li>
+            <li><strong>Stream Processing (The Compute):</strong> Continuous operators run over the unbounded log—handling event-time windows, watermarks, stateful aggregations, and stream-table joins.</li>
+          </ol>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: EDA defines the interaction style; Event Streaming + Stream Processing adds the durable log &amp; continuous compute.</span>
+          <button type="button" class="btn complete-btn" data-complete="eda-vs-streaming" aria-pressed="false">Mark Comparison Complete</button>
+        </div>
+      </section>
+
+      <section class="module-card stream-card" id="mod-7" aria-labelledby="mod-7-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow stream">Module 10 of 10 · Self-Assessment</span>
+            <h2 class="module-title" id="mod-7-title">Comprehensive Knowledge Check (23 Qs)</h2>
+          </div>
+          <span class="inspector-badge" id="quiz-score-badge">Score: 0 / 23</span>
+        </div>
+
+        <p>Check your understanding of the architectural prerequisites, Apache Kafka internals, stream-processing time/state semantics, and event-streaming patterns.</p>
+        <div class="quiz-list" id="quiz-list">
+          <div class="quiz-item">
+            <div class="quiz-q">1. How does one-way connection initiation describe the client-server model?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="0" data-opt="0">Clients initiate connections to listening servers, whereas P2P allows any peer to initiate connections to other peers.</button><button type="button" class="btn quiz-opt-btn" data-q="0" data-opt="1">Servers initiate connections to every client before any data is sent.</button><button type="button" class="btn quiz-opt-btn" data-q="0" data-opt="2">One-way connection initiation means data can only flow from server to client.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> In client-server systems, clients open connections to listening servers, whereas P2P allows peers to initiate connections symmetrically.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">2. What characterizes asynchronous communication at the architectural level?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="1" data-opt="0">The sender dispatches an event or message via an intermediary without blocking for downstream completion.</button><button type="button" class="btn quiz-opt-btn" data-q="1" data-opt="1">The sender holds a synchronous connection open until every downstream service finishes.</button><button type="button" class="btn quiz-opt-btn" data-q="1" data-opt="2">Every message requires an immediate synchronous reply.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Asynchronous communication decouples sender and receiver in time through an intermediary such as a broker or log.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">3. Which statement fits Event-Driven Architecture (EDA)?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="2" data-opt="0">Events represent immutable facts of past state changes, and producers do not depend on specific consumers.</button><button type="button" class="btn quiz-opt-btn" data-q="2" data-opt="1">Every event names the exact target service that must process it.</button><button type="button" class="btn quiz-opt-btn" data-q="2" data-opt="2">Producers block until all consumers finish updating their databases.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> EDA relies on immutable past-tense events and decoupled producers that do not target specific downstream services.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">4. How does Pub/Sub differ from a point-to-point queue?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="3" data-opt="0">Pub/Sub delivers events to every interested subscriber group, while a point-to-point queue routes each item to one competing worker.</button><button type="button" class="btn quiz-opt-btn" data-q="3" data-opt="1">Pub/Sub only supports a single consumer.</button><button type="button" class="btn quiz-opt-btn" data-q="3" data-opt="2">Point-to-point queues broadcast every message to all workers.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Pub/Sub supports one-to-many fan-out across subscriber groups, whereas a point-to-point queue distributes each task to one worker.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">5. How does Kafka store topic data compared to a delete-on-read queue?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="4" data-opt="0">Kafka persists records in an append-only log for a retention period so consumers can read independently and replay history.</button><button type="button" class="btn quiz-opt-btn" data-q="4" data-opt="1">Kafka deletes records immediately after a single consumer reads them.</button><button type="button" class="btn quiz-opt-btn" data-q="4" data-opt="2">Kafka stores records only in volatile browser memory.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Kafka retains records in a durable log according to retention rules, allowing independent reading and offset replay.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">6. Where is strict record ordering guaranteed in Kafka?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="5" data-opt="0">Within a single partition.</button><button type="button" class="btn quiz-opt-btn" data-q="5" data-opt="1">Across all partitions in a topic regardless of key.</button><button type="button" class="btn quiz-opt-btn" data-q="5" data-opt="2">Across all topics in a cluster.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Kafka guarantees ordering within each individual partition.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">7. Why do producers assign a key such as order_id or user_id?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="6" data-opt="0">Records with the same key route to the same partition, preserving ordering for that key.</button><button type="button" class="btn quiz-opt-btn" data-q="6" data-opt="1">Keys automatically encrypt the message value.</button><button type="button" class="btn quiz-opt-btn" data-q="6" data-opt="2">Keys bypass Kafka partitions completely.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Hashing a key routes records with the same key to the same partition so their relative order is preserved.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">8. What happens when two different consumer groups subscribe to the same topic?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="7" data-opt="0">Each group receives its own copy of the stream with independent offsets.</button><button type="button" class="btn quiz-opt-btn" data-q="7" data-opt="1">The first group consumes and removes messages so the second group sees none.</button><button type="button" class="btn quiz-opt-btn" data-q="7" data-opt="2">Only one consumer group can read a topic at a time.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Each consumer group tracks its own offsets independently, enabling Pub/Sub fan-out.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">9. In a topic with 3 partitions, what happens if one consumer group has 4 active consumers?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="8" data-opt="0">One consumer remains idle because each partition is assigned to at most one consumer in that group.</button><button type="button" class="btn quiz-opt-btn" data-q="8" data-opt="1">Two consumers share the same partition simultaneously.</button><button type="button" class="btn quiz-opt-btn" data-q="8" data-opt="2">Kafka automatically creates a fourth partition.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Within a consumer group, a partition is assigned to one consumer at a time, so consumers beyond the partition count sit idle.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">10. Which acks setting waits for the leader and all in-sync replicas (ISR)?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="9" data-opt="0">acks=all</button><button type="button" class="btn quiz-opt-btn" data-q="9" data-opt="1">acks=0</button><button type="button" class="btn quiz-opt-btn" data-q="9" data-opt="2">acks=1</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> acks=all waits for the leader and all in-sync replicas to replicate the record.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">11. Why should consumers be idempotent when committing offsets?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="10" data-opt="0">Crashes or rebalances before offset commit can cause redelivery, so idempotency prevents duplicate side effects.</button><button type="button" class="btn quiz-opt-btn" data-q="10" data-opt="1">Idempotency disables consumer group rebalancing.</button><button type="button" class="btn quiz-opt-btn" data-q="10" data-opt="2">Offsets cannot be committed unless consumers are stateless.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> With at-least-once delivery, redelivered records can occur after crashes or rebalances, making idempotent processing essential.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">12. In network-based and event-driven systems, what is the role of connectors and data elements alongside components?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="11" data-opt="0">Components compute or store state, connectors mediate communication/buffering/routing, and data elements carry state and control metadata across them.</button><button type="button" class="btn quiz-opt-btn" data-q="11" data-opt="1">Connectors only exist in synchronous HTTP calls and do not apply to message brokers or topics.</button><button type="button" class="btn quiz-opt-btn" data-q="11" data-opt="2">Data elements only hold payload bytes and never include routing keys, schemas, or headers.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Components perform processing or hold state, connectors mediate interactions (including buffering, routing, and replication in EDA), and data elements carry both domain state and control metadata.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">13. How does Message-Driven Architecture (MDA) relate to Event-Driven Architecture (EDA)?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="12" data-opt="0">MDA is the broader umbrella for async communication over channels (commands, events, documents), while EDA is a specialized style under MDA focused on immutable event facts.</button><button type="button" class="btn quiz-opt-btn" data-q="12" data-opt="1">MDA is exclusively for synchronous commands and cannot carry events.</button><button type="button" class="btn quiz-opt-btn" data-q="12" data-opt="2">EDA systems are not message-driven because events do not travel inside messages.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Every EDA system is message-driven under the hood, while MDA also encompasses command queues, the Actor Model, CQRS, stream processing, and orchestrated sagas.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">14. How do "event channel" and "topic" differ, and what happens when multiple subscribers listen to one topic?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="13" data-opt="0">Event channel is the abstract architectural conduit, while topic is a concrete pub/sub or log-stream implementation; one logical topic serves all subscribers via independent offsets or subscription queues.</button><button type="button" class="btn quiz-opt-btn" data-q="13" data-opt="1">Each new subscriber requires creating a separate duplicate topic with its own producer.</button><button type="button" class="btn quiz-opt-btn" data-q="13" data-opt="2">Event channel is a Kafka-specific API class, whereas topic is an abstract concept.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Event channel is the abstract architectural concept (implemented by topics, queues, or event buses). A single logical topic fans out to multiple subscribers without duplicating topics at publish time.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">15. In Point-to-Point (P2P) messaging, can a message be called an "event", and does P2P use a "topic"?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="14" data-opt="0">Yes, a P2P message is an event if its payload states a past fact; traditional brokers use queues for P2P, while Kafka uses topics with a shared consumer group.</button><button type="button" class="btn quiz-opt-btn" data-q="14" data-opt="1">No, any message sent over a P2P channel is automatically a command, never an event.</button><button type="button" class="btn quiz-opt-btn" data-q="14" data-opt="2">Yes, RabbitMQ and SQS require creating a topic for every point-to-point queue.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Message is the wire envelope, while event vs. command describes payload semantics. Traditional brokers use queues for P2P, whereas Kafka implements P2P competing consumers on a topic via a shared consumer group.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">16. Which other architectural styles sit under the Message-Driven Architecture (MDA) umbrella alongside EDA?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="15" data-opt="0">Command-Driven / Task Queues, the Actor Model, CQRS, Dataflow / Stream Processing, and Orchestrated Sagas.</button><button type="button" class="btn quiz-opt-btn" data-q="15" data-opt="1">Only synchronous three-tier REST CRUD monoliths.</button><button type="button" class="btn quiz-opt-btn" data-q="15" data-opt="2">Only shared-memory multithreading with mutex locks.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Because MDA covers asynchronous message passing over addressable channels, it includes EDA, Command/Task Queues, the Actor Model, CQRS, Stream Processing, and Orchestrated Sagas.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">17. How does Stream–Table Duality describe the relationship between a KStream and a KTable?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="16" data-opt="0">A stream is an append-only history of immutable facts, while a table is the materialized latest state per key derived by aggregating or upserting those events.</button><button type="button" class="btn quiz-opt-btn" data-q="16" data-opt="1">A stream deletes records after reading, whereas a table never updates existing keys.</button><button type="button" class="btn quiz-opt-btn" data-q="16" data-opt="2">Streams only work in batch jobs, while tables only exist in relational SQL databases.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Replaying/aggregating a stream constructs a table (snapshot per key), and capturing changes to a table (via CDC) produces a stream.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">18. Why should stream-processing aggregations generally use Event Time with a Watermark and Grace Period rather than Processing Time?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="17" data-opt="0">Event time reflects when events actually occurred on the source, ensuring deterministic, reproducible window results even when network delays cause out-of-order arrivals or during historical replays.</button><button type="button" class="btn quiz-opt-btn" data-q="17" data-opt="1">Processing time cannot be measured by JVM or cloud servers.</button><button type="button" class="btn quiz-opt-btn" data-q="17" data-opt="2">Watermarks disable windowing so all events are processed without timestamps.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Event time + watermarks + grace periods handle late, out-of-order events accurately and yield the exact same window results when replaying historical logs.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">19. Which window type dynamically groups events per key based on user activity and closes only after a period of inactivity?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="18" data-opt="0">Session window</button><button type="button" class="btn quiz-opt-btn" data-q="18" data-opt="1">Tumbling window</button><button type="button" class="btn quiz-opt-btn" data-q="18" data-opt="2">Hopping window</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Session windows have variable length per key and close after a configured inactivity gap, making them ideal for clickstreams and user journeys.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">20. How does the Transactional Outbox pattern solve the dual-write problem between a database and Kafka?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="19" data-opt="0">The service writes both its business entity update and an outbox event row in the same local ACID database transaction, and a relay/CDC process publishes committed outbox rows to Kafka.</button><button type="button" class="btn quiz-opt-btn" data-q="19" data-opt="1">The service publishes to Kafka first and ignores database rollback errors.</button><button type="button" class="btn quiz-opt-btn" data-q="19" data-opt="2">The service disables database transactions so writes go directly to memory.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Writing state and the outbox record in one local ACID transaction ensures an event is published if and only if the database transaction commits.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">21. Why is Stream Enrichment (joining a KStream with a local compacted KTable/GlobalKTable) preferred over making synchronous HTTP calls per event?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="20" data-opt="0">It performs microsecond in-process lookups against locally materialized reference state, avoiding network latency bottlenecks and cascading failures if the reference API slows down.</button><button type="button" class="btn quiz-opt-btn" data-q="20" data-opt="1">Kafka topics cannot hold reference data like user profiles or product catalogs.</button><button type="button" class="btn quiz-opt-btn" data-q="20" data-opt="2">Synchronous HTTP calls guarantee stronger ordering across partitions.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Materializing a compacted reference topic into a local state store keeps stream enrichment fast, resilient, and decoupled from external RPC availability.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">22. How do Non-Blocking Retry Topics and a Dead-Letter Queue (DLQ) protect a Kafka consumer application?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="21" data-opt="0">They route transient failures to delayed retry topics and unrecoverable poison-pill messages to a DLQ so healthy records in the partition continue processing without head-of-line blocking.</button><button type="button" class="btn quiz-opt-btn" data-q="21" data-opt="1">They delete failing messages silently without logging or alerting.</button><button type="button" class="btn quiz-opt-btn" data-q="21" data-opt="2">They pause all brokers in the cluster until an operator manually fixes the failing record.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Routing failed records off the main partition to delayed retry topics or a DLQ prevents a single bad or temporarily failing message from stalling the entire partition.
+            </div>
+          </div>
+        
+          <div class="quiz-item">
+            <div class="quiz-q">23. Which statement accurately separates what Apache Kafka directly embodies from what it enables?</div>
+            <div class="quiz-options"><button type="button" class="btn quiz-opt-btn" data-q="22" data-opt="0">Kafka embodies Client-Server broker connections, a durable partitioned append-only log, offsets, and consumer-group distribution; it enables EDA/MDA, feeds stream processors (Kafka Streams, Flink), and supports application patterns like Event Sourcing and CQRS.</button><button type="button" class="btn quiz-opt-btn" data-q="22" data-opt="1">Kafka brokers directly implement domain aggregates, CQRS query projections, and Flink-style stream-processing topologies inside the broker process.</button><button type="button" class="btn quiz-opt-btn" data-q="22" data-opt="2">Kafka operates as a pure peer-to-peer network without broker servers, and only supports Event Sourcing.</button></div>
+            <div class="quiz-feedback ">
+              <strong>Explanation:</strong> Kafka stores, replicates, and moves events over a Client-Server partitioned commit log. Stream processing runs in separate libraries/engines (Kafka Streams, Flink), and patterns like Event Sourcing and CQRS are designed and implemented by your applications on top of Kafka.
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <button type="button" class="btn" id="reset-quiz-btn">Reset Quiz</button>
+          <button type="button" class="btn btn-primary complete-btn" data-complete="mod-7" aria-pressed="false">Complete Tutorial</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PREREQ_TERMS = {
+      ps_channel_topic: {
+        axis: 'CONCEPT VS. IMPLEMENTATION',
+        title: 'Event Channel vs. Topic',
+        subtitle: 'Abstract Conduit vs. Concrete Broker Construct',
+        labels: ['Event Channel', 'Topic', 'Origin of "Topic"', 'Multiple Subscribers', 'In Kafka'],
+        values: [
+          'Conceptual named path through which producers emit events and consumers receive them.',
+          'Concrete pub/sub or log-stream implementation grouping messages by subject/name.',
+          'A general pub/sub messaging term (JMS, MQTT, SNS, Kafka) borrowed by EDA—not exclusive to EDA.',
+          'One logical topic serves many subscribers via independent offsets or per-subscriber queues.',
+          'A Kafka topic is a partitioned log channel that supports both Pub/Sub and P2P via consumer groups.'
+        ],
+        tradeoffs: { latency: 'Broker dependent', scale: 'Partition / queue fan-out', avail: 'Decoupled endpoints', cons: 'Contract vs. wiring' }
+      },
+      ps_publisher: {
+        axis: 'PUB/SUB ROLE · SENDER',
+        title: 'Publisher (Producer)',
+        subtitle: 'Emits Events to Channels / Topics',
+        labels: ['Definition', 'What It Knows', 'What It Does Not Know', 'Naming', 'In Kafka'],
+        values: [
+          'Component that creates and publishes messages or events to a topic or channel.',
+          'Target topic name, record format, and broker connection.',
+          'Which subscribers exist or how they process events.',
+          'Publisher in Pub/Sub; Producer in Kafka.',
+          'KafkaProducer batches records and sends them to partition leaders.'
+        ],
+        tradeoffs: { latency: 'Non-blocking send', scale: 'Horizontal scale', avail: 'Decoupled from readers', cons: 'Publishes facts' }
+      },
+      ps_subscriber: {
+        axis: 'PUB/SUB ROLE · RECEIVER',
+        title: 'Subscriber (Consumer)',
+        subtitle: 'Consumes Topic Events',
+        labels: ['Definition', 'Read Model', 'Progress Tracking', 'Naming', 'In Kafka'],
+        values: [
+          'Component that subscribes to topics and processes matching events.',
+          'Kafka consumers pull batches at their own pace.',
+          'Tracks its own read progress independently.',
+          'Subscriber in Pub/Sub; Consumer in Kafka.',
+          'KafkaConsumer uses group.id and commits offsets.'
+        ],
+        tradeoffs: { latency: 'Pace-controlled', scale: 'Group parallelism', avail: 'Replayable history', cons: 'Idempotent handling' }
+      },
+      ps_broker: {
+        axis: 'PUB/SUB INFRASTRUCTURE',
+        title: 'Broker / Event Backbone',
+        subtitle: 'Decouples Senders & Receivers',
+        labels: ['Definition', 'Role', 'Why Use One?', 'Persistence', 'In Kafka'],
+        values: [
+          'Middleware server or cluster mediating event publishing and consumption.',
+          'Accepts, stores, and serves events to consumers.',
+          'Avoids direct point-to-point coupling across services.',
+          'Ranges from ephemeral memory to durable disk logs.',
+          'Cluster of brokers hosting leader and follower replicas.'
+        ],
+        tradeoffs: { latency: 'Extra network hop', scale: 'Clustered nodes', avail: 'Decoupled uptime', cons: 'Retention & acks' }
+      },
+      ps_fanout: {
+        axis: 'PUB/SUB & P2P TOPOLOGY',
+        title: 'Fan-Out vs. Point-to-Point Queue',
+        subtitle: 'Broadcast vs. Competing Workers',
+        labels: ['Pub/Sub Fan-Out', 'P2P Queue', 'Traditional Brokers', 'Combination', 'In Kafka'],
+        values: [
+          'One event reaches every independent subscriber group.',
+          'Each message is handled by one worker in a pool (competing consumers).',
+          'RabbitMQ/SQS/JMS use queues for P2P and topics for Pub/Sub.',
+          'Pub/Sub topic fans out across services into per-service P2P worker queues.',
+          'Both use topics: separate group.ids = Pub/Sub; shared group.id = P2P.'
+        ],
+        tradeoffs: { latency: 'Parallel reactions', scale: 'Broadcast + pool', avail: 'Isolated consumers', cons: 'Per-group offsets' }
+      },
+      ps_delivery: {
+        axis: 'DELIVERY GUARANTEES',
+        title: 'Delivery Semantics',
+        subtitle: 'At-Most / At-Least / Exactly-Once',
+        labels: ['At-Most-Once', 'At-Least-Once', 'Exactly-Once', 'Retries', 'Best Practice'],
+        values: [
+          'No retries; messages may be lost on failure.',
+          'Retries on failure; duplicates are possible before offset commit.',
+          'End-to-end processing occurs once even across retries.',
+          'Crashes before offset commit trigger redelivery.',
+          'Pair at-least-once delivery with idempotent consumers.'
+        ],
+        tradeoffs: { latency: 'Low overhead', scale: 'No global locks', avail: 'Crash recovery', cons: 'Deduplication logic' }
+      }
+    };
+
+    const TERMS = {
+      term_topic: {
+        axis: 'STORAGE ABSTRACTION',
+        title: 'Topic',
+        subtitle: 'Named Event Stream',
+        labels: ['Concept', 'Producers', 'Consumers', 'Structure', 'Naming'],
+        values: [
+          'Logical stream of events in Kafka.',
+          'Write records to a named topic.',
+          'Subscribe to topics to read records.',
+          'Split into one or more partitions.',
+          'Use clear domain event names.'
+        ],
+        tradeoffs: { latency: 'Partition dependent', scale: 'Multi-partition', avail: 'Replicated log', cons: 'Per-partition order' }
+      },
+      term_partition: {
+        axis: 'ORDERING & PARALLELISM',
+        title: 'Partition',
+        subtitle: 'Ordered Append-Only Sub-Log',
+        labels: ['Concept', 'Writes', 'Ordering', 'Parallelism', 'Trade-Off'],
+        values: [
+          'Ordered, immutable log segment sequence inside a topic.',
+          'Appended sequentially at the end.',
+          'Strict order guaranteed within each partition.',
+          'Enables parallel consumption within a group.',
+          'Ordering is per partition, not global.'
+        ],
+        tradeoffs: { latency: 'Sequential append', scale: 'Parallel unit', avail: 'Leader + followers', cons: 'Local partition order' }
+      },
+      term_offset: {
+        axis: 'POSITION INDEX',
+        title: 'Offset',
+        subtitle: 'Record Index (0, 1, 2...)',
+        labels: ['Concept', 'Scope', 'Commits', 'Replay', 'Recovery'],
+        values: [
+          'Sequential integer ID of a record within a partition.',
+          'Unique per partition.',
+          'Consumers commit offsets to record progress.',
+          'Offsets can be rewound to replay past records.',
+          'Restarts resume from last committed offset.'
+        ],
+        tradeoffs: { latency: 'Direct log lookup', scale: 'Independent groups', avail: 'History replay', cons: 'Commit timing' }
+      },
+      term_retention: {
+        axis: 'LIFECYCLE POLICY',
+        title: 'Retention & Log Compaction',
+        subtitle: 'Expiration & Key State',
+        labels: ['Time/Size Retention', 'Log Compaction', 'Vs. Queue', 'Use Case', 'Requirement'],
+        values: [
+          'Retains log segments for a set time or byte limit.',
+          'Keeps the latest record for each key.',
+          'Records are not deleted just because a consumer read them.',
+          'Entity state snapshots or reference streams.',
+          'Compaction applies to records with keys.'
+        ],
+        tradeoffs: { latency: 'No read deletion', scale: 'Bounded storage', avail: 'Audit & replay', cons: 'Keyed state retention' }
+      }
+    };
+
+    const STREAM_PATTERNS = {
+      pat_outbox: {
+        axis: 'CONSISTENCY PATTERN · DUAL-WRITE FIX',
+        title: 'Transactional Outbox + Log Tail',
+        subtitle: 'Atomic Database State + Event Emission',
+        labels: ['Problem Solved', 'How It Works', 'Relay Mechanism', 'Delivery Guarantee', 'Key Trade-Off'],
+        values: [
+          'Updating a local DB and publishing to Kafka in two separate calls can fail halfway, causing lost events or phantom events.',
+          'Service writes domain state AND an outbox event row inside the SAME local ACID database transaction.',
+          'A CDC connector (Debezium) or polling relay reads committed outbox rows and publishes them to Kafka.',
+          'At-least-once event emission guaranteed once the local DB transaction commits.',
+          'Requires idempotent consumers (via event_id deduplication) and outbox table cleanup/retention.'
+        ],
+        tradeoffs: { latency: 'Near real-time (ms)', scale: 'DB write throughput', avail: 'Survives broker blips', cons: 'Atomic local ACID + eventual downstream' }
+      },
+      pat_cdc: {
+        axis: 'INTEGRATION PATTERN · LEGACY & OLTP',
+        title: 'Change Data Capture (CDC)',
+        subtitle: 'Database Transaction Log → Event Stream',
+        labels: ['Problem Solved', 'How It Works', 'Tools', 'Schema & Compaction', 'Key Trade-Off'],
+        values: [
+          'Legacy or monolithic databases lack event publishing, and periodic polling misses intermediate updates or overloads DBs.',
+          'Connector reads the database write-ahead log (Postgres WAL, MySQL binlog) and emits insert/update/delete events.',
+          'Debezium, Kafka Connect JDBC/log-based connectors.',
+          'Often paired with Schema Registry and log-compacted Kafka topics keyed by primary key.',
+          'Exposes low-level table schemas unless mapped into clean public domain events by a stream processor.'
+        ],
+        tradeoffs: { latency: 'Sub-second log tail', scale: 'Low DB overhead', avail: 'Offset-resumable', cons: 'Exact DB commit order per partition' }
+      },
+      pat_event_sourcing: {
+        axis: 'PERSISTENCE PATTERN · SYSTEM OF RECORD',
+        title: 'Event Sourcing',
+        subtitle: 'Append-Only Event Log as Source of Truth',
+        labels: ['Problem Solved', 'How It Works', 'State Reconstruction', 'Snapshots', 'Key Trade-Off'],
+        values: [
+          'Overwriting rows in CRUD tables destroys history, audit trails, and the ability to debug past states.',
+          'Every state change is persisted as an immutable domain event in an append-only log rather than updating rows in place.',
+          'Current entity state is computed by replaying (left-folding) all events for that aggregate ID.',
+          'Periodic state snapshots prevent replaying millions of historical events on startup.',
+          'Schema evolution (upcasting old events) and querying across entities require CQRS read models.'
+        ],
+        tradeoffs: { latency: 'Fast sequential append', scale: 'Partitioned by aggregate', avail: 'Full temporal replay', cons: 'Strong per-aggregate order; eventual views' }
+      },
+      pat_cqrs: {
+        axis: 'READ/WRITE SEPARATION PATTERN',
+        title: 'CQRS + Stream-Materialized Views',
+        subtitle: 'Command Write Model vs. Query Read Models',
+        labels: ['Problem Solved', 'Write Side', 'Read Side', 'Stream Role', 'Key Trade-Off'],
+        values: [
+          'A single normalized schema struggles to serve complex transactional writes and fast multi-join analytical/search reads.',
+          'Validates commands, mutates authoritative state, and emits immutable domain events.',
+          'Maintains denormalized, query-optimized projections (Elasticsearch, Redis, read-only SQL tables).',
+          'Kafka + stream processors transform, join, and continuously update downstream materialized views.',
+          'Introduces replication lag (eventual consistency) between write acknowledgment and read visibility.'
+        ],
+        tradeoffs: { latency: 'Fast reads & writes', scale: 'Independent read scale', avail: 'Isolated read stores', cons: 'Eventual read-after-write consistency' }
+      },
+      pat_enrichment: {
+        axis: 'STATEFUL STREAMING PATTERN',
+        title: 'Stream Enrichment (Local Table Join)',
+        subtitle: 'KStream × Compacted KTable / GlobalKTable',
+        labels: ['Problem Solved', 'Anti-Pattern Avoided', 'How It Works', 'Co-Partitioning', 'Key Trade-Off'],
+        values: [
+          'Raw events (e.g., OrderPlaced with user_id) need reference attributes (user tier, region) for downstream analytics or routing.',
+          'Avoids making synchronous HTTP/DB lookup calls per event, which throttles throughput and creates cascading outages.',
+          'Reference entity changes stream into a log-compacted topic materialized as a local RocksDB table inside the processor.',
+          'Standard KTable requires identical partition count & key; GlobalKTable replicates all partitions to every instance.',
+          'Trades local disk/RAM footprint in stream processors for microsecond in-process lookups.'
+        ],
+        tradeoffs: { latency: 'Local microsecond join', scale: 'No external DB bottleneck', avail: 'Self-contained state', cons: 'Reference data eventual sync' }
+      },
+      pat_saga: {
+        axis: 'DISTRIBUTED WORKFLOW PATTERN',
+        title: 'Saga (Choreography vs. Orchestration)',
+        subtitle: 'Multi-Service Transactions Without 2PC',
+        labels: ['Problem Solved', 'Choreography Style', 'Orchestration Style', 'Failure Recovery', 'Key Trade-Off'],
+        values: [
+          'Distributed microservices cannot safely hold two-phase commit (2PC) locks across independent databases.',
+          'Services react to domain events directly (OrderPlaced → PaymentCharged → InventoryReserved); zero central coordinator.',
+          'A dedicated Saga Orchestrator sends commands to worker topics and tracks replies via correlation IDs.',
+          'On failure, compensating actions undo prior steps (e.g., RefundPayment, ReleaseInventory).',
+          'Choreography is looser for simple flows; Orchestration prevents spaghetti dependencies in complex workflows.'
+        ],
+        tradeoffs: { latency: 'Async multi-hop', scale: 'No distributed locks', avail: 'Resilient per step', cons: 'Eventual consistency + compensations' }
+      },
+      pat_ecst: {
+        axis: 'PAYLOAD DESIGN PATTERN',
+        title: 'Event-Carried State Transfer (ECST)',
+        subtitle: 'Self-Contained Event Payloads',
+        labels: ['Problem Solved', 'How It Works', 'Contrast with Thin Events', 'Log Compaction Synergy', 'Key Trade-Off'],
+        values: [
+          'Thin notification events (e.g., {orderId: 42}) force every consumer to call back the producer API for details, creating tight runtime coupling.',
+          'Producer embeds the relevant entity state snapshot directly inside the event payload when state changes.',
+          'Thin events minimize payload size; ECST maximizes consumer autonomy and local caching.',
+          'Compacted ECST topics act as distributed entity caches so new services can bootstrap state by reading from offset 0.',
+          'Larger message payloads and stricter schema compatibility governance across consumers.'
+        ],
+        tradeoffs: { latency: 'Zero callback RPCs', scale: 'Protects producer API', avail: 'Consumers survive producer downtime', cons: 'Larger payloads + schema discipline' }
+      },
+      pat_dlq: {
+        axis: 'RESILIENCE & ERROR HANDLING PATTERN',
+        title: 'Non-Blocking Retry Topics & DLQ',
+        subtitle: 'Isolating Transient vs. Poison-Pill Failures',
+        labels: ['Problem Solved', 'Transient Failures', 'Poison-Pill Records', 'Routing Flow', 'Key Trade-Off'],
+        values: [
+          'Blocking and retrying a failing record in-place halts processing for all subsequent valid records in that partition.',
+          'Temporary outages (downstream timeout) route the record to delayed retry topics (e.g., retry-10s → retry-1m).',
+          'Unrecoverable errors (corrupt JSON, invalid business rule) route immediately to a Dead-Letter Topic (*.dlq).',
+          'Main topic → Retry topic(s) with backoff headers → Dead-Letter Queue (DLQ) for inspection & replay.',
+          'Relaxes strict per-key ordering for failed records while keeping the main stream unblocked.'
+        ],
+        tradeoffs: { latency: 'Main stream unblocked', scale: 'Isolated backpressure', avail: 'No head-of-line blocking', cons: 'Out-of-order retry processing' }
+      }
+    };
+
+    const QUIZ = [
+      {
+        q: '1. How does one-way connection initiation describe the client-server model?',
+        options: [
+          'Clients initiate connections to listening servers, whereas P2P allows any peer to initiate connections to other peers.',
+          'Servers initiate connections to every client before any data is sent.',
+          'One-way connection initiation means data can only flow from server to client.'
+        ],
+        correct: 0,
+        explanation: 'In client-server systems, clients open connections to listening servers, whereas P2P allows peers to initiate connections symmetrically.'
+      },
+      {
+        q: '2. What characterizes asynchronous communication at the architectural level?',
+        options: [
+          'The sender dispatches an event or message via an intermediary without blocking for downstream completion.',
+          'The sender holds a synchronous connection open until every downstream service finishes.',
+          'Every message requires an immediate synchronous reply.'
+        ],
+        correct: 0,
+        explanation: 'Asynchronous communication decouples sender and receiver in time through an intermediary such as a broker or log.'
+      },
+      {
+        q: '3. Which statement fits Event-Driven Architecture (EDA)?',
+        options: [
+          'Events represent immutable facts of past state changes, and producers do not depend on specific consumers.',
+          'Every event names the exact target service that must process it.',
+          'Producers block until all consumers finish updating their databases.'
+        ],
+        correct: 0,
+        explanation: 'EDA relies on immutable past-tense events and decoupled producers that do not target specific downstream services.'
+      },
+      {
+        q: '4. How does Pub/Sub differ from a point-to-point queue?',
+        options: [
+          'Pub/Sub delivers events to every interested subscriber group, while a point-to-point queue routes each item to one competing worker.',
+          'Pub/Sub only supports a single consumer.',
+          'Point-to-point queues broadcast every message to all workers.'
+        ],
+        correct: 0,
+        explanation: 'Pub/Sub supports one-to-many fan-out across subscriber groups, whereas a point-to-point queue distributes each task to one worker.'
+      },
+      {
+        q: '5. How does Kafka store topic data compared to a delete-on-read queue?',
+        options: [
+          'Kafka persists records in an append-only log for a retention period so consumers can read independently and replay history.',
+          'Kafka deletes records immediately after a single consumer reads them.',
+          'Kafka stores records only in volatile browser memory.'
+        ],
+        correct: 0,
+        explanation: 'Kafka retains records in a durable log according to retention rules, allowing independent reading and offset replay.'
+      },
+      {
+        q: '6. Where is strict record ordering guaranteed in Kafka?',
+        options: [
+          'Within a single partition.',
+          'Across all partitions in a topic regardless of key.',
+          'Across all topics in a cluster.'
+        ],
+        correct: 0,
+        explanation: 'Kafka guarantees ordering within each individual partition.'
+      },
+      {
+        q: '7. Why do producers assign a key such as order_id or user_id?',
+        options: [
+          'Records with the same key route to the same partition, preserving ordering for that key.',
+          'Keys automatically encrypt the message value.',
+          'Keys bypass Kafka partitions completely.'
+        ],
+        correct: 0,
+        explanation: 'Hashing a key routes records with the same key to the same partition so their relative order is preserved.'
+      },
+      {
+        q: '8. What happens when two different consumer groups subscribe to the same topic?',
+        options: [
+          'Each group receives its own copy of the stream with independent offsets.',
+          'The first group consumes and removes messages so the second group sees none.',
+          'Only one consumer group can read a topic at a time.'
+        ],
+        correct: 0,
+        explanation: 'Each consumer group tracks its own offsets independently, enabling Pub/Sub fan-out.'
+      },
+      {
+        q: '9. In a topic with 3 partitions, what happens if one consumer group has 4 active consumers?',
+        options: [
+          'One consumer remains idle because each partition is assigned to at most one consumer in that group.',
+          'Two consumers share the same partition simultaneously.',
+          'Kafka automatically creates a fourth partition.'
+        ],
+        correct: 0,
+        explanation: 'Within a consumer group, a partition is assigned to one consumer at a time, so consumers beyond the partition count sit idle.'
+      },
+      {
+        q: '10. Which acks setting waits for the leader and all in-sync replicas (ISR)?',
+        options: [
+          'acks=all',
+          'acks=0',
+          'acks=1'
+        ],
+        correct: 0,
+        explanation: 'acks=all waits for the leader and all in-sync replicas to replicate the record.'
+      },
+      {
+        q: '11. Why should consumers be idempotent when committing offsets?',
+        options: [
+          'Crashes or rebalances before offset commit can cause redelivery, so idempotency prevents duplicate side effects.',
+          'Idempotency disables consumer group rebalancing.',
+          'Offsets cannot be committed unless consumers are stateless.'
+        ],
+        correct: 0,
+        explanation: 'With at-least-once delivery, redelivered records can occur after crashes or rebalances, making idempotent processing essential.'
+      },
+      {
+        q: '12. In network-based and event-driven systems, what is the role of connectors and data elements alongside components?',
+        options: [
+          'Components compute or store state, connectors mediate communication/buffering/routing, and data elements carry state and control metadata across them.',
+          'Connectors only exist in synchronous HTTP calls and do not apply to message brokers or topics.',
+          'Data elements only hold payload bytes and never include routing keys, schemas, or headers.'
+        ],
+        correct: 0,
+        explanation: 'Components perform processing or hold state, connectors mediate interactions (including buffering, routing, and replication in EDA), and data elements carry both domain state and control metadata.'
+      },
+      {
+        q: '13. How does Message-Driven Architecture (MDA) relate to Event-Driven Architecture (EDA)?',
+        options: [
+          'MDA is the broader umbrella for async communication over channels (commands, events, documents), while EDA is a specialized style under MDA focused on immutable event facts.',
+          'MDA is exclusively for synchronous commands and cannot carry events.',
+          'EDA systems are not message-driven because events do not travel inside messages.'
+        ],
+        correct: 0,
+        explanation: 'Every EDA system is message-driven under the hood, while MDA also encompasses command queues, the Actor Model, CQRS, stream processing, and orchestrated sagas.'
+      },
+      {
+        q: '14. How do "event channel" and "topic" differ, and what happens when multiple subscribers listen to one topic?',
+        options: [
+          'Event channel is the abstract architectural conduit, while topic is a concrete pub/sub or log-stream implementation; one logical topic serves all subscribers via independent offsets or subscription queues.',
+          'Each new subscriber requires creating a separate duplicate topic with its own producer.',
+          'Event channel is a Kafka-specific API class, whereas topic is an abstract concept.'
+        ],
+        correct: 0,
+        explanation: 'Event channel is the abstract architectural concept (implemented by topics, queues, or event buses). A single logical topic fans out to multiple subscribers without duplicating topics at publish time.'
+      },
+      {
+        q: '15. In Point-to-Point (P2P) messaging, can a message be called an "event", and does P2P use a "topic"?',
+        options: [
+          'Yes, a P2P message is an event if its payload states a past fact; traditional brokers use queues for P2P, while Kafka uses topics with a shared consumer group.',
+          'No, any message sent over a P2P channel is automatically a command, never an event.',
+          'Yes, RabbitMQ and SQS require creating a topic for every point-to-point queue.'
+        ],
+        correct: 0,
+        explanation: 'Message is the wire envelope, while event vs. command describes payload semantics. Traditional brokers use queues for P2P, whereas Kafka implements P2P competing consumers on a topic via a shared consumer group.'
+      },
+      {
+        q: '16. Which other architectural styles sit under the Message-Driven Architecture (MDA) umbrella alongside EDA?',
+        options: [
+          'Command-Driven / Task Queues, the Actor Model, CQRS, Dataflow / Stream Processing, and Orchestrated Sagas.',
+          'Only synchronous three-tier REST CRUD monoliths.',
+          'Only shared-memory multithreading with mutex locks.'
+        ],
+        correct: 0,
+        explanation: 'Because MDA covers asynchronous message passing over addressable channels, it includes EDA, Command/Task Queues, the Actor Model, CQRS, Stream Processing, and Orchestrated Sagas.'
+      },
+      {
+        q: '17. How does Stream–Table Duality describe the relationship between a KStream and a KTable?',
+        options: [
+          'A stream is an append-only history of immutable facts, while a table is the materialized latest state per key derived by aggregating or upserting those events.',
+          'A stream deletes records after reading, whereas a table never updates existing keys.',
+          'Streams only work in batch jobs, while tables only exist in relational SQL databases.'
+        ],
+        correct: 0,
+        explanation: 'Replaying/aggregating a stream constructs a table (snapshot per key), and capturing changes to a table (via CDC) produces a stream.'
+      },
+      {
+        q: '18. Why should stream-processing aggregations generally use Event Time with a Watermark and Grace Period rather than Processing Time?',
+        options: [
+          'Event time reflects when events actually occurred on the source, ensuring deterministic, reproducible window results even when network delays cause out-of-order arrivals or during historical replays.',
+          'Processing time cannot be measured by JVM or cloud servers.',
+          'Watermarks disable windowing so all events are processed without timestamps.'
+        ],
+        correct: 0,
+        explanation: 'Event time + watermarks + grace periods handle late, out-of-order events accurately and yield the exact same window results when replaying historical logs.'
+      },
+      {
+        q: '19. Which window type dynamically groups events per key based on user activity and closes only after a period of inactivity?',
+        options: [
+          'Session window',
+          'Tumbling window',
+          'Hopping window'
+        ],
+        correct: 0,
+        explanation: 'Session windows have variable length per key and close after a configured inactivity gap, making them ideal for clickstreams and user journeys.'
+      },
+      {
+        q: '20. How does the Transactional Outbox pattern solve the dual-write problem between a database and Kafka?',
+        options: [
+          'The service writes both its business entity update and an outbox event row in the same local ACID database transaction, and a relay/CDC process publishes committed outbox rows to Kafka.',
+          'The service publishes to Kafka first and ignores database rollback errors.',
+          'The service disables database transactions so writes go directly to memory.'
+        ],
+        correct: 0,
+        explanation: 'Writing state and the outbox record in one local ACID transaction ensures an event is published if and only if the database transaction commits.'
+      },
+      {
+        q: '21. Why is Stream Enrichment (joining a KStream with a local compacted KTable/GlobalKTable) preferred over making synchronous HTTP calls per event?',
+        options: [
+          'It performs microsecond in-process lookups against locally materialized reference state, avoiding network latency bottlenecks and cascading failures if the reference API slows down.',
+          'Kafka topics cannot hold reference data like user profiles or product catalogs.',
+          'Synchronous HTTP calls guarantee stronger ordering across partitions.'
+        ],
+        correct: 0,
+        explanation: 'Materializing a compacted reference topic into a local state store keeps stream enrichment fast, resilient, and decoupled from external RPC availability.'
+      },
+      {
+        q: '22. How do Non-Blocking Retry Topics and a Dead-Letter Queue (DLQ) protect a Kafka consumer application?',
+        options: [
+          'They route transient failures to delayed retry topics and unrecoverable poison-pill messages to a DLQ so healthy records in the partition continue processing without head-of-line blocking.',
+          'They delete failing messages silently without logging or alerting.',
+          'They pause all brokers in the cluster until an operator manually fixes the failing record.'
+        ],
+        correct: 0,
+        explanation: 'Routing failed records off the main partition to delayed retry topics or a DLQ prevents a single bad or temporarily failing message from stalling the entire partition.'
+      },
+      {
+        q: '23. Which statement accurately separates what Apache Kafka directly embodies from what it enables?',
+        options: [
+          'Kafka embodies Client-Server broker connections, a durable partitioned append-only log, offsets, and consumer-group distribution; it enables EDA/MDA, feeds stream processors (Kafka Streams, Flink), and supports application patterns like Event Sourcing and CQRS.',
+          'Kafka brokers directly implement domain aggregates, CQRS query projections, and Flink-style stream-processing topologies inside the broker process.',
+          'Kafka operates as a pure peer-to-peer network without broker servers, and only supports Event Sourcing.'
+        ],
+        correct: 0,
+        explanation: 'Kafka stores, replicates, and moves events over a Client-Server partitioned commit log. Stream processing runs in separate libraries/engines (Kafka Streams, Flink), and patterns like Event Sourcing and CQRS are designed and implemented by your applications on top of Kafka.'
+      }
+    ];
+
+    const state = {
+      theme: 'dark',
+      completed: new Set(),
+      selectedPrereq: 'ps_channel_topic',
+      selectedTerm: 'term_topic',
+      selectedPattern: 'pat_outbox',
+      consumerCount: 2,
+      nextSeq: 1,
+      partitions: [[], [], []],
+      readCursors: [0, 0, 0],
+      quizAnswers: {}
+    };
+
+    function simpleHash(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      }
+      return h;
+    }
+
+    function renderInspector(containerId, data) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = `
+        <div class="inspector-header">
+          <div>
+            <span class="attr-label">${data.axis}</span>
+            <h3 class="inspector-title">${data.title}</h3>
+          </div>
+          <span class="inspector-badge">${data.subtitle}</span>
+        </div>
+        <div class="inspector-grid">
+          <div class="attr-cell"><span class="attr-label">${data.labels[0]}</span><span class="attr-value">${data.values[0]}</span></div>
+          <div class="attr-cell"><span class="attr-label">${data.labels[1]}</span><span class="attr-value">${data.values[1]}</span></div>
+          <div class="attr-cell"><span class="attr-label">${data.labels[2]}</span><span class="attr-value">${data.values[2]}</span></div>
+          <div class="attr-cell"><span class="attr-label">${data.labels[3]}</span><span class="attr-value">${data.values[3]}</span></div>
+          <div class="attr-cell full-span"><span class="attr-label">${data.labels[4]}</span><span class="attr-value">${data.values[4]}</span></div>
+        </div>
+        <div class="tradeoff-strip">
+          <div class="tradeoff-pill"><span>Latency</span><span>${data.tradeoffs.latency}</span></div>
+          <div class="tradeoff-pill"><span>Scale</span><span>${data.tradeoffs.scale}</span></div>
+          <div class="tradeoff-pill"><span>Availability</span><span>${data.tradeoffs.avail}</span></div>
+          <div class="tradeoff-pill"><span>Consistency</span><span>${data.tradeoffs.cons}</span></div>
+        </div>
+      `;
+    }
+
+    function renderPrereqInspector() {
+      renderInspector('insp-prereq', PREREQ_TERMS[state.selectedPrereq] || PREREQ_TERMS.ps_channel_topic);
+      document.querySelectorAll('[data-select-prereq]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.selectPrereq === state.selectedPrereq);
+      });
+    }
+
+    function renderTermInspector() {
+      renderInspector('insp-term', TERMS[state.selectedTerm] || TERMS.term_topic);
+      document.querySelectorAll('[data-select-term]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.selectTerm === state.selectedTerm);
+      });
+    }
+
+    function renderPatternInspector() {
+      renderInspector('insp-pattern', STREAM_PATTERNS[state.selectedPattern] || STREAM_PATTERNS.pat_outbox);
+      document.querySelectorAll('[data-select-pattern]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.selectPattern === state.selectedPattern);
+      });
+    }
+
+    function getAssignedConsumer(partitionIdx) {
+      return partitionIdx < state.consumerCount ? `Consumer #${partitionIdx + 1}` : 'Unassigned';
+    }
+
+    function renderSimulator(noteText) {
+      document.querySelectorAll('.sim-c-btn').forEach(btn => {
+        btn.classList.toggle('is-active', Number(btn.dataset.consumers) === state.consumerCount);
+      });
+
+      const idleCount = Math.max(0, state.consumerCount - 3);
+      const defaultStatus = `Group has ${state.consumerCount} consumer(s) across 3 partitions` +
+        (idleCount > 0 ? ` — ${idleCount} consumer is idle.` : '.');
+      document.getElementById('sim-status').textContent = noteText || defaultStatus;
+
+      const grid = document.getElementById('sim-partitions');
+      grid.innerHTML = state.partitions.map((records, pIdx) => {
+        const owner = getAssignedConsumer(pIdx);
+        const cursor = state.readCursors[pIdx];
+        const entriesHtml = records.length === 0
+          ? `<span class="mono" style="font-size: 11.5px; color: var(--on-surface-muted);">Empty partition</span>`
+          : records.map(r => {
+              const consumed = r.offset < cursor;
+              return `<div class="log-entry">offset ${r.offset} &middot; key=${r.key} &middot; #${r.seq} ${consumed ? '&#10003;' : '&bull;'}</div>`;
+            }).join('');
+
+        return `
+          <div class="partition-card">
+            <div class="partition-head">
+              <span>Partition ${pIdx}</span>
+              <span class="badge-tag ${owner === 'Unassigned' ? 'warn' : ''}">${owner}</span>
+            </div>
+            <div class="mono" style="font-size: 11px; color: var(--on-surface-muted);">
+              Records: ${records.length} &middot; Committed: ${cursor}
+            </div>
+            <div class="log-stream">${entriesHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function produceEvent(keyed) {
+      const seq = state.nextSeq++;
+      const key = keyed ? 'order-A' : 'null';
+      const pIdx = keyed ? (simpleHash('order-A') % 3) : ((seq - 1) % 3);
+      const offset = state.partitions[pIdx].length;
+      state.partitions[pIdx].push({ offset, key, seq });
+      renderSimulator(`Produced event #${seq} (key=${key}) -> Partition ${pIdx} at offset ${offset}.`);
+    }
+
+    function consumeNext() {
+      for (let p = 0; p < 3; p++) {
+        if (state.readCursors[p] < state.partitions[p].length) {
+          const off = state.readCursors[p]++;
+          const owner = getAssignedConsumer(p);
+          renderSimulator(`${owner} read & committed offset ${off} on Partition ${p}.`);
+          return;
+        }
+      }
+      renderSimulator('All produced records have been consumed.');
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      let score = 0;
+      list.innerHTML = QUIZ.map((item, qIdx) => {
+        const chosen = state.quizAnswers[qIdx];
+        const answered = chosen !== undefined;
+        if (answered && chosen === item.correct) score++;
+
+        const opts = item.options.map((opt, oIdx) => {
+          let cls = 'btn quiz-opt-btn';
+          if (answered) {
+            if (oIdx === item.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" data-q="${qIdx}" data-opt="${oIdx}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q">${item.q}</div>
+            <div class="quiz-options">${opts}</div>
+            <div class="quiz-feedback ${answered ? 'is-visible' : ''}">
+              <strong>${answered && chosen === item.correct ? 'Correct:' : 'Explanation:'}</strong> ${item.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('quiz-score-badge').textContent = `Score: ${score} / ${QUIZ.length}`;
+    }
+
+    const MODULE_DISPLAY_NUM = {
+      'mod-1': 1,
+      'mod-2': 2,
+      'mod-3': 3,
+      'mod-4': 4,
+      'mod-5': 5,
+      'mod-6': 6,
+      'stream-1': 7,
+      'stream-2': 8,
+      'stream-3': 9,
+      'mod-7': 10
+    };
+
+    function updateProgressUI() {
+      const total = 17;
+      const count = state.completed.size;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progress-label').textContent = `${count} / ${total} Modules`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.classList.toggle('is-done', state.completed.has(link.dataset.mod));
+      });
+
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        const mod = btn.dataset.complete;
+        const done = state.completed.has(mod);
+        btn.classList.toggle('is-active', done);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        if (mod === 'mod-7') {
+          btn.textContent = done ? 'Tutorial Completed ✓' : 'Complete Tutorial';
+        } else if (mod === 'eda-vs-streaming') {
+          btn.textContent = done ? 'Completed ✓' : 'Mark Comparison Complete';
+        } else if (mod.startsWith('pre-')) {
+          const preNum = Number(mod.split('-')[1]);
+          btn.textContent = done ? 'Completed ✓' : `Mark Prerequisite ${preNum} Complete`;
+        } else {
+          const dispNum = MODULE_DISPLAY_NUM[mod] || mod.split('-')[1];
+          btn.textContent = done ? 'Completed ✓' : `Mark Module ${dispNum} Complete`;
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-select-prereq]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedPrereq = btn.dataset.selectPrereq;
+        renderPrereqInspector();
+      });
+    });
+
+    document.querySelectorAll('[data-select-term]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedTerm = btn.dataset.selectTerm;
+        renderTermInspector();
+      });
+    });
+
+    document.querySelectorAll('[data-select-pattern]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedPattern = btn.dataset.selectPattern;
+        renderPatternInspector();
+      });
+    });
+
+    document.getElementById('sim-send-keyed').addEventListener('click', () => produceEvent(true));
+    document.getElementById('sim-send-unkeyed').addEventListener('click', () => produceEvent(false));
+    document.getElementById('sim-poll-next').addEventListener('click', consumeNext);
+    document.getElementById('sim-reset').addEventListener('click', () => {
+      state.nextSeq = 1;
+      state.partitions = [[], [], []];
+      state.readCursors = [0, 0, 0];
+      renderSimulator('Topic reset.');
+    });
+
+    document.querySelectorAll('.sim-c-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.consumerCount = Number(btn.dataset.consumers);
+        renderSimulator(`Group updated to ${state.consumerCount} consumer(s).`);
+      });
+    });
+
+    document.getElementById('quiz-list').addEventListener('click', e => {
+      const btn = e.target.closest('.quiz-opt-btn');
+      if (!btn) return;
+      state.quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.opt);
+      renderQuiz();
+    });
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      renderQuiz();
+    });
+
+    document.querySelectorAll('.complete-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mod = btn.dataset.complete;
+        if (state.completed.has(mod)) state.completed.delete(mod);
+        else state.completed.add(mod);
+        updateProgressUI();
+      });
+    });
+
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggleBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+    setTheme('dark');
+    themeToggleBtn.addEventListener('click', () => {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    const modules = Array.from(document.querySelectorAll('.module-card'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach(l => l.classList.toggle('is-current', l.dataset.mod === id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      modules.forEach(m => observer.observe(m));
+    }
+
+    document.querySelectorAll('.toc-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        tocLinks.forEach(l => l.classList.toggle('is-current', l === btn));
+      });
+    });
+
+    renderPrereqInspector();
+    renderTermInspector();
+    renderPatternInspector();
+    renderSimulator();
+    renderQuiz();
+    updateProgressUI();
+  </script>
+</body></html>
