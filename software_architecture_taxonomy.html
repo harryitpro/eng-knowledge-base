@@ -1159,7 +1159,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v17 (Stream-Processing &amp; GraphQL/Federated GQL Principles + Kafka Lineage)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v18 (Goal → Sensors → Scorecard SRE Model + 4 Golden Signals &amp; Tooling)</span>
         </div>
       </div>
 
@@ -2275,39 +2275,63 @@
             <span class="eyebrow">Module 5 of 8 · SRE &amp; System Characteristics</span>
             <h2 class="module-title" id="mod-5-title">SRE Fundamentals &amp; Key System Characteristics</h2>
           </div>
-          <span class="inspector-badge">Reliability Mindset &amp; Trade-Offs</span>
+          <span class="inspector-badge">Goal → Sensors → Scorecard</span>
         </div>
 
         <p>
-          <strong>Site Reliability Engineering (SRE)</strong> applies software engineering to keep a system reliably serving users <em>without</em> chasing 100% perfection at any cost. Before choosing resilience patterns or telemetry plumbing, start with the <strong>key characteristics of a system</strong> that users and operators care about—and how SRE measures and balances them.
+          <strong>Site Reliability Engineering (SRE)</strong> applies software engineering to keep a system reliably serving users <em>without</em> chasing 100% perfection at any cost. A clean mental model separates <strong>what you build</strong> (the Goal), <strong>how you watch it</strong> (the Sensors), and <strong>how you verify the promise</strong> (the Scorecard).
         </p>
 
         <div class="callout-banner">
-          <strong>Core SRE Flow:</strong> Define the <strong>Key System Characteristics</strong> users care about → Measure them with <strong>SLIs</strong> (Service Level Indicators) → Set targets with <strong>SLOs</strong> (Service Level Objectives) → Manage change velocity with an <strong>Error Budget</strong> → Apply <strong>Resilience Patterns &amp; Observability</strong> (Module 6) to protect those targets across Axes 1–4.
+          <strong>Mental Model · Goal → Sensors → Scorecard:</strong>
+          <div class="layer-contrast-grid">
+            <div class="layer-contrast-item">
+              <strong>1. Goal (Achieve) · Key Characteristics</strong>
+              <span>User-visible qualities you <em>design &amp; build</em> via architecture and resilience patterns (Availability, Latency, Durability, Throughput, Consistency, Freshness, Correctness, Recoverability).</span>
+            </div>
+            <div class="layer-contrast-item">
+              <strong>2. Sensors (See) · Monitoring &amp; Observability</strong>
+              <span>Raw telemetry you watch in real time to spot known issues and debug unknown ones (<strong>4 Golden Signals</strong>, RED, USE, async lag/DLQ, logs, and traces).</span>
+            </div>
+            <div class="layer-contrast-item">
+              <strong>3. Scorecard (Bridge) · SLI / SLO / Error Budget</strong>
+              <span>SRE governance connecting both sides: turns raw sensor data into a ratio (<strong>SLI</strong>), a target over a window (<strong>SLO</strong>), and an <strong>Error Budget</strong> to guide change velocity.</span>
+            </div>
+          </div>
         </div>
 
         <div class="tier-summary-grid">
           <div class="tier-card">
-            <h4>1. Key System Characteristics</h4>
-            <p style="font-size: 12.5px;">What makes a system dependable under load, delay, and failure.</p>
+            <h4>1. Key System Characteristics (The Goal)</h4>
+            <p style="font-size: 12.5px;">What users and operators depend on under load, delay, and failure.</p>
             <div class="tier-pattern-list">
               <button type="button" class="btn pattern-chip-btn is-active" data-select-nf="char_avail" aria-pressed="true">Availability (Uptime &amp; Reachability)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_latency" aria-pressed="false">Latency / Elapsed Time (p50/p95/p99)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_durability" aria-pressed="false">Durability (Surviving Crashes)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_scalability" aria-pressed="false">Scalability &amp; QPS / Throughput</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_consistency" aria-pressed="false">Consistency (Data State Agreement)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_freshness" aria-pressed="false">Freshness (Data Staleness)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_correctness" aria-pressed="false">Correctness &amp; Security / Privacy</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_recoverability" aria-pressed="false">Recoverability (RTO / RPO)</button>
             </div>
           </div>
 
           <div class="tier-card">
-            <h4>2. SRE Reliability Fundamentals</h4>
+            <h4>2. SRE Scorecard &amp; Fundamentals</h4>
             <p style="font-size: 12.5px;">How engineering teams quantify, budget, and sustain reliability.</p>
             <div class="tier-pattern-list">
-              <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_sli_slo" aria-pressed="false">SLIs, SLOs &amp; Error Budgets</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_sli_slo" aria-pressed="false">SLIs, SLOs &amp; Rolling Windows</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_sli_types" aria-pressed="false">Event-Based vs. Time-Based SLIs</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_budget_policy" aria-pressed="false">Error Budget &amp; Budget Policy</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_alerting" aria-pressed="false">User-Impact Alerting (Burn Rates)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_sla" aria-pressed="false">SLA vs. SLO (External Contract)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="sre_toil" aria-pressed="false">Eliminating Toil &amp; Blameless Learning</button>
             </div>
           </div>
+        </div>
+
+        <div class="callout-banner" style="background: var(--surface-dim); color: var(--on-surface); border-left-color: var(--primary);">
+          <strong>Why Percentiles (p95 / p99) Beat Averages:</strong> Simple average latency hides slow outliers behind fast requests. Tracking <strong>p50</strong> (median), <strong>p95</strong>, and <strong>p99</strong> shows the actual experience of your slowest real users—and separates successful requests from fast-failing errors.
         </div>
 
         <div class="inspector-deck" id="insp-nf" aria-live="polite">
@@ -2361,7 +2385,7 @@
       </div>
 
         <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: How resilience patterns and observability protect these characteristics.</span>
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: How resilience patterns, Golden Signals, and observability tools work together.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-5" aria-pressed="false">Mark Module 5 Complete</button>
         </div>
       </section>
@@ -2369,14 +2393,14 @@
             <section class="module-card" id="mod-6" aria-labelledby="mod-6-title">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 6 of 8 · Patterns &amp; Observability</span>
-            <h2 class="module-title" id="mod-6-title">Resilience Patterns &amp; Observability Across the 4 Axes</h2>
+            <span class="eyebrow">Module 6 of 8 · Patterns, Signals &amp; Observability</span>
+            <h2 class="module-title" id="mod-6-title">Resilience Patterns, Golden Signals &amp; Observability</h2>
           </div>
-          <span class="inspector-badge">Protecting Characteristics &amp; Visibility</span>
+          <span class="inspector-badge">Achieve · See · Bridge Tooling</span>
         </div>
 
         <p>
-          Once you know <em>which</em> system characteristics matter and your <strong>SRE targets (SLOs)</strong>, you use two complementary toolkits: <strong>resilience &amp; reliability patterns</strong> (to prevent or absorb faults) and <strong>observability</strong> (metrics, logs, traces, and context propagation) to see whether your targets actually hold across process, service, sync/async, and P2P boundaries.
+          Once you know <em>which</em> system characteristics matter and your <strong>SRE targets (SLOs)</strong>, you pair two complementary toolkits: <strong>resilience patterns</strong> (to actually <em>achieve</em> availability, latency, scale, and durability) and <strong>monitoring &amp; observability</strong> (the <em>sensors</em>—metrics, logs, traces, and the 4 Golden Signals) to verify whether your targets hold across every process, service, sync/async, and P2P boundary.
         </p>
 
         <div class="callout-banner">
@@ -2385,7 +2409,7 @@
 
         <div class="tier-summary-grid">
           <div class="tier-card">
-            <h4>1. Resilience &amp; Scaling Patterns</h4>
+            <h4>1. Resilience &amp; Scaling Patterns (Achieve)</h4>
             <p style="font-size: 12.5px;">Tactical mechanisms protecting availability, latency, scale, and consistency.</p>
             <div class="tier-pattern-list">
               <button type="button" class="btn pattern-chip-btn is-active" data-select-obs="nf_cb" aria-pressed="true">Circuit Breaker &amp; Timeout</button>
@@ -2398,11 +2422,13 @@
           </div>
 
           <div class="tier-card">
-            <h4>2. Observability Signals &amp; Pipelines</h4>
-            <p style="font-size: 12.5px;">How you measure SLIs and diagnose bottlenecks across boundaries.</p>
+            <h4>2. Sensors, Signals &amp; Observability (See)</h4>
+            <p style="font-size: 12.5px;">How you measure health, capacity, and diagnose bottlenecks across boundaries.</p>
             <div class="tier-pattern-list">
+              <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_golden" aria-pressed="false">The 4 Golden Signals (Latency · Traffic · Errors · Saturation)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_async_signals" aria-pressed="false">RED, USE &amp; Async Pipeline Signals</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_tracing" aria-pressed="false">Distributed Tracing &amp; Context Propagation</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_metrics" aria-pressed="false">Dimensional Metrics &amp; RED / USE Signals</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_metrics" aria-pressed="false">Dimensional Metrics &amp; Cardinality</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_logging" aria-pressed="false">Structured Logging &amp; Log Correlation</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_otel" aria-pressed="false">OpenTelemetry Collector &amp; Tail Sampling</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="obs_axes" aria-pressed="false">Axis 1–4 Instrumentation Boundaries</button>
@@ -2460,8 +2486,55 @@
         </div>
       </div>
 
+        <div class="agnostic-panel" id="sre-tooling-panel">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">COMMON TOOLING · STACK MAPPING</span>
+              <h3 class="inspector-title">Goal → Sensors → Scorecard: Common Tools &amp; Stacks</h3>
+            </div>
+            <span class="inspector-badge">Open-Source &amp; Managed</span>
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="SRE Tooling Mapped to Goal, Sensors, and Scorecard">
+              <thead>
+                <tr>
+                  <th>Stack Style</th>
+                  <th>Goal (Achieve · Resilience &amp; Data)</th>
+                  <th>Sensors (See · Monitoring &amp; Observability)</th>
+                  <th>Scorecard (Bridge · SLOs &amp; Alerting)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Open-Source / K8s Standard</strong></td>
+                  <td>Envoy / NGINX, Resilience4j, Redis, Apache Kafka, Debezium, PostgreSQL</td>
+                  <td>OpenTelemetry → Prometheus (+ Thanos/Mimir) + Grafana Loki + Tempo + Pyroscope + Grafana</td>
+                  <td>Sloth / Pyrra / OpenSLO → Alertmanager → Grafana OnCall</td>
+                </tr>
+                <tr>
+                  <td><strong>Commercial All-in-One SaaS</strong></td>
+                  <td>Cloudflare, Kong, Temporal, Amazon SQS, Polly</td>
+                  <td>OpenTelemetry → Datadog <em>(or Honeycomb, New Relic, Dynatrace, Splunk)</em></td>
+                  <td>Built-in SLOs &amp; Burn-Rate Alerts → Nobl9 / PagerDuty / incident.io</td>
+                </tr>
+                <tr>
+                  <td><strong>AWS-Native Stack</strong></td>
+                  <td>CloudFront, API Gateway, SQS, Step Functions, S3</td>
+                  <td>ADOT (OTel) → CloudWatch Metrics &amp; Logs + AWS X-Ray</td>
+                  <td>CloudWatch SLOs / Alarms → SNS → PagerDuty / Opsgenie</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout-banner" style="background: var(--surface-dim); color: var(--on-surface); border-left-color: var(--on-surface-muted);">
+          <strong>Boundary Note — Where Does Apache Spark Fit?</strong> <strong>Apache Spark</strong> is a <em>distributed data-processing engine</em> (batch &amp; Spark Structured Streaming), not a monitoring or observability tool. In this taxonomy it lives in <strong>Axis 4, Layer 4.2C (Stream-Processing)</strong> alongside Kafka Streams and Apache Flink—meaning it is usually a system you <em>monitor and protect</em> with Sensors and Scorecards (tracking lag, job duration, and data freshness), though large teams occasionally use it offline to analyze massive historical log archives.
+        </div>
+
         <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Pair resilience patterns with end-to-end telemetry aligned to your SLOs.</span>
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Achieve the Goal with resilience, watch Sensors via OTel/metrics/logs/traces, and verify with Scorecards.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-6" aria-pressed="false">Mark Module 6 Complete</button>
         </div>
       </section>
@@ -3444,6 +3517,90 @@
         ],
         tradeoffs: { latency: 'Maintains p99 under load', scale: 'Primary focus (elastic capacity)', avail: 'Absorbs traffic spikes', cons: 'Shards complicate joins/txns' }
       },
+      char_freshness: {
+        axis: 'SYSTEM CHARACTERISTIC · FRESHNESS',
+        title: 'Freshness (Data Staleness)',
+        subtitle: 'How Recently Returned Data Was Updated',
+        labels: ['What It Measures', 'Where It Matters Most', 'Axis 1–4 Impact', 'Key Trade-Off', 'Related Patterns'],
+        values: [
+          'The age or lag between a source-of-truth update and when a user or consumer can see it',
+          'Caches, CDN edge responses, database read replicas, search indexes, and streaming analytics',
+          'Eventual-consistency pipelines (Kafka, CQRS) trade immediate freshness for throughput and decoupling',
+          'Tighter freshness requires shorter TTLs or synchronous writes, increasing origin load and latency',
+          'Cache TTL & invalidation, CDC/Debezium streaming, read-your-writes routing, and watermark tuning'
+        ],
+        tradeoffs: { latency: 'Stale cache is fast; fresh hits origin', scale: 'Higher TTLs offload read scale', avail: 'Stale-while-revalidate boosts HA', cons: 'Bounded staleness (eventual)' }
+      },
+      char_correctness: {
+        axis: 'SYSTEM CHARACTERISTIC · CORRECTNESS & SECURITY',
+        title: 'Correctness (Integrity) & Security / Privacy',
+        subtitle: 'Right Answer, Uncorrupted Data & Protected Access',
+        labels: ['Correctness (Integrity)', 'Security & Privacy', 'Why Availability Isn’t Enough', 'Key Trade-Off', 'Related Patterns'],
+        values: [
+          'Returns accurate, uncorrupted results matching business invariants (e.g., exact account balance)',
+          'Enforces authentication, authorization, encryption in transit/at rest, and PII protection',
+          'A service can be 100% available and fast while serving wrong prices, duplicated charges, or leaked data',
+          'Strict validation, encryption, and audit logging add minor compute overhead but prevent severe harm',
+          'Idempotency keys, schema validation, HMAC webhook signatures, RBAC/JWT at API Gateway, and PII scrubbing'
+        ],
+        tradeoffs: { latency: 'Validation & TLS add minor overhead', scale: 'Stateless JWT scales cleanly', avail: 'Fail-closed protects integrity', cons: 'Strong invariants & auditability' }
+      },
+      char_recoverability: {
+        axis: 'SYSTEM CHARACTERISTIC · RECOVERABILITY',
+        title: 'Recoverability (RTO & RPO)',
+        subtitle: 'How Fast You Come Back & How Much Data You Can Lose',
+        labels: ['RTO (Recovery Time Objective)', 'RPO (Recovery Point Objective)', 'Why It Differs From Availability', 'Key Trade-Off', 'Related Patterns'],
+        values: [
+          'Maximum acceptable downtime to restore service after a major outage or disaster',
+          'Maximum acceptable data loss measured in time (e.g., losing at most 5 minutes of recent writes)',
+          'Availability is uptime during normal operations; RTO/RPO govern worst-case disaster recovery',
+          'Near-zero RTO/RPO requires hot standby / multi-region active-active replication at higher cost',
+          'Automated backups, WAL archiving, active-passive/active-active failover, and regular restore drills'
+        ],
+        tradeoffs: { latency: 'Sync cross-region raises write RTT', scale: 'Warm/hot standby cost', avail: 'Bounds worst-case outage duration', cons: 'RPO defines max data-loss gap' }
+      },
+      sre_sli_types: {
+        axis: 'SRE SCORECARD · SLI DESIGN',
+        title: 'Event-Based vs. Time-Based SLIs',
+        subtitle: 'Choosing the Right Ratio for Traffic Volume',
+        labels: ['Event-Based SLI', 'Time-Based SLI', 'When to Pick Event-Based', 'When to Pick Time-Based', 'Formula Shape'],
+        values: [
+          'Measures good events divided by total events (e.g., HTTP requests returning non-5xx under 200ms)',
+          'Measures good time intervals (e.g., minutes with >=99% success) divided by total intervals',
+          'High-traffic APIs and web services where every individual user request should carry equal weight',
+          'Low-traffic or internal services where 1 failed request at 3 AM would distort an event ratio',
+          'good_events / total_events  OR  good_minutes / total_minutes over a rolling window'
+        ],
+        tradeoffs: { latency: 'Both track user-facing thresholds', scale: 'Event-based handles huge QPS', avail: 'Time-based avoids low-QPS noise', cons: 'Consistent rolling window' }
+      },
+      sre_budget_policy: {
+        axis: 'SRE SCORECARD · GOVERNANCE',
+        title: 'Error Budget & Error Budget Policy',
+        subtitle: 'Turning Remaining Unreliability Into Team Decisions',
+        labels: ['Error Budget Formula', 'Why a Policy Is Required', 'When Budget Is Healthy', 'When Budget Is Exhausted', 'Rolling Window Effect'],
+        values: [
+          '100% - SLO target (e.g., 99.9% monthly SLO = 0.1% ≈ 43.8 minutes of allowable failure per 30 days)',
+          'Without an agreed policy, an error budget is just a passive graph that nobody acts on',
+          'Team ships features, experiments, and deploys normally while staying within tolerance',
+          'Freeze non-critical feature launches and prioritize reliability fixes, testing, and postmortem items',
+          'Short windows (7d) react fast to recent pain; longer windows (30d/90d) smooth one-off blips'
+        ],
+        tradeoffs: { latency: 'Tracks latency-budget burn too', scale: 'Balances velocity vs. stability', avail: 'Prevents chasing 100% uptime', cons: 'Shared eng + product agreement' }
+      },
+      sre_sla: {
+        axis: 'SRE SCORECARD · EXTERNAL CONTRACT',
+        title: 'SLA vs. SLO (Service Level Agreement)',
+        subtitle: 'Internal Engineering Target vs. Legal Promise',
+        labels: ['SLO (Internal Target)', 'SLA (External Contract)', 'Safety Margin Rule', 'Consequences of Breach', 'Example'],
+        values: [
+          'Internal engineering objective used by product and SRE teams to guide reliability decisions',
+          'External business or legal agreement made with customers, often tied to pricing tiers',
+          'Set the internal SLO tighter than the external SLA so teams react before violating contracts',
+          'Breaching an SLO triggers error-budget policy; breaching an SLA triggers credits or penalties',
+          'Internal SLO = 99.95% availability · Customer SLA = 99.9% availability'
+        ],
+        tradeoffs: { latency: 'Keep internal latency SLO tighter', scale: 'Protects enterprise commitments', avail: 'Buffer prevents contract breach', cons: 'Clear legal vs. ops boundary' }
+      },
       char_consistency: {
         axis: 'SYSTEM CHARACTERISTIC · CONSISTENCY',
         title: 'Consistency (State Agreement Across Nodes)',
@@ -3685,6 +3842,34 @@
     };
 
     const OBS_PATTERNS = {
+      obs_golden: {
+        axis: 'OBSERVABILITY · THE 4 GOLDEN SIGNALS',
+        title: 'The 4 Golden Signals',
+        subtitle: 'Classic SRE Monitoring Checklist (Sensors)',
+        labels: ['Latency (Symptom)', 'Errors (Symptom)', 'Traffic (Vital / Cause)', 'Saturation (Vital / Cause)', 'How They Connect to SLIs'],
+        values: [
+          'Time to serve a request—separate successful requests from fast-failing errors so averages don’t mislead',
+          'Rate of failed requests: explicit (HTTP 5xx), implicit (HTTP 200 wrong payload), or policy (timeout)',
+          'How much demand the system handles right now (requests/sec, concurrent streams, messages/sec)',
+          'How "full" the most constrained resource is (CPU, memory, disk I/O, DB pool, queue depth) before slowness',
+          'SLIs are usually built from Errors & Latency; Traffic & Saturation explain capacity and root causes'
+        ],
+        tradeoffs: { latency: 'Tracks success vs. error duration', scale: 'Traffic + Saturation drive scaling', avail: 'Errors surface user-visible failure', cons: 'Implicit errors catch bad data' }
+      },
+      obs_async_signals: {
+        axis: 'OBSERVABILITY · COMPLEMENTARY METHODS',
+        title: 'RED, USE & Async Pipeline Signals',
+        subtitle: 'Filling Blind Spots Beyond Sync HTTP Services',
+        labels: ['RED Method (Services / APIs)', 'USE Method (Infrastructure)', 'Async / Queue Signals', 'When to Use Each', 'Relationship to Golden Signals'],
+        values: [
+          'Rate (req/sec), Errors (failed reqs/sec), Duration (latency histograms) for microservices and APIs',
+          'Utilization (% busy), Saturation (queue wait), Errors for hardware, containers, disks, and thread pools',
+          'Consumer Lag, Queue Depth, Retry Rate, and Dead-Letter Queue (DLQ) count for Kafka, SQS, and webhooks',
+          'RED watches user-facing services; USE diagnoses resource limits; Async signals protect decoupled pipelines',
+          'RED is a tighter microservice subset of Golden Signals; USE zooms into Saturation; Async covers non-HTTP hops'
+        ],
+        tradeoffs: { latency: 'Consumer lag reveals async delay', scale: 'Queue depth drives autoscaling', avail: 'DLQ alerts catch silent drops', cons: 'Spot stalled/poison messages' }
+      },
       obs_tracing: {
         axis: 'OBSERVABILITY · DISTRIBUTED TRACING',
         title: 'Distributed Tracing & Context Propagation',
