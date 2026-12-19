@@ -15,9 +15,12 @@
             mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
           },
           colors: {
-            slate: {
-              850: '#151e2e',
-              950: '#0a0f1c',
+            enghub: {
+              bg: '#0b0f17',
+              surface: '#131926',
+              elevated: '#1a2234',
+              border: '#243047',
+              primary: '#60a5fa',
             }
           }
         }
@@ -28,12 +31,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
-    .grid-cell { transition: background-color 0.14s ease, transform 0.14s ease; }
-    .grid-cell:hover { transform: scale(0.94); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
+
     .dropdown-panel {
       opacity: 0;
       visibility: hidden;
@@ -45,19 +50,13 @@
       visibility: visible;
       transform: translateY(0);
     }
-    @media (hover: hover) and (pointer: fine) {
-      .dropdown-group:hover .dropdown-panel {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-      }
-      .dropdown-group:hover .dropdown-caret {
-        transform: rotate(180deg);
-      }
-    }
     .dropdown-group.is-open .dropdown-caret {
       transform: rotate(180deg);
     }
+
+    .grid-cell { transition: background-color 0.14s ease, transform 0.12s ease; }
+    .grid-cell:hover { transform: scale(0.93); }
+
     .line-clamp-3 {
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -66,53 +65,59 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
-  <!-- STICKY TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR (always visible on every view)               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="flex items-center justify-between gap-3 h-16">
         <!-- Brand Logo -->
-        <button type="button" data-route="home" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <button type="button" data-route="home" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-[#60a5fa]/15 border border-[#60a5fa]/40 flex items-center justify-center text-blue-600 dark:text-[#60a5fa]">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <span class="font-bold text-lg tracking-tight">Eng<span class="text-indigo-600 dark:text-indigo-400">Hub</span></span>
+          <span class="font-bold text-lg tracking-tight">Eng<span class="text-blue-600 dark:text-[#60a5fa]">Hub</span></span>
         </button>
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
-          <button type="button" data-route="home" id="nav-home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+          <button type="button" data-route="home" id="nav-home" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">
             Home
           </button>
 
           <!-- Resources Dropdown -->
           <div class="relative dropdown-group" id="dd-resources">
-            <button type="button" data-dropdown-toggle="dd-resources" id="nav-resources" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+            <button type="button" data-dropdown-toggle="dd-resources" id="nav-resources" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
               <span>Resources</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="dropdown-panel absolute left-0 mt-1 w-64 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-1.5 z-50">
-              <button type="button" data-route="docs" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
+              <button type="button" data-route="docs" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-medium">Docs &amp; Tutorials</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">5 interactive HTML guides</div>
+                  <div class="text-sm font-medium">Docs &amp; Tutorials (5)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Interactive HTML guides</div>
                 </div>
               </button>
-              <button type="button" data-route="github" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-slate-500/10 text-slate-700 dark:text-slate-300 shrink-0">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <button type="button" data-route="github" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-slate-500/15 text-slate-700 dark:text-slate-300 shrink-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-medium">GitHub Repos</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Open-source projects</div>
+                  <div class="text-sm font-medium">GitHub (harryitpro)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Repos &amp; source code</div>
                 </div>
               </button>
             </div>
@@ -120,25 +125,29 @@
 
           <!-- Features Dropdown -->
           <div class="relative dropdown-group" id="dd-features">
-            <button type="button" data-dropdown-toggle="dd-features" id="nav-features" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">
+            <button type="button" data-dropdown-toggle="dd-features" id="nav-features" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
               <span>Features</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="dropdown-panel absolute left-0 mt-1 w-64 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-1.5 z-50">
-              <button type="button" data-route="algorithms" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
+              <button type="button" data-route="algorithms" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
                 </div>
                 <div>
                   <div class="text-sm font-medium">Algorithm Demos</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Interactive visualizers</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Sorting, Search, BFS/DFS</div>
                 </div>
               </button>
-              <button type="button" data-route="java-patterns" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+              <button type="button" data-route="java-patterns" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
                 </div>
                 <div>
                   <div class="text-sm font-medium">Java Patterns</div>
@@ -149,18 +158,46 @@
           </div>
         </nav>
 
-        <!-- Right Controls -->
-        <div class="flex items-center gap-2">
-          <button type="button" id="theme-toggle-btn" aria-label="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Right Controls: Persistent Global Search + Theme Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Global Search Bar (Desktop) -->
+          <div class="relative hidden sm:flex items-center w-56 md:w-64 lg:w-80" id="global-search-wrapper">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="global-search-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Search docs, Kafka, patterns..."
+              aria-label="Global search"
+              class="w-full pl-9 pr-14 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100/90 dark:bg-[#131926] text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#60a5fa] transition-all"
+            />
+            <button
+              type="button"
+              id="global-search-btn"
+              title="Search"
+              class="absolute right-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-[#1a2234] border border-slate-200 dark:border-[#243047] text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors"
+            >⌘K</button>
+            <div
+              id="global-search-results"
+              class="hidden absolute right-0 top-full mt-2 w-[360px] md:w-[430px] max-h-[75vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl z-50"
+            ></div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button type="button" id="theme-toggle-btn" aria-label="Toggle Light/Dark Mode" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
+            <span id="theme-label" class="hidden lg:inline">Light</span>
           </button>
 
-          <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <!-- Mobile Hamburger -->
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234]">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -169,171 +206,185 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
-      <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Home</button>
-      <div class="pt-2 pb-1 px-3 text-xs font-mono uppercase tracking-wider text-slate-400">Resources</div>
-      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-slate-800">Docs &amp; Tutorials (5)</button>
-      <button type="button" data-route="github" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-slate-800">GitHub Repos</button>
-      <div class="pt-2 pb-1 px-3 text-xs font-mono uppercase tracking-wider text-slate-400">Features</div>
-      <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-slate-800">Algorithm Demos</button>
-      <button type="button" data-route="java-patterns" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-slate-800">Java Patterns</button>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] px-4 py-3 space-y-1">
+      <div class="sm:hidden pb-2">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="mobile-global-search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Search docs, Kafka, patterns..."
+            class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+          />
+        </div>
+        <div id="mobile-global-search-results" class="hidden mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-xl"></div>
+      </div>
+      <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Resources</div>
+      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docs &amp; Tutorials (5)</button>
+      <button type="button" data-route="github" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GitHub (harryitpro)</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Features</div>
+      <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
+      <button type="button" data-route="java-patterns" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Java Patterns</button>
     </div>
   </header>
 
-  <!-- EMBEDDED FULL GUIDE VIEWER (Edge-to-Edge beneath EngHub Navbar) -->
+  <!-- ===================================================================== -->
+  <!-- EMBEDDED FULL GUIDE VIEWER (edge-to-edge under sticky EngHub bar)      -->
+  <!-- ===================================================================== -->
   <section id="view-doc-viewer" class="spa-view hidden w-full flex-col flex-1">
-    <div class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 sm:px-6 h-[52px] flex items-center justify-between gap-3">
+    <div class="w-full border-b border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] px-4 sm:px-6 h-[52px] flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <button type="button" data-route="docs" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition-colors">
+        <button type="button" data-route="docs" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition-colors">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
           <span>Back to Docs</span>
         </button>
-        <div class="hidden sm:block h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0"></div>
+        <div class="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#243047] shrink-0"></div>
         <div class="flex items-center gap-2 min-w-0">
-          <span id="viewer-doc-category" class="hidden md:inline-block shrink-0 px-2 py-0.5 rounded-full text-[11px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"></span>
+          <span id="viewer-doc-category" class="hidden md:inline-block shrink-0 px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]"></span>
           <h2 id="viewer-doc-title" class="text-sm font-semibold truncate"></h2>
-          <code id="viewer-doc-filename" class="hidden lg:inline-block shrink-0 px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400"></code>
+          <code id="viewer-doc-filename" class="hidden lg:inline-block shrink-0 px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0b0f17] text-[11px] font-mono text-slate-500 dark:text-slate-400"></code>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="viewer-prev-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors disabled:opacity-40">
+        <button type="button" id="viewer-prev-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors disabled:opacity-40">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
           <span class="hidden sm:inline">Prev</span>
         </button>
-        <button type="button" id="viewer-next-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors disabled:opacity-40">
+        <button type="button" id="viewer-next-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors disabled:opacity-40">
           <span class="hidden sm:inline">Next</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>
     </div>
-
-    <div id="viewer-hint-bar" class="w-full px-4 sm:px-6 py-1.5 bg-indigo-50/80 dark:bg-indigo-950/40 border-b border-indigo-200/70 dark:border-indigo-900/50 flex items-center justify-between gap-3 text-[11px] text-indigo-800 dark:text-indigo-200">
-      <div class="flex items-center gap-2 min-w-0">
-        <svg class="w-3.5 h-3.5 shrink-0 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-        <span class="truncate">Keep all 5 tutorial HTML files in the same folder as <code class="font-mono font-semibold">index.html</code> so they load cleanly inside this frame.</span>
-      </div>
-      <button type="button" id="dismiss-hint-btn" class="shrink-0 px-2 py-0.5 rounded hover:bg-indigo-200/50 dark:hover:bg-indigo-900/50 font-medium transition-colors">Dismiss</button>
-    </div>
-
     <iframe
       id="doc-viewer-iframe"
       src="about:blank"
       title="Embedded Tutorial Guide"
-      class="w-full border-0 bg-white dark:bg-slate-950 flex-1"
-      style="height: calc(100vh - 116px); min-height: 650px;"
+      class="w-full border-0 bg-white dark:bg-[#0b0f17] flex-1"
+      style="height: calc(100vh - 120px); min-height: 620px;"
     ></iframe>
   </section>
 
-  <!-- MAIN SPA CONTENT CONTAINER -->
+  <!-- ===================================================================== -->
+  <!-- MAIN SPA CONTENT CONTAINER                                             -->
+  <!-- ===================================================================== -->
   <main id="main-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     <!-- 1. HOME VIEW -->
-    <section id="view-home" class="spa-view space-y-16">
+    <section id="view-home" class="spa-view space-y-14">
       <div class="text-center max-w-3xl mx-auto pt-4 sm:pt-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-medium mb-6 border border-indigo-500/20">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/10 text-blue-600 dark:text-[#60a5fa] text-xs font-mono font-medium mb-6 border border-[#60a5fa]/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
           Personal Engineering Knowledge Base
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
           Build, Visualize &amp; Master
-          <span class="bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">Modern Systems</span>
+          <span class="text-blue-600 dark:text-[#60a5fa]">Modern Systems</span>
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
           A curated hub featuring 5 interactive HTML tutorials, open-source GitHub repositories, live algorithm visualizations, and extensible Java architecture patterns.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-route="docs" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
-            Explore Docs &amp; Tutorials
+          <button type="button" data-route="docs" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all">
+            Docs &amp; Tutorials
           </button>
-          <button type="button" data-route="algorithms" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm transition-all hover:-translate-y-0.5">
-            Try Algorithm Demos
+          <button type="button" data-route="algorithms" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
+            Algorithm Demos
           </button>
+          <button type="button" data-route="java-patterns" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
+            Java Patterns
+          </button>
+          <a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm inline-flex items-center gap-1.5 transition-all">
+            GitHub (@harryitpro)
+          </a>
         </div>
       </div>
 
-      <!-- 4-Pillar Grid -->
-      <div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div role="button" tabindex="0" data-route="docs" class="cursor-pointer group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-indigo-500/50 transition-all hover:shadow-lg hover:-translate-y-0.5">
-            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            </div>
-            <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-1">RESOURCES / DOCS</div>
-            <h3 class="font-semibold text-lg mb-2">Docs &amp; Tutorials</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">5 interactive HTML guides covering Architecture, GraphQL, DSA, and Apache Kafka.</p>
-            <span class="text-sm font-medium text-indigo-600 dark:text-indigo-400 group-hover:underline">Browse tutorials →</span>
+      <!-- 4-Pillar Overview Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button type="button" data-route="docs" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-[#60a5fa]/60 transition-all hover:shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
           </div>
+          <div class="text-[11px] font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
+          <h3 class="font-semibold text-lg mb-2">Docs &amp; Tutorials</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">5 interactive HTML guides covering Architecture, GraphQL, DSA, and Apache Kafka.</p>
+          <span class="text-sm font-medium text-blue-600 dark:text-[#60a5fa] group-hover:underline">Browse tutorials →</span>
+        </button>
 
-          <div role="button" tabindex="0" data-route="github" class="cursor-pointer group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-slate-400 dark:hover:border-slate-600 transition-all hover:shadow-lg hover:-translate-y-0.5">
-            <div class="w-11 h-11 rounded-xl bg-slate-500/10 text-slate-700 dark:text-slate-300 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            </div>
-            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">RESOURCES / GITHUB</div>
-            <h3 class="font-semibold text-lg mb-2">GitHub Repos</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Direct links to source code, sample microservices, starter kits, and experiments.</p>
-            <span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:underline">Browse repos →</span>
+        <button type="button" data-route="github" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-slate-400 dark:hover:border-slate-500 transition-all hover:shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           </div>
+          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1">RESOURCES / GITHUB</div>
+          <h3 class="font-semibold text-lg mb-2">GitHub (@harryitpro)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Direct links to source code, sample microservices, and starter kits.</p>
+          <span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:underline">Browse repos →</span>
+        </button>
 
-          <div role="button" tabindex="0" data-route="algorithms" class="cursor-pointer group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-cyan-500/50 transition-all hover:shadow-lg hover:-translate-y-0.5">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-            </div>
-            <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
-            <h3 class="font-semibold text-lg mb-2">Algorithm Demos</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Animated, step-by-step interactive demos for sorting, binary search, and BFS/DFS.</p>
-            <span class="text-sm font-medium text-cyan-600 dark:text-cyan-400 group-hover:underline">Launch visualizer →</span>
+        <button type="button" data-route="algorithms" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-cyan-500/50 transition-all hover:shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
           </div>
+          <div class="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
+          <h3 class="font-semibold text-lg mb-2">Algorithm Demos</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Animated, step-by-step demos for Sorting, Binary Search, and BFS/DFS.</p>
+          <span class="text-sm font-medium text-cyan-600 dark:text-cyan-400 group-hover:underline">Launch visualizer →</span>
+        </button>
 
-          <div role="button" tabindex="0" data-route="java-patterns" class="cursor-pointer group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-amber-500/50 transition-all hover:shadow-lg hover:-translate-y-0.5">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-            </div>
-            <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">FEATURES / JAVA</div>
-            <h3 class="font-semibold text-lg mb-2">Java Patterns</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Production-ready REST API, GraphQL, Kafka, and resilience patterns with code.</p>
-            <span class="text-sm font-medium text-amber-600 dark:text-amber-400 group-hover:underline">Inspect patterns →</span>
+        <button type="button" data-route="java-patterns" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-amber-500/50 transition-all hover:shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
           </div>
-        </div>
+          <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400 mb-1">FEATURES / JAVA</div>
+          <h3 class="font-semibold text-lg mb-2">Java Patterns</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">REST API, GraphQL, Kafka Retry/DLQ, and Circuit Breaker with code.</p>
+          <span class="text-sm font-medium text-amber-600 dark:text-amber-400 group-hover:underline">Inspect patterns →</span>
+        </button>
       </div>
 
-      <!-- Recently Added Feed -->
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8">
+      <!-- Recently Added & In Progress Feed -->
+      <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h2 class="text-xl font-bold">Recently Added &amp; In Progress</h2>
             <p class="text-sm text-slate-500 dark:text-slate-400">New tutorials, interactive demos, and Java implementations are added continuously.</p>
           </div>
-          <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">v2.1 Reliable Router</span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#1a2234] text-xs font-mono text-slate-600 dark:text-slate-300">Clean Build · Zero Syntax Errors</span>
         </div>
-        <div class="divide-y divide-slate-200 dark:divide-slate-800">
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="divide-y divide-slate-200 dark:divide-[#243047]">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Published</span>
-              <button type="button" data-route="docs" class="font-medium text-sm hover:text-indigo-600 dark:hover:text-indigo-400 text-left">5 Interactive HTML Tutorials Bound Inside EngHub Viewer</button>
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>
+              <button type="button" data-route="doc:apache-kafka-foundations" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Apache Kafka: Foundations &amp; Stream-Processing (17 Modules)</button>
             </div>
-            <span class="text-xs font-mono text-slate-400">Resources / Docs • Dec 2026</span>
+            <span class="text-xs font-mono text-slate-400">Resources / Docs</span>
           </div>
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Published</span>
-              <button type="button" data-route="java-patterns" class="font-medium text-sm hover:text-indigo-600 dark:hover:text-indigo-400 text-left">Apache Kafka Producer / Consumer with Retry &amp; DLQ</button>
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>
+              <button type="button" data-route="doc:graphql-java" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">GraphQL Application Development in Java (Spring for GraphQL)</button>
             </div>
-            <span class="text-xs font-mono text-slate-400">Java Patterns • Dec 2026</span>
+            <span class="text-xs font-mono text-slate-400">Resources / Docs</span>
           </div>
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Published</span>
-              <button type="button" data-route="algorithms" class="font-medium text-sm hover:text-indigo-600 dark:hover:text-indigo-400 text-left">Interactive Sorting, Binary Search &amp; BFS/DFS Visualizer</button>
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>
+              <button type="button" data-route="java-patterns" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Kafka Retry &amp; DLQ, REST API, GraphQL &amp; Circuit Breaker</button>
             </div>
-            <span class="text-xs font-mono text-slate-400">Algorithm Demos • Dec 2026</span>
+            <span class="text-xs font-mono text-slate-400">Java Patterns</span>
           </div>
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400">In Progress</span>
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/15 text-amber-600 dark:text-amber-400">In Progress</span>
               <span class="font-medium text-sm">Transactional Outbox Pattern (Spring Boot + Debezium)</span>
             </div>
-            <span class="text-xs font-mono text-slate-400">Java Patterns • Planned</span>
+            <span class="text-xs font-mono text-slate-400">Java Patterns · Planned</span>
           </div>
         </div>
       </div>
@@ -343,35 +394,32 @@
     <section id="view-docs" class="spa-view hidden space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-1">RESOURCES / DOCS</div>
-          <h1 class="text-3xl font-bold tracking-tight">Tutorials &amp; Documentation</h1>
-          <p class="text-slate-600 dark:text-slate-400 mt-1">5 interactive HTML tutorials &amp; reference libraries displayed right inside EngHub.</p>
+          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
+          <h1 class="text-3xl font-bold tracking-tight">Docs &amp; Tutorials</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">5 interactive HTML tutorials &amp; reference libraries bound inside EngHub.</p>
         </div>
         <div class="w-full md:w-72 relative">
-          <input id="docs-search" type="text" placeholder="Search titles, tags, or topics..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          <input id="docs-search" type="text" placeholder="Filter titles, topics, keywords..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
         </div>
       </div>
 
-      <!-- Compact Local Folder Layout Banner -->
-      <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Local Folder Layout Banner -->
+      <div class="rounded-2xl border border-[#60a5fa]/30 bg-[#60a5fa]/5 dark:bg-[#131926] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
-          <div class="flex items-center gap-2 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300">
-            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span>Local Tutorial Folder Layout</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-            Place these 5 HTML files alongside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900">index.html</code> so <strong>Read Full Guide</strong> opens them seamlessly in the same window.
+          <div class="text-xs font-mono font-semibold text-blue-600 dark:text-[#60a5fa]">Local Tutorial Folder Layout</div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Keep all 5 HTML files in the same folder as <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code> so <strong>Read Full Guide</strong> loads them in the embedded viewer.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <pre id="folder-layout-snippet" class="px-3 py-2 rounded-xl bg-slate-950 text-slate-200 font-mono text-[11px] leading-snug border border-slate-800 overflow-x-auto">./index.html
+          <pre id="folder-layout-snippet" class="px-3 py-2 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-[11px] leading-snug border border-[#243047] overflow-x-auto">./index.html
 ./software_architecture_taxonomy.html
 ./graphql_application_development_in_java.html
 ./dsa_code_challenges.html
 ./dsa_patterns_in_java.html
 ./apache_kafka_foundations.html</pre>
-          <button type="button" id="copy-layout-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors shrink-0">
+          <button type="button" id="copy-layout-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-xs font-semibold transition-colors shrink-0">
             Copy Layout
           </button>
         </div>
@@ -383,13 +431,13 @@
 
     <!-- 3. RESOURCES > GITHUB VIEW -->
     <section id="view-github" class="spa-view hidden space-y-8">
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div class="flex items-center gap-5">
-          <div class="w-16 h-16 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center border border-slate-700 shrink-0">
+          <div class="w-16 h-16 rounded-2xl bg-[#0b0f17] text-white flex items-center justify-center border border-[#243047] shrink-0">
             <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           </div>
           <div>
-            <h1 class="text-2xl font-bold">@your-github-handle</h1>
+            <h1 class="text-2xl font-bold">Harry <span class="text-slate-500 dark:text-slate-400 font-mono text-lg">(@harryitpro)</span></h1>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Open-source reference implementations, architecture demos, and developer tools.</p>
             <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-mono text-slate-500 dark:text-slate-400">
               <span><strong class="text-slate-900 dark:text-white">6</strong> Featured Repos</span>
@@ -400,7 +448,7 @@
             </div>
           </div>
         </div>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium text-sm hover:opacity-90 transition-opacity">
+        <a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] font-semibold text-sm hover:opacity-90 transition-opacity">
           Visit GitHub Profile
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
         </a>
@@ -409,55 +457,55 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div id="github-filters" class="flex flex-wrap gap-2"></div>
         <div class="w-full sm:w-64 relative">
-          <input id="github-search" type="text" placeholder="Filter repositories..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          <input id="github-search" type="text" placeholder="Filter repositories..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
         </div>
       </div>
 
       <div id="github-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- 4. FEATURES > ALGORITHMS VIEW -->
+    <!-- 4. FEATURES > ALGORITHM DEMOS VIEW -->
     <section id="view-algorithms" class="spa-view hidden space-y-6">
       <div>
         <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
-        <h1 class="text-3xl font-bold tracking-tight">Interactive Algorithm Visualizers</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-1">Watch algorithms execute step-by-step in real time with interactive controls.</p>
+        <h1 class="text-3xl font-bold tracking-tight">Algorithm Demos</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-1">Interactive visualizers with Play, Step/Pause, and Reset controls.</p>
       </div>
 
-      <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 flex-wrap">
-        <button type="button" data-algo-tab="sort" id="algo-tab-sort" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Bubble &amp; Quick Sort</button>
-        <button type="button" data-algo-tab="search" id="algo-tab-search" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Binary Search</button>
-        <button type="button" data-algo-tab="path" id="algo-tab-path" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">BFS / DFS Grid</button>
+      <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] flex-wrap">
+        <button type="button" data-algo-tab="sort" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Bubble &amp; Quick Sort</button>
+        <button type="button" data-algo-tab="search" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Binary Search</button>
+        <button type="button" data-algo-tab="path" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">BFS / DFS Grid</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 flex flex-col">
+        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 sm:p-6 flex flex-col">
           <!-- Sorting Panel -->
           <div id="algo-panel-sort" class="algo-panel space-y-5 flex-1 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <select id="sort-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none">
+                <select id="sort-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-medium focus:outline-none">
                   <option value="bubble">Bubble Sort</option>
                   <option value="quick">Quick Sort</option>
                 </select>
-                <button type="button" id="sort-start-btn" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors">Start</button>
-                <button type="button" id="sort-pause-btn" disabled class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium disabled:opacity-40">Pause</button>
-                <button type="button" id="sort-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium">Shuffle / Reset</button>
+                <button type="button" id="sort-start-btn" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-sm font-semibold">Play</button>
+                <button type="button" id="sort-pause-btn" disabled class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] text-sm font-medium disabled:opacity-40">Pause</button>
+                <button type="button" id="sort-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset</button>
               </div>
               <div class="flex items-center gap-3 text-xs font-mono">
                 <label class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                   Speed
-                  <input id="sort-speed" type="range" min="10" max="200" value="150" class="w-20 accent-indigo-500" />
+                  <input id="sort-speed" type="range" min="10" max="200" value="150" class="w-20 accent-[#60a5fa]" />
                 </label>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">Steps: <strong id="sort-steps">0</strong></span>
+                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#0b0f17]">Steps: <strong id="sort-steps">0</strong></span>
               </div>
             </div>
-            <div id="sort-bars" class="h-64 sm:h-72 flex items-end justify-center gap-1 pt-4 px-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/70"></div>
+            <div id="sort-bars" class="h-64 sm:h-72 flex items-end justify-center gap-1 pt-4 px-2 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-500"></span>Unsorted</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#60a5fa]"></span>Unsorted</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Comparing</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Swapping / Pivot</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Swap / Pivot</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Sorted</span>
             </div>
           </div>
@@ -467,17 +515,17 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
                 <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Target:</label>
-                <input id="bs-target" type="number" value="42" class="w-20 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button type="button" id="bs-start-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition-colors">Search</button>
-                <button type="button" id="bs-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium">New Array</button>
+                <input id="bs-target" type="number" value="42" class="w-20 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-mono focus:outline-none" />
+                <button type="button" id="bs-start-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold">Play</button>
+                <button type="button" id="bs-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset</button>
               </div>
-              <span id="bs-status" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Ready</span>
+              <span id="bs-status" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">Ready</span>
             </div>
-            <div id="bs-container" class="flex-1 min-h-[220px] flex flex-wrap items-center justify-center gap-2 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/70"></div>
+            <div id="bs-container" class="flex-1 min-h-[220px] flex flex-wrap items-center justify-center gap-2 p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-500"></span>Low / High Bounds</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Mid Pointer</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Found Target</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#60a5fa]"></span>Low / High</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Mid</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Found</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700"></span>Eliminated</span>
             </div>
           </div>
@@ -486,46 +534,46 @@
           <div id="algo-panel-path" class="algo-panel hidden space-y-5 flex-1 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <select id="path-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none">
+                <select id="path-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-medium focus:outline-none">
                   <option value="bfs">BFS (Shortest Path)</option>
                   <option value="dfs">DFS (Depth-First)</option>
                 </select>
-                <button type="button" id="path-run-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition-colors">Run Traversal</button>
-                <button type="button" id="path-clear-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium">Clear Path</button>
-                <button type="button" id="path-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium">Reset Walls</button>
+                <button type="button" id="path-run-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold">Play</button>
+                <button type="button" id="path-clear-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Clear Path</button>
+                <button type="button" id="path-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset Walls</button>
               </div>
               <span id="path-status" class="text-xs font-mono text-slate-500 dark:text-slate-400">Click cells to toggle walls</span>
             </div>
             <div class="flex justify-center overflow-x-auto py-2">
-              <div id="path-grid" class="grid gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/70"></div>
+              <div id="path-grid" class="grid gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
             </div>
             <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Start</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Target</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-700 dark:bg-slate-600"></span>Wall</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-700"></span>Wall</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400/70"></span>Visited</span>
               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Path</span>
             </div>
           </div>
         </div>
 
-        <!-- Complexity & Pseudocode Side Panel -->
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col space-y-4">
+        <!-- Side Panel: Complexity & Pseudocode -->
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col space-y-4">
           <h3 id="algo-info-title" class="text-lg font-bold">Bubble &amp; Quick Sort</h3>
           <p id="algo-info-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
           <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
               <div class="text-[11px] font-mono uppercase text-slate-400">Time (Avg)</div>
-              <div id="algo-info-time" class="text-sm font-mono font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5"></div>
+              <div id="algo-info-time" class="text-sm font-mono font-semibold text-blue-600 dark:text-[#60a5fa] mt-0.5"></div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
               <div class="text-[11px] font-mono uppercase text-slate-400">Space</div>
               <div id="algo-info-space" class="text-sm font-mono font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5"></div>
             </div>
           </div>
           <div>
             <div class="text-xs font-mono uppercase text-slate-400 mb-2">Pseudocode</div>
-            <pre id="algo-info-code" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800"></pre>
+            <pre id="algo-info-code" class="p-3.5 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-[#243047]"></pre>
           </div>
         </div>
       </div>
@@ -540,8 +588,8 @@
           <p class="text-slate-600 dark:text-slate-400 mt-1">Extensible catalog of production-ready Java implementations.</p>
         </div>
         <div class="w-full md:w-72 relative">
-          <input id="pattern-search" type="text" placeholder="Search patterns..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          <input id="pattern-search" type="text" placeholder="Search patterns..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
         </div>
       </div>
 
@@ -556,49 +604,49 @@
   </main>
 
   <!-- FOOTER -->
-  <footer id="site-footer" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer id="site-footer" class="border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-sm text-slate-500 dark:text-slate-400">
         © 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">EngHub</span> — Built for continuous software engineering learning.
       </div>
       <div class="flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
-        <button type="button" data-route="docs" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Docs</button>
-        <button type="button" data-route="github" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</button>
-        <button type="button" data-route="algorithms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Algorithm Demos</button>
-        <button type="button" data-route="java-patterns" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Java Patterns</button>
+        <button type="button" data-route="docs" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Docs</button>
+        <button type="button" data-route="github" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">GitHub</button>
+        <button type="button" data-route="algorithms" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Algorithm Demos</button>
+        <button type="button" data-route="java-patterns" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Java Patterns</button>
       </div>
     </div>
   </footer>
 
   <!-- SLIDE-OVER DRAWER: DOC PREVIEW DETAILS -->
   <div id="doc-modal" class="fixed inset-0 z-50 hidden">
-    <div data-close-modal="doc-modal" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
-      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+    <div data-close-modal="doc-modal" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-white dark:bg-[#131926] border-l border-slate-200 dark:border-[#243047] shadow-2xl flex flex-col">
+      <div class="p-6 border-b border-slate-200 dark:border-[#243047] flex items-start justify-between gap-4">
         <div>
-          <span id="doc-modal-cat" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-2"></span>
+          <span id="doc-modal-cat" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] mb-2"></span>
           <h2 id="doc-modal-title" class="text-xl font-bold"></h2>
           <div id="doc-modal-meta" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1"></div>
         </div>
-        <button type="button" data-close-modal="doc-modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Close modal">
+        <button type="button" data-close-modal="doc-modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-slate-500" aria-label="Close drawer">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
       <div class="flex-1 overflow-y-auto p-6 space-y-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
         <p id="doc-modal-desc" class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed"></p>
         <div id="doc-modal-tags" class="flex flex-wrap gap-1.5"></div>
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-          <div class="text-xs font-mono uppercase text-slate-400">Relative File Binding</div>
-          <code id="doc-modal-file" class="block font-mono text-xs text-indigo-600 dark:text-indigo-400 break-all"></code>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
+          <div class="text-xs font-mono uppercase text-slate-400">Relative File Path</div>
+          <code id="doc-modal-file" class="block font-mono text-xs text-blue-600 dark:text-[#60a5fa] break-all"></code>
         </div>
         <div class="space-y-2">
-          <h4 class="font-semibold text-slate-900 dark:text-white">Outline / Modules</h4>
+          <h4 class="font-semibold text-slate-900 dark:text-white">Module Outline</h4>
           <ul id="doc-modal-bullets" class="list-disc list-inside space-y-1.5 text-slate-600 dark:text-slate-400"></ul>
         </div>
       </div>
-      <div class="p-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3 bg-slate-50 dark:bg-slate-950/50">
-        <button type="button" data-close-modal="doc-modal" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
-        <button type="button" id="doc-modal-read-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium inline-flex items-center gap-1.5">
+      <div class="p-5 border-t border-slate-200 dark:border-[#243047] flex items-center justify-end gap-3 bg-slate-50 dark:bg-[#0b0f17]/60">
+        <button type="button" data-close-modal="doc-modal" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#243047] text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#1a2234]">Close</button>
+        <button type="button" id="doc-modal-read-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-sm font-semibold inline-flex items-center gap-1.5">
           Read Full Guide
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
         </button>
@@ -608,14 +656,14 @@
 
   <!-- MODAL: JAVA PATTERN DETAIL -->
   <div id="pattern-modal" class="fixed inset-0 z-50 hidden">
-    <div data-close-modal="pattern-modal" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
-    <div class="absolute inset-4 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+    <div data-close-modal="pattern-modal" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="absolute inset-4 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-3xl max-h-[90vh] bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-6 border-b border-slate-200 dark:border-[#243047] flex items-start justify-between gap-4">
         <div>
           <div id="pattern-modal-badges" class="flex flex-wrap gap-2 mb-2"></div>
           <h2 id="pattern-modal-title" class="text-xl font-bold"></h2>
         </div>
-        <button type="button" data-close-modal="pattern-modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Close modal">
+        <button type="button" data-close-modal="pattern-modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-slate-500" aria-label="Close modal">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
@@ -635,25 +683,25 @@
               Copy Code
             </button>
           </div>
-          <pre class="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800"><code id="pattern-modal-code"></code></pre>
+          <pre class="p-4 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-[#243047]"><code id="pattern-modal-code"></code></pre>
         </div>
       </div>
-      <div class="p-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/50">
-        <a id="pattern-modal-repo" href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">View Related GitHub Repo →</a>
-        <button type="button" data-close-modal="pattern-modal" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
+      <div class="p-5 border-t border-slate-200 dark:border-[#243047] flex items-center justify-between bg-slate-50 dark:bg-[#0b0f17]/60">
+        <a id="pattern-modal-repo" href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-[#60a5fa] hover:underline">View on GitHub (@harryitpro) →</a>
+        <button type="button" data-close-modal="pattern-modal" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#243047] text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#1a2234]">Close</button>
       </div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl border border-slate-700 dark:border-slate-200"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] text-sm font-semibold shadow-xl"></div>
 
   <script>
     (function () {
       'use strict';
 
       /* ------------------------------------------------------------------- */
-      /* SAFE STORAGE & HISTORY HELPERS (never throw inside sandboxed frames)*/
+      /* SAFE STORAGE & HISTORY HELPERS                                      */
       /* ------------------------------------------------------------------- */
       function safeGetStorage(key) {
         try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -670,16 +718,24 @@
       }
 
       /* ------------------------------------------------------------------- */
-      /* DATA SOURCES                                                        */
+      /* DATA: 5 REAL HTML TUTORIALS                                         */
       /* ------------------------------------------------------------------- */
-      const DOCS_DATA = [
+      var DOCS_DATA = [
         {
           id: 'software-architecture-taxonomy',
           filename: 'software_architecture_taxonomy.html',
           title: '4-Axis Software Architecture Taxonomy',
           category: 'Architecture',
-          meta: 'Interactive Tutorial · 8 Modules · v18 · 13-Q Quiz',
+          meta: 'Interactive Tutorial · 8 Modules · 13-Q Quiz',
           tags: ['Architecture', 'SRE', 'Observability', 'REST', 'GraphQL', 'P2P'],
+          keywords: [
+            'kafka', 'rest', '6 constraints', 'hateoas', 'grpc', 'graphql', 'federated',
+            'websocket', 'webhook', 'bff', 'api gateway', 'sre', 'sli', 'slo',
+            'error budget', 'golden signals', 'observability', 'opentelemetry', 'spark',
+            'p2p', 'dht', 'mep', 'eda', 'mda', 'saga', 'stream processing',
+            'microservices', 'modular monolith', 'serverless', 'faas', 'circuit breaker',
+            'bulkhead', 'outbox', 'resilience'
+          ],
           desc: 'Untangles execution/role topology, deployment granularity, logical partitioning, mode-agnostic communication patterns (MEPs), Layer 4.2 styles, REST 6 constraints, Stream-Processing, GraphQL/Federated GQL, BFF vs. API Gateway, and the Goal → Sensors → Scorecard SRE model.',
           bullets: [
             '1. Why 4 Orthogonal Axes?',
@@ -699,7 +755,13 @@
           category: 'Java & APIs',
           meta: 'Interactive Tutorial · 9 Modules · Spring for GraphQL · 5-Q Quiz',
           tags: ['Java 21', 'GraphQL', 'Spring Boot', 'SDL', 'DataLoader'],
-          desc: 'Complete interactive guide covering GraphQL stack layers & Schema Registry, developer mental model, schema-first SDL mastery mapped to Java 21 records, Domain Schema Explorer, live Client Query Builder, Spring for GraphQL code, N+1 simulator with @BatchMapping, and Mock Playground.',
+          keywords: [
+            'graphql', 'federated', 'sdl', 'batchmapping', 'n+1', 'schema registry',
+            'nuobject', 'elasticsearch', 'spring', 'spring for graphql', 'java 21',
+            'records', 'dgs', 'query', 'mutation', 'subscription', 'dataloader',
+            'kafka', 'rest', 's3'
+          ],
+          desc: 'Complete interactive guide covering GraphQL stack layers & Schema Registry (NuObject/S3 + Elasticsearch), developer mental model, schema-first SDL mastery mapped to Java 21 records, Domain Schema Explorer, live Client Query Builder, Spring for GraphQL code, N+1 simulator with @BatchMapping, and Mock Playground.',
           bullets: [
             '0. Prerequisite: Stack & Schema Registry',
             '1. Developer Mental Model',
@@ -715,10 +777,14 @@
         {
           id: 'dsa-code-challenges',
           filename: 'dsa_code_challenges.html',
-          title: 'Java DSA Technical Library (Code Challenges)',
+          title: 'Java DSA Technical Library (Challenges)',
           category: 'DSA & Algorithms',
           meta: 'Reference Library · 3 Challenges · Java 17+',
           tags: ['Java 17+', 'DSA', 'Two Pointers', 'Hash Map', 'Complexity'],
+          keywords: [
+            'palindrome', 'two sum', 'container with most water', 'two pointers',
+            'hash map', 'arrays', 'strings', 'java 17', 'kafka', 'complexity', 'dsa'
+          ],
           desc: 'Production-grade Java utility implementations with step-by-step dry runs, complexity analysis, and edge-case design notes following a consistent 4-part blueprint.',
           bullets: [
             '#01 Palindrome Check (Two Pointers, O(n)/O(1))',
@@ -733,6 +799,12 @@
           category: 'DSA & Algorithms',
           meta: 'Interactive Guide · 6 Patterns · 18 Java Solutions',
           tags: ['Java', 'DSA', 'Interview Patterns', 'BFS/DFS', 'Binary Search'],
+          keywords: [
+            'two pointers', 'sliding window', 'hash map', 'prefix sum', 'top-k',
+            'heap', 'priorityqueue', 'bfs', 'dfs', 'binary search', 'rotated array',
+            'koko', 'number of islands', 'course schedule', 'rotting oranges',
+            'anagrams', 'move zeroes', 'merge k sorted lists', 'dsa', 'java'
+          ],
           desc: 'Core interview patterns paired with step-by-step approaches, copyable Java implementations, complexity analysis, and a suggested practice routine.',
           bullets: [
             '1. Two Pointers (3 solutions)',
@@ -746,29 +818,42 @@
         {
           id: 'apache-kafka-foundations',
           filename: 'apache_kafka_foundations.html',
-          title: 'Apache Kafka: Foundations & Stream-Processing Architecture',
+          title: 'Apache Kafka: Foundations & Stream-Processing',
           category: 'Distributed Systems',
           meta: 'Interactive Tutorial · 17 Modules · 3 Parts · 23-Q Quiz',
           tags: ['Kafka', 'EDA', 'MDA', 'Stream Processing', 'Outbox', 'CQRS'],
-          desc: 'Architecture-first learning path covering Part I Prerequisites, Part II Apache Kafka Core with an interactive 3-partition simulator, and Part III Stream Processing, windows/watermarks, Transactional Outbox, CDC, Event Sourcing, CQRS, Saga, and DLQ.',
+          keywords: [
+            'kafka', 'apache kafka', 'outbox', 'transactional outbox', 'cdc',
+            'debezium', 'event sourcing', 'cqrs', 'saga', 'dlq', 'retry', 'flink',
+            'stream processing', 'kstream', 'ktable', 'rocksdb', 'watermark',
+            'tumbling', 'hopping', 'session window', 'event time', 'eda', 'mda',
+            'pub/sub', 'consumer group', 'partition', 'offset', 'replication', 'acks'
+          ],
+          desc: 'Architecture-first learning path covering Part I Prerequisites (P0–P5), Part II Apache Kafka Core with an interactive 3-partition simulator, and Part III Stream Processing, windows/watermarks, Transactional Outbox, CDC, Event Sourcing, CQRS, Saga, and DLQ.',
           bullets: [
-            'Part I (P0–P5 Prerequisites)',
-            'Part II (M1–M6 Kafka Core + Partition/Group Lab)',
-            'Part III (M7–M10 Stream Processing, EDA vs. Streaming Stack & 23-Q Quiz)'
+            'Part I: P0–P5 Architectural Prerequisites',
+            'Part II: M1–M6 Kafka Core + Partition/Group Lab',
+            'Part III: M7–M10 Stream Processing, EDA vs. Streaming Stack & 23-Q Quiz'
           ]
         }
       ];
 
-      const GITHUB_REPOS = [
+      /* ------------------------------------------------------------------- */
+      /* DATA: GITHUB REPOS (@harryitpro)                                    */
+      /* ------------------------------------------------------------------- */
+      var GITHUB_REPOS = [
         { name: 'java-architecture-patterns', desc: 'Spring Boot reference implementations: REST API, GraphQL, Kafka Retry/DLQ, and Resilience4j.', lang: 'Java', langColor: 'bg-amber-500', stars: 142, forks: 38, topics: ['spring-boot', 'kafka', 'graphql'] },
         { name: 'algo-visualizer-web', desc: 'Interactive HTML/CSS/JS playground demonstrating sorting, searching, and graph traversal algorithms.', lang: 'HTML / JS', langColor: 'bg-cyan-500', stars: 89, forks: 21, topics: ['algorithms', 'visualization', 'vanilla-js'] },
         { name: 'sre-observability-starter', desc: 'Docker Compose stack with Prometheus, Grafana, OpenTelemetry Collector, and sample Java service.', lang: 'Java', langColor: 'bg-amber-500', stars: 64, forks: 15, topics: ['opentelemetry', 'prometheus', 'sre'] },
-        { name: 'engineering-html-tutorials', desc: 'Source repository for the standalone HTML engineering tutorials.', lang: 'HTML / JS', langColor: 'bg-cyan-500', stars: 53, forks: 12, topics: ['docs', 'tutorials', 'architecture'] },
+        { name: 'engineering-html-tutorials', desc: 'Source repository for the 5 standalone interactive HTML engineering tutorials.', lang: 'HTML / JS', langColor: 'bg-cyan-500', stars: 53, forks: 12, topics: ['docs', 'tutorials', 'architecture'] },
         { name: 'log-anomaly-detector', desc: 'Lightweight Python CLI tool that parses structured JSON logs and flags latency spikes.', lang: 'Python', langColor: 'bg-emerald-500', stars: 37, forks: 9, topics: ['python', 'observability', 'cli'] },
         { name: 'distributed-rate-limiter', desc: 'Token bucket and sliding window rate limiter implementations using Redis Lua scripts.', lang: 'Java', langColor: 'bg-amber-500', stars: 76, forks: 19, topics: ['redis', 'rate-limiting'] }
       ];
 
-      const JAVA_PATTERNS = [
+      /* ------------------------------------------------------------------- */
+      /* DATA: JAVA PATTERNS                                                 */
+      /* ------------------------------------------------------------------- */
+      var JAVA_PATTERNS = [
         {
           id: 'rest-api',
           title: 'REST API (Controller & DTO Pattern)',
@@ -777,8 +862,24 @@
           summary: 'Clean separation between domain entities and external API contracts using Java Records, Bean Validation, and RFC 7807 errors.',
           overview: 'Decouples persistence from HTTP serialization by mapping domain models to immutable Java Record DTOs.',
           tradeoffs: 'Minor mapping boilerplate, dramatically improved API stability, security, and validation clarity.',
-          repoUrl: 'https://github.com',
-          code: `@RestController\n@RequestMapping("/api/v1/orders")\npublic class OrderController {\n    private final OrderService orderService;\n    public OrderController(OrderService orderService) {\n        this.orderService = orderService;\n    }\n    @PostMapping\n    public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest req) {\n        OrderResponse created = orderService.createOrder(req);\n        return ResponseEntity.created(URI.create("/api/v1/orders/" + created.id())).body(created);\n    }\n    public record CreateOrderRequest(@NotNull UUID customerId, @Positive BigDecimal amount) {}\n    public record OrderResponse(UUID id, String status, BigDecimal amount) {}\n}`
+          repoUrl: 'https://github.com/harryitpro',
+          code: [
+            '@RestController',
+            '@RequestMapping("/api/v1/orders")',
+            'public class OrderController {',
+            '    private final OrderService orderService;',
+            '    public OrderController(OrderService orderService) {',
+            '        this.orderService = orderService;',
+            '    }',
+            '    @PostMapping',
+            '    public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest req) {',
+            '        OrderResponse created = orderService.createOrder(req);',
+            '        return ResponseEntity.created(URI.create("/api/v1/orders/" + created.id())).body(created);',
+            '    }',
+            '    public record CreateOrderRequest(@NotNull UUID customerId, @Positive BigDecimal amount) {}',
+            '    public record OrderResponse(UUID id, String status, BigDecimal amount) {}',
+            '}'
+          ].join('\n')
         },
         {
           id: 'graphql-query',
@@ -788,19 +889,48 @@
           summary: 'Spring for GraphQL query resolver with typed schema mapping and @BatchMapping to prevent N+1 queries.',
           overview: 'Clients request only needed fields while @BatchMapping aggregates nested lookups into one database query.',
           tradeoffs: 'Eliminates over-fetching, though HTTP caching requires more care than REST.',
-          repoUrl: 'https://github.com',
-          code: `@Controller\npublic class BookQueryController {\n    private final BookService bookService;\n    private final AuthorService authorService;\n    @QueryMapping\n    public Book bookById(@Argument String id) {\n        return bookService.findById(id);\n    }\n    @BatchMapping(typeName = "Book", field = "author")\n    public Map<Book, Author> authors(List<Book> books) {\n        List<String> ids = books.stream().map(Book::authorId).toList();\n        Map<String, Author> byId = authorService.findAllByIds(ids);\n        return books.stream().collect(Collectors.toMap(b -> b, b -> byId.get(b.authorId())));\n    }\n}`
+          repoUrl: 'https://github.com/harryitpro',
+          code: [
+            '@Controller',
+            'public class BookQueryController {',
+            '    private final BookService bookService;',
+            '    private final AuthorService authorService;',
+            '    @QueryMapping',
+            '    public Book bookById(@Argument String id) {',
+            '        return bookService.findById(id);',
+            '    }',
+            '    @BatchMapping(typeName = "Book", field = "author")',
+            '    public Map<Book, Author> authors(List<Book> books) {',
+            '        List<String> ids = books.stream().map(Book::authorId).toList();',
+            '        Map<String, Author> byId = authorService.findAllByIds(ids);',
+            '        return books.stream().collect(Collectors.toMap(b -> b, b -> byId.get(b.authorId())));',
+            '    }',
+            '}'
+          ].join('\n')
         },
         {
           id: 'kafka-retry-dlq',
-          title: 'Apache Kafka (Retry & DLQ Pattern)',
+          title: 'Apache Kafka (Producer/Consumer & Retry/DLQ)',
           status: 'Published',
           topic: 'Messaging',
           summary: 'Non-blocking retry topics with exponential backoff and a Dead Letter Queue (DLQ) for poison-pill isolation.',
           overview: 'Routes failed events to delayed retry topics instead of blocking the main consumer partition.',
           tradeoffs: 'High throughput and failure isolation, at the cost of relaxed per-key ordering during retries.',
-          repoUrl: 'https://github.com',
-          code: `@Component\npublic class PaymentEventConsumer {\n    @RetryableTopic(attempts = "4", backoff = @Backoff(delay = 2000, multiplier = 2.0))\n    @KafkaListener(topics = "payments.created", groupId = "billing-service")\n    public void onPaymentCreated(PaymentEvent event) {\n        billingService.recordPayment(event);\n    }\n    @DltHandler\n    public void handleDeadLetter(PaymentEvent event, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {\n        log.error("Sent to DLQ from topic={} eventId={}", topic, event.eventId());\n    }\n}`
+          repoUrl: 'https://github.com/harryitpro',
+          code: [
+            '@Component',
+            'public class PaymentEventConsumer {',
+            '    @RetryableTopic(attempts = "4", backoff = @Backoff(delay = 2000, multiplier = 2.0))',
+            '    @KafkaListener(topics = "payments.created", groupId = "billing-service")',
+            '    public void onPaymentCreated(PaymentEvent event) {',
+            '        billingService.recordPayment(event);',
+            '    }',
+            '    @DltHandler',
+            '    public void handleDeadLetter(PaymentEvent event, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {',
+            '        log.error("Sent to DLQ from topic={} eventId={}", topic, event.eventId());',
+            '    }',
+            '}'
+          ].join('\n')
         },
         {
           id: 'circuit-breaker',
@@ -810,8 +940,20 @@
           summary: 'Protects microservice threads from cascading failures when calling slow or unavailable downstream APIs.',
           overview: 'Tracks failure rates in a sliding window and trips open to return fast fallbacks during outages.',
           tradeoffs: 'Prevents thread pool exhaustion; fallback states must be clearly communicated to callers.',
-          repoUrl: 'https://github.com',
-          code: `@Service\npublic class InventoryClient {\n    private final RestClient restClient;\n    @CircuitBreaker(name = "inventoryService", fallbackMethod = "fallbackStock")\n    public StockStatus checkStock(String sku) {\n        return restClient.get().uri("/internal/stock/{sku}", sku).retrieve().body(StockStatus.class);\n    }\n    public StockStatus fallbackStock(String sku, Throwable ex) {\n        return new StockStatus(sku, false, "TEMPORARILY_UNKNOWN");\n    }\n}`
+          repoUrl: 'https://github.com/harryitpro',
+          code: [
+            '@Service',
+            'public class InventoryClient {',
+            '    private final RestClient restClient;',
+            '    @CircuitBreaker(name = "inventoryService", fallbackMethod = "fallbackStock")',
+            '    public StockStatus checkStock(String sku) {',
+            '        return restClient.get().uri("/internal/stock/{sku}", sku).retrieve().body(StockStatus.class);',
+            '    }',
+            '    public StockStatus fallbackStock(String sku, Throwable ex) {',
+            '        return new StockStatus(sku, false, "TEMPORARILY_UNKNOWN");',
+            '    }',
+            '}'
+          ].join('\n')
         },
         {
           id: 'outbox',
@@ -821,7 +963,7 @@
           summary: 'Guarantees atomic database updates and Kafka event publishing without distributed 2PC locks.',
           overview: 'Coming soon: full Spring Boot + PostgreSQL + Debezium CDC example.',
           tradeoffs: 'Eliminates dual-write inconsistencies with minimal eventual consistency lag.',
-          repoUrl: 'https://github.com',
+          repoUrl: 'https://github.com/harryitpro',
           code: '// Implementation coming soon...'
         },
         {
@@ -832,15 +974,53 @@
           summary: 'Separates read and write models with an append-only event store for auditability and independent scaling.',
           overview: 'Coming soon: lightweight Java record-based event store and projection builder.',
           tradeoffs: 'Strong audit trail and read scalability, with higher conceptual complexity.',
-          repoUrl: 'https://github.com',
+          repoUrl: 'https://github.com/harryitpro',
           code: '// Implementation coming soon...'
         }
       ];
 
       /* ------------------------------------------------------------------- */
-      /* STATE                                                               */
+      /* UNIFIED CLIENT-SIDE SEARCH_INDEX                                    */
       /* ------------------------------------------------------------------- */
-      const state = {
+      var ALGO_SEARCH_ITEMS = [
+        { tab: 'sort', title: 'Bubble & Quick Sort Visualizer', category: 'Algorithm Demo', keywords: ['sort', 'sorting', 'bubble sort', 'quick sort', 'partition', 'o(n log n)'] },
+        { tab: 'search', title: 'Binary Search Visualizer', category: 'Algorithm Demo', keywords: ['binary search', 'search', 'sorted array', 'o(log n)', 'mid'] },
+        { tab: 'path', title: 'BFS / DFS Grid Pathfinding', category: 'Algorithm Demo', keywords: ['bfs', 'dfs', 'grid', 'pathfinding', 'shortest path', 'graph', 'traversal'] }
+      ];
+
+      var SEARCH_INDEX = [];
+      DOCS_DATA.forEach(function (d) {
+        SEARCH_INDEX.push({
+          type: 'doc',
+          id: d.id,
+          title: d.title,
+          badge: d.category,
+          fields: [d.title, d.filename, d.category, d.desc].concat(d.tags, d.bullets, d.keywords)
+        });
+      });
+      JAVA_PATTERNS.forEach(function (p) {
+        SEARCH_INDEX.push({
+          type: 'pattern',
+          id: p.id,
+          title: p.title,
+          badge: p.topic,
+          fields: [p.title, p.topic, p.status, p.summary, p.overview, p.tradeoffs]
+        });
+      });
+      ALGO_SEARCH_ITEMS.forEach(function (a) {
+        SEARCH_INDEX.push({
+          type: 'algo',
+          id: a.tab,
+          title: a.title,
+          badge: 'Demo',
+          fields: [a.title, a.category].concat(a.keywords)
+        });
+      });
+
+      /* ------------------------------------------------------------------- */
+      /* APPLICATION STATE                                                   */
+      /* ------------------------------------------------------------------- */
+      var state = {
         route: 'home',
         currentDocId: null,
         modalDocId: null,
@@ -852,45 +1032,95 @@
       };
 
       /* ------------------------------------------------------------------- */
-      /* UI HELPERS                                                          */
+      /* UTILITY FUNCTIONS                                                   */
       /* ------------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          if (ch === '&') return '&amp;';
+          if (ch === '<') return '&lt;';
+          if (ch === '>') return '&gt;';
+          if (ch === '"') return '&quot;';
+          return '&#39;';
+        });
+      }
+
+      function highlightText(text, query) {
+        var safe = escapeHtml(text);
+        if (!query) return safe;
+        var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var re = new RegExp('(' + escaped + ')', 'ig');
+        return safe.replace(re, '<mark class="bg-amber-300/40 dark:bg-amber-400/30 text-inherit rounded px-0.5">$1</mark>');
+      }
+
+      function findSnippet(fields, query) {
+        var q = query.toLowerCase();
+        for (var i = 0; i < fields.length; i++) {
+          var s = String(fields[i] || '');
+          var idx = s.toLowerCase().indexOf(q);
+          if (idx !== -1) {
+            if (s.length <= 72) return s;
+            var start = Math.max(0, idx - 22);
+            var end = Math.min(s.length, idx + q.length + 38);
+            return (start > 0 ? '...' : '') + s.slice(start, end) + (end < s.length ? '...' : '');
+          }
+        }
+        return '';
+      }
+
+      var toastTimer = null;
       function showToast(msg) {
-        const t = document.getElementById('toast');
+        var t = document.getElementById('toast');
         if (!t) return;
         t.textContent = msg;
         t.classList.remove('hidden');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.add('hidden');
+        }, 2400);
       }
 
-      function copyText(text, successMsg) {
-        const fallback = () => {
-          const ta = document.createElement('textarea');
+      function copyText(text, okMsg) {
+        function fallback() {
+          var ta = document.createElement('textarea');
           ta.value = text;
           ta.style.position = 'fixed';
           ta.style.left = '-9999px';
           document.body.appendChild(ta);
           ta.select();
-          try { document.execCommand('copy'); showToast(successMsg); } catch (_) { showToast('Copy failed'); }
+          try {
+            document.execCommand('copy');
+            showToast(okMsg);
+          } catch (_) {
+            showToast('Copy failed');
+          }
           document.body.removeChild(ta);
-        };
+        }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(fallback);
         } else {
           fallback();
         }
       }
 
       function closeAllDropdowns() {
-        document.querySelectorAll('.dropdown-group.is-open').forEach(el => {
+        document.querySelectorAll('.dropdown-group.is-open').forEach(function (el) {
           el.classList.remove('is-open');
-          const btn = el.querySelector('[data-dropdown-toggle]');
+          var btn = el.querySelector('[data-dropdown-toggle]');
           if (btn) btn.setAttribute('aria-expanded', 'false');
         });
       }
 
+      function closeGlobalSearch() {
+        var r1 = document.getElementById('global-search-results');
+        var r2 = document.getElementById('mobile-global-search-results');
+        if (r1) r1.classList.add('hidden');
+        if (r2) r2.classList.add('hidden');
+      }
+
       function closeModal(id) {
-        const el = document.getElementById(id);
+        var el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       }
 
@@ -899,48 +1129,118 @@
         closeModal('pattern-modal');
       }
 
+      function updateThemeLabel() {
+        var lbl = document.getElementById('theme-label');
+        if (!lbl) return;
+        lbl.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+      }
+
       function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle('dark');
+        var isDark = document.documentElement.classList.toggle('dark');
         safeSetStorage('enghub-theme', isDark ? 'dark' : 'light');
+        updateThemeLabel();
       }
 
       /* ------------------------------------------------------------------- */
-      /* STATE-DRIVEN SPA ROUTER                                             */
+      /* GLOBAL SEARCH                                                       */
+      /* ------------------------------------------------------------------- */
+      function renderGlobalSearch(rawQuery, containerEl) {
+        if (!containerEl) return;
+        var q = (rawQuery || '').trim();
+        if (!q) {
+          containerEl.classList.add('hidden');
+          containerEl.innerHTML = '';
+          return;
+        }
+        var ql = q.toLowerCase();
+        var docs = [];
+        var patterns = [];
+        var algos = [];
+
+        SEARCH_INDEX.forEach(function (entry) {
+          var matched = entry.fields.some(function (f) {
+            return String(f || '').toLowerCase().indexOf(ql) !== -1;
+          });
+          if (matched) {
+            var payload = { entry: entry, snippet: findSnippet(entry.fields, ql) };
+            if (entry.type === 'doc') docs.push(payload);
+            else if (entry.type === 'pattern') patterns.push(payload);
+            else algos.push(payload);
+          }
+        });
+
+        var total = docs.length + patterns.length + algos.length;
+        containerEl.classList.remove('hidden');
+
+        if (total === 0) {
+          containerEl.innerHTML = '<div class="p-5 text-center text-sm text-slate-500 dark:text-slate-400">No matches found for <strong class="text-slate-900 dark:text-white">&quot;' + escapeHtml(q) + '&quot;</strong>.</div>';
+          return;
+        }
+
+        var parts = [];
+        parts.push('<div class="px-4 py-2 border-b border-slate-100 dark:border-[#243047] flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#0b0f17]">');
+        parts.push('<span>' + total + ' result' + (total === 1 ? '' : 's') + '</span><span>Enter -> filter Docs</span></div>');
+        parts.push('<div class="p-2 space-y-2.5">');
+
+        function renderGroup(label, colorClass, list, actionPrefix) {
+          if (!list.length) return;
+          parts.push('<div><div class="px-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider ' + colorClass + '">' + label + ' (' + list.length + ')</div><div class="space-y-1">');
+          list.forEach(function (r) {
+            parts.push('<button type="button" data-search-action="' + actionPrefix + ':' + escapeHtml(r.entry.id) + '" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a2234] transition-colors">');
+            parts.push('<div class="flex items-center justify-between gap-2"><span class="text-sm font-semibold text-slate-900 dark:text-white truncate">' + highlightText(r.entry.title, q) + '</span>');
+            parts.push('<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">' + escapeHtml(r.entry.badge) + '</span></div>');
+            if (r.snippet) {
+              parts.push('<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">' + highlightText(r.snippet, q) + '</div>');
+            }
+            parts.push('</button>');
+          });
+          parts.push('</div></div>');
+        }
+
+        renderGroup('Docs & Tutorials', 'text-blue-600 dark:text-[#60a5fa]', docs, 'doc');
+        renderGroup('Java Patterns', 'text-amber-600 dark:text-amber-400', patterns, 'pattern');
+        renderGroup('Algorithm Demos', 'text-cyan-600 dark:text-cyan-400', algos, 'algo');
+        parts.push('</div>');
+        containerEl.innerHTML = parts.join('');
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* STATE-DRIVEN ROUTER                                                 */
       /* ------------------------------------------------------------------- */
       function navigateTo(rawRoute) {
-        const route = String(rawRoute || 'home').replace(/^#\/?/, '').trim() || 'home';
+        var route = String(rawRoute || 'home').replace(/^#\/?/, '').trim() || 'home';
 
         closeAllDropdowns();
         closeAllModals();
-        document.getElementById('mobile-menu')?.classList.add('hidden');
+        closeGlobalSearch();
+        var mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
 
-        // Hide every SPA view first
-        document.querySelectorAll('.spa-view').forEach(v => {
+        document.querySelectorAll('.spa-view').forEach(function (v) {
           v.classList.add('hidden');
           v.classList.remove('flex');
         });
 
-        const mainContainer = document.getElementById('main-container');
-        const footer = document.getElementById('site-footer');
-        const viewer = document.getElementById('view-doc-viewer');
+        var mainContainer = document.getElementById('main-container');
+        var footer = document.getElementById('site-footer');
+        var viewer = document.getElementById('view-doc-viewer');
+        var activeSection = 'home';
 
-        let activeSection = 'home';
-
-        if (route.startsWith('doc:')) {
-          const docId = route.slice(4);
-          const idx = DOCS_DATA.findIndex(d => d.id === docId);
+        if (route.indexOf('doc:') === 0) {
+          var docId = route.slice(4);
+          var idx = DOCS_DATA.findIndex(function (d) { return d.id === docId; });
           if (idx !== -1) {
-            const doc = DOCS_DATA[idx];
+            var doc = DOCS_DATA[idx];
             state.route = route;
             state.currentDocId = doc.id;
             activeSection = 'docs';
 
             document.getElementById('viewer-doc-category').textContent = doc.category;
             document.getElementById('viewer-doc-title').textContent = doc.title;
-            document.getElementById('viewer-doc-filename').textContent = `./${doc.filename}`;
+            document.getElementById('viewer-doc-filename').textContent = './' + doc.filename;
 
-            const iframe = document.getElementById('doc-viewer-iframe');
-            iframe.src = `./${doc.filename}`;
+            var iframe = document.getElementById('doc-viewer-iframe');
+            iframe.src = './' + doc.filename;
             iframe.title = doc.title;
 
             document.getElementById('viewer-prev-btn').disabled = idx === 0;
@@ -950,196 +1250,200 @@
             footer.classList.add('hidden');
             viewer.classList.remove('hidden');
             viewer.classList.add('flex');
-            safeReplaceHash(`#/docs/${doc.id}`);
+            safeReplaceHash('#/docs/' + doc.id);
           } else {
-            return navigateTo('docs');
+            navigateTo('docs');
+            return;
           }
         } else {
-          const valid = ['home', 'docs', 'github', 'algorithms', 'java-patterns'];
-          const viewId = valid.includes(route) ? route : 'home';
+          var valid = ['home', 'docs', 'github', 'algorithms', 'java-patterns'];
+          var viewId = valid.indexOf(route) !== -1 ? route : 'home';
           state.route = viewId;
           activeSection = viewId;
 
           mainContainer.classList.remove('hidden');
           footer.classList.remove('hidden');
-          document.getElementById(`view-${viewId}`)?.classList.remove('hidden');
-          safeReplaceHash(viewId === 'home' ? '#/' : `#/${viewId}`);
+          var target = document.getElementById('view-' + viewId);
+          if (target) target.classList.remove('hidden');
+          safeReplaceHash(viewId === 'home' ? '#/' : '#/' + viewId);
         }
 
-        // Update nav active styling
-        document.querySelectorAll('.nav-btn').forEach(b => {
-          b.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400');
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.remove('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         });
         if (activeSection === 'home') {
-          document.getElementById('nav-home')?.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400');
+          document.getElementById('nav-home').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         } else if (activeSection === 'docs' || activeSection === 'github') {
-          document.getElementById('nav-resources')?.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400');
+          document.getElementById('nav-resources').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         } else if (activeSection === 'algorithms' || activeSection === 'java-patterns') {
-          document.getElementById('nav-features')?.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-400');
+          document.getElementById('nav-features').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         }
 
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo(0, 0);
       }
 
       /* ------------------------------------------------------------------- */
-      /* DOCS VIEW                                                           */
+      /* RENDERERS: DOCS, GITHUB, JAVA PATTERNS                              */
       /* ------------------------------------------------------------------- */
       function renderDocFilters() {
-        const categories = ['All', 'Architecture', 'Java & APIs', 'DSA & Algorithms', 'Distributed Systems'];
-        const el = document.getElementById('docs-filters');
-        el.innerHTML = categories.map(cat => {
-          const count = cat === 'All' ? DOCS_DATA.length : DOCS_DATA.filter(d => d.category === cat).length;
-          const active = state.docCategory === cat;
-          const cls = active
-            ? 'bg-indigo-600 text-white border-indigo-600'
-            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
-          return `<button type="button" data-doc-cat="${cat}" class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${cls}">${cat} (${count})</button>`;
+        var cats = ['All', 'Architecture', 'Java & APIs', 'DSA & Algorithms', 'Distributed Systems'];
+        var el = document.getElementById('docs-filters');
+        el.innerHTML = cats.map(function (cat) {
+          var count = cat === 'All' ? DOCS_DATA.length : DOCS_DATA.filter(function (d) { return d.category === cat; }).length;
+          var active = state.docCategory === cat;
+          var cls = active
+            ? 'bg-blue-600 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] border-transparent font-semibold'
+            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
+          return '<button type="button" data-doc-cat="' + escapeHtml(cat) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(cat) + ' (' + count + ')</button>';
         }).join('');
       }
 
       function renderDocs() {
-        const q = (document.getElementById('docs-search')?.value || '').trim().toLowerCase();
-        const filtered = DOCS_DATA.filter(d => {
-          const matchCat = state.docCategory === 'All' || d.category === state.docCategory;
-          const hay = `${d.title} ${d.desc} ${d.filename} ${d.tags.join(' ')} ${d.category}`.toLowerCase();
-          return matchCat && (!q || hay.includes(q));
+        var q = (document.getElementById('docs-search').value || '').trim().toLowerCase();
+        var filtered = DOCS_DATA.filter(function (d) {
+          var matchCat = state.docCategory === 'All' || d.category === state.docCategory;
+          if (!matchCat) return false;
+          if (!q) return true;
+          var hay = [d.title, d.filename, d.category, d.desc].concat(d.tags, d.bullets, d.keywords).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
         });
 
-        const grid = document.getElementById('docs-grid');
-        grid.innerHTML = filtered.map(d => `
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between hover:border-indigo-500/40 transition-all hover:shadow-md">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${d.category}</span>
-                <span class="text-[11px] font-mono text-slate-400 truncate">${d.filename}</span>
-              </div>
-              <h3 data-route="doc:${d.id}" role="button" tabindex="0" class="font-semibold text-lg mb-1.5 leading-snug cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">${d.title}</h3>
-              <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">${d.meta}</div>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-3">${d.desc}</p>
-              <div class="flex flex-wrap gap-1.5 mb-5">
-                ${d.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <button type="button" data-open-doc-modal="${d.id}" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors">
-                Preview Details
-              </button>
-              <button type="button" data-route="doc:${d.id}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors">
-                Read Full Guide
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-              </button>
-            </div>
-          </div>
-        `).join('') || `<p class="text-sm text-slate-500 col-span-full py-8 text-center">No tutorials matched your search.</p>`;
+        var grid = document.getElementById('docs-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<p class="text-sm text-slate-500 col-span-full py-10 text-center">No tutorials matched your search.</p>';
+          return;
+        }
+        grid.innerHTML = filtered.map(function (d) {
+          var tagsHtml = d.tags.map(function (t) {
+            return '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-[11px] font-mono text-slate-600 dark:text-slate-300">' + escapeHtml(t) + '</span>';
+          }).join('');
+          return '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col justify-between hover:border-[#60a5fa]/50 transition-all hover:shadow-md">' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-3">' +
+                '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]">' + escapeHtml(d.category) + '</span>' +
+                '<span class="text-[11px] font-mono text-slate-400 truncate">' + escapeHtml(d.filename) + '</span>' +
+              '</div>' +
+              '<h3 data-route="doc:' + escapeHtml(d.id) + '" role="button" tabindex="0" class="font-semibold text-lg mb-1.5 leading-snug cursor-pointer hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">' + escapeHtml(d.title) + '</h3>' +
+              '<div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">' + escapeHtml(d.meta) + '</div>' +
+              '<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-3">' + escapeHtml(d.desc) + '</p>' +
+              '<div class="flex flex-wrap gap-1.5 mb-5">' + tagsHtml + '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-100 dark:border-[#243047]">' +
+              '<button type="button" data-open-doc-modal="' + escapeHtml(d.id) + '" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors">Preview Details</button>' +
+              '<button type="button" data-route="doc:' + escapeHtml(d.id) + '" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs font-semibold transition-colors">Read Full Guide -></button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
       }
 
       function openDocModal(id) {
-        const d = DOCS_DATA.find(x => x.id === id);
+        var d = DOCS_DATA.find(function (x) { return x.id === id; });
         if (!d) return;
         state.modalDocId = d.id;
         document.getElementById('doc-modal-cat').textContent = d.category;
         document.getElementById('doc-modal-title').textContent = d.title;
         document.getElementById('doc-modal-meta').textContent = d.meta;
         document.getElementById('doc-modal-desc').textContent = d.desc;
-        document.getElementById('doc-modal-tags').innerHTML = d.tags.map(t =>
-          `<span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">${t}</span>`
-        ).join('');
-        document.getElementById('doc-modal-file').textContent = `./${d.filename}`;
-        document.getElementById('doc-modal-bullets').innerHTML = d.bullets.map(b => `<li>${b}</li>`).join('');
+        document.getElementById('doc-modal-tags').innerHTML = d.tags.map(function (t) {
+          return '<span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">' + escapeHtml(t) + '</span>';
+        }).join('');
+        document.getElementById('doc-modal-file').textContent = './' + d.filename;
+        document.getElementById('doc-modal-bullets').innerHTML = d.bullets.map(function (b) {
+          return '<li>' + escapeHtml(b) + '</li>';
+        }).join('');
         document.getElementById('doc-modal').classList.remove('hidden');
       }
 
-      /* ------------------------------------------------------------------- */
-      /* GITHUB VIEW                                                         */
-      /* ------------------------------------------------------------------- */
       function renderGithubFilters() {
-        const langs = ['All', 'Java', 'HTML / JS', 'Python'];
-        document.getElementById('github-filters').innerHTML = langs.map(l => {
-          const active = state.repoLang === l;
-          const cls = active
-            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent'
-            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
-          return `<button type="button" data-repo-lang="${l}" class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${cls}">${l}</button>`;
+        var langs = ['All', 'Java', 'HTML / JS', 'Python'];
+        document.getElementById('github-filters').innerHTML = langs.map(function (l) {
+          var active = state.repoLang === l;
+          var cls = active
+            ? 'bg-slate-900 text-white dark:bg-[#60a5fa] dark:text-[#0b0f17] border-transparent font-semibold'
+            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
+          return '<button type="button" data-repo-lang="' + escapeHtml(l) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(l) + '</button>';
         }).join('');
       }
 
       function renderRepos() {
-        const q = (document.getElementById('github-search')?.value || '').trim().toLowerCase();
-        const filtered = GITHUB_REPOS.filter(r => {
-          const matchLang = state.repoLang === 'All' || r.lang === state.repoLang;
-          const hay = `${r.name} ${r.desc} ${r.topics.join(' ')}`.toLowerCase();
-          return matchLang && (!q || hay.includes(q));
+        var q = (document.getElementById('github-search').value || '').trim().toLowerCase();
+        var filtered = GITHUB_REPOS.filter(function (r) {
+          var matchLang = state.repoLang === 'All' || r.lang === state.repoLang;
+          var hay = (r.name + ' ' + r.desc + ' ' + r.topics.join(' ')).toLowerCase();
+          return matchLang && (!q || hay.indexOf(q) !== -1);
         });
-        document.getElementById('github-grid').innerHTML = filtered.map(r => `
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between hover:border-slate-400 dark:hover:border-slate-600 transition-all">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-2">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-base text-indigo-600 dark:text-indigo-400 hover:underline">${r.name}</a>
-                <span class="text-xs font-mono text-slate-400">★ ${r.stars} · ⑂ ${r.forks}</span>
-              </div>
-              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${r.desc}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-              <span class="flex items-center gap-1.5 font-mono"><span class="w-2.5 h-2.5 rounded-full ${r.langColor}"></span>${r.lang}</span>
-              <div class="flex flex-wrap gap-1">${r.topics.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-500">${t}</span>`).join('')}</div>
-            </div>
-          </div>
-        `).join('');
+        document.getElementById('github-grid').innerHTML = filtered.map(function (r) {
+          var topicsHtml = r.topics.map(function (t) {
+            return '<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0b0f17] font-mono text-[10px] text-slate-500">' + escapeHtml(t) + '</span>';
+          }).join('');
+          return '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col justify-between hover:border-[#60a5fa]/50 transition-all">' +
+            '<div>' +
+              '<div class="flex items-start justify-between gap-3 mb-2">' +
+                '<a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-base text-blue-600 dark:text-[#60a5fa] hover:underline">' + escapeHtml(r.name) + '</a>' +
+                '<span class="text-xs font-mono text-slate-400">★ ' + r.stars + ' · ⑂ ' + r.forks + '</span>' +
+              '</div>' +
+              '<p class="text-sm text-slate-600 dark:text-slate-400 mb-4">' + escapeHtml(r.desc) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-[#243047] text-xs">' +
+              '<span class="flex items-center gap-1.5 font-mono"><span class="w-2.5 h-2.5 rounded-full ' + r.langColor + '"></span>' + escapeHtml(r.lang) + '</span>' +
+              '<div class="flex flex-wrap gap-1">' + topicsHtml + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
       }
 
-      /* ------------------------------------------------------------------- */
-      /* JAVA PATTERNS VIEW                                                  */
-      /* ------------------------------------------------------------------- */
       function renderPatternFilters() {
-        const statuses = ['All', 'Published', 'Coming Soon'];
-        document.getElementById('pattern-status-filters').innerHTML = statuses.map(s => {
-          const active = state.patternStatus === s;
-          const cls = active
-            ? 'bg-amber-500 text-white border-amber-500'
-            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
-          return `<button type="button" data-pat-status="${s}" class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${cls}">${s}</button>`;
+        var statuses = ['All', 'Published', 'Coming Soon'];
+        document.getElementById('pattern-status-filters').innerHTML = statuses.map(function (s) {
+          var active = state.patternStatus === s;
+          var cls = active
+            ? 'bg-amber-500 text-white border-amber-500 font-semibold'
+            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
+          return '<button type="button" data-pat-status="' + escapeHtml(s) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(s) + '</button>';
         }).join('');
 
-        const topics = ['All', 'API', 'Messaging', 'Resilience', 'Concurrency'];
-        document.getElementById('pattern-topic-filters').innerHTML = topics.map(t => {
-          const active = state.patternTopic === t;
-          const cls = active
-            ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white'
-            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
-          return `<button type="button" data-pat-topic="${t}" class="px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ${cls}">${t}</button>`;
+        var topics = ['All', 'API', 'Messaging', 'Resilience', 'Concurrency'];
+        document.getElementById('pattern-topic-filters').innerHTML = topics.map(function (t) {
+          var active = state.patternTopic === t;
+          var cls = active
+            ? 'bg-slate-200 dark:bg-[#1a2234] text-slate-900 dark:text-white'
+            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
+          return '<button type="button" data-pat-topic="' + escapeHtml(t) + '" class="px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ' + cls + '">' + escapeHtml(t) + '</button>';
         }).join('');
       }
 
       function renderPatterns() {
-        const q = (document.getElementById('pattern-search')?.value || '').trim().toLowerCase();
-        const filtered = JAVA_PATTERNS.filter(p => {
-          const matchStatus = state.patternStatus === 'All' || p.status === state.patternStatus;
-          const matchTopic = state.patternTopic === 'All' || p.topic === state.patternTopic;
-          const hay = `${p.title} ${p.summary} ${p.topic}`.toLowerCase();
-          return matchStatus && matchTopic && (!q || hay.includes(q));
+        var q = (document.getElementById('pattern-search').value || '').trim().toLowerCase();
+        var filtered = JAVA_PATTERNS.filter(function (p) {
+          var ms = state.patternStatus === 'All' || p.status === state.patternStatus;
+          var mt = state.patternTopic === 'All' || p.topic === state.patternTopic;
+          var hay = (p.title + ' ' + p.summary + ' ' + p.topic).toLowerCase();
+          return ms && mt && (!q || hay.indexOf(q) !== -1);
         });
-        document.getElementById('patterns-grid').innerHTML = filtered.map(p => {
-          const pub = p.status === 'Published';
-          const badge = pub
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Published</span>`
-            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400">Coming Soon</span>`;
-          return `
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between hover:border-amber-500/40 transition-all">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">${badge}<span class="text-[11px] font-mono text-slate-400">${p.topic}</span></div>
-                <h3 class="font-semibold text-base mb-2">${p.title}</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">${p.summary}</p>
-              </div>
-              <button type="button" data-open-pattern="${p.id}" class="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors">
-                ${pub ? 'View Code & Trade-offs →' : 'View Roadmap Note'}
-              </button>
-            </div>
-          `;
-        }).join('') || `<p class="text-sm text-slate-500 col-span-full py-8 text-center">No patterns matched your filters.</p>`;
+        if (!filtered.length) {
+          document.getElementById('patterns-grid').innerHTML = '<p class="text-sm text-slate-500 col-span-full py-10 text-center">No patterns matched your filters.</p>';
+          return;
+        }
+        document.getElementById('patterns-grid').innerHTML = filtered.map(function (p) {
+          var pub = p.status === 'Published';
+          var badge = pub
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-600 dark:text-amber-400">Coming Soon</span>';
+          return '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all">' +
+            '<div>' +
+              '<div class="flex items-center justify-between gap-2 mb-3">' + badge + '<span class="text-[11px] font-mono text-slate-400">' + escapeHtml(p.topic) + '</span></div>' +
+              '<h3 class="font-semibold text-base mb-2">' + escapeHtml(p.title) + '</h3>' +
+              '<p class="text-sm text-slate-600 dark:text-slate-400 mb-5">' + escapeHtml(p.summary) + '</p>' +
+            '</div>' +
+            '<button type="button" data-open-pattern="' + escapeHtml(p.id) + '" class="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors">' +
+              (pub ? 'View Code & Trade-offs ->' : 'View Roadmap Note') +
+            '</button>' +
+          '</div>';
+        }).join('');
       }
 
       function openPatternModal(id) {
-        const p = JAVA_PATTERNS.find(x => x.id === id);
+        var p = JAVA_PATTERNS.find(function (x) { return x.id === id; });
         if (!p) return;
         state.currentPatternCode = p.code;
         document.getElementById('pattern-modal-title').textContent = p.title;
@@ -1147,50 +1451,53 @@
         document.getElementById('pattern-modal-tradeoffs').textContent = p.tradeoffs;
         document.getElementById('pattern-modal-code').textContent = p.code;
         document.getElementById('pattern-modal-repo').href = p.repoUrl;
-        document.getElementById('pattern-modal-badges').innerHTML = `
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono ${p.status === 'Published' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'}">${p.status}</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.topic}</span>
-        `;
+        var stCls = p.status === 'Published'
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+        document.getElementById('pattern-modal-badges').innerHTML =
+          '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono ' + stCls + '">' + escapeHtml(p.status) + '</span>' +
+          '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">' + escapeHtml(p.topic) + '</span>';
         document.getElementById('pattern-modal').classList.remove('hidden');
       }
 
       /* ------------------------------------------------------------------- */
       /* ALGORITHM VISUALIZERS                                               */
       /* ------------------------------------------------------------------- */
-      const ALGO_INFO = {
+      var ALGO_INFO = {
         sort: {
           title: 'Bubble & Quick Sort',
           desc: 'Compare adjacent-swap sorting (Bubble Sort) against divide-and-conquer partitioning (Quick Sort).',
-          time: 'O(n²) / O(n log n)',
+          time: 'O(n^2) / O(n log n)',
           space: 'O(1) / O(log n)',
-          code: `// Bubble Sort\nfor i in 0..n-1:\n  for j in 0..n-i-2:\n    if arr[j] > arr[j+1]: swap\n\n// Quick Sort\nquickSort(arr, low, high):\n  p = partition(arr, low, high)\n  quickSort(arr, low, p - 1)\n  quickSort(arr, p + 1, high)`
+          code: 'Bubble Sort:\nfor i = 0..n-1\n  for j = 0..n-i-2\n    if a[j] > a[j+1]: swap\n\nQuick Sort:\np = partition(a, lo, hi)\nquickSort(a, lo, p - 1)\nquickSort(a, p + 1, hi)'
         },
         search: {
           title: 'Binary Search',
           desc: 'Halves the sorted search interval at every step until the target is located or the interval empties.',
           time: 'O(log n)',
           space: 'O(1)',
-          code: `low = 0, high = n - 1\nwhile low <= high:\n  mid = (low + high) / 2\n  if arr[mid] == target: return mid\n  if arr[mid] < target: low = mid + 1\n  else: high = mid - 1`
+          code: 'lo = 0, hi = n - 1\nwhile lo <= hi:\n  mid = (lo + hi) / 2\n  if a[mid] == target: return mid\n  if a[mid] < target: lo = mid + 1\n  else: hi = mid - 1'
         },
         path: {
           title: 'BFS / DFS Grid Pathfinding',
           desc: 'BFS explores level-by-level guaranteeing the shortest path; DFS explores deeply along one branch first.',
           time: 'O(V + E)',
           space: 'O(V)',
-          code: `frontier = [start]\nwhile frontier not empty:\n  curr = algo == BFS ? shift() : pop()\n  if curr == target: return path\n  for next in neighbors(curr):\n    if valid(next): push(next)`
+          code: 'frontier = [start]\nwhile frontier not empty:\n  cur = BFS ? shift() : pop()\n  if cur == target: return path\n  for n in neighbors(cur):\n    if valid(n): push(n)'
         }
       };
 
       function switchAlgoTab(tab) {
-        document.querySelectorAll('.algo-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById(`algo-panel-${tab}`)?.classList.remove('hidden');
-        document.querySelectorAll('.algo-tab').forEach(b => {
-          const active = b.dataset.algoTab === tab;
-          b.className = active
-            ? 'algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+        document.querySelectorAll('.algo-panel').forEach(function (p) { p.classList.add('hidden'); });
+        var activePanel = document.getElementById('algo-panel-' + tab);
+        if (activePanel) activePanel.classList.remove('hidden');
+        document.querySelectorAll('.algo-tab').forEach(function (b) {
+          var isAct = b.dataset.algoTab === tab;
+          b.className = isAct
+            ? 'algo-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-[#1a2234] text-blue-600 dark:text-[#60a5fa] shadow-sm'
             : 'algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
         });
-        const info = ALGO_INFO[tab];
+        var info = ALGO_INFO[tab];
         if (info) {
           document.getElementById('algo-info-title').textContent = info.title;
           document.getElementById('algo-info-desc').textContent = info.desc;
@@ -1200,50 +1507,100 @@
         }
       }
 
-      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      function sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
 
       // Sorting
-      let sortArr = [], sortSteps = 0, sortPaused = false, sortToken = 0;
-      function renderSortBars(highlights = {}) {
-        const el = document.getElementById('sort-bars');
-        el.innerHTML = sortArr.map((v, i) => {
-          const color = highlights[i] || 'bg-indigo-500';
-          return `<div style="height:${v}%" class="flex-1 max-w-[20px] rounded-t-md ${color} transition-all duration-100"></div>`;
+      var sortArr = [];
+      var sortSteps = 0;
+      var sortPaused = false;
+      var sortToken = 0;
+
+      function renderSortBars(highlights) {
+        highlights = highlights || {};
+        document.getElementById('sort-bars').innerHTML = sortArr.map(function (v, i) {
+          var color = highlights[i] || 'bg-[#60a5fa]';
+          return '<div style="height:' + v + '%" class="flex-1 max-w-[20px] rounded-t-md ' + color + ' transition-all duration-100"></div>';
         }).join('');
       }
+
       function resetSort() {
         sortToken++;
         sortPaused = false;
         sortSteps = 0;
-        sortArr = Array.from({ length: 24 }, () => Math.floor(Math.random() * 85) + 12);
+        sortArr = [];
+        for (var i = 0; i < 24; i++) {
+          sortArr.push(Math.floor(Math.random() * 82) + 14);
+        }
         document.getElementById('sort-steps').textContent = '0';
-        document.getElementById('sort-pause-btn').disabled = true;
-        document.getElementById('sort-pause-btn').textContent = 'Pause';
+        var pb = document.getElementById('sort-pause-btn');
+        pb.disabled = true;
+        pb.textContent = 'Pause';
         renderSortBars();
       }
+
       async function waitSortStep() {
         while (sortPaused) await sleep(50);
-        const speed = Number(document.getElementById('sort-speed').value);
-        await sleep(Math.max(10, 210 - speed));
+        var sp = Number(document.getElementById('sort-speed').value);
+        await sleep(Math.max(10, 210 - sp));
       }
+
+      async function partitionSort(low, high, token) {
+        var pivot = sortArr[high];
+        var i = low - 1;
+        for (var j = low; j < high; j++) {
+          if (token !== sortToken) return low;
+          sortSteps++;
+          document.getElementById('sort-steps').textContent = String(sortSteps);
+          var hi = {};
+          hi[high] = 'bg-rose-500';
+          hi[j] = 'bg-amber-400';
+          renderSortBars(hi);
+          await waitSortStep();
+          if (sortArr[j] < pivot) {
+            i++;
+            var tmp = sortArr[i];
+            sortArr[i] = sortArr[j];
+            sortArr[j] = tmp;
+          }
+        }
+        var tmp2 = sortArr[i + 1];
+        sortArr[i + 1] = sortArr[high];
+        sortArr[high] = tmp2;
+        return i + 1;
+      }
+
+      async function quickSort(low, high, token) {
+        if (low >= high || token !== sortToken) return;
+        var p = await partitionSort(low, high, token);
+        await quickSort(low, p - 1, token);
+        await quickSort(p + 1, high, token);
+      }
+
       async function startSort() {
-        const token = ++sortToken;
+        var token = ++sortToken;
         sortPaused = false;
         document.getElementById('sort-pause-btn').disabled = false;
-        const algo = document.getElementById('sort-algo-select').value;
+        var algo = document.getElementById('sort-algo-select').value;
         if (algo === 'bubble') {
-          for (let i = 0; i < sortArr.length; i++) {
-            for (let j = 0; j < sortArr.length - i - 1; j++) {
+          for (var i = 0; i < sortArr.length; i++) {
+            for (var j = 0; j < sortArr.length - i - 1; j++) {
               if (token !== sortToken) return;
               sortSteps++;
-              document.getElementById('sort-steps').textContent = sortSteps;
-              const hi = { [j]: 'bg-amber-400', [j + 1]: 'bg-amber-400' };
-              for (let s = sortArr.length - i; s < sortArr.length; s++) hi[s] = 'bg-emerald-500';
+              document.getElementById('sort-steps').textContent = String(sortSteps);
+              var hi = {};
+              hi[j] = 'bg-amber-400';
+              hi[j + 1] = 'bg-amber-400';
+              for (var s = sortArr.length - i; s < sortArr.length; s++) hi[s] = 'bg-emerald-500';
               renderSortBars(hi);
               await waitSortStep();
               if (sortArr[j] > sortArr[j + 1]) {
-                [sortArr[j], sortArr[j + 1]] = [sortArr[j + 1], sortArr[j]];
-                hi[j] = 'bg-rose-500'; hi[j + 1] = 'bg-rose-500';
+                var tmp = sortArr[j];
+                sortArr[j] = sortArr[j + 1];
+                sortArr[j + 1] = tmp;
+                hi[j] = 'bg-rose-500';
+                hi[j + 1] = 'bg-rose-500';
                 renderSortBars(hi);
                 await waitSortStep();
               }
@@ -1253,142 +1610,157 @@
           await quickSort(0, sortArr.length - 1, token);
         }
         if (token === sortToken) {
-          const allDone = {};
-          sortArr.forEach((_, i) => allDone[i] = 'bg-emerald-500');
-          renderSortBars(allDone);
+          var done = {};
+          for (var k = 0; k < sortArr.length; k++) done[k] = 'bg-emerald-500';
+          renderSortBars(done);
           document.getElementById('sort-pause-btn').disabled = true;
         }
       }
-      async function quickSort(low, high, token) {
-        if (low >= high || token !== sortToken) return;
-        const p = await partition(low, high, token);
-        await quickSort(low, p - 1, token);
-        await quickSort(p + 1, high, token);
-      }
-      async function partition(low, high, token) {
-        const pivot = sortArr[high];
-        let i = low - 1;
-        for (let j = low; j < high; j++) {
-          if (token !== sortToken) return low;
-          sortSteps++;
-          document.getElementById('sort-steps').textContent = sortSteps;
-          renderSortBars({ [high]: 'bg-rose-500', [j]: 'bg-amber-400' });
-          await waitSortStep();
-          if (sortArr[j] < pivot) {
-            i++;
-            [sortArr[i], sortArr[j]] = [sortArr[j], sortArr[i]];
-          }
-        }
-        [sortArr[i + 1], sortArr[high]] = [sortArr[high], sortArr[i + 1]];
-        return i + 1;
-      }
 
       // Binary Search
-      let bsArr = [];
+      var bsArr = [];
+      function renderBsBoxes(low, high, mid, found) {
+        document.getElementById('bs-container').innerHTML = bsArr.map(function (v, i) {
+          var cls = 'bg-white dark:bg-[#131926] border-slate-300 dark:border-[#243047] text-slate-800 dark:text-slate-100';
+          var label = '';
+          if (i === found) {
+            cls = 'bg-emerald-500 border-emerald-500 text-white scale-110';
+            label = 'FOUND';
+          } else if (i === mid) {
+            cls = 'bg-amber-400 border-amber-400 text-slate-900 scale-105';
+            label = 'MID';
+          } else if (low !== -1 && (i < low || i > high)) {
+            cls = 'bg-slate-200 dark:bg-[#1a2234]/40 border-transparent text-slate-400 opacity-50';
+          } else if (i === low || i === high) {
+            cls = 'bg-[#60a5fa]/15 border-[#60a5fa] text-blue-600 dark:text-[#60a5fa]';
+            label = i === low && i === high ? 'L/H' : (i === low ? 'LOW' : 'HIGH');
+          }
+          return '<div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-xl border-2 font-mono font-semibold text-sm flex items-center justify-center transition-all duration-300 ' + cls + '">' + v + '</div><span class="h-3 text-[9px] font-mono text-slate-400">' + label + '</span></div>';
+        }).join('');
+      }
+
       function resetBinarySearch() {
-        const set = new Set();
-        while (set.size < 14) set.add(Math.floor(Math.random() * 90) + 5);
-        bsArr = Array.from(set).sort((a, b) => a - b);
-        document.getElementById('bs-target').value = bsArr[Math.floor(Math.random() * bsArr.length)];
+        var set = {};
+        var list = [];
+        while (list.length < 14) {
+          var n = Math.floor(Math.random() * 90) + 5;
+          if (!set[n]) { set[n] = true; list.push(n); }
+        }
+        bsArr = list.sort(function (a, b) { return a - b; });
+        document.getElementById('bs-target').value = String(bsArr[Math.floor(Math.random() * bsArr.length)]);
         document.getElementById('bs-status').textContent = 'Ready';
         renderBsBoxes(-1, -1, -1, -1);
       }
-      function renderBsBoxes(low, high, mid, found) {
-        document.getElementById('bs-container').innerHTML = bsArr.map((v, i) => {
-          let cls = 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100';
-          let label = '';
-          if (i === found) { cls = 'bg-emerald-500 border-emerald-500 text-white scale-110 shadow-lg'; label = 'FOUND'; }
-          else if (i === mid) { cls = 'bg-amber-400 border-amber-400 text-slate-900 scale-105'; label = 'MID'; }
-          else if (low !== -1 && (i < low || i > high)) { cls = 'bg-slate-200 dark:bg-slate-800/40 border-transparent text-slate-400 opacity-50'; }
-          else if (i === low || i === high) { cls = 'bg-indigo-500/15 border-indigo-500 text-indigo-600 dark:text-indigo-400'; label = i === low && i === high ? 'L/H' : (i === low ? 'LOW' : 'HIGH'); }
-          return `<div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-xl border-2 font-mono font-semibold text-sm flex items-center justify-center transition-all duration-300 ${cls}">${v}</div><span class="h-3 text-[9px] font-mono text-slate-400">${label}</span></div>`;
-        }).join('');
-      }
+
       async function startBinarySearch() {
-        const target = Number(document.getElementById('bs-target').value);
-        let low = 0, high = bsArr.length - 1;
+        var target = Number(document.getElementById('bs-target').value);
+        var low = 0;
+        var high = bsArr.length - 1;
         while (low <= high) {
-          const mid = Math.floor((low + high) / 2);
-          document.getElementById('bs-status').textContent = `Checking mid[${mid}] = ${bsArr[mid]}`;
+          var mid = Math.floor((low + high) / 2);
+          document.getElementById('bs-status').textContent = 'Checking mid[' + mid + '] = ' + bsArr[mid];
           renderBsBoxes(low, high, mid, -1);
-          await sleep(650);
+          await sleep(600);
           if (bsArr[mid] === target) {
-            document.getElementById('bs-status').textContent = `Found ${target} at index ${mid}!`;
+            document.getElementById('bs-status').textContent = 'Found ' + target + ' at index ' + mid;
             renderBsBoxes(low, high, mid, mid);
             return;
-          } else if (bsArr[mid] < target) low = mid + 1;
-          else high = mid - 1;
+          } else if (bsArr[mid] < target) {
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
         }
-        document.getElementById('bs-status').textContent = `${target} not found.`;
+        document.getElementById('bs-status').textContent = target + ' not found';
         renderBsBoxes(low, high, -1, -1);
       }
 
       // BFS / DFS Grid
-      const ROWS = 9, COLS = 15, START = [4, 2], END = [4, 12];
-      let walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
-      let visitedSet = new Set(), pathSet = new Set();
-      const cellKey = (r, c) => `${r},${c}`;
+      var ROWS = 9, COLS = 15, START = [4, 2], END = [4, 12];
+      var walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
+      var visitedSet = new Set();
+      var pathSet = new Set();
+
+      function cellKey(r, c) { return r + ',' + c; }
+
       function renderPathGrid() {
-        const grid = document.getElementById('path-grid');
-        grid.style.gridTemplateColumns = `repeat(${COLS}, minmax(24px, 32px))`;
-        let html = '';
-        for (let r = 0; r < ROWS; r++) {
-          for (let c = 0; c < COLS; c++) {
-            const k = cellKey(r, c);
-            let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800';
+        var grid = document.getElementById('path-grid');
+        grid.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(24px, 32px))';
+        var html = '';
+        for (var r = 0; r < ROWS; r++) {
+          for (var c = 0; c < COLS; c++) {
+            var k = cellKey(r, c);
+            var cls = 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047]';
             if (r === START[0] && c === START[1]) cls = 'bg-emerald-500 border-emerald-500';
             else if (r === END[0] && c === END[1]) cls = 'bg-rose-500 border-rose-500';
-            else if (walls.has(k)) cls = 'bg-slate-700 dark:bg-slate-600 border-slate-700';
+            else if (walls.has(k)) cls = 'bg-slate-700 border-slate-700';
             else if (pathSet.has(k)) cls = 'bg-amber-400 border-amber-400';
             else if (visitedSet.has(k)) cls = 'bg-cyan-400/70 border-cyan-400/70';
-            html += `<button type="button" data-wall="${r},${c}" class="grid-cell aspect-square rounded-md border ${cls}"></button>`;
+            html += '<button type="button" data-wall="' + r + ',' + c + '" class="grid-cell aspect-square rounded-md border ' + cls + '"></button>';
           }
         }
         grid.innerHTML = html;
       }
+
       function clearPathOnly() {
-        visitedSet.clear(); pathSet.clear();
+        visitedSet.clear();
+        pathSet.clear();
         document.getElementById('path-status').textContent = 'Path cleared';
         renderPathGrid();
       }
+
       async function runPathfinding() {
         clearPathOnly();
-        const algo = document.getElementById('path-algo-select').value;
-        const frontier = [[START[0], START[1]]];
-        const cameFrom = {}, seen = new Set([cellKey(START[0], START[1])]);
-        const dirs = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-        let found = false;
+        var algo = document.getElementById('path-algo-select').value;
+        var frontier = [[START[0], START[1]]];
+        var cameFrom = {};
+        var seen = new Set([cellKey(START[0], START[1])]);
+        var dirs = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+        var found = false;
+
         while (frontier.length > 0) {
-          const [r, c] = algo === 'bfs' ? frontier.shift() : frontier.pop();
-          const k = cellKey(r, c);
+          var node = algo === 'bfs' ? frontier.shift() : frontier.pop();
+          var r = node[0], c = node[1];
+          var k = cellKey(r, c);
           if (r === END[0] && c === END[1]) { found = true; break; }
           if (!(r === START[0] && c === START[1])) {
-            visitedSet.add(k); renderPathGrid(); await sleep(24);
+            visitedSet.add(k);
+            renderPathGrid();
+            await sleep(22);
           }
-          for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc, nk = cellKey(nr, nc);
+          for (var d = 0; d < dirs.length; d++) {
+            var nr = r + dirs[d][0];
+            var nc = c + dirs[d][1];
+            var nk = cellKey(nr, nc);
             if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !walls.has(nk) && !seen.has(nk)) {
-              seen.add(nk); cameFrom[nk] = k; frontier.push([nr, nc]);
+              seen.add(nk);
+              cameFrom[nk] = k;
+              frontier.push([nr, nc]);
             }
           }
         }
+
         if (found) {
-          let cur = cellKey(END[0], END[1]);
-          while (cur && cur !== cellKey(START[0], START[1])) { pathSet.add(cur); cur = cameFrom[cur]; }
+          var cur = cellKey(END[0], END[1]);
+          while (cur && cur !== cellKey(START[0], START[1])) {
+            pathSet.add(cur);
+            cur = cameFrom[cur];
+          }
           renderPathGrid();
-          document.getElementById('path-status').textContent = `Reached target (${pathSet.size} steps)!`;
+          document.getElementById('path-status').textContent = 'Reached target (' + pathSet.size + ' steps)';
         } else {
-          document.getElementById('path-status').textContent = 'Target unreachable — blocked by walls.';
+          document.getElementById('path-status').textContent = 'Target unreachable — blocked by walls';
         }
       }
 
       /* ------------------------------------------------------------------- */
-      /* GLOBAL DELEGATED EVENT LISTENERS                                    */
+      /* INITIALIZATION                                                      */
       /* ------------------------------------------------------------------- */
       function init() {
         if (safeGetStorage('enghub-theme') === 'light') {
           document.documentElement.classList.remove('dark');
         }
+        updateThemeLabel();
 
         renderDocFilters();
         renderDocs();
@@ -1401,15 +1773,15 @@
         resetBinarySearch();
         renderPathGrid();
 
-        // Global click delegation for routing, dropdowns, modals & dynamic buttons
-        document.addEventListener('click', e => {
-          const ddBtn = e.target.closest('[data-dropdown-toggle]');
+        // Single document-level delegated click listener
+        document.addEventListener('click', function (e) {
+          var ddBtn = e.target.closest('[data-dropdown-toggle]');
           if (ddBtn) {
             e.preventDefault();
             e.stopPropagation();
-            const id = ddBtn.dataset.dropdownToggle;
-            const group = document.getElementById(id);
-            const willOpen = !group.classList.contains('is-open');
+            var ddId = ddBtn.getAttribute('data-dropdown-toggle');
+            var group = document.getElementById(ddId);
+            var willOpen = group && !group.classList.contains('is-open');
             closeAllDropdowns();
             if (willOpen) {
               group.classList.add('is-open');
@@ -1418,144 +1790,218 @@
             return;
           }
 
-          const routeEl = e.target.closest('[data-route]');
+          var searchAction = e.target.closest('[data-search-action]');
+          if (searchAction) {
+            e.preventDefault();
+            var act = searchAction.getAttribute('data-search-action');
+            closeGlobalSearch();
+            if (act.indexOf('doc:') === 0) {
+              navigateTo('doc:' + act.slice(4));
+            } else if (act.indexOf('pattern:') === 0) {
+              navigateTo('java-patterns');
+              openPatternModal(act.slice(8));
+            } else if (act.indexOf('algo:') === 0) {
+              navigateTo('algorithms');
+              switchAlgoTab(act.slice(5));
+            }
+            return;
+          }
+
+          var routeEl = e.target.closest('[data-route]');
           if (routeEl) {
             e.preventDefault();
-            navigateTo(routeEl.dataset.route);
+            navigateTo(routeEl.getAttribute('data-route'));
             return;
           }
 
-          const hashLink = e.target.closest('a[href^="#"]');
-          if (hashLink) {
-            e.preventDefault();
-            const href = hashLink.getAttribute('href').replace(/^#\/?/, '');
-            if (href.startsWith('docs/')) navigateTo(`doc:${href.slice(5)}`);
-            else navigateTo(href || 'home');
-            return;
-          }
-
-          const closeBtn = e.target.closest('[data-close-modal]');
+          var closeBtn = e.target.closest('[data-close-modal]');
           if (closeBtn) {
             e.preventDefault();
-            closeModal(closeBtn.dataset.closeModal);
+            closeModal(closeBtn.getAttribute('data-close-modal'));
             return;
           }
 
-          const docCatBtn = e.target.closest('[data-doc-cat]');
+          var docCatBtn = e.target.closest('[data-doc-cat]');
           if (docCatBtn) {
-            state.docCategory = docCatBtn.dataset.docCat;
+            state.docCategory = docCatBtn.getAttribute('data-doc-cat');
             renderDocFilters();
             renderDocs();
             return;
           }
 
-          const openDocModalBtn = e.target.closest('[data-open-doc-modal]');
-          if (openDocModalBtn) {
-            openDocModal(openDocModalBtn.dataset.openDocModal);
+          var openDocBtn = e.target.closest('[data-open-doc-modal]');
+          if (openDocBtn) {
+            openDocModal(openDocBtn.getAttribute('data-open-doc-modal'));
             return;
           }
 
-          const repoLangBtn = e.target.closest('[data-repo-lang]');
+          var repoLangBtn = e.target.closest('[data-repo-lang]');
           if (repoLangBtn) {
-            state.repoLang = repoLangBtn.dataset.repoLang;
+            state.repoLang = repoLangBtn.getAttribute('data-repo-lang');
             renderGithubFilters();
             renderRepos();
             return;
           }
 
-          const patStatusBtn = e.target.closest('[data-pat-status]');
+          var patStatusBtn = e.target.closest('[data-pat-status]');
           if (patStatusBtn) {
-            state.patternStatus = patStatusBtn.dataset.patStatus;
+            state.patternStatus = patStatusBtn.getAttribute('data-pat-status');
             renderPatternFilters();
             renderPatterns();
             return;
           }
 
-          const patTopicBtn = e.target.closest('[data-pat-topic]');
+          var patTopicBtn = e.target.closest('[data-pat-topic]');
           if (patTopicBtn) {
-            state.patternTopic = patTopicBtn.dataset.patTopic;
+            state.patternTopic = patTopicBtn.getAttribute('data-pat-topic');
             renderPatternFilters();
             renderPatterns();
             return;
           }
 
-          const openPatBtn = e.target.closest('[data-open-pattern]');
+          var openPatBtn = e.target.closest('[data-open-pattern]');
           if (openPatBtn) {
-            openPatternModal(openPatBtn.dataset.openPattern);
+            openPatternModal(openPatBtn.getAttribute('data-open-pattern'));
             return;
           }
 
-          const algoTabBtn = e.target.closest('[data-algo-tab]');
+          var algoTabBtn = e.target.closest('[data-algo-tab]');
           if (algoTabBtn) {
-            switchAlgoTab(algoTabBtn.dataset.algoTab);
+            switchAlgoTab(algoTabBtn.getAttribute('data-algo-tab'));
             return;
           }
 
-          const wallBtn = e.target.closest('[data-wall]');
+          var wallBtn = e.target.closest('[data-wall]');
           if (wallBtn) {
-            const [r, c] = wallBtn.dataset.wall.split(',').map(Number);
+            var parts = wallBtn.getAttribute('data-wall').split(',');
+            var r = Number(parts[0]);
+            var c = Number(parts[1]);
             if (!((r === START[0] && c === START[1]) || (r === END[0] && c === END[1]))) {
-              const k = cellKey(r, c);
+              var k = cellKey(r, c);
               if (walls.has(k)) walls.delete(k); else walls.add(k);
               renderPathGrid();
             }
             return;
           }
 
-          if (!e.target.closest('.dropdown-group')) {
-            closeAllDropdowns();
+          if (!e.target.closest('.dropdown-group')) closeAllDropdowns();
+          if (!e.target.closest('#global-search-wrapper') && !e.target.closest('#mobile-menu')) closeGlobalSearch();
+        });
+
+        // Global search inputs
+        var gsInput = document.getElementById('global-search-input');
+        var gsBtn = document.getElementById('global-search-btn');
+        var gsResults = document.getElementById('global-search-results');
+        var mGsInput = document.getElementById('mobile-global-search-input');
+        var mGsResults = document.getElementById('mobile-global-search-results');
+
+        function applyDocsFilterFromGlobal(query) {
+          var ds = document.getElementById('docs-search');
+          if (ds) ds.value = query;
+          state.docCategory = 'All';
+          renderDocFilters();
+          renderDocs();
+          closeGlobalSearch();
+          navigateTo('docs');
+        }
+
+        gsInput.addEventListener('input', function () {
+          renderGlobalSearch(gsInput.value, gsResults);
+        });
+        gsInput.addEventListener('focus', function () {
+          if (gsInput.value.trim()) renderGlobalSearch(gsInput.value, gsResults);
+        });
+        gsInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyDocsFilterFromGlobal(gsInput.value.trim());
+          } else if (e.key === 'Escape') {
+            closeGlobalSearch();
+            gsInput.blur();
+          }
+        });
+        gsBtn.addEventListener('click', function () {
+          if (gsInput.value.trim()) renderGlobalSearch(gsInput.value, gsResults);
+          else gsInput.focus();
+        });
+
+        mGsInput.addEventListener('input', function () {
+          renderGlobalSearch(mGsInput.value, mGsResults);
+        });
+        mGsInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyDocsFilterFromGlobal(mGsInput.value.trim());
+          } else if (e.key === 'Escape') {
+            closeGlobalSearch();
+            mGsInput.blur();
           }
         });
 
-        // Direct control bindings
-        document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
-        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-          document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+          var tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+          var typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            gsInput.focus();
+            gsInput.select();
+          } else if (e.key === '/' && !typing) {
+            e.preventDefault();
+            gsInput.focus();
+          } else if (e.key === 'Escape') {
+            closeGlobalSearch();
+            closeAllDropdowns();
+            closeAllModals();
+          }
         });
-        document.getElementById('dismiss-hint-btn')?.addEventListener('click', () => {
-          document.getElementById('viewer-hint-bar')?.classList.add('hidden');
+
+        // Direct buttons
+        document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+        document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+          document.getElementById('mobile-menu').classList.toggle('hidden');
         });
-        document.getElementById('viewer-prev-btn')?.addEventListener('click', () => {
-          const i = DOCS_DATA.findIndex(d => d.id === state.currentDocId);
-          if (i > 0) navigateTo(`doc:${DOCS_DATA[i - 1].id}`);
+        document.getElementById('viewer-prev-btn').addEventListener('click', function () {
+          var i = DOCS_DATA.findIndex(function (d) { return d.id === state.currentDocId; });
+          if (i > 0) navigateTo('doc:' + DOCS_DATA[i - 1].id);
         });
-        document.getElementById('viewer-next-btn')?.addEventListener('click', () => {
-          const i = DOCS_DATA.findIndex(d => d.id === state.currentDocId);
-          if (i >= 0 && i < DOCS_DATA.length - 1) navigateTo(`doc:${DOCS_DATA[i + 1].id}`);
+        document.getElementById('viewer-next-btn').addEventListener('click', function () {
+          var i = DOCS_DATA.findIndex(function (d) { return d.id === state.currentDocId; });
+          if (i >= 0 && i < DOCS_DATA.length - 1) navigateTo('doc:' + DOCS_DATA[i + 1].id);
         });
-        document.getElementById('doc-modal-read-btn')?.addEventListener('click', () => {
-          if (state.modalDocId) navigateTo(`doc:${state.modalDocId}`);
+        document.getElementById('doc-modal-read-btn').addEventListener('click', function () {
+          if (state.modalDocId) navigateTo('doc:' + state.modalDocId);
         });
-        document.getElementById('copy-layout-btn')?.addEventListener('click', () => {
+        document.getElementById('copy-layout-btn').addEventListener('click', function () {
           copyText(document.getElementById('folder-layout-snippet').textContent, 'Folder layout copied!');
         });
-        document.getElementById('copy-pattern-code-btn')?.addEventListener('click', () => {
-          copyText(state.currentPatternCode, 'Java code copied to clipboard!');
+        document.getElementById('copy-pattern-code-btn').addEventListener('click', function () {
+          copyText(state.currentPatternCode, 'Java code copied!');
         });
 
-        document.getElementById('docs-search')?.addEventListener('input', renderDocs);
-        document.getElementById('github-search')?.addEventListener('input', renderRepos);
-        document.getElementById('pattern-search')?.addEventListener('input', renderPatterns);
+        document.getElementById('docs-search').addEventListener('input', renderDocs);
+        document.getElementById('github-search').addEventListener('input', renderRepos);
+        document.getElementById('pattern-search').addEventListener('input', renderPatterns);
 
-        document.getElementById('sort-start-btn')?.addEventListener('click', startSort);
-        document.getElementById('sort-pause-btn')?.addEventListener('click', () => {
+        document.getElementById('sort-start-btn').addEventListener('click', startSort);
+        document.getElementById('sort-pause-btn').addEventListener('click', function () {
           sortPaused = !sortPaused;
           document.getElementById('sort-pause-btn').textContent = sortPaused ? 'Resume' : 'Pause';
         });
-        document.getElementById('sort-reset-btn')?.addEventListener('click', resetSort);
-        document.getElementById('bs-start-btn')?.addEventListener('click', startBinarySearch);
-        document.getElementById('bs-reset-btn')?.addEventListener('click', resetBinarySearch);
-        document.getElementById('path-run-btn')?.addEventListener('click', runPathfinding);
-        document.getElementById('path-clear-btn')?.addEventListener('click', clearPathOnly);
-        document.getElementById('path-reset-btn')?.addEventListener('click', () => {
+        document.getElementById('sort-reset-btn').addEventListener('click', resetSort);
+        document.getElementById('bs-start-btn').addEventListener('click', startBinarySearch);
+        document.getElementById('bs-reset-btn').addEventListener('click', resetBinarySearch);
+        document.getElementById('path-run-btn').addEventListener('click', runPathfinding);
+        document.getElementById('path-clear-btn').addEventListener('click', clearPathOnly);
+        document.getElementById('path-reset-btn').addEventListener('click', function () {
           walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
           clearPathOnly();
         });
 
-        // Boot initial route safely
-        const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
-        if (rawHash.startsWith('docs/')) navigateTo(`doc:${rawHash.slice(5)}`);
-        else if (['home', 'docs', 'github', 'algorithms', 'java-patterns'].includes(rawHash)) navigateTo(rawHash);
+        // Boot initial route
+        var rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
+        if (rawHash.indexOf('docs/') === 0) navigateTo('doc:' + rawHash.slice(5));
+        else if (['home', 'docs', 'github', 'algorithms', 'java-patterns'].indexOf(rawHash) !== -1) navigateTo(rawHash);
         else navigateTo('home');
       }
 
