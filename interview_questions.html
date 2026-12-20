@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Interview Questions Playbook — EngHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            enghub: {
+              bg: '#0b0f17',
+              surface: '#131926',
+              elevated: '#1a2234',
+              border: '#243047',
+              primary: '#60a5fa',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Top Controls Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">EngHub · Interview Playbook</div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">System &amp; Engineering Interview Questions</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 md:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="q-search"
+            type="text"
+            placeholder="Search questions, signals, CDN..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-slate-100/80 dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+          />
+        </div>
+        <button
+          type="button"
+          id="theme-btn"
+          title="Toggle Theme"
+          class="px-3 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-mono shrink-0"
+        >Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <!-- Intro Banner -->
+    <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        Every question is broken down into three reusable lenses:
+        <strong class="text-blue-600 dark:text-[#60a5fa]">1. Intent</strong> (what the interviewer is really testing),
+        <strong class="text-emerald-600 dark:text-emerald-400">2. Structure</strong> (step-by-step response flow), and
+        <strong class="text-amber-600 dark:text-amber-400">3. Core Knowledge</strong> (concepts and trade-offs).
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium">Expand All</button>
+        <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div id="category-filters" class="flex flex-wrap gap-2"></div>
+
+    <!-- Questions List -->
+    <div id="questions-container" class="space-y-4"></div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------ */
+      /* ADD NEW INTERVIEW QUESTIONS HERE                                   */
+      /* Copy any object below and adjust its fields.                       */
+      /* ------------------------------------------------------------------ */
+      var QUESTIONS_DATA = [
+        {
+          id: 'fix-performance-issue',
+          title: 'How do you fix a performance issue?',
+          category: 'SRE & Operations',
+          level: 'Senior / Backend / SRE',
+          tags: ['Observability', 'Four Golden Signals', 'SLI/SLO', 'Latency', 'Profiling'],
+          intent: {
+            summary: 'This intentionally broad question tests your diagnostic discipline—not whether you can guess a textbook fix like "add Redis" or "add an index."',
+            points: [
+              'Do you resist jumping straight to solutions before measuring?',
+              'Can you systematically narrow a vague complaint ("it is slow") down to a proven bottleneck?',
+              'Do you think about mitigating user impact first (stop the bleeding) before chasing a deep root cause?',
+              'Do you verify the fix with the exact same metrics afterward?'
+            ],
+            tip: 'Avoid saying "Sensors" without defining it—in an interview, frame it as "checking our observability metrics, specifically the Four Golden Signals."'
+          },
+          steps: [
+            {
+              title: '1. Clarify & Scope the Symptom',
+              detail: 'Ask where it is slow (one endpoint, region, or all users), when it started (sudden drop after a deploy vs. gradual drift), and whether an SLO is actively being breached. If yes, mention immediate mitigation first (rollback, scale, or shed load).'
+            },
+            {
+              title: '2. Check the Four Golden Signals',
+              detail: 'Latency (uniformly slow vs. high p99 tail latency), Traffic (sudden spike or retry storm vs. flat load), Errors (timeouts, 5xx, dropped connections), and Saturation (CPU, memory, disk I/O, thread pools, or DB connection pools nearing 100%).'
+            },
+            {
+              title: '3. Isolate the Bottleneck Layer by Layer',
+              detail: 'Use distributed traces, structured logs, and profiling to narrow down: Client/Edge (DNS, TLS, CDN misses, bloated payloads) → App/Compute (CPU loops, GC pauses, lock contention, blocking I/O) → Data/Storage (N+1 queries, missing indexes, locks, cache stampedes).'
+            },
+            {
+              title: '4. Apply a Targeted Fix',
+              detail: 'Match the fix directly to the proven bottleneck (e.g., index or batch N+1 queries, tune caching for hot reads, raise/resize pools or scale horizontally for saturation, move non-critical work async).'
+            },
+            {
+              title: '5. Verify & Prevent Regression',
+              detail: 'Re-check the same Golden Signals (especially p95/p99 and saturation) to prove recovery without shifting the bottleneck downstream. Add alerts, SLO checks, or load tests to prevent regressions.'
+            }
+          ],
+          knowledge: [
+            { topic: 'Four Golden Signals', note: 'Latency (split success vs. error latency), Traffic, Errors, and Saturation.' },
+            { topic: 'Average vs. Tail Latency', note: 'High average latency hints at shared dependency/resource slowness; high p99 hints at GC pauses, lock contention, or hot partitions.' },
+            { topic: 'SLIs, SLOs & Error Budgets', note: 'Define what "good performance" means and drive urgency for mitigation vs. investigation.' },
+            { topic: 'Observability Pillars', note: 'Metrics (detect what), Distributed Traces (locate where), Logs & Profiles (explain why).' },
+            { topic: 'Common Bottlenecks', note: 'N+1 DB queries, missing indexes, retry storms, thread/connection pool exhaustion, and cache stampedes.' }
+          ]
+        },
+        {
+          id: 'how-cdn-is-implemented',
+          title: 'How is a CDN implemented?',
+          category: 'System Design',
+          level: 'Backend / System Design',
+          tags: ['CDN', 'Anycast', 'GeoDNS', 'HTTP Caching', 'TLS', 'Edge'],
+          intent: {
+            summary: 'Interviewers want to see that you understand how DNS/network routing, reverse-proxy caching, and HTTP cache headers work together to reduce latency and shield origin servers.',
+            points: [
+              'Can you explain how a user is routed to the nearest edge server (PoP)?',
+              'Do you know how cache hits, cache misses, and origin shields behave?',
+              'Can you distinguish between TTL, manual purging, and versioned cache busting?'
+            ],
+            tip: 'Tie your explanation back to real trade-offs: stale data vs. origin load, and pull-based vs. push-based deployment.'
+          },
+          steps: [
+            {
+              title: '1. Request Routing (GeoDNS vs. Anycast)',
+              detail: 'Explain how the user reaches the nearest Point of Presence (PoP): GeoDNS inspects IP geolocation to return a nearby IP; Anycast announces one shared IP via BGP so routers forward packets to the topologically closest PoP.'
+            },
+            {
+              title: '2. Edge Caching (Reverse Proxy)',
+              detail: 'Each PoP runs a reverse proxy (e.g., NGINX, Varnish, Envoy). Cache Hit returns directly from RAM/SSD; Cache Miss fetches from the origin (or mid-tier origin shield), caches according to headers, and returns the response.'
+            },
+            {
+              title: '3. TLS Termination & Edge Security',
+              detail: 'Terminate HTTPS close to the user to reduce handshake round-trips, and absorb DDoS/WAF filtering before traffic reaches the origin.'
+            },
+            {
+              title: '4. Cache Invalidation Strategy',
+              detail: 'Combine TTL expiration, targeted API cache purging for HTML/dynamic pages, and content-hash asset versioning (e.g., app.9f3a2c.js) with immutable headers.'
+            },
+            {
+              title: '5. Origin Protection & Rollout',
+              detail: 'Lock down the origin to accept traffic only from CDN IP ranges or via mTLS/secret headers, and integrate pull vs. push caching into CI/CD.'
+            }
+          ],
+          knowledge: [
+            { topic: 'GeoDNS vs. Anycast BGP', note: 'GeoDNS gives fine-grained traffic steering; Anycast simplifies failover and DDoS absorption.' },
+            { topic: 'Cache-Control Headers', note: 'Use public, max-age=31536000, immutable for hashed assets; s-maxage + stale-while-revalidate for dynamic content; private, no-store for sensitive data.' },
+            { topic: 'Pull vs. Push CDN', note: 'Pull CDNs fetch on demand (most common); Push CDNs serve pre-uploaded static/media assets.' },
+            { topic: 'Origin Shield', note: 'A regional mid-tier cache that collapses concurrent cache misses from multiple PoPs to protect the origin.' }
+          ]
+        }
+      ];
+
+      /* ------------------------------------------------------------------ */
+      /* UI STATE & RENDERING                                               */
+      /* ------------------------------------------------------------------ */
+      var activeCategory = 'All';
+      var openIds = new Set([QUESTIONS_DATA[0].id]);
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function syncThemeFromParent() {
+        try {
+          var saved = window.localStorage.getItem('enghub-theme');
+          if (saved === 'light') document.documentElement.classList.remove('dark');
+          else document.documentElement.classList.add('dark');
+        } catch (_) {}
+      }
+
+      function renderFilters() {
+        var cats = ['All'];
+        QUESTIONS_DATA.forEach(function (q) {
+          if (cats.indexOf(q.category) === -1) cats.push(q.category);
+        });
+        document.getElementById('category-filters').innerHTML = cats.map(function (cat) {
+          var count = cat === 'All' ? QUESTIONS_DATA.length : QUESTIONS_DATA.filter(function (q) { return q.category === cat; }).length;
+          var active = activeCategory === cat;
+          var cls = active
+            ? 'bg-blue-600 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] border-transparent font-semibold'
+            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
+          return '<button type="button" data-cat="' + escapeHtml(cat) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(cat) + ' (' + count + ')</button>';
+        }).join('');
+      }
+
+      function renderQuestions() {
+        var query = (document.getElementById('q-search').value || '').trim().toLowerCase();
+        var filtered = QUESTIONS_DATA.filter(function (q) {
+          if (activeCategory !== 'All' && q.category !== activeCategory) return false;
+          if (!query) return true;
+          var hay = [
+            q.title, q.category, q.level, q.intent.summary, q.intent.tip || ''
+          ]
+            .concat(q.tags, q.intent.points)
+            .concat(q.steps.map(function (s) { return s.title + ' ' + s.detail; }))
+            .concat(q.knowledge.map(function (k) { return k.topic + ' ' + k.note; }))
+            .join(' ').toLowerCase();
+          return hay.indexOf(query) !== -1;
+        });
+
+        var container = document.getElementById('questions-container');
+        if (!filtered.length) {
+          container.innerHTML = '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-10 text-center text-sm text-slate-500">No interview questions matched your search.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (q) {
+          var isOpen = openIds.has(q.id);
+          var tagsHtml = q.tags.map(function (t) {
+            return '<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-[11px] font-mono text-slate-600 dark:text-slate-300">' + escapeHtml(t) + '</span>';
+          }).join('');
+
+          var intentPoints = q.intent.points.map(function (p) {
+            return '<li class="text-sm text-slate-600 dark:text-slate-300">' + escapeHtml(p) + '</li>';
+          }).join('');
+
+          var stepsHtml = q.steps.map(function (s) {
+            return '<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">' +
+              '<div class="text-sm font-semibold text-slate-900 dark:text-white mb-1">' + escapeHtml(s.title) + '</div>' +
+              '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">' + escapeHtml(s.detail) + '</p>' +
+            '</div>';
+          }).join('');
+
+          var knowledgeHtml = q.knowledge.map(function (k) {
+            return '<div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">' +
+              '<div class="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400 mb-1">' + escapeHtml(k.topic) + '</div>' +
+              '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">' + escapeHtml(k.note) + '</p>' +
+            '</div>';
+          }).join('');
+
+          return '<article class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] overflow-hidden transition-all">' +
+            '<button type="button" data-toggle="' + escapeHtml(q.id) + '" class="w-full p-5 sm:p-6 flex items-start justify-between gap-4 text-left hover:bg-slate-50/70 dark:hover:bg-[#1a2234]/50 transition-colors">' +
+              '<div class="space-y-2">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]">' + escapeHtml(q.category) + '</span>' +
+                  '<span class="text-[11px] font-mono text-slate-400">' + escapeHtml(q.level) + '</span>' +
+                '</div>' +
+                '<h2 class="text-lg sm:text-xl font-bold tracking-tight">' + escapeHtml(q.title) + '</h2>' +
+                '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+              '</div>' +
+              '<svg class="w-5 h-5 shrink-0 mt-1 text-slate-400 transition-transform ' + (isOpen ? 'rotate-180' : '') + '" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">' +
+                '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />' +
+              '</svg>' +
+            '</button>' +
+            '<div class="' + (isOpen ? 'block' : 'hidden') + ' border-t border-slate-200 dark:border-[#243047] p-5 sm:p-6 space-y-6">' +
+              // 1. What the Question Is Actually Asking
+              '<section class="space-y-2.5">' +
+                '<h3 class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">1. What the Question Is Actually Asking</h3>' +
+                '<p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">' + escapeHtml(q.intent.summary) + '</p>' +
+                '<ul class="list-disc list-inside space-y-1">' + intentPoints + '</ul>' +
+                (q.intent.tip ? '<div class="p-3 rounded-xl bg-blue-50 dark:bg-[#60a5fa]/10 border border-blue-200 dark:border-[#60a5fa]/30 text-xs sm:text-sm text-blue-800 dark:text-blue-200"><strong>Interview Tip:</strong> ' + escapeHtml(q.intent.tip) + '</div>' : '') +
+              '</section>' +
+              // 2. Step-by-Step Interview Structure
+              '<section class="space-y-2.5">' +
+                '<h3 class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. Step-by-Step Interview Structure</h3>' +
+                '<div class="grid grid-cols-1 gap-2.5">' + stepsHtml + '</div>' +
+              '</section>' +
+              // 3. Core Knowledge Involved
+              '<section class="space-y-2.5">' +
+                '<h3 class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">3. Core Knowledge Involved</h3>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + knowledgeHtml + '</div>' +
+              '</section>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      document.addEventListener('click', function (e) {
+        var catBtn = e.target.closest('[data-cat]');
+        if (catBtn) {
+          activeCategory = catBtn.getAttribute('data-cat');
+          renderFilters();
+          renderQuestions();
+          return;
+        }
+        var toggleBtn = e.target.closest('[data-toggle]');
+        if (toggleBtn) {
+          var id = toggleBtn.getAttribute('data-toggle');
+          if (openIds.has(id)) openIds.delete(id);
+          else openIds.add(id);
+          renderQuestions();
+        }
+      });
+
+      document.getElementById('q-search').addEventListener('input', renderQuestions);
+      document.getElementById('expand-all-btn').addEventListener('click', function () {
+        QUESTIONS_DATA.forEach(function (q) { openIds.add(q.id); });
+        renderQuestions();
+      });
+      document.getElementById('collapse-all-btn').addEventListener('click', function () {
+        openIds.clear();
+        renderQuestions();
+      });
+      document.getElementById('theme-btn').addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { window.localStorage.setItem('enghub-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+
+      syncThemeFromParent();
+      renderFilters();
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>
