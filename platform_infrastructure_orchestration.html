@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform, Infrastructure &amp; Orchestration Architecture — EngHub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --badge-bg: #e0e7ff;
+      --badge-text: #3730a3;
+      --callout-bg: #f0f9ff;
+      --callout-border: #0284c7;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: #1e293b;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --badge-bg: #1e3a8a;
+      --badge-text: #bfdbfe;
+      --callout-bg: #0c4a6e33;
+      --callout-border: #38bdf8;
+      --warn-bg: #78350f33;
+      --warn-border: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.65rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 170px;
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .theme-btn {
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .container {
+      max-width: 960px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .search-status {
+      display: none;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.card.hidden-by-search { display: none; }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.35rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2 .sec-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 1.3rem 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    p { margin: 0.6rem 0; }
+
+    ul, ol {
+      margin: 0.5rem 0 0.75rem;
+      padding-left: 1.35rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.2rem 0;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-node.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0.75rem 0 1rem;
+      position: relative;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+    }
+
+    p code, li code, td code {
+      background: var(--surface-alt);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #334155; }
+
+    .callout {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--callout-border);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .hero, section.card { padding: 1.25rem; }
+      .search-box { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        EngHub <span class="brand-tag">Platform &amp; Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#boundary">Boundary</a>
+        <a href="#compute">Compute &amp; Images</a>
+        <a href="#cicd">CI/CD Pipeline</a>
+        <a href="#kubernetes">Kubernetes Taxonomy</a>
+        <a href="#mapping">Taxonomy Mapping</a>
+        <a href="#paths">Hosting Paths</a>
+      </nav>
+      <div class="nav-controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="Filter sections..." aria-label="Filter sections" />
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark mode">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="hero">
+      <div class="breadcrumb">
+        <a href="index.html">EngHub Home</a> &rsaquo;
+        <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &rsaquo;
+        Platform, Infrastructure &amp; Orchestration
+      </div>
+      <h1>Platform, Infrastructure &amp; Orchestration Architecture</h1>
+      <p class="subtitle">
+        A companion guide covering the execution substrate <em>underneath</em> application architecture: containers, image registries, CI/CD release pipelines, Kubernetes core taxonomy, and how these layers map back to your 4-Axis taxonomy.
+      </p>
+    </div>
+
+    <div id="searchStatus" class="search-status"></div>
+
+    <!-- Section 1 -->
+    <section id="boundary" class="card">
+      <h2><span class="sec-num">1.</span> Boundary: Application Architecture vs. Platform Substrate</h2>
+      <p>
+        Your <strong>4-Axis Software Architecture Taxonomy</strong> describes how application code is structured, partitioned, and connected (monolith vs. microservices, REST vs. Kafka, AuthN/AuthZ). <strong>Platform / Infrastructure &amp; Orchestration</strong> sits directly <em>underneath</em> that model as the runtime substrate that builds, packages, schedules, scales, and isolates those workloads.
+      </p>
+
+      <div class="stack-grid">
+        <div class="mini-card">
+          <h4>Application Architecture (4-Axis)</h4>
+          <p>Execution roles, deployment granularity (1 vs. N units), logical boundaries, communication patterns, and domain APIs.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Delivery &amp; Supply Chain (CI/CD)</h4>
+          <p>Automated image builds, container registries, artifact promotion by immutable digest, progressive rollouts, and rollbacks.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Orchestration &amp; Runtime Platform</h4>
+          <p>Container runtimes, schedulers (Kubernetes, Cloud Run), networking overlays, autoscaling, storage decoupling, and cluster RBAC.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Key Mental Model:</strong> Keeping Platform / Orchestration as a separate layer preserves clarity—you can deploy a <em>Modular Monolith</em>, <em>Microservices</em>, or even a <em>Distributed Monolith</em> onto the exact same Kubernetes cluster.
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="compute" class="card">
+      <h2><span class="sec-num">2.</span> Compute, Containers &amp; Image Registries</h2>
+      <p>
+        Modern platforms package applications as immutable <strong>OCI container images</strong> so the exact same binary and runtime dependencies run locally, in staging, and in production.
+      </p>
+
+      <h3>Container Runtime Stack</h3>
+      <ul>
+        <li><strong>High-level container engines:</strong> Docker Engine, <code>containerd</code>, CRI-O, Podman — manage image pulling, storage layers, networking, and container lifecycle APIs.</li>
+        <li><strong>Low-level OCI runtimes:</strong> <code>runc</code>, <code>crun</code>, gVisor, Kata Containers — talk directly to Linux kernel boundaries (namespaces, cgroups) or microVMs to execute processes safely.</li>
+      </ul>
+
+      <h3>Container Image Registries</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Registry</th>
+              <th>Auth / Account</th>
+              <th>Best Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub Container Registry (<code>ghcr.io</code>)</strong></td>
+              <td>Uses your GitHub account + <code>GITHUB_TOKEN</code> or PAT (<code>write:packages</code>)</td>
+              <td>Fastest start when code &amp; Actions already live on GitHub (e.g., <code>harryitpro</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Google Cloud Artifact Registry</strong></td>
+              <td>GCP account + <code>gcloud auth configure-docker</code> / IAM</td>
+              <td>Best when deploying to GCP services like Cloud Run or GKE</td>
+            </tr>
+            <tr>
+              <td><strong>Docker Hub (<code>hub.docker.com</code>)</strong></td>
+              <td>Public pulls often anonymous (rate-limited); pushes require login</td>
+              <td>Largest catalog of official base images (e.g., <code>nginx:alpine</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>AWS ECR / Azure ACR / Quay.io</strong></td>
+              <td>Cloud IAM or registry account token</td>
+              <td>Native integration with AWS, Azure, or Red Hat OpenShift stacks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Apple Silicon Cross-Platform Tip</h3>
+      <pre><button class="copy-btn" type="button">Copy</button><code># When building on an M-series Mac for Linux amd64 cloud servers:
+docker build --platform linux/amd64 -t ghcr.io/harryitpro/my-app:v1 .
+docker push ghcr.io/harryitpro/my-app:v1</code></pre>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="cicd" class="card">
+      <h2><span class="sec-num">3.</span> CI/CD: Build, Register &amp; Release Pipeline</h2>
+      <p>
+        Building and pushing images belongs in <strong>CI</strong> (usually declarative YAML + a <code>Dockerfile</code>, or Maven/Gradle Jib for Java). Promoting that immutable artifact safely through environments belongs in <strong>CD (Release Pipeline)</strong>.
+      </p>
+
+      <div class="flow-diagram" aria-label="CI/CD image build and release lifecycle">
+        <div class="flow-node">Git Push / Tag<br /><small style="font-weight:400;color:var(--text-muted)">main or v1.2.0</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">CI Build &amp; Push<br /><small style="font-weight:400;color:var(--text-muted)">Dockerfile &rarr; Registry</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node highlight">Immutable Image<br /><small style="font-weight:400">tag / sha256 digest</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">Staging &amp; Tests<br /><small style="font-weight:400;color:var(--text-muted)">Health + Smoke</small></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">Progressive Rollout<br /><small style="font-weight:400;color:var(--text-muted)">Rolling / Canary / Blue-Green</small></div>
+      </div>
+
+      <h3>Minimal GitHub Actions CI Workflow (<code>ghcr.io</code>)</h3>
+      <pre><button class="copy-btn" type="button">Copy</button><code>name: Build and Push Docker Image
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:latest</code></pre>
+
+      <h3>Release Pipeline Strategies (CD)</h3>
+      <ul>
+        <li><strong>Push-based vs. Pull-based (GitOps):</strong> CI can push directly (<code>gcloud run deploy</code>, <code>kubectl set image</code>, SSH <code>docker pull</code>), or update a Git manifest repo so an in-cluster agent (<strong>Argo CD</strong> / <strong>Flux</strong>) pulls and reconciles automatically.</li>
+        <li><strong>Progressive rollout strategies:</strong> <em>Rolling update</em> (replace incrementally), <em>Blue/Green</em> (switch load balancer between full fleets), and <em>Canary</em> (shift 5%–10% traffic first while watching Golden Signals).</li>
+        <li><strong>Instant rollback:</strong> Repoint the runtime to the previous known-good image digest—no rebuild required.</li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="kubernetes" class="card">
+      <h2><span class="sec-num">4.</span> Container Orchestration &amp; Kubernetes Taxonomy</h2>
+      <p>
+        Among the foundational terms, <strong>Cluster</strong> and <strong>Node</strong> are general distributed-systems concepts, while <strong>Pod</strong> is specifically a Kubernetes abstraction (wrapping one or more tightly coupled containers that share a network IP, storage volumes, and node lifecycle).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Core Objects</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Workloads &amp; Controllers</strong></td>
+              <td><code>ReplicaSet</code>, <code>Deployment</code>, <code>StatefulSet</code>, <code>DaemonSet</code>, <code>Job</code>, <code>CronJob</code></td>
+              <td>Keep desired Pod counts running, orchestrate rolling updates, assign stable identities/storage for stateful apps, run per-node daemons, or execute batch jobs.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Networking &amp; Traffic</strong></td>
+              <td><code>Service</code>, <code>EndpointSlice</code>, <code>Ingress</code>, <code>Gateway API</code>, <code>NetworkPolicy</code></td>
+              <td>Provide stable virtual IP/DNS over dynamic Pods, handle external L7 edge routing, and enforce Pod-to-Pod firewall rules.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Config &amp; Storage</strong></td>
+              <td><code>ConfigMap</code>, <code>Secret</code>, <code>Volume</code>, <code>PV / PVC</code>, <code>StorageClass</code></td>
+              <td>Inject runtime config/credentials so images stay reusable, and decouple persistent data from ephemeral Pod lifecycles.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Organization &amp; Scheduling</strong></td>
+              <td><code>Namespace</code>, Labels/Selectors, Annotations, Taints/Tolerations, Affinity</td>
+              <td>Partition clusters logically (e.g., <code>dev</code>, <code>prod</code>), bind Services/Deployments to Pods, and control which Nodes run which workloads.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Autoscaling &amp; Resilience</strong></td>
+              <td><code>HPA</code>, <code>VPA</code>, Cluster Autoscaler, Probes (<code>liveness</code>/<code>readiness</code>/<code>startup</code>), <code>PDB</code></td>
+              <td>Scale Pod count or Node pool size, gate traffic until healthy, and bound simultaneous evictions during maintenance.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Security &amp; Access</strong></td>
+              <td><code>ServiceAccount</code>, <code>Role / ClusterRole</code>, <code>RoleBinding</code>, <code>SecurityContext</code></td>
+              <td>Grant Pod identities, enforce cluster RBAC permissions, and restrict Linux container privileges.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Minimal Deployment + Service Example</h3>
+      <pre><button class="copy-btn" type="button">Copy</button><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web-app
+          image: ghcr.io/harryitpro/my-app:v1
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app-svc
+spec:
+  selector:
+    app: web-app
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="mapping" class="card">
+      <h2><span class="sec-num">5.</span> Mapping Back to the 4-Axis Architecture Taxonomy</h2>
+      <p>
+        Even though Kubernetes sits outside the 4 axes as a runtime platform, several of its primitives directly implement patterns already documented in <a href="software_architecture_taxonomy.html" style="color:var(--accent);"><code>software_architecture_taxonomy.html</code></a>:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>4-Axis Taxonomy Section</th>
+              <th>Platform / Kubernetes Equivalent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Axis 2 · Deployment Units</strong></td>
+              <td><code>Pod</code>, <code>Deployment</code>, <code>StatefulSet</code> — packaging and scaling units for containerized binaries.</td>
+            </tr>
+            <tr>
+              <td><strong>Layer 4.4 · Edge &amp; Dynamic Load Balancing</strong></td>
+              <td><code>Service</code> + <code>EndpointSlice</code>, <code>Ingress</code>, <code>Gateway API</code> — dynamic L4/L7 traffic distribution with automatic discovery and draining.</td>
+            </tr>
+            <tr>
+              <td><strong>Modules 5 &amp; 6 · SRE &amp; Resilience</strong></td>
+              <td>Readiness/liveness probes, <code>HPA</code>, Cluster Autoscaler, <code>PDB</code>, and resource requests/limits (bulkhead isolation &amp; saturation management).</td>
+            </tr>
+            <tr>
+              <td><strong>Module 7 · AuthN / AuthZ</strong></td>
+              <td><code>ServiceAccount</code>, RBAC (<code>Role</code>/<code>ClusterRole</code>), <code>NetworkPolicy</code>, and workload identity (SPIFFE/SPIRE).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="paths" class="card">
+      <h2><span class="sec-num">6.</span> Practical Hosting Progression</h2>
+      <p>
+        You do not need Kubernetes to run every site. Choose the lightest platform tier that matches your workload's actual operational requirements:
+      </p>
+      <div class="stack-grid">
+        <div class="mini-card">
+          <h4>Tier 1 · Static &amp; CDN Hosting</h4>
+          <p><strong>Firebase Hosting</strong>, Cloudflare Pages, or Cloud Storage + CDN. Built-in global distribution and SSL—no separate load balancer or cluster needed.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Tier 2 · Managed Serverless Containers</h4>
+          <p><strong>Google Cloud Run</strong> or AWS Fargate. Push an image to Artifact Registry/ECR and get managed HTTPS, autoscaling, and load balancing with zero cluster ops.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Tier 3 · Full Orchestration</h4>
+          <p><strong>Kubernetes (GKE / EKS / AKS)</strong> or Nomad. Best for large multi-team fleets needing fine-grained scheduling, custom networking, StatefulSets, and GitOps.</p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Planned Extensions for This Guide:</strong> Add hands-on labs for deploying a container image to <strong>Cloud Run</strong> via GitHub Actions, running a local single-node cluster (<strong>kind</strong> or <strong>k3s</strong>), and comparing GitOps pull workflows (Argo CD) with push-based deploys.
+      </div>
+    </section>
+
+    <footer>
+      Part of <strong>EngHub</strong> &middot;
+      <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
+      <a href="load_balancing_with_nginx_httpd.html">Load Balancing with nginx &amp; httpd</a> &middot;
+      <a href="#top">Back to top &uarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("enghub-theme");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("enghub-theme", next);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const searchStatus = document.getElementById("searchStatus");
+    const sections = Array.from(document.querySelectorAll("section.card"));
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        sections.forEach(s => s.classList.remove("hidden-by-search"));
+        searchStatus.style.display = "none";
+        return;
+      }
+
+      let matches = 0;
+      sections.forEach(s => {
+        const hit = s.textContent.toLowerCase().includes(q);
+        s.classList.toggle("hidden-by-search", !hit);
+        if (hit) matches++;
+      });
+
+      searchStatus.style.display = "block";
+      searchStatus.textContent = matches === 0
+        ? `No sections match "${searchInput.value.trim()}".`
+        : `Showing ${matches} of ${sections.length} sections matching "${searchInput.value.trim()}".`;
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const code = btn.nextElementSibling ? btn.nextElementSibling.innerText : "";
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
