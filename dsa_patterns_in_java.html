@@ -10,13 +10,50 @@
       --surface: #ffffff;
       --sidebar-bg: #ffffff;
       --text: #0f172a;
+      --text-secondary: #1e293b;
       --muted: #475569;
       --border: #e2e8f0;
+      --border-strong: #94a3b8;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --accent-text: #1e3a8a;
+      --accent-strong: #1d4ed8;
+      --item-bg: #f8fafc;
+      --hover-bg: #f1f5f9;
+      --inline-code-bg: #e2e8f0;
+      --code-header-bg: #1e293b;
+      --code-header-text: #cbd5e1;
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
+      --copy-bg: #334155;
+      --copy-hover: #475569;
       --sidebar-width: 310px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --sidebar-bg: #0f172a;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #475569;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --accent-text: #dbeafe;
+      --accent-strong: #93c5fd;
+      --item-bg: #0f172a;
+      --hover-bg: #1e293b;
+      --inline-code-bg: #1e293b;
+      --code-header-bg: #0f172a;
+      --code-header-text: #94a3b8;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --copy-bg: #1e293b;
+      --copy-hover: #334155;
     }
 
     * {
@@ -33,6 +70,7 @@
       line-height: 1.6;
       color: var(--text);
       background: var(--bg);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .layout {
@@ -110,7 +148,7 @@
     }
 
     .side-nav a.pattern-link:hover {
-      background: #f1f5f9;
+      background: var(--hover-bg);
     }
 
     .side-nav a.pattern-link.active {
@@ -127,7 +165,7 @@
       font-size: 0.74rem;
       font-weight: 700;
       border-radius: 6px;
-      background: #f1f5f9;
+      background: var(--hover-bg);
       color: var(--muted);
       flex-shrink: 0;
     }
@@ -158,8 +196,8 @@
 
     .sub-nav a:hover {
       color: var(--text);
-      background: #f8fafc;
-      border-left-color: #94a3b8;
+      background: var(--item-bg);
+      border-left-color: var(--border-strong);
     }
 
     .sub-nav a.active {
@@ -257,7 +295,7 @@
     }
 
     .challenge-item {
-      background: #f8fafc;
+      background: var(--item-bg);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
@@ -273,12 +311,12 @@
 
     .problem-desc {
       margin: 0 0 0.85rem;
-      color: #1e293b;
+      color: var(--text-secondary);
       font-size: 0.95rem;
     }
 
     .approach-box {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.75rem 1rem;
@@ -294,8 +332,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1e293b;
-      color: #cbd5e1;
+      background: var(--code-header-bg);
+      color: var(--code-header-text);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0.4rem 0.9rem;
@@ -304,7 +342,7 @@
     }
 
     .copy-btn {
-      background: #334155;
+      background: var(--copy-bg);
       color: #f8fafc;
       border: none;
       border-radius: 4px;
@@ -314,7 +352,7 @@
     }
 
     .copy-btn:hover {
-      background: #475569;
+      background: var(--copy-hover);
     }
 
     pre {
@@ -339,7 +377,7 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.88em;
-      background: #e2e8f0;
+      background: var(--inline-code-bg);
       padding: 0.12rem 0.35rem;
       border-radius: 4px;
     }
@@ -349,15 +387,15 @@
       flex-wrap: wrap;
       gap: 0.75rem 1.5rem;
       background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-border);
       border-radius: 6px;
       padding: 0.65rem 1rem;
       font-size: 0.9rem;
-      color: #1e3a8a;
+      color: var(--accent-text);
     }
 
     .complexity-box span strong {
-      color: #1d4ed8;
+      color: var(--accent-strong);
     }
 
     @media (max-width: 920px) {
@@ -380,6 +418,103 @@
       }
     }
 
+
+    .brand-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--item-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--hover-bg);
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .variant-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 0.9rem 0 0.35rem;
+    }
+
+    .design-notes {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .design-notes li {
+      margin-bottom: 0.35rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table thead th {
+      background: var(--hover-bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody tr.highlight-row {
+      background: var(--accent-soft);
+    }
+
+    @media print {
+      .theme-toggle { display: none; }
+    }
+
     @media print {
       .sidebar, .copy-btn { display: none; }
       .main-wrapper { margin-left: 0; padding: 0; }
@@ -392,8 +527,21 @@
   <div class="layout">
     <aside class="sidebar" aria-label="Tutorial Navigation">
       <div class="brand">
-        <p class="brand-title">DSA Patterns Guide</p>
-        <p class="brand-subtitle">Approaches, Java Solutions &amp; Complexity</p>
+        <div class="brand-row">
+          <div>
+            <p class="brand-title">DSA Patterns Guide</p>
+            <p class="brand-subtitle">Approaches, Java Solutions &amp; Complexity</p>
+          </div>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
       </div>
 
       <div>
@@ -405,6 +553,7 @@
               <a href="javascript:void(0)" data-target="tp-q1">1.1 Two Sum II (Sorted)</a>
               <a href="javascript:void(0)" data-target="tp-q2">1.2 Container With Most Water</a>
               <a href="javascript:void(0)" data-target="tp-q3">1.3 Move Zeroes</a>
+              <a href="javascript:void(0)" data-target="tp-q4">1.4 Palindrome Check</a>
             </div>
           </div>
 
@@ -423,6 +572,7 @@
               <a href="javascript:void(0)" data-target="hm-q1">3.1 Subarray Sum Equals K</a>
               <a href="javascript:void(0)" data-target="hm-q2">3.2 Group Anagrams</a>
               <a href="javascript:void(0)" data-target="hm-q3">3.3 First Unique Character</a>
+              <a href="javascript:void(0)" data-target="hm-q4">3.4 Two Sum (2-Sum)</a>
             </div>
           </div>
 
@@ -514,33 +664,92 @@
 
             <article id="tp-q2" class="challenge-item">
               <h4>1.2 Container With Most Water</h4>
-              <p class="problem-desc">Given an array <code>height</code> of non-negative integers representing vertical lines, find two lines that together with the x-axis form a container holding the maximum amount of water.</p>
+              <p class="problem-desc">Given an array <code>height</code> of non-negative integers representing vertical lines from <code>(i, 0)</code> to <code>(i, height[i])</code>, find two lines that together with the x-axis form a container holding the maximum amount of water (e.g., <code>[1, 8, 6, 2, 5, 4, 8, 3, 7]</code> → <code>49</code>; <code>[1, 1]</code> → <code>1</code>).</p>
               <div class="approach-box">
-                <strong>Approach:</strong> Start with the widest possible container (<code>left = 0</code>, <code>right = n - 1</code>). Area is bounded by the shorter line: <code>min(height[left], height[right]) * (right - left)</code>. Always move the pointer at the shorter line inward, since moving the taller line can never increase height while width shrinks.
+                <strong>Approach (Greedy Convergence):</strong> Start with the widest possible container (<code>left = 0</code>, <code>right = n - 1</code>). Area is bounded by the shorter line: <code>area = (right - left) * Math.min(height[left], height[right])</code>. Always advance the shorter wall inward—moving the taller wall shrinks width while water height stays capped by the shorter wall, so it can never yield a larger area.<br>
+                <strong>Dry Run on <code>[1, 8, 6, 2, 5, 4, 8, 3, 7]</code>:</strong> Step 1: <code>(0, 8) → 8 × min(1, 7) = 8</code>, move <code>left</code> to <code>1</code>. Step 2: <code>(1, 8) → 7 × min(8, 7) = 49</code> (optimal).
               </div>
+              <div class="variant-label">Solution A · Max Area (ContainerWithMostWater.java)</div>
               <div class="code-header"><span>Java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-              <pre><code>public int maxArea(int[] height) {
-    int left = 0;
-    int right = height.length - 1;
-    int best = 0;
+              <pre><code>public final class ContainerWithMostWater {
 
-    while (left &lt; right) {
-        int width = right - left;
-        int minHeight = Math.min(height[left], height[right]);
-        best = Math.max(best, width * minHeight);
-
-        if (height[left] &lt; height[right]) {
-            left++;
-        } else {
-            right--;
-        }
+    private ContainerWithMostWater() {
+        // Utility class: prevent instantiation
     }
-    return best;
+
+    public static int maxArea(int[] height) {
+        if (height == null || height.length &lt; 2) {
+            return 0;
+        }
+
+        int left = 0;
+        int right = height.length - 1;
+        int maxArea = 0;
+
+        while (left &lt; right) {
+            int width = right - left;
+            int minHeight = Math.min(height[left], height[right]);
+            maxArea = Math.max(maxArea, width * minHeight);
+
+            if (height[left] &lt; height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return maxArea;
+    }
+}</code></pre>
+              <div class="variant-label">Solution B · Max Area + Boundary Indices (ContainerWithMostWaterIndices.java)</div>
+              <div class="code-header"><span>Java 17+</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>public final class ContainerWithMostWaterIndices {
+
+    public record Result(int maxArea, int leftIndex, int rightIndex) {}
+
+    private ContainerWithMostWaterIndices() {}
+
+    public static Result maxAreaWithIndices(int[] height) {
+        if (height == null || height.length &lt; 2) {
+            return new Result(0, -1, -1);
+        }
+
+        int left = 0;
+        int right = height.length - 1;
+        int maxArea = 0;
+        int bestLeft = 0;
+        int bestRight = 0;
+
+        while (left &lt; right) {
+            int width = right - left;
+            int minHeight = Math.min(height[left], height[right]);
+            int currentArea = width * minHeight;
+
+            if (currentArea &gt; maxArea) {
+                maxArea = currentArea;
+                bestLeft = left;
+                bestRight = right;
+            }
+
+            if (height[left] &lt; height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return new Result(maxArea, bestLeft, bestRight);
+    }
 }</code></pre>
               <div class="complexity-box">
-                <span><strong>Time Complexity:</strong> O(n) — single inward pass across the array.</span>
-                <span><strong>Space Complexity:</strong> O(1) — constant auxiliary memory.</span>
+                <span><strong>Time Complexity:</strong> O(n) — single inward pass (n − 1 iterations).</span>
+                <span><strong>Space Complexity:</strong> O(1) — constant primitive variables.</span>
               </div>
+              <ul class="design-notes">
+                <li><strong>Container vs. Trapping Rain Water:</strong> Interior bars between <code>left</code> and <code>right</code> are ignored—only the two boundary walls matter.</li>
+                <li><strong>Equal Wall Heights:</strong> When <code>height[left] == height[right]</code>, advancing either pointer is safe because any taller optimal container must replace both endpoints.</li>
+                <li><strong>Tie-Breaking &amp; Guard Clauses:</strong> Strict <code>currentArea &gt; maxArea</code> retains the earliest maximal pair (<code>&gt;=</code> keeps the latest); <code>(-1, -1)</code> signals insufficient elements.</li>
+              </ul>
             </article>
 
             <article id="tp-q3" class="challenge-item">
@@ -565,6 +774,49 @@
                 <span><strong>Time Complexity:</strong> O(n) — single pass over all elements.</span>
                 <span><strong>Space Complexity:</strong> O(1) — modified in-place.</span>
               </div>
+            </article>
+            <article id="tp-q4" class="challenge-item">
+              <h4>1.4 Palindrome Check (Symmetric String)</h4>
+              <p class="problem-desc">Determine whether a given string is a <strong>Palindrome</strong>—reading identically forward and backward (e.g., <code>"racecar"</code> → <code>true</code>, <code>"Kafka"</code> → <code>false</code>).</p>
+              <div class="approach-box">
+                <strong>Approach (Converging Two Pointers):</strong> Instead of reversing the string (extra memory), initialize <code>left = 0</code> and <code>right = input.length() - 1</code>. Compare characters and return <code>false</code> immediately on mismatch; otherwise advance <code>left++</code> and <code>right--</code> until <code>left &gt;= right</code>.<br>
+                <strong>Dry Runs:</strong> <code>"Kafka"</code> fails in 1 step (<code>'K' != 'a'</code>). <code>"racecar"</code> verifies <code>(0,6) 'r'=='r'</code>, <code>(1,5) 'a'=='a'</code>, <code>(2,4) 'c'=='c'</code>, meets at <code>3</code> → <code>true</code>.
+              </div>
+              <div class="code-header"><span>Java · PalindromeChecker.java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>public final class PalindromeChecker {
+
+    private PalindromeChecker() {
+        // Utility class: prevent instantiation
+    }
+
+    public static boolean isSymmetric(String input) {
+        if (input == null) {
+            return false;
+        }
+
+        int left = 0;
+        int right = input.length() - 1;
+
+        while (left &lt; right) {
+            if (input.charAt(left) != input.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+}</code></pre>
+              <div class="complexity-box">
+                <span><strong>Time Complexity:</strong> O(n) — at most n / 2 comparisons (O(1) best-case early exit).</span>
+                <span><strong>Space Complexity:</strong> O(1) — only two integer pointers, zero heap allocations.</span>
+              </div>
+              <ul class="design-notes">
+                <li><strong>Case Sensitivity:</strong> Exact match treats <code>"Racecar"</code> as <code>false</code>. Normalize via <code>Character.toLowerCase(...)</code> when case-insensitive matching is required.</li>
+                <li><strong>Edge Cases:</strong> <code>null</code> safely returns <code>false</code>; empty (<code>""</code>) and single-character (<code>"a"</code>) strings return <code>true</code>.</li>
+                <li><strong>Unicode Surrogate Pairs:</strong> For emojis/supplementary code points, iterate with <code>codePointAt</code> / <code>codePointBefore</code> and <code>Character.charCount(cp)</code>.</li>
+              </ul>
             </article>
           </div>
         </section>
@@ -774,6 +1026,110 @@ public List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] strs) {
                 <span><strong>Time Complexity:</strong> O(n) — two linear scans of the string.</span>
                 <span><strong>Space Complexity:</strong> O(1) — fixed 26-element frequency array.</span>
               </div>
+            </article>
+            <article id="hm-q4" class="challenge-item">
+              <h4>3.4 Two Sum (2-Sum Target Indices)</h4>
+              <p class="problem-desc">Given an unsorted integer array <code>nums</code> and an integer <code>target</code>, return the indices of the two distinct numbers that add up to <code>target</code> (e.g., <code>[2, 7, 11, 15], target = 9</code> → <code>[0, 1]</code>; <code>[3, 3], target = 6</code> → <code>[0, 1]</code>).</p>
+              <div class="table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Approach</th>
+                      <th>Time</th>
+                      <th>Space</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Brute Force</td>
+                      <td>O(n²)</td>
+                      <td>O(1)</td>
+                      <td>Check every pair <code>(i, j)</code> with <code>i &lt; j</code>; baseline only.</td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td><strong>One-Pass Hash Map</strong></td>
+                      <td><strong>O(n)</strong></td>
+                      <td><strong>O(n)</strong></td>
+                      <td>Optimal: check <code>target - nums[i]</code> before inserting <code>(nums[i], i)</code>.</td>
+                    </tr>
+                    <tr>
+                      <td>Sort + Two Pointers</td>
+                      <td>O(n log n)</td>
+                      <td>O(n)</td>
+                      <td>Wrap <code>(value, originalIndex)</code> so sorting preserves indices.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="approach-box">
+                <strong>Approach:</strong> For each index <code>i</code>, compute <code>complement = target - nums[i]</code>. Check <code>seenIndexByValue.containsKey(complement)</code> <em>before</em> inserting <code>nums[i]</code> to avoid self-pairing while handling duplicates cleanly. (For sorted input in O(1) space, see <strong>1.1 Two Sum II</strong>.)
+              </div>
+              <div class="variant-label">Solution A · One-Pass Hash Map (TwoSum.java — Optimal)</div>
+              <div class="code-header"><span>Java</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>import java.util.HashMap;
+import java.util.Map;
+
+public class TwoSum {
+
+    public int[] twoSum(int[] nums, int target) {
+        Map&lt;Integer, Integer&gt; seenIndexByValue = new HashMap&lt;&gt;();
+
+        for (int i = 0; i &lt; nums.length; i++) {
+            int complement = target - nums[i];
+            if (seenIndexByValue.containsKey(complement)) {
+                return new int[] { seenIndexByValue.get(complement), i };
+            }
+            seenIndexByValue.put(nums[i], i);
+        }
+
+        throw new IllegalArgumentException("No two sum solution found.");
+    }
+}</code></pre>
+              <div class="variant-label">Solution B · Sort + Two Pointers (TwoSumTwoPointers.java — Index-Preserving)</div>
+              <div class="code-header"><span>Java 17+</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>import java.util.Arrays;
+import java.util.Comparator;
+
+public class TwoSumTwoPointers {
+
+    private record IndexedValue(int value, int index) {}
+
+    public int[] twoSum(int[] nums, int target) {
+        IndexedValue[] entries = new IndexedValue[nums.length];
+        for (int i = 0; i &lt; nums.length; i++) {
+            entries[i] = new IndexedValue(nums[i], i);
+        }
+
+        Arrays.sort(entries, Comparator.comparingInt(IndexedValue::value));
+
+        int left = 0;
+        int right = entries.length - 1;
+
+        while (left &lt; right) {
+            // Use long to avoid 32-bit signed integer overflow
+            long sum = (long) entries[left].value() + entries[right].value();
+            if (sum == target) {
+                return new int[] { entries[left].index(), entries[right].index() };
+            } else if (sum &lt; target) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        throw new IllegalArgumentException("No two sum solution found.");
+    }
+}</code></pre>
+              <div class="complexity-box">
+                <span><strong>Hash Map:</strong> O(n) time / O(n) space.</span>
+                <span><strong>Sort + Two Pointers:</strong> O(n log n) time / O(n) space.</span>
+              </div>
+              <ul class="design-notes">
+                <li><strong>Duplicate &amp; Self-Pairing Guard:</strong> Checking <code>containsKey(complement)</code> before <code>put</code> guarantees an element never pairs with itself.</li>
+                <li><strong>Index Preservation:</strong> Java 17+ <code>record IndexedValue(int value, int index)</code> retains original indices across sorting.</li>
+                <li><strong>Negatives &amp; Overflow:</strong> Both solutions handle negative numbers/zero; casting to <code>long</code> prevents 32-bit overflow when summing.</li>
+              </ul>
             </article>
           </div>
         </section>
@@ -1223,6 +1579,33 @@ private boolean canFinish(int[] piles, int h, int speed) {
   </div>
 
   <script>
+    // Dark mode toggle with localStorage persistence
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      if (themeLabel) {
+        themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+      if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('dsa-patterns-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('dsa-patterns-theme', next);
+        applyTheme(next);
+      });
+    }
+
     function copyCode(button) {
       const pre = button.parentElement.nextElementSibling;
       const text = pre.innerText;
