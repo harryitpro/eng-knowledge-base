@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v20)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v21)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v20 (+ Layer 4.4 Edge &amp; Composition Separation, API Architectural Styles &amp; Clean 4.3 Wire Layer)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v21 (+ Load Balancer &amp; Reverse Proxy in 4.4, Auto-Scaling, &amp; SRE Characteristics Measurability)</span>
         </div>
       </div>
 
@@ -1206,7 +1206,8 @@
         <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles's Focus (4.2)</button>
-        <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">BFF vs. Gateway vs. Fed GQL</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">Edge &amp; Load Balancer (4.4)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-measurability-btn">SRE Measurability Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-auth-btn">AuthN/AuthZ 4-Layer Stack</button>
         <button type="button" class="btn toc-quick-btn" id="jump-cookie-matrix-btn">Cookie &amp; Session Matrix</button>
       </div>
@@ -1693,7 +1694,7 @@
               </div>
               <div class="layer-contrast-item">
                 <strong>Edge &amp; Composition (4.4) = Higher-Level Patterns</strong>
-                <span>How APIs are unified, shaped, and guarded at the edge: <strong>Federated GraphQL</strong>, <strong>BFF</strong>, and <strong>API Gateway</strong>.</span>
+                <span>How traffic is distributed, guarded, shaped, and unified at the edge: <strong>Load Balancer / Reverse Proxy</strong>, <strong>API Gateway</strong>, <strong>BFF</strong>, and <strong>Federated GraphQL</strong>.</span>
               </div>
             </div>
           </div>
@@ -2039,6 +2040,39 @@
           </div>
         </div>
 
+        <!-- Layer 4.4: Edge & Composition Anchor + Load Balancer & Reverse Proxy -->
+        <div id="edge-composition" class="agnostic-panel" style="margin-top: 8px; scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.4 · INFRASTRUCTURE EDGE</span>
+              <h3 class="inspector-title">Load Balancer &amp; Reverse Proxy</h3>
+            </div>
+            <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
+          </div>
+          <p style="font-size: 13.5px; line-height: 1.55;">
+            Sits at the logical boundary of the backend system (often directly in front of the API Gateway) to spread incoming traffic across healthy backend instances for horizontal scaling, high availability, and low-friction deployments.
+          </p>
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>L4 (Transport) vs. L7 (Application)</h4>
+              <p><strong>L4</strong> forwards TCP/UDP packets using IP &amp; port only (NAT, DSR, IPVS/eBPF) for raw throughput. <strong>L7</strong> terminates TLS and inspects HTTP paths, headers, and cookies for smarter routing (nginx, HAProxy, Envoy, Apache <code>httpd</code>).</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Routing Algorithms &amp; vs. API Gateway</h4>
+              <p>Common algorithms: <strong>Round Robin</strong>, <strong>Weighted Round Robin</strong>, <strong>Least Connections</strong>, and <strong>IP Hash</strong>. A Load Balancer handles <em>infrastructure traffic distribution</em> (health checks, failover); an API Gateway sits behind it for <em>API policy</em> (AuthN/AuthZ, rate limiting, quotas).</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Dynamic Auto-Scaling Environments</h4>
+              <p>Replaces static <code>upstream</code> lists with automated control planes and connection draining: cloud-managed Target Groups (AWS ALB / GCP LB), Kubernetes <code>EndpointSlice</code>, or in-memory APIs (Envoy xDS, HAProxy Runtime API). Apache <code>httpd</code> supports runtime edits via <code>BalancerGrowth</code> / <code>balancer-manager</code> and active checks via <code>mod_proxy_hcheck</code>.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Hands-On Implementation Guide</h4>
+              <p>Includes L4/L7 internals, <code>nginx</code> vs. Apache <code>httpd</code> (<code>mod_proxy_balancer</code> &amp; Tomcat) comparison, and the multi-port <code>Harrys-Mac-mini.local</code> lab.<br />
+              <a href="load_balancing_with_nginx_httpd.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Open Load Balancing with nginx &amp; Apache httpd &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+
         <!-- BFF vs API Gateway vs Federated GraphQL -->
         <div class="agnostic-panel" id="bff-comparison-panel" style="margin-top: 8px;">
           <div class="inspector-header">
@@ -2162,6 +2196,96 @@
         </div>
 
         <div class="inspector-deck" id="insp-nf" aria-live="polite"></div>
+
+        <!-- SRE Measurability & Observation Matrix -->
+        <div class="agnostic-panel" id="sre-measurability-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">MODULE 5 · TELEMETRY &amp; VERIFICATION</span>
+              <h3 class="inspector-title">Measurability &amp; Observation of Key System Characteristics</h3>
+            </div>
+            <span class="inspector-badge">Live · Probes · Drills</span>
+          </div>
+          <p style="font-size: 13px; line-height: 1.55;">
+            All nine characteristics are measurable, grouped by how teams observe them:
+            <strong>Live Telemetry</strong> (continuous),
+            <strong>Probes &amp; Audits</strong> (synthetic/reconciliation), and
+            <strong>Stress &amp; Failure Drills</strong> (active testing).
+          </p>
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Measurability and Observation of Key System Characteristics">
+              <thead>
+                <tr>
+                  <th>Characteristic</th>
+                  <th>Group</th>
+                  <th>Key Metrics / Signals</th>
+                  <th>Primary Mechanism</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Availability</strong></td>
+                  <td>Live (SLI)</td>
+                  <td>Valid success ratio, uptime %, <code>5xx</code> rate</td>
+                  <td>Server metrics/logs + external synthetic probes</td>
+                </tr>
+                <tr>
+                  <td><strong>Latency</strong></td>
+                  <td>Live (SLI)</td>
+                  <td><code>p50</code>/<code>p95</code>/<code>p99</code>, % &lt; threshold <em>T</em></td>
+                  <td>Histograms + distributed tracing (OpenTelemetry)</td>
+                </tr>
+                <tr>
+                  <td><strong>Capacity</strong></td>
+                  <td>Live (Saturation)</td>
+                  <td>CPU, memory, I/O, pool usage, queue depth, max RPS</td>
+                  <td>Golden Signal saturation metrics + load testing</td>
+                </tr>
+                <tr>
+                  <td><strong>Freshness</strong></td>
+                  <td>Live (Data SLI)</td>
+                  <td>Data age, replication lag, Kafka consumer lag</td>
+                  <td>CDC timestamps, offset-lag gauges, cache TTL</td>
+                </tr>
+                <tr>
+                  <td><strong>Consistency</strong></td>
+                  <td>Probes &amp; Audits</td>
+                  <td>Read-after-write mismatch rate, divergence count</td>
+                  <td>Synthetic write-then-read probes + reconciliation jobs</td>
+                </tr>
+                <tr>
+                  <td><strong>Correctness</strong></td>
+                  <td>Probes &amp; Audits</td>
+                  <td>Expected-output match %, invariant violations</td>
+                  <td>Shadow traffic diffs, golden datasets, batch audits</td>
+                </tr>
+                <tr>
+                  <td><strong>Durability</strong></td>
+                  <td>Audits &amp; Drills</td>
+                  <td>Checksum errors, lost writes, replication health, RPO</td>
+                  <td>Background scrubbing, WAL sync checks, restore drills</td>
+                </tr>
+                <tr>
+                  <td><strong>Scalability</strong></td>
+                  <td>Active Testing</td>
+                  <td>Throughput vs. latency curve, scaling efficiency, cost/1k req</td>
+                  <td>Controlled load/stress tests across cluster sizes</td>
+                </tr>
+                <tr>
+                  <td><strong>Resilience</strong></td>
+                  <td>Failure Drills</td>
+                  <td>MTTR, RTO, blast radius, retry/circuit-breaker trips</td>
+                  <td>Chaos engineering, failover drills, incident timelines</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
+            <strong>Mental Model:</strong> Raw signals (CPU, queue depth, replica lag) explain <em>why</em> something is degrading;
+            <strong>SLIs</strong> (good/fast/fresh response ratios) measure whether <em>users</em> feel it.
+            Passive dashboards alone cannot prove <em>Durability</em>, <em>Scalability</em>, or <em>Resilience</em>—verify them with drills and load tests.
+          </div>
+        </div>
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Resilience patterns, Golden Signals, and observability tooling.</span>
@@ -4693,7 +4817,8 @@
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
       document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => document.getElementById('agnostic-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => document.getElementById('styles-focus-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-bff-btn')?.addEventListener('click', () => document.getElementById('bff-comparison-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-bff-btn')?.addEventListener('click', () => document.getElementById('edge-composition')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-measurability-btn')?.addEventListener('click', () => document.getElementById('sre-measurability-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-auth-btn')?.addEventListener('click', () => document.getElementById('mod-auth')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       document.getElementById('jump-cookie-matrix-btn')?.addEventListener('click', () => document.getElementById('cookie-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
 
