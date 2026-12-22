@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v19)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v20)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v19 (+ AuthN/AuthZ, OIDC/OAuth 2.0, BFF Sessions vs. JWT &amp; REST Statelessness)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v20 (+ Layer 4.4 Edge &amp; Composition Separation, API Architectural Styles &amp; Clean 4.3 Wire Layer)</span>
         </div>
       </div>
 
@@ -1328,12 +1328,12 @@
               <g class="svg-node is-dimmed" data-node-id="l42_styles" data-inspector="insp-overview" transform="translate(388, 348)" tabindex="0" role="button">
                 <rect class="node-box" width="224" height="56" rx="28" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
                 <text x="112" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="14" font-weight="500" fill="var(--on-surface)">Layer 4.2: Styles</text>
-                <text x="112" y="42" text-anchor="middle" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--on-surface-variant)">REST · RPC · EDA · Msg · Orch</text>
+                <text x="112" y="42" text-anchor="middle" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--on-surface-variant)">API, Coord &amp; Dataflow Styles</text>
               </g>
 
               <g class="svg-node is-dimmed" data-node-id="l43_wire" data-inspector="insp-overview" transform="translate(388, 420)" tabindex="0" role="button">
                 <rect class="node-box" width="224" height="44" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="112" y="27" text-anchor="middle" font-family="var(--ff-sans)" font-size="14" font-weight="500" fill="var(--on-surface)">Layer 4.3: Wire, WS &amp; Webhooks</text>
+                <text x="112" y="27" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" font-weight="500" fill="var(--on-surface)">4.3 Wire · 4.4 Edge &amp; Comp.</text>
               </g>
             </svg>
           </div>
@@ -1677,26 +1677,30 @@
           </div>
 
           <div class="callout-banner">
-            <strong>One-Line Summary Across Layers 4.1–4.3:</strong>
-            <div class="layer-contrast-grid">
+            <strong>One-Line Summary Across Layers 4.1–4.4:</strong>
+            <div class="layer-contrast-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
               <div class="layer-contrast-item">
                 <strong>Patterns (4.1) = Interaction Shape</strong>
                 <span>The envelope and delivery flow — <em>"What is the shape of this interaction?"</em> (e.g., Request–Response, Pub/Sub, Streaming)</span>
               </div>
               <div class="layer-contrast-item">
-                <strong>Styles (4.2) = Semantic Intent &amp; Rules</strong>
-                <span>The meaning, constraints, and coordination model — <em>"What does this interaction mean, and what rules govern how components collaborate?"</em></span>
+                <strong>Styles (4.2) = API &amp; Semantic Styles</strong>
+                <span>Interface/query rules (<strong>API architectural styles</strong> in 4.2A), coordination (4.2B), and dataflow (4.2C).</span>
               </div>
               <div class="layer-contrast-item">
                 <strong>Protocols / Tools (4.3) = Concrete Wire &amp; Runtime</strong>
-                <span>HTTP, gRPC, WebSocket, Kafka, Temporal</span>
+                <span>How bytes move &amp; execute: HTTP/JSON, gRPC, GraphQL (HTTP), WebSocket, SSE, Webhooks, Kafka, Temporal.</span>
+              </div>
+              <div class="layer-contrast-item">
+                <strong>Edge &amp; Composition (4.4) = Higher-Level Patterns</strong>
+                <span>How APIs are unified, shaped, and guarded at the edge: <strong>Federated GraphQL</strong>, <strong>BFF</strong>, and <strong>API Gateway</strong>.</span>
               </div>
             </div>
           </div>
 
           <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
             <div class="concept-box" style="background: var(--surface);">
-              <span class="attr-label">4.2A · Interface &amp; Query Styles</span>
+              <span class="attr-label">4.2A · Interface &amp; Query (API Architectural Styles)</span>
               <h4>Caller-to-Service Boundary</h4>
               <p><strong>Focus:</strong> How a caller interacts with a service's boundary (API contract &amp; semantics).</p>
               <p><strong>Key Question:</strong> <em>"Are we exposing resources, remote procedures, or a queryable data graph?"</em></p>
@@ -1725,7 +1729,7 @@
 
         <div class="diagram-stage">
           <div class="diagram-viewport">
-            <svg class="arch-svg" id="svg-communication" viewBox="0 0 676 604" role="img" aria-label="Axis 4 Communication 3-Layer Stack">
+            <svg class="arch-svg" id="svg-communication" viewBox="0 0 676 694" role="img" aria-label="Axis 4 Communication 4-Layer Stack">
               <defs>
                 <marker id="caret-comm" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
                   <path d="M 3 1.2 L 7.5 5 L 3 8.8" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1743,7 +1747,8 @@
               <path class="svg-edge is-dimmed" data-from="mep_stream" data-to="wire_ws" d="M 288 162 L 288 356 Q 288 364 296 364 L 546 364 Q 554 364 554 372 L 554 402" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
               <line class="svg-edge is-dimmed" data-from="style_rest" data-to="wire_rest" x1="96" y1="284" x2="96" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
               <line class="svg-edge is-dimmed" data-from="style_rpc" data-to="wire_grpc" x1="256" y1="284" x2="150" y2="446" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <path class="svg-edge is-dimmed" data-from="style_graphql" data-to="wire_graphql_fed" d="M 333 284 L 333 386 Q 333 394 325 394 L 242 394 Q 234 394 234 402 L 234 558 Q 234 566 228 566 L 228 566" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
+              <path class="svg-edge is-dimmed" data-from="style_graphql" data-to="wire_graphql_http" d="M 310 284 L 310 382 Q 310 392 300 392 L 238 392 Q 228 392 228 402 L 228 558 Q 228 566 224 566" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
+              <path class="svg-edge is-dimmed" data-from="wire_graphql_http" data-to="wire_graphql_fed" d="M 122 586 L 122 624" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
               <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_stream" x1="210" y1="162" x2="112" y2="298" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
               <line class="svg-edge is-dimmed" data-from="mep_pubsub" data-to="style_stream" x1="382" y1="104" x2="146" y2="298" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
               <line class="svg-edge is-dimmed" data-from="style_eda" data-to="wire_kafka" x1="400" y1="284" x2="340" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
@@ -1809,7 +1814,7 @@
               <g class="svg-node is-dimmed" data-node-id="style_graphql" data-inspector="insp-comm" transform="translate(270, 232)" tabindex="0" role="button">
                 <rect class="node-box" width="126" height="50" rx="25" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
                 <text x="63" y="23" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="600" fill="var(--on-surface)">GraphQL</text>
-                <text x="63" y="39" text-anchor="middle" font-family="var(--ff-mono)" font-size="10" font-style="italic" fill="var(--on-surface-variant)">Graph Queries (≈RPC Mut.)</text>
+                <text x="63" y="39" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-style="italic" fill="var(--on-surface-variant)">Graph Queries (≈RPC)</text>
               </g>
               <g class="svg-node is-ancestor" data-node-id="style_eda" data-inspector="insp-comm" transform="translate(414, 232)" tabindex="0" role="button">
                 <rect class="node-box" width="80" height="50" rx="25" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.6"></rect>
@@ -1857,9 +1862,9 @@
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
                 <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">SOAP · JSON-RPC</text>
               </g>
-              <g class="svg-node is-dimmed" data-node-id="wire_graphql_fed" data-inspector="insp-comm" transform="translate(20, 546)" tabindex="0" role="button">
-                <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">GraphQL &amp; Federated GQL</text>
+              <g class="svg-node is-dimmed" data-node-id="wire_graphql_http" data-inspector="insp-comm" transform="translate(20, 546)" tabindex="0" role="button">
+                <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">GraphQL (HTTP/JSON)</text>
               </g>
 
               <g class="svg-node is-dimmed" data-node-id="wire_kafka" data-inspector="insp-comm" transform="translate(236, 408)" tabindex="0" role="button">
@@ -1868,7 +1873,7 @@
               </g>
               <g class="svg-node is-dimmed" data-node-id="wire_temporal" data-inspector="insp-comm" transform="translate(236, 454)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">Temporal / Step Fn (Orchestrator)</text>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">Temporal / Step Fn (Orchestrator)</text>
               </g>
               <g class="svg-node is-dimmed" data-node-id="wire_sse" data-inspector="insp-comm" transform="translate(236, 500)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
@@ -1887,13 +1892,21 @@
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
                 <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">WebRTC · libp2p · DHT/Gossip</text>
               </g>
-              <g class="svg-node is-dimmed" data-node-id="edge_bff" data-inspector="insp-comm" transform="translate(236, 546)" tabindex="0" role="button">
+
+              <text x="20" y="610" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--primary)">LAYER 4.4 — API COMPOSITION, EDGE &amp; CROSS-CUTTING PATTERNS</text>
+              <rect x="14" y="618" width="648" height="62" rx="16" fill="none" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.65" pointer-events="none"></rect>
+
+              <g class="svg-node is-dimmed" data-node-id="wire_graphql_fed" data-inspector="insp-comm" transform="translate(20, 629)" tabindex="0" role="button">
+                <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Federated GraphQL</text>
+              </g>
+              <g class="svg-node is-dimmed" data-node-id="edge_bff" data-inspector="insp-comm" transform="translate(236, 629)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
                 <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">BFF (Backend for Frontend)</text>
               </g>
-              <g class="svg-node is-dimmed" data-node-id="edge_apigw" data-inspector="insp-comm" transform="translate(452, 546)" tabindex="0" role="button">
-                <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="500" fill="var(--on-surface)">API Gateway (Cross-Cutting)</text>
+              <g class="svg-node is-dimmed" data-node-id="edge_apigw" data-inspector="insp-comm" transform="translate(452, 629)" tabindex="0" role="button">
+                <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">API Gateway (Cross-Cutting)</text>
               </g>
             </svg>
           </div>
@@ -3305,10 +3318,25 @@
         ],
         tradeoffs: { latency: 'Low overhead', scale: 'Stateless endpoints', avail: 'Standard retries', cons: 'Contract coupling' }
       },
+      wire_graphql_http: {
+        axis: 'LAYER 4.3 · WIRE SPECIFICATION',
+        title: 'GraphQL (HTTP / JSON)',
+        subtitle: 'Single-Endpoint Client-Driven Query Wire',
+        ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_graphql'],
+        labels: ['Pattern Shape', 'API Style (4.2A)', 'Transport & Framing', 'Contract / Schema', 'Vs. Federated GQL (4.4)'],
+        values: [
+          'Request-Response queries & mutations (+ Subscriptions over WS/SSE)',
+          'GraphQL Interface & Query Style',
+          'Single POST /graphql endpoint over HTTP/1.1 or HTTP/2 with JSON payloads',
+          'Strongly typed GraphQL SDL schema',
+          'Plain GraphQL is a single API wire spec (4.3); Federation is multi-subgraph composition (4.4)'
+        ],
+        tradeoffs: { latency: 'Single round-trip fetch', scale: 'Needs depth/cost guards', avail: 'Standard HTTP proxies', cons: 'Typed schema contract' }
+      },
       wire_graphql_fed: {
-        axis: 'LAYER 4.3 · QUERY & COMPOSITION APIs',
-        title: 'GraphQL & Federated GraphQL',
-        subtitle: 'Client-Driven Query API & Supergraph',
+        axis: 'LAYER 4.4 · API COMPOSITION PATTERN',
+        title: 'Federated GraphQL (Supergraph)',
+        subtitle: 'Multi-Subgraph Composition Pattern',
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_graphql'],
         labels: ['Pattern Fit', 'GraphQL API', 'Federated GraphQL', 'Vs. RPC', 'Fit'],
         values: [
@@ -3321,7 +3349,7 @@
         tradeoffs: { latency: 'Single round-trip', scale: 'Subgraph routing', avail: 'Router resilience', cons: 'Schema governance' }
       },
       edge_bff: {
-        axis: 'EDGE & COMPOSITION',
+        axis: 'LAYER 4.4 · EDGE & COMPOSITION PATTERN',
         title: 'BFF (Backend for Frontend)',
         subtitle: 'Experience-Specific Shaping Layer',
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_rpc'],
@@ -3336,7 +3364,7 @@
         tradeoffs: { latency: 'Fewer client RTTs', scale: 'Scales per channel', avail: 'Isolates Web vs. Mobile', cons: 'Thin view shaping' }
       },
       edge_apigw: {
-        axis: 'EDGE & INFRASTRUCTURE',
+        axis: 'LAYER 4.4 · EDGE & CROSS-CUTTING PATTERN',
         title: 'API Gateway',
         subtitle: 'Routing, Security & Traffic Policy',
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres'],
@@ -4172,7 +4200,7 @@
       style_eda: 'var(--surface-container)', style_msg: 'var(--surface-container)', style_orch: 'var(--surface-container)',
       style_stream: 'var(--surface-container)', style_pipe: 'var(--surface-container)', style_blackboard: 'var(--surface-container)',
       wire_rest: 'var(--surface-dim)', wire_grpc: 'var(--surface-dim)', wire_graphql: 'var(--surface-dim)',
-      wire_graphql_fed: 'var(--surface-container)', edge_bff: 'var(--surface-container)', edge_apigw: 'var(--surface-dim)',
+      wire_graphql_http: 'var(--surface-dim)', wire_graphql_fed: 'var(--surface-container)', edge_bff: 'var(--surface-container)', edge_apigw: 'var(--surface-container)',
       wire_kafka: 'var(--surface-dim)', wire_temporal: 'var(--surface-dim)', wire_sse: 'var(--surface-dim)',
       wire_ws: 'var(--surface-container)', wire_webhook: 'var(--surface-container)', wire_p2p: 'var(--surface-dim)'
     };
@@ -4243,7 +4271,7 @@
       const graphqlPanel = document.getElementById('graphql-principles-panel');
       if (restPanel) restPanel.style.display = (nodeId === 'style_rest' || nodeId === 'wire_rest') ? 'flex' : 'none';
       if (streamPanel) streamPanel.style.display = (nodeId === 'style_stream' || nodeId === 'wire_kafka') ? 'flex' : 'none';
-      if (graphqlPanel) graphqlPanel.style.display = (nodeId === 'style_graphql' || nodeId === 'wire_graphql_fed') ? 'flex' : 'none';
+      if (graphqlPanel) graphqlPanel.style.display = (nodeId === 'style_graphql' || nodeId === 'wire_graphql_http' || nodeId === 'wire_graphql_fed') ? 'flex' : 'none';
     }
 
     function renderInspector(inspectorId, svgId) {
