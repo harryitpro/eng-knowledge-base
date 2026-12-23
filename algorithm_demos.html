@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Demos &amp; Fundamental Data Structures — EngHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --cyan: #0891b2;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --cyan: #22d3ee;
+
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--ff-mono); }
+
+    p code, li code, td code {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--on-surface);
+    }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--primary-container);
+      color: var(--primary);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-bar-mini {
+      width: 60px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn.is-active, .btn[aria-pressed="true"], .btn[aria-selected="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    :root[data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Layout Shell */
+    .layout-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Sticky Side Menu */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 900px) {
+      .toc-sidebar { position: static; max-height: none; }
+    }
+
+    .toc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+
+    .toc-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .toc-link.is-done .toc-check { background: var(--positive); border-color: var(--positive); color: #ffffff; }
+
+    .toc-quick-box {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-quick-link {
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .toc-quick-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+
+    /* Main Stream */
+    .tutorial-stream { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title { font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 74ch; }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .module-title { font-size: 21px; font-weight: 700; margin-top: 4px; }
+
+    .inspector-badge {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+    }
+
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .ds-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ds-card h4 { font-size: 14px; font-weight: 600; color: var(--on-surface); }
+    .ds-card p { font-size: 12.5px; line-height: 1.45; }
+    .ds-meta { font-family: var(--ff-mono); font-size: 11px; color: var(--primary); margin-top: auto; padding-top: 4px; }
+
+    .matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 12.8px;
+      text-align: left;
+    }
+
+    table.matrix-table th, table.matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.matrix-table th {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-muted);
+      background: var(--surface-dim);
+    }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-size: 12.4px;
+      line-height: 1.5;
+      margin: 0;
+      position: relative;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    .impl-panel { display: none; flex-direction: column; gap: 10px; }
+    .impl-panel.is-active { display: flex; }
+
+    /* Visualizers */
+    .viz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .viz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    select.viz-select, input.viz-input {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      font-size: 13px;
+      font-family: var(--ff-sans);
+    }
+
+    .bars-stage {
+      height: 260px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      padding: 18px 14px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sort-bar {
+      flex: 1;
+      max-width: 24px;
+      border-radius: 6px 6px 0 0;
+      background: var(--primary);
+      transition: height 0.12s ease, background-color 0.1s ease;
+    }
+    .sort-bar.is-compare { background: var(--warning); }
+    .sort-bar.is-swap { background: var(--danger); }
+    .sort-bar.is-sorted { background: var(--positive); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .bs-stage {
+      min-height: 140px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bs-cell-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bs-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-mono);
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .bs-box.is-bound { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+    .bs-box.is-mid { border-color: var(--warning); background: var(--warning-bg); transform: scale(1.06); }
+    .bs-box.is-found { border-color: var(--positive); background: var(--positive-bg); transform: scale(1.1); }
+    .bs-box.is-out { opacity: 0.35; }
+    .bs-label { font-family: var(--ff-mono); font-size: 9px; color: var(--on-surface-muted); height: 12px; }
+
+    .grid-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 8px 0; }
+    .path-grid {
+      display: grid;
+      gap: 4px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+    }
+    .g-cell {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+    .g-cell:hover { transform: scale(0.92); }
+    .g-cell.is-start { background: var(--positive); border-color: var(--positive); }
+    .g-cell.is-end { background: var(--danger); border-color: var(--danger); }
+    .g-cell.is-wall { background: #475569; border-color: #475569; }
+    .g-cell.is-visited { background: rgba(34, 211, 238, 0.55); border-color: rgba(34, 211, 238, 0.8); }
+    .g-cell.is-path { background: var(--warning); border-color: var(--warning); }
+
+    .code-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .code-split { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-muted);
+      font-size: 12.5px;
+      padding: 8px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">ALG</div>
+        <div>
+          <div class="brand-title">Algorithm Demos &amp; Data Structures</div>
+          <span class="brand-subtitle">EngHub Interactive Lab · 8 Core Data Structures, Java Implementations, Quick/Merge Sort, Search &amp; BFS/DFS</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 4 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · Modules</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">4 Sections</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#mod-ds-overview" data-mod="mod-ds-overview"><span>1. Fundamental Data Structures</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-ds-java" data-mod="mod-ds-java"><span>2. Simple Java Implementations</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-sort" data-mod="mod-sort"><span>3. Quick &amp; Merge Sort Demos</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-search-graph" data-mod="mod-search-graph"><span>4. Binary Search &amp; BFS/DFS</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="dsa_patterns_in_java.html">DSA Patterns in Java &rarr;</a>
+        <a class="toc-quick-link" href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
+      </div>
+    </aside>
+
+    <main class="tutorial-stream">
+      <!-- HERO -->
+      <section class="hero-card">
+        <span class="eyebrow">Interactive Algorithms &amp; Java Reference</span>
+        <h1 class="hero-title">Fundamental Data Structures &amp; Algorithm Demos</h1>
+        <p class="hero-lead">
+          Extracted from <code>index.html</code> into its own lightweight, interactive page. Review the <strong>8 core data structures</strong>, copy clean <strong>Java implementations</strong> (Stack, Queue, Min-Heap, BST, Graph BFS/DFS, Quick Sort, Merge Sort), and step through live animations.
+        </p>
+      </section>
+
+      <!-- MODULE 1: FUNDAMENTAL DATA STRUCTURES -->
+      <section class="module-card" id="mod-ds-overview">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 1 of 4 · Foundations</span>
+            <h2 class="module-title">Fundamental Data Structures</h2>
+          </div>
+          <span class="inspector-badge">8 Core Structures</span>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-card">
+            <h4>Array</h4>
+            <p>Contiguous block of indexed elements in memory. Instant random access; shifting required for middle insert/delete.</p>
+            <div class="ds-meta">Access O(1) · Search O(n)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Linked List</h4>
+            <p>Chain of nodes connected via pointers. Cheap head/tail splice without shifting; sequential traversal only.</p>
+            <div class="ds-meta">Insert Head O(1) · Access O(n)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Stack (LIFO)</h4>
+            <p>Last-In, First-Out collection (<code>push</code>, <code>pop</code>, <code>peek</code>). Drives call stacks, undo history, and iterative DFS.</p>
+            <div class="ds-meta">Push/Pop O(1)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Queue (FIFO)</h4>
+            <p>First-In, First-Out collection (<code>enqueue</code>, <code>dequeue</code>). Drives task scheduling, buffering, and BFS traversal.</p>
+            <div class="ds-meta">Enqueue/Dequeue O(1)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Heap (Priority Queue)</h4>
+            <p>Complete binary tree stored in an array maintaining min/max heap property. Fast access to extreme element.</p>
+            <div class="ds-meta">Peek O(1) · Push/Pop O(log n)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Hash Map</h4>
+            <p>Key-value array backed by a hash function and collision buckets. Near-constant average lookup by key.</p>
+            <div class="ds-meta">Avg Get/Put O(1) · Worst O(n)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Binary Search Tree (BST)</h4>
+            <p>Ordered binary tree where left subtree &lt; node &lt; right subtree. Enables sorted in-order traversal and range queries.</p>
+            <div class="ds-meta">Avg O(log n) · Skewed O(n)</div>
+          </div>
+          <div class="ds-card">
+            <h4>Graph</h4>
+            <p>Vertices (nodes) and edges (directed/undirected, weighted/unweighted) represented via adjacency list or matrix.</p>
+            <div class="ds-meta">BFS / DFS: O(V + E)</div>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>Java Standard Type</th>
+                <th>Access / Peek</th>
+                <th>Search</th>
+                <th>Insert</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Array</strong></td><td><code>int[]</code> / <code>ArrayList</code></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+              <tr><td><strong>Linked List</strong></td><td><code>LinkedList</code></td><td>O(n)</td><td>O(n)</td><td>O(1) at ends</td><td>O(1) at ends</td></tr>
+              <tr><td><strong>Stack</strong></td><td><code>ArrayDeque</code></td><td>O(1)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+              <tr><td><strong>Queue</strong></td><td><code>ArrayDeque</code></td><td>O(1)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+              <tr><td><strong>Min/Max Heap</strong></td><td><code>PriorityQueue</code></td><td>O(1)</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+              <tr><td><strong>Hash Map</strong></td><td><code>HashMap</code></td><td>O(1) avg</td><td>O(1) avg</td><td>O(1) avg</td><td>O(1) avg</td></tr>
+              <tr><td><strong>BST</strong></td><td><code>TreeSet</code> / <code>TreeMap</code></td><td>O(log n) avg</td><td>O(log n) avg</td><td>O(log n) avg</td><td>O(log n) avg</td></tr>
+              <tr><td><strong>Graph</strong></td><td><code>Map&lt;T, List&lt;T&gt;&gt;</code></td><td>—</td><td>O(V + E) BFS/DFS</td><td>O(1) edge</td><td>O(deg(V))</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Clean, simple Java implementations for Stack, Queue, Heap, BST, and Graph BFS/DFS.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-ds-overview" aria-pressed="false">Mark Module 1 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 2: SIMPLE JAVA IMPLEMENTATIONS -->
+      <section class="module-card" id="mod-ds-java">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 2 of 4 · Java Reference Code</span>
+            <h2 class="module-title">Simple Java Implementations</h2>
+          </div>
+          <span class="inspector-badge">Stack · Queue · Heap · BST · Graph BFS/DFS</span>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Java data structure implementations">
+          <button type="button" class="btn is-active" data-impl-tab="stack" aria-selected="true">Stack</button>
+          <button type="button" class="btn" data-impl-tab="queue" aria-selected="false">Queue</button>
+          <button type="button" class="btn" data-impl-tab="heap" aria-selected="false">Min-Heap</button>
+          <button type="button" class="btn" data-impl-tab="bst" aria-selected="false">BST</button>
+          <button type="button" class="btn" data-impl-tab="graph" aria-selected="false">Graph (BFS &amp; DFS)</button>
+        </div>
+
+        <div class="impl-panel is-active" id="impl-stack">
+          <p style="font-size:13px;">Array-backed generic stack supporting <code>push</code>, <code>pop</code>, and <code>peek</code> in amortized <strong>O(1)</strong> time.</p>
+          <pre><button class="copy-btn" type="button">Copy</button><code>import java.util.ArrayList;
+import java.util.EmptyStackException;
+import java.util.List;
+
+public class SimpleStack&lt;T&gt; {
+    private final List&lt;T&gt; data = new ArrayList&lt;&gt;();
+
+    public void push(T item) {
+        data.add(item);
+    }
+
+    public T pop() {
+        if (isEmpty()) throw new EmptyStackException();
+        return data.remove(data.size() - 1);
+    }
+
+    public T peek() {
+        if (isEmpty()) throw new EmptyStackException();
+        return data.get(data.size() - 1);
+    }
+
+    public boolean isEmpty() {
+        return data.isEmpty();
+    }
+}</code></pre>
+        </div>
+
+        <div class="impl-panel" id="impl-queue">
+          <p style="font-size:13px;">Linked-node FIFO queue supporting <code>enqueue</code>, <code>dequeue</code>, and <code>peek</code> in strict <strong>O(1)</strong> time.</p>
+          <pre><button class="copy-btn" type="button">Copy</button><code>import java.util.NoSuchElementException;
+
+public class SimpleQueue&lt;T&gt; {
+    private static class Node&lt;T&gt; {
+        T val;
+        Node&lt;T&gt; next;
+        Node(T val) { this.val = val; }
+    }
+
+    private Node&lt;T&gt; head, tail;
+
+    public void enqueue(T item) {
+        Node&lt;T&gt; node = new Node&lt;&gt;(item);
+        if (tail != null) tail.next = node;
+        tail = node;
+        if (head == null) head = node;
+    }
+
+    public T dequeue() {
+        if (head == null) throw new NoSuchElementException();
+        T val = head.val;
+        head = head.next;
+        if (head == null) tail = null;
+        return val;
+    }
+
+    public T peek() {
+        if (head == null) throw new NoSuchElementException();
+        return head.val;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+}</code></pre>
+        </div>
+
+        <div class="impl-panel" id="impl-heap">
+          <p style="font-size:13px;">Array-backed binary <strong>Min-Heap</strong> where parent is at <code>(i - 1) / 2</code> and children are at <code>2i + 1</code>, <code>2i + 2</code>.</p>
+          <pre><button class="copy-btn" type="button">Copy</button><code>import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+public class SimpleMinHeap {
+    private final List&lt;Integer&gt; heap = new ArrayList&lt;&gt;();
+
+    public void offer(int val) {
+        heap.add(val);
+        siftUp(heap.size() - 1);
+    }
+
+    public int poll() {
+        if (heap.isEmpty()) throw new NoSuchElementException();
+        int min = heap.get(0);
+        int last = heap.remove(heap.size() - 1);
+        if (!heap.isEmpty()) {
+            heap.set(0, last);
+            siftDown(0);
+        }
+        return min;
+    }
+
+    public int peek() {
+        if (heap.isEmpty()) throw new NoSuchElementException();
+        return heap.get(0);
+    }
+
+    private void siftUp(int i) {
+        while (i &gt; 0) {
+            int parent = (i - 1) / 2;
+            if (heap.get(i) &gt;= heap.get(parent)) break;
+            swap(i, parent);
+            i = parent;
+        }
+    }
+
+    private void siftDown(int i) {
+        int n = heap.size();
+        while (true) {
+            int left = 2 * i + 1, right = 2 * i + 2, smallest = i;
+            if (left &lt; n &amp;&amp; heap.get(left) &lt; heap.get(smallest)) smallest = left;
+            if (right &lt; n &amp;&amp; heap.get(right) &lt; heap.get(smallest)) smallest = right;
+            if (smallest == i) break;
+            swap(i, smallest);
+            i = smallest;
+        }
+    }
+
+    private void swap(int i, int j) {
+        int tmp = heap.get(i);
+        heap.set(i, heap.get(j));
+        heap.set(j, tmp);
+    }
+}</code></pre>
+        </div>
+
+        <div class="impl-panel" id="impl-bst">
+          <p style="font-size:13px;">Recursive <strong>Binary Search Tree</strong> with <code>insert</code>, <code>contains</code>, and sorted <code>inOrder</code> traversal.</p>
+          <pre><button class="copy-btn" type="button">Copy</button><code>import java.util.ArrayList;
+import java.util.List;
+
+public class SimpleBST {
+    private static class Node {
+        int val;
+        Node left, right;
+        Node(int val) { this.val = val; }
+    }
+
+    private Node root;
+
+    public void insert(int val) {
+        root = insertRec(root, val);
+    }
+
+    private Node insertRec(Node node, int val) {
+        if (node == null) return new Node(val);
+        if (val &lt; node.val) node.left = insertRec(node.left, val);
+        else if (val &gt; node.val) node.right = insertRec(node.right, val);
+        return node;
+    }
+
+    public boolean contains(int val) {
+        Node cur = root;
+        while (cur != null) {
+            if (val == cur.val) return true;
+            cur = val &lt; cur.val ? cur.left : cur.right;
+        }
+        return false;
+    }
+
+    public List&lt;Integer&gt; inOrder() {
+        List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+        inOrderRec(root, res);
+        return res;
+    }
+
+    private void inOrderRec(Node node, List&lt;Integer&gt; res) {
+        if (node == null) return;
+        inOrderRec(node.left, res);
+        res.add(node.val);
+        inOrderRec(node.right, res);
+    }
+}</code></pre>
+        </div>
+
+        <div class="impl-panel" id="impl-graph">
+          <p style="font-size:13px;">Adjacency-list undirected <strong>Graph</strong> with both <strong>BFS</strong> (queue) and <strong>DFS</strong> (recursion) in <strong>O(V + E)</strong> time.</p>
+          <pre><button class="copy-btn" type="button">Copy</button><code>import java.util.*;
+
+public class SimpleGraph {
+    private final Map&lt;Integer, List&lt;Integer&gt;&gt; adj = new HashMap&lt;&gt;();
+
+    public void addEdge(int u, int v) {
+        adj.computeIfAbsent(u, k -&gt; new ArrayList&lt;&gt;()).add(v);
+        adj.computeIfAbsent(v, k -&gt; new ArrayList&lt;&gt;()).add(u);
+    }
+
+    public List&lt;Integer&gt; bfs(int start) {
+        List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+        Set&lt;Integer&gt; visited = new HashSet&lt;&gt;();
+        Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+
+        visited.add(start);
+        queue.offer(start);
+        while (!queue.isEmpty()) {
+            int cur = queue.poll();
+            order.add(cur);
+            for (int next : adj.getOrDefault(cur, List.of())) {
+                if (visited.add(next)) queue.offer(next);
+            }
+        }
+        return order;
+    }
+
+    public List&lt;Integer&gt; dfs(int start) {
+        List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+        dfsRec(start, new HashSet&lt;&gt;(), order);
+        return order;
+    }
+
+    private void dfsRec(int cur, Set&lt;Integer&gt; visited, List&lt;Integer&gt; order) {
+        if (!visited.add(cur)) return;
+        order.add(cur);
+        for (int next : adj.getOrDefault(cur, List.of())) {
+            dfsRec(next, visited, order);
+        }
+    }
+}</code></pre>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Live animations + Java code for Quick Sort &amp; Merge Sort.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-ds-java" aria-pressed="false">Mark Module 2 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 3: QUICK SORT & MERGE SORT DEMOS -->
+      <section class="module-card" id="mod-sort">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 3 of 4 · Interactive Sorting</span>
+            <h2 class="module-title">Quick Sort &amp; Merge Sort Demos (Java)</h2>
+          </div>
+          <span class="inspector-badge">O(n log n) Divide &amp; Conquer</span>
+        </div>
+
+        <div class="viz-toolbar">
+          <div class="viz-controls">
+            <select id="sort-algo-select" class="viz-select" aria-label="Sorting algorithm">
+              <option value="quick">Quick Sort — O(n log n) avg · O(log n) space</option>
+              <option value="merge">Merge Sort — O(n log n) always · O(n) space</option>
+              <option value="bubble">Bubble Sort — O(n²) · O(1) space</option>
+            </select>
+            <button type="button" id="sort-start-btn" class="btn btn-primary">Play</button>
+            <button type="button" id="sort-pause-btn" class="btn" disabled>Pause</button>
+            <button type="button" id="sort-reset-btn" class="btn">Shuffle</button>
+          </div>
+          <div class="viz-controls mono" style="font-size: 12px;">
+            <label style="display:flex;align-items:center;gap:6px;color:var(--on-surface-variant);">
+              Speed
+              <input id="sort-speed" type="range" min="15" max="200" value="145" style="width:90px;accent-color:var(--primary);" />
+            </label>
+            <span class="inspector-badge">Steps: <strong id="sort-steps">0</strong></span>
+          </div>
+        </div>
+
+        <div id="sort-bars" class="bars-stage" aria-live="off"></div>
+
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--primary);"></span>Unsorted</span>
+          <span><span class="legend-dot" style="background:var(--warning);"></span>Comparing / Range</span>
+          <span><span class="legend-dot" style="background:var(--danger);"></span>Swap / Pivot / Write</span>
+          <span><span class="legend-dot" style="background:var(--positive);"></span>Sorted</span>
+        </div>
+
+        <div class="code-split">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <h3 style="font-size:15px;">Quick Sort (Java · Lomuto Partition)</h3>
+            <pre><button class="copy-btn" type="button">Copy</button><code>public class QuickSort {
+    public static void sort(int[] a) {
+        quickSort(a, 0, a.length - 1);
+    }
+
+    private static void quickSort(int[] a, int lo, int hi) {
+        if (lo &gt;= hi) return;
+        int p = partition(a, lo, hi);
+        quickSort(a, lo, p - 1);
+        quickSort(a, p + 1, hi);
+    }
+
+    private static int partition(int[] a, int lo, int hi) {
+        int pivot = a[hi];
+        int i = lo;
+        for (int j = lo; j &lt; hi; j++) {
+            if (a[j] &lt; pivot) {
+                swap(a, i++, j);
+            }
+        }
+        swap(a, i, hi);
+        return i;
+    }
+
+    private static void swap(int[] a, int i, int j) {
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+}</code></pre>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <h3 style="font-size:15px;">Merge Sort (Java · Stable Top-Down)</h3>
+            <pre><button class="copy-btn" type="button">Copy</button><code>public class MergeSort {
+    public static void sort(int[] a) {
+        int[] buf = new int[a.length];
+        mergeSort(a, buf, 0, a.length - 1);
+    }
+
+    private static void mergeSort(int[] a, int[] buf, int lo, int hi) {
+        if (lo &gt;= hi) return;
+        int mid = lo + (hi - lo) / 2;
+        mergeSort(a, buf, lo, mid);
+        mergeSort(a, buf, mid + 1, hi);
+        merge(a, buf, lo, mid, hi);
+    }
+
+    private static void merge(int[] a, int[] buf, int lo, int mid, int hi) {
+        System.arraycopy(a, lo, buf, lo, hi - lo + 1);
+        int i = lo, j = mid + 1, k = lo;
+        while (i &lt;= mid &amp;&amp; j &lt;= hi) {
+            a[k++] = buf[i] &lt;= buf[j] ? buf[i++] : buf[j++];
+        }
+        while (i &lt;= mid) a[k++] = buf[i++];
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Binary Search &amp; BFS / DFS Grid Pathfinding.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-sort" aria-pressed="false">Mark Module 3 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 4: BINARY SEARCH & BFS/DFS GRID -->
+      <section class="module-card" id="mod-search-graph">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 4 of 4 · Search &amp; Graph Traversal</span>
+            <h2 class="module-title">Binary Search &amp; BFS / DFS Grid Visualizer</h2>
+          </div>
+          <span class="inspector-badge">O(log n) &amp; O(V + E)</span>
+        </div>
+
+        <h3 style="font-size:15.5px;">Binary Search</h3>
+        <div class="viz-toolbar">
+          <div class="viz-controls">
+            <label class="mono" style="font-size:12px;color:var(--on-surface-variant);">Target:</label>
+            <input id="bs-target" class="viz-input" type="number" style="width:86px;font-family:var(--ff-mono);" />
+            <button type="button" id="bs-start-btn" class="btn btn-primary">Play</button>
+            <button type="button" id="bs-reset-btn" class="btn">New Array</button>
+          </div>
+          <span id="bs-status" class="inspector-badge">Ready</span>
+        </div>
+        <div id="bs-container" class="bs-stage"></div>
+
+        <h3 style="font-size:15.5px;margin-top:8px;">BFS / DFS Grid Pathfinding</h3>
+        <div class="viz-toolbar">
+          <div class="viz-controls">
+            <select id="path-algo-select" class="viz-select" aria-label="Traversal algorithm">
+              <option value="bfs">BFS (Shortest Path)</option>
+              <option value="dfs">DFS (Depth-First)</option>
+            </select>
+            <button type="button" id="path-run-btn" class="btn btn-primary">Play</button>
+            <button type="button" id="path-clear-btn" class="btn">Clear Path</button>
+            <button type="button" id="path-reset-btn" class="btn">Reset Walls</button>
+          </div>
+          <span id="path-status" class="inspector-badge">Click cells to toggle walls</span>
+        </div>
+        <div class="grid-wrap">
+          <div id="path-grid" class="path-grid"></div>
+        </div>
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:var(--positive);"></span>Start</span>
+          <span><span class="legend-dot" style="background:var(--danger);"></span>Target</span>
+          <span><span class="legend-dot" style="background:#475569;"></span>Wall</span>
+          <span><span class="legend-dot" style="background:rgba(34,211,238,0.65);"></span>Visited</span>
+          <span><span class="legend-dot" style="background:var(--warning);"></span>Path</span>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">See more patterns in <a href="dsa_patterns_in_java.html">DSA Patterns in Java</a>.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-search-graph" aria-pressed="false">Mark Module 4 Complete</button>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        Part of <strong>EngHub</strong> &middot;
+        <a href="index.html">Home</a> &middot;
+        <a href="dsa_patterns_in_java.html">DSA Patterns in Java</a> &middot;
+        <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
+        <a href="#mod-ds-overview">Back to top &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const layoutShell = document.getElementById('layout-shell');
+      const completed = new Set();
+      const totalMods = 4;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('enghub-theme', next); } catch (_) {}
+      });
+
+      let tocCollapsed = false;
+      tocToggleBtn?.addEventListener('click', () => {
+        tocCollapsed = !tocCollapsed;
+        layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+        tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      function updateProgress() {
+        const count = completed.size;
+        document.getElementById('progress-label').textContent = `${count} / ${totalMods} Modules`;
+        document.getElementById('progress-fill').style.width = `${Math.round((count / totalMods) * 100)}%`;
+        const btns = Array.from(document.querySelectorAll('.complete-btn'));
+        btns.forEach((btn, i) => {
+          const done = completed.has(btn.getAttribute('data-complete'));
+          btn.classList.toggle('is-active', done);
+          btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+          btn.textContent = done ? `Module ${i + 1} Completed ✓` : `Mark Module ${i + 1} Complete`;
+        });
+        document.querySelectorAll('.toc-link').forEach(link => {
+          link.classList.toggle('is-done', completed.has(link.getAttribute('data-mod')));
+        });
+      }
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-complete');
+          if (completed.has(id)) completed.delete(id); else completed.add(id);
+          updateProgress();
+        });
+      });
+
+      // Scroll-spy
+      const sections = Array.from(document.querySelectorAll('main .module-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-mod') === id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(s => observer.observe(s));
+      }
+
+      // Java Implementation Tabs
+      document.querySelectorAll('[data-impl-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-impl-tab');
+          document.querySelectorAll('[data-impl-tab]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.impl-panel').forEach(p => p.classList.toggle('is-active', p.id === 'impl-' + tab));
+        });
+      });
+
+      // Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.nextElementSibling ? btn.nextElementSibling.innerText : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Sorting Visualizer (Quick Sort, Merge Sort, Bubble Sort)
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      let sortArr = [], sortSteps = 0, sortPaused = false, sortToken = 0;
+
+      function renderBars(highlights = {}) {
+        document.getElementById('sort-bars').innerHTML = sortArr.map((v, i) =>
+          `<div class="sort-bar ${highlights[i] || ''}" style="height:${v}%"></div>`
+        ).join('');
+      }
+
+      function resetSort() {
+        sortToken++;
+        sortPaused = false;
+        sortSteps = 0;
+        sortArr = Array.from({ length: 24 }, () => Math.floor(Math.random() * 82) + 14);
+        document.getElementById('sort-steps').textContent = '0';
+        const pb = document.getElementById('sort-pause-btn');
+        pb.disabled = true;
+        pb.textContent = 'Pause';
+        renderBars();
+      }
+
+      async function waitStep() {
+        while (sortPaused) await sleep(50);
+        const sp = Number(document.getElementById('sort-speed').value);
+        await sleep(Math.max(12, 215 - sp));
+      }
+
+      function bumpStep() {
+        sortSteps++;
+        document.getElementById('sort-steps').textContent = String(sortSteps);
+      }
+
+      async function quickSort(lo, hi, token) {
+        if (lo >= hi || token !== sortToken) return;
+        const p = await partition(lo, hi, token);
+        await quickSort(lo, p - 1, token);
+        await quickSort(p + 1, hi, token);
+      }
+
+      async function partition(lo, hi, token) {
+        const pivot = sortArr[hi];
+        let i = lo;
+        for (let j = lo; j < hi; j++) {
+          if (token !== sortToken) return lo;
+          bumpStep();
+          renderBars({ [hi]: 'is-swap', [j]: 'is-compare', [i]: 'is-compare' });
+          await waitStep();
+          if (sortArr[j] < pivot) {
+            [sortArr[i], sortArr[j]] = [sortArr[j], sortArr[i]];
+            renderBars({ [hi]: 'is-swap', [i]: 'is-swap', [j]: 'is-swap' });
+            await waitStep();
+            i++;
+          }
+        }
+        [sortArr[i], sortArr[hi]] = [sortArr[hi], sortArr[i]];
+        return i;
+      }
+
+      async function mergeSort(lo, hi, token) {
+        if (lo >= hi || token !== sortToken) return;
+        const mid = lo + Math.floor((hi - lo) / 2);
+        await mergeSort(lo, mid, token);
+        await mergeSort(mid + 1, hi, token);
+        await merge(lo, mid, hi, token);
+      }
+
+      async function merge(lo, mid, hi, token) {
+        const copy = sortArr.slice(lo, hi + 1);
+        let i = 0, j = mid - lo + 1, k = lo;
+        while (i <= mid - lo && j <= hi - lo) {
+          if (token !== sortToken) return;
+          bumpStep();
+          const hiMap = {};
+          for (let x = lo; x <= hi; x++) hiMap[x] = 'is-compare';
+          hiMap[k] = 'is-swap';
+          renderBars(hiMap);
+          await waitStep();
+          sortArr[k++] = copy[i] <= copy[j] ? copy[i++] : copy[j++];
+        }
+        while (i <= mid - lo) {
+          if (token !== sortToken) return;
+          bumpStep();
+          sortArr[k] = copy[i++];
+          renderBars({ [k]: 'is-swap' });
+          await waitStep();
+          k++;
+        }
+        while (j <= hi - lo) {
+          if (token !== sortToken) return;
+          bumpStep();
+          sortArr[k] = copy[j++];
+          renderBars({ [k]: 'is-swap' });
+          await waitStep();
+          k++;
+        }
+      }
+
+      async function bubbleSort(token) {
+        for (let i = 0; i < sortArr.length; i++) {
+          for (let j = 0; j < sortArr.length - i - 1; j++) {
+            if (token !== sortToken) return;
+            bumpStep();
+            const hi = { [j]: 'is-compare', [j + 1]: 'is-compare' };
+            for (let s = sortArr.length - i; s < sortArr.length; s++) hi[s] = 'is-sorted';
+            renderBars(hi);
+            await waitStep();
+            if (sortArr[j] > sortArr[j + 1]) {
+              [sortArr[j], sortArr[j + 1]] = [sortArr[j + 1], sortArr[j]];
+              hi[j] = 'is-swap'; hi[j + 1] = 'is-swap';
+              renderBars(hi);
+              await waitStep();
+            }
+          }
+        }
+      }
+
+      document.getElementById('sort-start-btn').addEventListener('click', async () => {
+        const token = ++sortToken;
+        sortPaused = false;
+        const pb = document.getElementById('sort-pause-btn');
+        pb.disabled = false;
+        pb.textContent = 'Pause';
+        const algo = document.getElementById('sort-algo-select').value;
+        if (algo === 'quick') await quickSort(0, sortArr.length - 1, token);
+        else if (algo === 'merge') await mergeSort(0, sortArr.length - 1, token);
+        else await bubbleSort(token);
+        if (token === sortToken) {
+          const done = {};
+          sortArr.forEach((_, idx) => { done[idx] = 'is-sorted'; });
+          renderBars(done);
+          pb.disabled = true;
+        }
+      });
+
+      document.getElementById('sort-pause-btn').addEventListener('click', () => {
+        sortPaused = !sortPaused;
+        document.getElementById('sort-pause-btn').textContent = sortPaused ? 'Resume' : 'Pause';
+      });
+      document.getElementById('sort-reset-btn').addEventListener('click', resetSort);
+
+      // Binary Search Visualizer
+      let bsArr = [];
+      function renderBs(lo, hi, mid, found) {
+        document.getElementById('bs-container').innerHTML = bsArr.map((v, i) => {
+          let cls = '', label = '';
+          if (i === found) { cls = 'is-found'; label = 'FOUND'; }
+          else if (i === mid) { cls = 'is-mid'; label = 'MID'; }
+          else if (lo !== -1 && (i < lo || i > hi)) { cls = 'is-out'; }
+          else if (i === lo || i === hi) { cls = 'is-bound'; label = i === lo && i === hi ? 'L/H' : (i === lo ? 'LOW' : 'HIGH'); }
+          return `<div class="bs-cell-wrap"><div class="bs-box ${cls}">${v}</div><span class="bs-label">${label}</span></div>`;
+        }).join('');
+      }
+      function resetBs() {
+        const set = new Set();
+        while (set.size < 14) set.add(Math.floor(Math.random() * 90) + 5);
+        bsArr = Array.from(set).sort((a, b) => a - b);
+        document.getElementById('bs-target').value = String(bsArr[Math.floor(Math.random() * bsArr.length)]);
+        document.getElementById('bs-status').textContent = 'Ready';
+        renderBs(-1, -1, -1, -1);
+      }
+      document.getElementById('bs-start-btn').addEventListener('click', async () => {
+        const target = Number(document.getElementById('bs-target').value);
+        let lo = 0, hi = bsArr.length - 1;
+        while (lo <= hi) {
+          const mid = Math.floor((lo + hi) / 2);
+          document.getElementById('bs-status').textContent = `Checking mid[${mid}] = ${bsArr[mid]}`;
+          renderBs(lo, hi, mid, -1);
+          await sleep(550);
+          if (bsArr[mid] === target) {
+            document.getElementById('bs-status').textContent = `Found ${target} at index ${mid}`;
+            renderBs(lo, hi, mid, mid);
+            return;
+          }
+          if (bsArr[mid] < target) lo = mid + 1;
+          else hi = mid - 1;
+        }
+        document.getElementById('bs-status').textContent = `${target} not found`;
+        renderBs(lo, hi, -1, -1);
+      });
+      document.getElementById('bs-reset-btn').addEventListener('click', resetBs);
+
+      // BFS / DFS Grid Visualizer
+      const ROWS = 9, COLS = 15, START = [4, 2], END = [4, 12];
+      let walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
+      const visited = new Set(), pathSet = new Set();
+      const key = (r, c) => `${r},${c}`;
+
+      function renderGrid() {
+        const g = document.getElementById('path-grid');
+        g.style.gridTemplateColumns = `repeat(${COLS}, 28px)`;
+        let html = '';
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const k = key(r, c);
+            let cls = '';
+            if (r === START[0] && c === START[1]) cls = 'is-start';
+            else if (r === END[0] && c === END[1]) cls = 'is-end';
+            else if (walls.has(k)) cls = 'is-wall';
+            else if (pathSet.has(k)) cls = 'is-path';
+            else if (visited.has(k)) cls = 'is-visited';
+            html += `<button type="button" data-wall="${k}" class="g-cell ${cls}" aria-label="Cell ${r},${c}"></button>`;
+          }
+        }
+        g.innerHTML = html;
+      }
+
+      document.getElementById('path-grid').addEventListener('click', e => {
+        const cell = e.target.closest('[data-wall]');
+        if (!cell) return;
+        const k = cell.getAttribute('data-wall');
+        if (k === key(...START) || k === key(...END)) return;
+        if (walls.has(k)) walls.delete(k); else walls.add(k);
+        renderGrid();
+      });
+
+      function clearPath() {
+        visited.clear(); pathSet.clear();
+        document.getElementById('path-status').textContent = 'Path cleared';
+        renderGrid();
+      }
+
+      document.getElementById('path-clear-btn').addEventListener('click', clearPath);
+      document.getElementById('path-reset-btn').addEventListener('click', () => {
+        walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
+        clearPath();
+      });
+
+      document.getElementById('path-run-btn').addEventListener('click', async () => {
+        clearPath();
+        const algo = document.getElementById('path-algo-select').value;
+        const frontier = [START];
+        const cameFrom = {};
+        const seen = new Set([key(...START)]);
+        const dirs = [[0,1],[1,0],[0,-1],[-1,0]];
+        let found = false;
+        while (frontier.length) {
+          const [r, c] = algo === 'bfs' ? frontier.shift() : frontier.pop();
+          const k = key(r, c);
+          if (r === END[0] && c === END[1]) { found = true; break; }
+          if (k !== key(...START)) {
+            visited.add(k);
+            renderGrid();
+            await sleep(22);
+          }
+          for (const [dr, dc] of dirs) {
+            const nr = r + dr, nc = c + dc, nk = key(nr, nc);
+            if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !walls.has(nk) && !seen.has(nk)) {
+              seen.add(nk);
+              cameFrom[nk] = k;
+              frontier.push([nr, nc]);
+            }
+          }
+        }
+        if (found) {
+          let cur = key(...END);
+          while (cur && cur !== key(...START)) {
+            pathSet.add(cur);
+            cur = cameFrom[cur];
+          }
+          renderGrid();
+          document.getElementById('path-status').textContent = `Reached target (${pathSet.size} steps)`;
+        } else {
+          document.getElementById('path-status').textContent = 'Target unreachable — blocked by walls';
+        }
+      });
+
+      resetSort();
+      resetBs();
+      renderGrid();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

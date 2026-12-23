@@ -442,7 +442,8 @@
 ./apache_kafka_foundations.html
 ./interview_questions.html
 ./platform_infrastructure_orchestration.html
-./data_storage_and_nosql.html</pre>
+./data_storage_and_nosql.html
+./algorithm_demos.html</pre>
           <button type="button" id="copy-layout-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-xs font-semibold transition-colors shrink-0">
             Copy Layout
           </button>
@@ -489,117 +490,28 @@
       <div id="github-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- 4. FEATURES > ALGORITHM DEMOS VIEW -->
-    <section id="view-algorithms" class="spa-view hidden space-y-6">
-      <div>
-        <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
-        <h1 class="text-3xl font-bold tracking-tight">Algorithm Demos</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-1">Interactive visualizers with Play, Step/Pause, and Reset controls.</p>
-      </div>
-
-      <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] flex-wrap">
-        <button type="button" data-algo-tab="sort" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Bubble &amp; Quick Sort</button>
-        <button type="button" data-algo-tab="search" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">Binary Search</button>
-        <button type="button" data-algo-tab="path" class="algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all">BFS / DFS Grid</button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 sm:p-6 flex flex-col">
-          <!-- Sorting Panel -->
-          <div id="algo-panel-sort" class="algo-panel space-y-5 flex-1 flex flex-col">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="sort-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-medium focus:outline-none">
-                  <option value="bubble">Bubble Sort</option>
-                  <option value="quick">Quick Sort</option>
-                </select>
-                <button type="button" id="sort-start-btn" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-sm font-semibold">Play</button>
-                <button type="button" id="sort-pause-btn" disabled class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] text-sm font-medium disabled:opacity-40">Pause</button>
-                <button type="button" id="sort-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset</button>
-              </div>
-              <div class="flex items-center gap-3 text-xs font-mono">
-                <label class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                  Speed
-                  <input id="sort-speed" type="range" min="10" max="200" value="150" class="w-20 accent-[#60a5fa]" />
-                </label>
-                <span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-[#0b0f17]">Steps: <strong id="sort-steps">0</strong></span>
-              </div>
-            </div>
-            <div id="sort-bars" class="h-64 sm:h-72 flex items-end justify-center gap-1 pt-4 px-2 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#60a5fa]"></span>Unsorted</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Comparing</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Swap / Pivot</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Sorted</span>
-            </div>
-          </div>
-
-          <!-- Binary Search Panel -->
-          <div id="algo-panel-search" class="algo-panel hidden space-y-5 flex-1 flex flex-col">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Target:</label>
-                <input id="bs-target" type="number" value="42" class="w-20 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-mono focus:outline-none" />
-                <button type="button" id="bs-start-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold">Play</button>
-                <button type="button" id="bs-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset</button>
-              </div>
-              <span id="bs-status" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">Ready</span>
-            </div>
-            <div id="bs-container" class="flex-1 min-h-[220px] flex flex-wrap items-center justify-center gap-2 p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#60a5fa]"></span>Low / High</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Mid</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Found</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700"></span>Eliminated</span>
-            </div>
-          </div>
-
-          <!-- BFS / DFS Panel -->
-          <div id="algo-panel-path" class="algo-panel hidden space-y-5 flex-1 flex flex-col">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="path-algo-select" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] text-sm font-medium focus:outline-none">
-                  <option value="bfs">BFS (Shortest Path)</option>
-                  <option value="dfs">DFS (Depth-First)</option>
-                </select>
-                <button type="button" id="path-run-btn" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold">Play</button>
-                <button type="button" id="path-clear-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Clear Path</button>
-                <button type="button" id="path-reset-btn" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium">Reset Walls</button>
-              </div>
-              <span id="path-status" class="text-xs font-mono text-slate-500 dark:text-slate-400">Click cells to toggle walls</span>
-            </div>
-            <div class="flex justify-center overflow-x-auto py-2">
-              <div id="path-grid" class="grid gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]"></div>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Start</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Target</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-700"></span>Wall</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400/70"></span>Visited</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Path</span>
-            </div>
-          </div>
+    <!-- 4. FEATURES > ALGORITHM DEMOS VIEW (loaded from separate algorithm_demos.html) -->
+    <section id="view-algorithms" class="spa-view hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Algorithm Demos &amp; Data Structures</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./algorithm_demos.html</code> to keep <code>index.html</code> lightweight.
+          </p>
         </div>
-
-        <!-- Side Panel: Complexity & Pseudocode -->
-        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col space-y-4">
-          <h3 id="algo-info-title" class="text-lg font-bold">Bubble &amp; Quick Sort</h3>
-          <p id="algo-info-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-[11px] font-mono uppercase text-slate-400">Time (Avg)</div>
-              <div id="algo-info-time" class="text-sm font-mono font-semibold text-blue-600 dark:text-[#60a5fa] mt-0.5"></div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-[11px] font-mono uppercase text-slate-400">Space</div>
-              <div id="algo-info-space" class="text-sm font-mono font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5"></div>
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-mono uppercase text-slate-400 mb-2">Pseudocode</div>
-            <pre id="algo-info-code" class="p-3.5 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-[#243047]"></pre>
-          </div>
-        </div>
+        <a href="./algorithm_demos.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+          Open Standalone Page &rarr;
+        </a>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
+        <iframe
+          id="algo-demos-iframe"
+          src="./algorithm_demos.html"
+          title="Algorithm Demos & Fundamental Data Structures"
+          class="w-full border-0"
+          style="height: 82vh; min-height: 680px;"
+        ></iframe>
       </div>
     </section>
 
@@ -1081,9 +993,9 @@
       /* UNIFIED CLIENT-SIDE SEARCH_INDEX                                    */
       /* ------------------------------------------------------------------- */
       var ALGO_SEARCH_ITEMS = [
-        { tab: 'sort', title: 'Bubble & Quick Sort Visualizer', category: 'Algorithm Demo', keywords: ['sort', 'sorting', 'bubble sort', 'quick sort', 'partition', 'o(n log n)'] },
-        { tab: 'search', title: 'Binary Search Visualizer', category: 'Algorithm Demo', keywords: ['binary search', 'search', 'sorted array', 'o(log n)', 'mid'] },
-        { tab: 'path', title: 'BFS / DFS Grid Pathfinding', category: 'Algorithm Demo', keywords: ['bfs', 'dfs', 'grid', 'pathfinding', 'shortest path', 'graph', 'traversal'] }
+        { tab: 'ds', title: 'Fundamental Data Structures (Java)', category: 'Algorithm Demos', keywords: ['array', 'linked list', 'stack', 'queue', 'heap', 'min-heap', 'hash map', 'bst', 'binary search tree', 'graph', 'bfs', 'dfs'] },
+        { tab: 'sort', title: 'Quick Sort & Merge Sort Visualizer (Java)', category: 'Algorithm Demos', keywords: ['sort', 'sorting', 'quick sort', 'merge sort', 'bubble sort', 'partition', 'o(n log n)'] },
+        { tab: 'search', title: 'Binary Search & BFS / DFS Grid', category: 'Algorithm Demos', keywords: ['binary search', 'search', 'bfs', 'dfs', 'grid', 'pathfinding', 'graph'] }
       ];
 
       var SEARCH_INDEX = [];
@@ -1559,299 +1471,6 @@
       }
 
       /* ------------------------------------------------------------------- */
-      /* ALGORITHM VISUALIZERS                                               */
-      /* ------------------------------------------------------------------- */
-      var ALGO_INFO = {
-        sort: {
-          title: 'Bubble & Quick Sort',
-          desc: 'Compare adjacent-swap sorting (Bubble Sort) against divide-and-conquer partitioning (Quick Sort).',
-          time: 'O(n^2) / O(n log n)',
-          space: 'O(1) / O(log n)',
-          code: 'Bubble Sort:\nfor i = 0..n-1\n  for j = 0..n-i-2\n    if a[j] > a[j+1]: swap\n\nQuick Sort:\np = partition(a, lo, hi)\nquickSort(a, lo, p - 1)\nquickSort(a, p + 1, hi)'
-        },
-        search: {
-          title: 'Binary Search',
-          desc: 'Halves the sorted search interval at every step until the target is located or the interval empties.',
-          time: 'O(log n)',
-          space: 'O(1)',
-          code: 'lo = 0, hi = n - 1\nwhile lo <= hi:\n  mid = (lo + hi) / 2\n  if a[mid] == target: return mid\n  if a[mid] < target: lo = mid + 1\n  else: hi = mid - 1'
-        },
-        path: {
-          title: 'BFS / DFS Grid Pathfinding',
-          desc: 'BFS explores level-by-level guaranteeing the shortest path; DFS explores deeply along one branch first.',
-          time: 'O(V + E)',
-          space: 'O(V)',
-          code: 'frontier = [start]\nwhile frontier not empty:\n  cur = BFS ? shift() : pop()\n  if cur == target: return path\n  for n in neighbors(cur):\n    if valid(n): push(n)'
-        }
-      };
-
-      function switchAlgoTab(tab) {
-        document.querySelectorAll('.algo-panel').forEach(function (p) { p.classList.add('hidden'); });
-        var activePanel = document.getElementById('algo-panel-' + tab);
-        if (activePanel) activePanel.classList.remove('hidden');
-        document.querySelectorAll('.algo-tab').forEach(function (b) {
-          var isAct = b.dataset.algoTab === tab;
-          b.className = isAct
-            ? 'algo-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-[#1a2234] text-blue-600 dark:text-[#60a5fa] shadow-sm'
-            : 'algo-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-        });
-        var info = ALGO_INFO[tab];
-        if (info) {
-          document.getElementById('algo-info-title').textContent = info.title;
-          document.getElementById('algo-info-desc').textContent = info.desc;
-          document.getElementById('algo-info-time').textContent = info.time;
-          document.getElementById('algo-info-space').textContent = info.space;
-          document.getElementById('algo-info-code').textContent = info.code;
-        }
-      }
-
-      function sleep(ms) {
-        return new Promise(function (resolve) { setTimeout(resolve, ms); });
-      }
-
-      // Sorting
-      var sortArr = [];
-      var sortSteps = 0;
-      var sortPaused = false;
-      var sortToken = 0;
-
-      function renderSortBars(highlights) {
-        highlights = highlights || {};
-        document.getElementById('sort-bars').innerHTML = sortArr.map(function (v, i) {
-          var color = highlights[i] || 'bg-[#60a5fa]';
-          return '<div style="height:' + v + '%" class="flex-1 max-w-[20px] rounded-t-md ' + color + ' transition-all duration-100"></div>';
-        }).join('');
-      }
-
-      function resetSort() {
-        sortToken++;
-        sortPaused = false;
-        sortSteps = 0;
-        sortArr = [];
-        for (var i = 0; i < 24; i++) {
-          sortArr.push(Math.floor(Math.random() * 82) + 14);
-        }
-        document.getElementById('sort-steps').textContent = '0';
-        var pb = document.getElementById('sort-pause-btn');
-        pb.disabled = true;
-        pb.textContent = 'Pause';
-        renderSortBars();
-      }
-
-      async function waitSortStep() {
-        while (sortPaused) await sleep(50);
-        var sp = Number(document.getElementById('sort-speed').value);
-        await sleep(Math.max(10, 210 - sp));
-      }
-
-      async function partitionSort(low, high, token) {
-        var pivot = sortArr[high];
-        var i = low - 1;
-        for (var j = low; j < high; j++) {
-          if (token !== sortToken) return low;
-          sortSteps++;
-          document.getElementById('sort-steps').textContent = String(sortSteps);
-          var hi = {};
-          hi[high] = 'bg-rose-500';
-          hi[j] = 'bg-amber-400';
-          renderSortBars(hi);
-          await waitSortStep();
-          if (sortArr[j] < pivot) {
-            i++;
-            var tmp = sortArr[i];
-            sortArr[i] = sortArr[j];
-            sortArr[j] = tmp;
-          }
-        }
-        var tmp2 = sortArr[i + 1];
-        sortArr[i + 1] = sortArr[high];
-        sortArr[high] = tmp2;
-        return i + 1;
-      }
-
-      async function quickSort(low, high, token) {
-        if (low >= high || token !== sortToken) return;
-        var p = await partitionSort(low, high, token);
-        await quickSort(low, p - 1, token);
-        await quickSort(p + 1, high, token);
-      }
-
-      async function startSort() {
-        var token = ++sortToken;
-        sortPaused = false;
-        document.getElementById('sort-pause-btn').disabled = false;
-        var algo = document.getElementById('sort-algo-select').value;
-        if (algo === 'bubble') {
-          for (var i = 0; i < sortArr.length; i++) {
-            for (var j = 0; j < sortArr.length - i - 1; j++) {
-              if (token !== sortToken) return;
-              sortSteps++;
-              document.getElementById('sort-steps').textContent = String(sortSteps);
-              var hi = {};
-              hi[j] = 'bg-amber-400';
-              hi[j + 1] = 'bg-amber-400';
-              for (var s = sortArr.length - i; s < sortArr.length; s++) hi[s] = 'bg-emerald-500';
-              renderSortBars(hi);
-              await waitSortStep();
-              if (sortArr[j] > sortArr[j + 1]) {
-                var tmp = sortArr[j];
-                sortArr[j] = sortArr[j + 1];
-                sortArr[j + 1] = tmp;
-                hi[j] = 'bg-rose-500';
-                hi[j + 1] = 'bg-rose-500';
-                renderSortBars(hi);
-                await waitSortStep();
-              }
-            }
-          }
-        } else {
-          await quickSort(0, sortArr.length - 1, token);
-        }
-        if (token === sortToken) {
-          var done = {};
-          for (var k = 0; k < sortArr.length; k++) done[k] = 'bg-emerald-500';
-          renderSortBars(done);
-          document.getElementById('sort-pause-btn').disabled = true;
-        }
-      }
-
-      // Binary Search
-      var bsArr = [];
-      function renderBsBoxes(low, high, mid, found) {
-        document.getElementById('bs-container').innerHTML = bsArr.map(function (v, i) {
-          var cls = 'bg-white dark:bg-[#131926] border-slate-300 dark:border-[#243047] text-slate-800 dark:text-slate-100';
-          var label = '';
-          if (i === found) {
-            cls = 'bg-emerald-500 border-emerald-500 text-white scale-110';
-            label = 'FOUND';
-          } else if (i === mid) {
-            cls = 'bg-amber-400 border-amber-400 text-slate-900 scale-105';
-            label = 'MID';
-          } else if (low !== -1 && (i < low || i > high)) {
-            cls = 'bg-slate-200 dark:bg-[#1a2234]/40 border-transparent text-slate-400 opacity-50';
-          } else if (i === low || i === high) {
-            cls = 'bg-[#60a5fa]/15 border-[#60a5fa] text-blue-600 dark:text-[#60a5fa]';
-            label = i === low && i === high ? 'L/H' : (i === low ? 'LOW' : 'HIGH');
-          }
-          return '<div class="flex flex-col items-center gap-1"><div class="w-11 h-11 rounded-xl border-2 font-mono font-semibold text-sm flex items-center justify-center transition-all duration-300 ' + cls + '">' + v + '</div><span class="h-3 text-[9px] font-mono text-slate-400">' + label + '</span></div>';
-        }).join('');
-      }
-
-      function resetBinarySearch() {
-        var set = {};
-        var list = [];
-        while (list.length < 14) {
-          var n = Math.floor(Math.random() * 90) + 5;
-          if (!set[n]) { set[n] = true; list.push(n); }
-        }
-        bsArr = list.sort(function (a, b) { return a - b; });
-        document.getElementById('bs-target').value = String(bsArr[Math.floor(Math.random() * bsArr.length)]);
-        document.getElementById('bs-status').textContent = 'Ready';
-        renderBsBoxes(-1, -1, -1, -1);
-      }
-
-      async function startBinarySearch() {
-        var target = Number(document.getElementById('bs-target').value);
-        var low = 0;
-        var high = bsArr.length - 1;
-        while (low <= high) {
-          var mid = Math.floor((low + high) / 2);
-          document.getElementById('bs-status').textContent = 'Checking mid[' + mid + '] = ' + bsArr[mid];
-          renderBsBoxes(low, high, mid, -1);
-          await sleep(600);
-          if (bsArr[mid] === target) {
-            document.getElementById('bs-status').textContent = 'Found ' + target + ' at index ' + mid;
-            renderBsBoxes(low, high, mid, mid);
-            return;
-          } else if (bsArr[mid] < target) {
-            low = mid + 1;
-          } else {
-            high = mid - 1;
-          }
-        }
-        document.getElementById('bs-status').textContent = target + ' not found';
-        renderBsBoxes(low, high, -1, -1);
-      }
-
-      // BFS / DFS Grid
-      var ROWS = 9, COLS = 15, START = [4, 2], END = [4, 12];
-      var walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
-      var visitedSet = new Set();
-      var pathSet = new Set();
-
-      function cellKey(r, c) { return r + ',' + c; }
-
-      function renderPathGrid() {
-        var grid = document.getElementById('path-grid');
-        grid.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(24px, 32px))';
-        var html = '';
-        for (var r = 0; r < ROWS; r++) {
-          for (var c = 0; c < COLS; c++) {
-            var k = cellKey(r, c);
-            var cls = 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047]';
-            if (r === START[0] && c === START[1]) cls = 'bg-emerald-500 border-emerald-500';
-            else if (r === END[0] && c === END[1]) cls = 'bg-rose-500 border-rose-500';
-            else if (walls.has(k)) cls = 'bg-slate-700 border-slate-700';
-            else if (pathSet.has(k)) cls = 'bg-amber-400 border-amber-400';
-            else if (visitedSet.has(k)) cls = 'bg-cyan-400/70 border-cyan-400/70';
-            html += '<button type="button" data-wall="' + r + ',' + c + '" class="grid-cell aspect-square rounded-md border ' + cls + '"></button>';
-          }
-        }
-        grid.innerHTML = html;
-      }
-
-      function clearPathOnly() {
-        visitedSet.clear();
-        pathSet.clear();
-        document.getElementById('path-status').textContent = 'Path cleared';
-        renderPathGrid();
-      }
-
-      async function runPathfinding() {
-        clearPathOnly();
-        var algo = document.getElementById('path-algo-select').value;
-        var frontier = [[START[0], START[1]]];
-        var cameFrom = {};
-        var seen = new Set([cellKey(START[0], START[1])]);
-        var dirs = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-        var found = false;
-
-        while (frontier.length > 0) {
-          var node = algo === 'bfs' ? frontier.shift() : frontier.pop();
-          var r = node[0], c = node[1];
-          var k = cellKey(r, c);
-          if (r === END[0] && c === END[1]) { found = true; break; }
-          if (!(r === START[0] && c === START[1])) {
-            visitedSet.add(k);
-            renderPathGrid();
-            await sleep(22);
-          }
-          for (var d = 0; d < dirs.length; d++) {
-            var nr = r + dirs[d][0];
-            var nc = c + dirs[d][1];
-            var nk = cellKey(nr, nc);
-            if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !walls.has(nk) && !seen.has(nk)) {
-              seen.add(nk);
-              cameFrom[nk] = k;
-              frontier.push([nr, nc]);
-            }
-          }
-        }
-
-        if (found) {
-          var cur = cellKey(END[0], END[1]);
-          while (cur && cur !== cellKey(START[0], START[1])) {
-            pathSet.add(cur);
-            cur = cameFrom[cur];
-          }
-          renderPathGrid();
-          document.getElementById('path-status').textContent = 'Reached target (' + pathSet.size + ' steps)';
-        } else {
-          document.getElementById('path-status').textContent = 'Target unreachable — blocked by walls';
-        }
-      }
-
-      /* ------------------------------------------------------------------- */
       /* INITIALIZATION                                                      */
       /* ------------------------------------------------------------------- */
       function init() {
@@ -1866,10 +1485,6 @@
         renderRepos();
         renderPatternFilters();
         renderPatterns();
-        switchAlgoTab('sort');
-        resetSort();
-        resetBinarySearch();
-        renderPathGrid();
 
         // Single document-level delegated click listener
         document.addEventListener('click', function (e) {
@@ -1900,7 +1515,6 @@
               openPatternModal(act.slice(8));
             } else if (act.indexOf('algo:') === 0) {
               navigateTo('algorithms');
-              switchAlgoTab(act.slice(5));
             }
             return;
           }
@@ -1965,7 +1579,6 @@
 
           var algoTabBtn = e.target.closest('[data-algo-tab]');
           if (algoTabBtn) {
-            switchAlgoTab(algoTabBtn.getAttribute('data-algo-tab'));
             return;
           }
 
@@ -1977,8 +1590,7 @@
             if (!((r === START[0] && c === START[1]) || (r === END[0] && c === END[1]))) {
               var k = cellKey(r, c);
               if (walls.has(k)) walls.delete(k); else walls.add(k);
-              renderPathGrid();
-            }
+                  }
             return;
           }
 
@@ -2081,20 +1693,6 @@
         document.getElementById('github-search').addEventListener('input', renderRepos);
         document.getElementById('pattern-search').addEventListener('input', renderPatterns);
 
-        document.getElementById('sort-start-btn').addEventListener('click', startSort);
-        document.getElementById('sort-pause-btn').addEventListener('click', function () {
-          sortPaused = !sortPaused;
-          document.getElementById('sort-pause-btn').textContent = sortPaused ? 'Resume' : 'Pause';
-        });
-        document.getElementById('sort-reset-btn').addEventListener('click', resetSort);
-        document.getElementById('bs-start-btn').addEventListener('click', startBinarySearch);
-        document.getElementById('bs-reset-btn').addEventListener('click', resetBinarySearch);
-        document.getElementById('path-run-btn').addEventListener('click', runPathfinding);
-        document.getElementById('path-clear-btn').addEventListener('click', clearPathOnly);
-        document.getElementById('path-reset-btn').addEventListener('click', function () {
-          walls = new Set(['2,7', '3,7', '4,7', '5,7', '6,7']);
-          clearPathOnly();
-        });
 
         // Boot initial route
         var rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
