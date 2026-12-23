@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<!-- saved from url=(0151)file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-2 -->
-<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GraphQL Application Development in Java: Complete Interactive Tutorial</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="./graphql_application_development_in_java_files/css2" rel="stylesheet">
-  <script src="./graphql_application_development_in_java_files/saved_resource"></script>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphQL Application Development in Java (Netflix DGS) — EngHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --bg-page: #f5f7fb;
+      --bg-page: #f6f7f9;
       --surface: #ffffff;
-      --surface-dim: #eff2f7;
-      --surface-elevated: #e5eaf2;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
       --surface-translucent: rgba(255, 255, 255, 0.92);
 
       --on-surface: #0f172a;
@@ -34,28 +34,36 @@
       --java-bg: rgba(37, 99, 235, 0.1);
 
       --positive: #059669;
-      --positive-bg: rgba(5, 150, 105, 0.12);
+      --positive-bg: #d1fae5;
       --warning: #d97706;
-      --warning-bg: rgba(217, 119, 6, 0.12);
+      --warning-bg: #fef3c7;
       --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.12);
+      --danger-bg: #fee2e2;
 
-      --code-bg: #111827;
-      --code-fg: #e5e7eb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
     }
 
     :root[data-theme="dark"] {
-      --bg-page: #0a0e17;
-      --surface: #121826;
-      --surface-dim: #182032;
-      --surface-elevated: #212c44;
-      --surface-translucent: rgba(18, 24, 38, 0.92);
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
 
       --on-surface: #f1f5f9;
       --on-surface-variant: #94a3b8;
       --on-surface-muted: #64748b;
-      --border-subtle: rgba(241, 245, 249, 0.09);
-      --border-strong: rgba(241, 245, 249, 0.2);
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
 
       --primary: #ff4ec4;
       --primary-hover: #ff79d3;
@@ -66,31 +74,57 @@
       --java-bg: rgba(96, 165, 250, 0.16);
 
       --positive: #34d399;
-      --positive-bg: rgba(52, 211, 153, 0.14);
+      --positive-bg: rgba(16, 185, 129, 0.18);
       --warning: #fbbf24;
-      --warning-bg: rgba(251, 191, 36, 0.14);
+      --warning-bg: rgba(245, 158, 11, 0.18);
       --danger: #f87171;
-      --danger-bg: rgba(248, 113, 113, 0.14);
+      --danger-bg: rgba(239, 68, 68, 0.18);
 
-      --code-bg: #070a11;
-      --code-fg: #e2e8f0;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-family: var(--ff-sans); background: var(--bg-page); color: var(--on-surface); }
-    body { margin: 0; background: var(--bg-page); color: var(--on-surface); overflow-x: hidden; line-height: 1.6; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    ul, ol { margin: 0; padding-left: 1.35rem; color: var(--on-surface-variant); }
+    li { margin-bottom: 0.35rem; }
+    a { color: var(--java-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     code, pre, .mono { font-family: var(--ff-mono); }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-    }
-    .card-dim {
+    p code, li code, td code {
       background: var(--surface-dim);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--on-surface);
     }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -100,1340 +134,892 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-bar-mini {
+      width: 60px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
     .btn {
+      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 36px;
       padding: 6px 14px;
-      border-radius: 9999px;
+      border-radius: var(--radius-full);
       border: 1px solid var(--border-subtle);
-      background: var(--surface-dim);
+      background: var(--surface);
       color: var(--on-surface);
+      font-family: var(--ff-sans);
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
     }
-    .btn:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
-    .btn.is-active {
+
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+
+    .btn.is-active, .btn[aria-pressed="true"], .btn[aria-selected="true"] {
       background: var(--primary-container);
       color: var(--on-primary-container);
       border-color: var(--primary);
       font-weight: 600;
     }
+
     .btn-java.is-active {
       background: var(--java-bg);
       color: var(--java-accent);
       border-color: var(--java-accent);
       font-weight: 600;
     }
-    .code-block {
-      background: var(--code-bg);
-      color: var(--code-fg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 12.5px;
-      line-height: 1.6;
-      overflow-x: auto;
-      white-space: pre;
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
     }
+    :root[data-theme="dark"] .btn-primary { color: #0b0f17; font-weight: 600; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Layout Shell */
+    .layout-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Sticky Side Menu */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 900px) {
+      .toc-sidebar { position: static; max-height: none; }
+    }
+
+    .toc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .toc-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
       color: var(--on-surface-variant);
-      text-decoration: none;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s, color 0.15s;
     }
-    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); }
-    .toc-link.is-current {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-    }
+
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+
     .toc-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
       border: 1.5px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 10px;
+      flex-shrink: 0;
       color: transparent;
+    }
+    .toc-link.is-done .toc-check { background: var(--positive); border-color: var(--positive); color: #ffffff; }
+
+    .toc-quick-box {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-quick-link {
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .toc-quick-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+
+    /* Main Stream */
+    .tutorial-stream { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title { font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 74ch; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    .tag-pill {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .module-title { font-size: 21px; font-weight: 700; margin-top: 4px; }
+
+    .inspector-badge {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+
+    .mini-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-card.accent-java { background: var(--java-bg); border-color: var(--java-accent); }
+    .mini-card.accent-gql { background: var(--primary-container); border-color: var(--primary); }
+    .mini-card h4 { font-size: 14px; font-weight: 600; color: var(--on-surface); }
+    .mini-card p { font-size: 12.8px; line-height: 1.5; }
+    .mini-label { font-family: var(--ff-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+
+    .matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 12.8px;
+      text-align: left;
+    }
+
+    table.matrix-table th, table.matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    table.matrix-table th {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-muted);
+      background: var(--surface-dim);
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      background: var(--surface-dim);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .flow-node.highlight { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+    .flow-node.java { border-color: var(--java-accent); background: var(--java-bg); color: var(--java-accent); }
+    .flow-node small { display: block; font-weight: 400; font-size: 11px; color: var(--on-surface-variant); margin-top: 2px; }
+    .flow-arrow { color: var(--on-surface-muted); font-weight: 700; }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
+    .tab-panel.is-active { display: flex; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--java-bg);
+      color: var(--java-accent);
+      border: 1px solid var(--java-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 700;
       flex-shrink: 0;
     }
-    .toc-link.is-done .toc-check {
-      background: var(--positive);
-      border-color: var(--positive);
-      color: #ffffff;
+
+    .code-wrap { position: relative; }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      font-size: 12.4px;
+      line-height: 1.55;
+      margin: 0;
+      border: 1px solid var(--border-subtle);
     }
-    .bar-track {
-      height: 12px;
-      border-radius: 9999px;
-      background: var(--surface-elevated);
-      overflow: hidden;
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 9999px;
-      transition: width 0.35s ease;
+    .copy-btn:hover { background: #334155; }
+
+    .callout-banner {
+      background: var(--java-bg);
+      border-left: 4px solid var(--java-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--on-surface);
     }
+
     .toggle-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 10px;
-      border-radius: 9999px;
+      border-radius: var(--radius-full);
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       font-size: 12px;
       cursor: pointer;
+      color: var(--on-surface);
     }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
-  </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-9{height:2.25rem}.h-full{height:100%}.h-auto{height:auto}.min-h-\[220px\]{min-height:220px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-16{width:4rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[600px\]{min-width:600px}.min-w-\[680px\]{min-width:680px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.scroll-mt-24{scroll-margin-top:6rem}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.accent-pink-500{accent-color:#ec4899}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}@media (min-width: 640px){.sm\:w-56{width:14rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-\[240px_minmax\(0\2c 1fr\)\]{grid-template-columns:240px minmax(0,1fr)}.lg\:grid-cols-\[260px_minmax\(0\2c 1fr\)\]{grid-template-columns:260px minmax(0,1fr)}}</style></head>
-<body class="min-h-screen">
 
-  <!-- Sticky Top Header -->
+    .bar-track { height: 10px; border-radius: 9999px; background: var(--surface-container-high); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; transition: width 0.3s ease; }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-q { font-size: 14px; font-weight: 600; color: var(--on-surface); }
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+    .quiz-opt {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      height: auto;
+    }
+    .quiz-opt.is-correct { background: var(--positive-bg); border-color: var(--positive); font-weight: 600; }
+    .quiz-opt.is-wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .quiz-fb {
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+    }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-muted);
+      font-size: 12.5px;
+      padding: 8px 0 16px;
+    }
+  </style>
+</head>
+<body>
   <header class="top-header">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 flex-wrap">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm" style="background: var(--primary-container); color: var(--primary); border: 1px solid var(--primary);">
-          GQL
-        </div>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">GQL</div>
         <div>
-          <h1 class="text-sm sm:text-base font-bold leading-tight">GraphQL App Dev in Java (Complete Guide)</h1>
-          <p class="text-xs" style="color: var(--on-surface-muted);">GraphQL Architecture &amp; Schema Registry · Spring for GraphQL · Java 21 Records · SDL Mastery</p>
+          <div class="brand-title">GraphQL Tutorial (Netflix DGS &amp; Java 21)</div>
+          <span class="brand-subtitle">EngHub Guide · Taxonomy, Core Components, 1-2-3 Query API &amp; Quiz</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <button id="toc-toggle-btn" class="btn" aria-expanded="true">Hide Menu</button>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">
-          <span id="progress-label">0 / 9 Modules</span>
-          <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--surface-elevated);">
-            <div id="progress-fill" class="h-full transition-all duration-300" style="width: 0%; background: var(--primary);"></div>
+      <div class="header-controls">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 4 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
           </div>
         </div>
-        <button id="theme-toggle" class="btn" aria-label="Toggle theme">Light Mode</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Shell -->
-  <div id="layout-shell" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
-
-    <!-- Collapsible Side Menu TOC -->
-    <aside id="toc-sidebar" class="card p-4 lg:sticky lg:top-20 flex flex-col gap-3">
-      <div class="flex items-center justify-between px-2">
-        <span class="mono text-[11px] uppercase tracking-wider font-semibold" style="color: var(--on-surface-muted);">Modules</span>
-        <span class="mono text-[11px]" style="color: var(--on-surface-muted);">9 Steps</span>
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · 4 Parts</span>
       </div>
-      <nav class="flex flex-col gap-1" id="toc-list">
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-0" data-mod="mod-0" class="toc-link"><span>0. Prerequisite: Stack &amp; Schema Registry</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-1" data-mod="mod-1" class="toc-link"><span>1. Developer Mental Model</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-2" data-mod="mod-2" class="toc-link is-current"><span>2. Schema-First &amp; SDL Mastery</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-3" data-mod="mod-3" class="toc-link"><span>3. Domain Schema Explorer</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-4" data-mod="mod-4" class="toc-link"><span>4. Client Query &amp; Mutation Builder</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-5" data-mod="mod-5" class="toc-link"><span>5. Java Backend Code</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-6" data-mod="mod-6" class="toc-link"><span>6. Solving N+1 Queries</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-7" data-mod="mod-7" class="toc-link"><span>7. Mock GraphQL Playground</span><span class="toc-check">✓</span></a>
-        <a href="file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/0FFBC4C5-990F-4B28-A8FE-F83A7C06A9AD/graphql_application_development_in_java.html#mod-8" data-mod="mod-8" class="toc-link"><span>8. Prod Checklist &amp; Quiz</span><span class="toc-check">✓</span></a>
-      </nav>
-      <div class="pt-3 border-t" style="border-color: var(--border-subtle);">
-        <div class="p-3 rounded-xl text-xs leading-relaxed" style="background: var(--java-bg); color: var(--on-surface);">
-          <strong style="color: var(--java-accent);">Your Focus:</strong> Three contracts — (1) SDL in <span class="mono">*.graphqls</span>, (2) Client operations &amp; variables, and (3) Java controllers, records &amp; DataLoaders.
-        </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#mod-1" data-mod="mod-1"><span>1. GraphQL Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-2" data-mod="mod-2"><span>2. GraphQL Components</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-3" data-mod="mod-3"><span>3. Build a Query API 1-2-3</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-4" data-mod="mod-4"><span>4. Quiz</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy &rarr;</a>
+        <a class="toc-quick-link" href="data_storage_and_nosql.html">Data Storage &amp; NoSQL &rarr;</a>
+        <a class="toc-quick-link" href="platform_infrastructure_orchestration.html">Platform &amp; Orchestration &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
       </div>
     </aside>
 
-    <!-- Tutorial Content Stream -->
-    <main class="flex flex-col gap-8 min-w-0">
-
-      <!-- Hero Banner -->
-      <section class="card p-6 sm:p-8 flex flex-col gap-4">
-        <span class="mono text-xs uppercase tracking-wider font-semibold" style="color: var(--primary);">Combined Java + SDL + Client Interactive Tutorial</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Build UI-Driven GraphQL Applications in Java — Without Implementing the Spec</h2>
-        <p class="text-sm sm:text-base max-w-3xl" style="color: var(--on-surface-variant);">
-          When you build an application with GraphQL, you don't write parsers, AST validators, or execution engines. You design a typed contract (<span class="mono">schema.graphqls</span>), understand how frontend clients build queries, mutations, variables, aliases, fragments, and subscriptions, map fields to clean Java 21 <span class="mono">record</span> DTOs and <span class="mono">@Controller</span> methods, and batch database lookups so your UI gets exact nested data in a single round-trip.
+    <main class="tutorial-stream">
+      <!-- HERO -->
+      <section class="hero-card">
+        <span class="eyebrow">Fresh Practical Tutorial · Netflix DGS + Java 21</span>
+        <h1 class="hero-title">Learn GraphQL &amp; Build a Query API with Netflix DGS</h1>
+        <p class="hero-lead">
+          A focused, four-part tutorial that starts with the <strong>GraphQL taxonomy</strong> (where GraphQL fits among API styles, specs, engines, and frameworks), explains its <strong>core components</strong>, walks step-by-step through building a working <strong>Netflix DGS Query API in 1-2-3</strong>, and finishes with an interactive <strong>Quiz</strong>.
         </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Schema Registry &amp; Federation</span>
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Spring Boot 3.x</span>
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Spring for GraphQL</span>
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Java 21 Records</span>
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Schema-First SDL</span>
-          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">@BatchMapping (No N+1)</span>
+        <div class="pill-row">
+          <span class="tag-pill">Netflix DGS Framework</span>
+          <span class="tag-pill">Spring Boot 3.x</span>
+          <span class="tag-pill">Java 21 Records</span>
+          <span class="tag-pill">Schema-First SDL</span>
+          <span class="tag-pill">@DgsQuery &amp; @DgsDataLoader</span>
         </div>
       </section>
 
-      <!-- MODULE 0: Prerequisite - GraphQL Stack & Schema Registry -->
-      <section id="mod-0" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
+      <!-- ================================================================== -->
+      <!-- SECTION 1: GRAPHQL TAXONOMY                                         -->
+      <!-- ================================================================== -->
+      <section class="module-card" id="mod-1">
+        <div class="module-header">
           <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Prerequisite · Architecture &amp; Governance</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">GraphQL Stack Layers &amp; The Schema Registry</h3>
+            <span class="eyebrow">Part 1 of 4 · Big Picture</span>
+            <h2 class="module-title">1. GraphQL Taxonomy</h2>
           </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container); border: 1px solid var(--primary);">Control Plane vs. Data Plane</span>
+          <span class="inspector-badge">Where GraphQL Fits</span>
         </div>
 
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          Before writing Java resolvers, it helps to separate the <strong>GraphQL specification &amp; interface style</strong> (the rules and client-shaped API paradigm), the <strong>Java runtime stack</strong> (<span class="mono">graphql-java</span> engine + frameworks like <strong>Spring for GraphQL</strong> or <strong>Netflix DGS</strong>), and the <strong>GraphQL Schema Registry</strong>—an operational control-plane system (outside the GraphQL spec itself) that governs schemas across teams, CI/CD pipelines, and federated gateways.
+        <p>
+          Before writing Java code, separate the five distinct layers people often lump together as "GraphQL." Knowing these layers clarifies what you build versus what the runtime and platform handle:
         </p>
 
-        <!-- Interactive Sub-Tabs for Prerequisite -->
-        <div class="flex flex-wrap gap-2" id="reg-tabs">
-          <button type="button" class="btn" data-reg-tab="concepts">1. Spec, Style, Engine &amp; Framework</button>
-          <button type="button" class="btn" data-reg-tab="role">2. Schema Registry Role &amp; Context</button>
-          <button type="button" class="btn" data-reg-tab="workflow">3. Registry in App Development</button>
-          <button type="button" class="btn is-active" data-reg-tab="impl">4. Registry Storage (NuObject / S3 + Elasticsearch)</button>
-        </div>
-
-        <!-- Tab 1: Spec, Style, Engine & Framework -->
-        <div id="reg-panel-concepts" class="flex flex-col gap-4 hidden">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--primary);">1. Interface / API Style</span>
-              <h4 class="font-bold text-sm">Interaction Paradigm</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
-                An <strong>architectural classification</strong> (from system design &amp; API taxonomy literature, not a formal term inside the spec) describing how clients &amp; servers interact: client-shaped selection sets over a single typed graph, contrasting with <strong>REST</strong>, <strong>RPC (gRPC)</strong>, and <strong>Event-Driven (Kafka)</strong> styles.
-              </p>
-            </div>
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--primary);">2. GraphQL Specification</span>
-              <h4 class="font-bold text-sm">The Formal Rulebook</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
-                Defines SDL type system, query/mutation/subscription grammar, static validation, nullability propagation, and <span class="mono">{ data, errors }</span> execution rules. Its <strong>rules create constraints</strong> (schema-bound fields, serial top-level mutations) that give the interface style its predictable behavior.
-              </p>
-            </div>
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--java-accent);">3. Core Execution Engine</span>
-              <h4 class="font-bold text-sm">Spec Runtime (<span class="mono">graphql-java</span>)</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
-                Language-specific implementation of the spec (e.g., <strong><span class="mono">graphql-java</span></strong> created by Andreas Marek, or <span class="mono">graphql-js</span>). Parses query strings into ASTs, validates against SDL, and walks data fetchers—with <strong>no HTTP/WebSocket</strong> or DI layer of its own.
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl flex flex-col gap-2" style="background: var(--java-bg); border: 1px solid var(--java-accent);">
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--java-accent);">4. Server Framework</span>
-              <h4 class="font-bold text-sm">Service Layer (DGS / Spring)</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface);">
-                Wraps the core engine in production web service plumbing: HTTP/WS endpoints (<span class="mono">/graphql</span>), Spring DI, annotations (<span class="mono">@QueryMapping</span> / <span class="mono">@DgsQuery</span>), <span class="mono">@BatchMapping</span> / DataLoaders, codegen, and federation support.
-              </p>
-            </div>
+        <div class="grid-4">
+          <div class="mini-card">
+            <span class="mini-label" style="color: var(--primary);">Layer 1 · API Style</span>
+            <h4>Interface &amp; Query Style</h4>
+            <p>A client-shaped graph interaction paradigm (Axis 4.2A): clients request exact nested fields over a single typed graph.</p>
           </div>
-
-          <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-subtle); background: var(--surface);">
-            <table class="w-full text-left text-xs border-collapse min-w-[680px]">
-              <thead>
-                <tr style="background: var(--surface-dim); border-bottom: 1px solid var(--border-subtle);">
-                  <th class="p-3 font-mono text-[11px] uppercase" style="color: var(--on-surface-muted);">Abstraction Layer</th>
-                  <th class="p-3 font-semibold">What It Is &amp; Where It Is Defined</th>
-                  <th class="p-3 font-semibold">Concrete Ecosystem Examples</th>
-                  <th class="p-3 font-semibold">What It Leaves Unconstrained</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-bold" style="color: var(--primary);">Interface Style</td>
-                  <td class="p-3">Architectural interaction pattern (client-selected nested fields, strong schema contract) coined in API design literature.</td>
-                  <td class="p-3">GraphQL vs. REST vs. RPC (gRPC) vs. Event-Driven (Kafka)</td>
-                  <td class="p-3">Specific wire syntax, language runtime, or service topology.</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-bold" style="color: var(--primary);">Specification</td>
-                  <td class="p-3">Official GraphQL Spec: defines SDL types, query grammar, validation, nullability, and execution rules.</td>
-                  <td class="p-3">GraphQL Specification (SDL, <span class="mono">query</span> / <span class="mono">mutation</span> / <span class="mono">subscription</span>)</td>
-                  <td class="p-3">HTTP status codes, URL paths, authentication, caching, and schema registries.</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-bold" style="color: var(--java-accent);">Core Engine</td>
-                  <td class="p-3">Low-level library implementing spec parsing, validation, and field resolution execution.</td>
-                  <td class="p-3"><strong>Java:</strong> <span class="mono">graphql-java</span><br><strong>JS:</strong> <span class="mono">graphql-js</span> · <strong>Python:</strong> <span class="mono">graphql-core</span></td>
-                  <td class="p-3">Web servers, HTTP/WebSocket transport, Spring beans, and SQL/ORM access.</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-bold" style="color: var(--java-accent);">Server Framework</td>
-                  <td class="p-3">Full application framework wiring the engine into HTTP/WS servers, DI, DataLoaders, and federation.</td>
-                  <td class="p-3"><strong>Java/Spring:</strong> Spring for GraphQL, Netflix DGS<br><strong>Other:</strong> SmallRye (Quarkus), Apollo Server, gqlgen</td>
-                  <td class="p-3">Your domain schema design and business service logic.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="mini-card">
+            <span class="mini-label" style="color: var(--primary);">Layer 2 · Specification</span>
+            <h4>Formal Rulebook</h4>
+            <p>Defines SDL grammar, type validation, nullability propagation, and <code>{ data, errors }</code> execution semantics.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-label" style="color: var(--java-accent);">Layer 3 · Core Engine</span>
+            <h4><code>graphql-java</code></h4>
+            <p>Parses query strings into ASTs, validates against the schema, and runs data fetchers. No HTTP server or DI layer.</p>
+          </div>
+          <div class="mini-card accent-java">
+            <span class="mini-label" style="color: var(--java-accent);">Layer 4 · Server Framework</span>
+            <h4>Netflix DGS / Spring</h4>
+            <p>Wraps <code>graphql-java</code> with Spring Boot, HTTP <code>/graphql</code>, annotations (<code>@DgsQuery</code>), DataLoaders, and codegen.</p>
           </div>
         </div>
 
-        <!-- Tab 2: Role & Context -->
-        <div id="reg-panel-role" class="flex flex-col gap-4 hidden">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <span class="mono text-[11px] uppercase font-semibold" style="color: var(--primary);">Layer 1 · Spec &amp; Interface Style</span>
-              <h4 class="font-bold text-sm">Rules &amp; Interaction Paradigm</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
-                The <strong>GraphQL Specification</strong> defines SDL syntax, type validation, nullability, and execution rules, forming the foundation of the <strong>GraphQL interface style</strong> (client-selected nested fields over <span class="mono">/graphql</span>).
-              </p>
-            </div>
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <span class="mono text-[11px] uppercase font-semibold" style="color: var(--java-accent);">Layer 2 · Java Engine &amp; Framework</span>
-              <h4 class="font-bold text-sm">Runtime Execution (Data Plane)</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface-variant);">
-                <strong><span class="mono">graphql-java</span></strong> parses, validates, and executes queries. Frameworks like <strong>Spring for GraphQL</strong> and <strong>Netflix DGS</strong> wrap that engine with HTTP/WebSocket transport, Spring DI, codegen, and <span class="mono">@BatchMapping</span> / DataLoaders.
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl flex flex-col gap-2" style="background: var(--java-bg); border: 1px solid var(--java-accent);">
-              <span class="mono text-[11px] uppercase font-semibold" style="color: var(--java-accent);">Layer 3 · Schema Registry</span>
-              <h4 class="font-bold text-sm">Governance &amp; Composition (Control Plane)</h4>
-              <p class="text-xs leading-relaxed" style="color: var(--on-surface);">
-                Not part of the GraphQL spec itself—a <strong>Schema Registry</strong> is a centralized platform that stores versioned SDL contracts, blocks breaking changes in CI/CD, composes federated subgraphs into a <strong>supergraph</strong>, and tracks field usage.
-              </p>
-            </div>
-          </div>
-
-          <div class="card-dim p-4 flex flex-col gap-2">
-            <h4 class="font-bold text-sm">Why &amp; When a Schema Registry Matters</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
-              <div class="p-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <strong class="block mb-1" style="color: var(--positive);">Single-Service App (Local SDL)</strong>
-                When building one standalone Spring Boot service, keeping <span class="mono">schema.graphqls</span> in Git inside <span class="mono">src/main/resources/graphql/</span> is simple and sufficient.
-              </div>
-              <div class="p-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <strong class="block mb-1" style="color: var(--primary);">Multi-Team / Federated Graph (Registry)</strong>
-                Once multiple microservices (e.g., <em>Users</em>, <em>Orders</em>, <em>Inventory</em>) own separate subgraphs or many frontend/mobile clients consume the graph, the registry prevents breaking deployments and distributes composed supergraphs safely.
-              </div>
-            </div>
-          </div>
+        <div class="mini-card accent-gql">
+          <span class="mini-label" style="color: var(--primary);">Layer 5 · Control Plane (Multi-Team / Enterprise)</span>
+          <h4>Schema Registry &amp; Federation (Supergraph)</h4>
+          <p>Outside the GraphQL spec itself. In multi-service orgs, each team owns a <strong>subgraph</strong>; a <strong>Schema Registry</strong> stores versioned SDL artifacts (e.g., object storage like S3/NuObject), indexes catalog metadata &amp; field usage (e.g., Elasticsearch), blocks breaking PR changes, and composes one unified <strong>supergraph</strong> for the router/gateway.</p>
         </div>
 
-        <!-- Tab 2: How Registry Is Used in App Development -->
-        <div id="reg-panel-workflow" class="flex flex-col gap-4 hidden">
-          <div class="card-dim p-4 flex flex-col gap-3">
-            <h4 class="font-bold text-sm">End-to-End Lifecycle During GraphQL App Development</h4>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl flex flex-col gap-1" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <span class="mono text-[10.5px] font-bold" style="color: var(--primary);">Step 1 · Author SDL</span>
-                <strong>Edit Subgraph Schema</strong>
-                <span style="color: var(--on-surface-variant);">Developer updates <span class="mono">schema.graphqls</span> in the Java service repo (e.g., adding a field or <span class="mono">@key</span> entity).</span>
-              </div>
-              <div class="p-3 rounded-xl flex flex-col gap-1" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <span class="mono text-[10.5px] font-bold" style="color: var(--warning);">Step 2 · CI Schema Check</span>
-                <strong>Lint &amp; Breaking Check</strong>
-                <span style="color: var(--on-surface-variant);">PR pipeline sends proposed SDL to the registry to verify composition and ensure no active client queries break.</span>
-              </div>
-              <div class="p-3 rounded-xl flex flex-col gap-1" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <span class="mono text-[10.5px] font-bold" style="color: var(--java-accent);">Step 3 · Publish &amp; Compose</span>
-                <strong>Build Supergraph</strong>
-                <span style="color: var(--on-surface-variant);">On merge/deploy, CI publishes the subgraph version; registry composes all subgraphs into a unified supergraph artifact.</span>
-              </div>
-              <div class="p-3 rounded-xl flex flex-col gap-1" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <span class="mono text-[10.5px] font-bold" style="color: var(--positive);">Step 4 · Router Rollout</span>
-                <strong>Zero-Downtime Sync</strong>
-                <span style="color: var(--on-surface-variant);">Gateway / Router pulls the updated supergraph artifact and routes incoming client queries to Java resolvers.</span>
-              </div>
-              <div class="p-3 rounded-xl flex flex-col gap-1" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <span class="mono text-[10.5px] font-bold" style="color: var(--primary);">Step 5 · Client &amp; Usage</span>
-                <strong>Codegen &amp; Telemetry</strong>
-                <span style="color: var(--on-surface-variant);">Frontend teams generate typed SDKs from the registry; gateway reports field usage so deprecated fields can be safely retired.</span>
-              </div>
-            </div>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>API Style</th>
+                <th>Core Abstraction</th>
+                <th>Payload Shape</th>
+                <th>Typical Transport</th>
+                <th>Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GraphQL</strong></td>
+                <td>Typed data graph (<code>Query</code>, <code>Mutation</code>, <code>Subscription</code>)</td>
+                <td>Client-selected nested fields</td>
+                <td>HTTP <code>POST /graphql</code> (+ WS/SSE for subs)</td>
+                <td>Multi-client UIs (Web/Mobile), avoiding over/under-fetching</td>
+              </tr>
+              <tr>
+                <td><strong>REST</strong></td>
+                <td>Resources (nouns/URIs) + HTTP verbs</td>
+                <td>Server-defined representation</td>
+                <td>HTTP/1.1–3 + JSON + caching headers</td>
+                <td>Public CRUD APIs, CDN-cacheable resources</td>
+              </tr>
+              <tr>
+                <td><strong>RPC (gRPC)</strong></td>
+                <td>Procedures / operations (verbs)</td>
+                <td>Strict IDL message (Protobuf)</td>
+                <td>HTTP/2 binary frames</td>
+                <td>Fast internal service-to-service calls</td>
+              </tr>
+              <tr>
+                <td><strong>Event-Driven</strong></td>
+                <td>Immutable domain facts</td>
+                <td>Event envelope + schema</td>
+                <td>Kafka, SQS, RabbitMQ, Webhooks</td>
+                <td>Async decoupled workflows &amp; stream processing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: You write SDL &amp; DGS resolvers—not parsers or query validators.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-1" aria-pressed="false">Mark Part 1 Complete</button>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 2: GRAPHQL COMPONENTS                                       -->
+      <!-- ================================================================== -->
+      <section class="module-card" id="mod-2">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Part 2 of 4 · Building Blocks</span>
+            <h2 class="module-title">2. GraphQL Components</h2>
           </div>
+          <span class="inspector-badge">SDL · Operations · DataFetchers · DataLoader</span>
+        </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <h4 class="font-bold text-sm">CI/CD Schema Check &amp; Publish Flow</h4>
-              <pre class="code-block m-0"># 1. In Pull Request CI: validate against prod variant &amp; client traffic
-registry-cli schema check \
-  --graph commerce-prod \
-  --subgraph orders \
-  --schema src/main/resources/graphql/schema.graphqls
+        <div class="flow-diagram" aria-label="GraphQL request execution flow in Netflix DGS">
+          <div class="flow-node">Client Request<small>POST /graphql<br/>query + variables</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">Parse &amp; Validate<small>graphql-java<br/>against *.graphqls</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node java">DGS DataFetchers<small>@DgsQuery / @DgsData<br/>+ DataLoader batching</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">JSON Response<small>{ "data": ...,<br/>"errors": ... }</small></div>
+        </div>
 
-# 2. On Main Branch / Release: publish subgraph &amp; trigger composition
-registry-cli subgraph publish \
-  --graph commerce-prod \
-  --subgraph orders \
-  --version "$GIT_SHA" \
-  --routing-url "http://orders-service.internal:8080/graphql" \
-  --schema src/main/resources/graphql/schema.graphqls</pre>
+        <div class="tab-bar" role="tablist" aria-label="GraphQL component tabs">
+          <button type="button" class="btn is-active" data-comp-tab="sdl" aria-selected="true">SDL (Schema)</button>
+          <button type="button" class="btn" data-comp-tab="ops" aria-selected="false">Operations &amp; Variables</button>
+          <button type="button" class="btn" data-comp-tab="resolvers" aria-selected="false">DataFetchers &amp; DataLoader</button>
+        </div>
+
+        <!-- Tab 1: SDL -->
+        <div class="tab-panel is-active" id="comp-sdl">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>Schema Definition Language (SDL)</h4>
+              <p>Lives in <code>src/main/resources/schema/*.graphqls</code> (default for Netflix DGS). It is the contract shared between backend and frontend teams.</p>
+              <ul>
+                <li><strong>Scalars:</strong> <code>ID</code>, <code>String</code>, <code>Int</code>, <code>Float</code>, <code>Boolean</code> (+ custom).</li>
+                <li><strong>Nullability (<code>!</code>):</strong> <code>String!</code> is non-null; <code>[Order!]!</code> is a non-null list of non-null orders.</li>
+                <li><strong>Object vs. Input:</strong> Use <code>type</code> for responses and <code>input</code> for arguments.</li>
+                <li><strong>Enums / Interfaces / Unions:</strong> Type-safe status values and polymorphic results.</li>
+              </ul>
             </div>
-            <div class="card-dim p-4 flex flex-col gap-2">
-              <h4 class="font-bold text-sm" style="color: var(--java-accent);">Safe Schema Evolution Rules in Java Apps</h4>
-              <pre class="code-block m-0"># SAFE (Additive): Registry check passes
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>type Query {
+  order(id: ID!): Order
+  orders(status: OrderStatus, limit: Int = 20): [Order!]!
+}
+
 type Order {
   id: ID!
   status: OrderStatus!
-  trackingCode: String          # New nullable field
+  total: Float!
+  customer: Customer!   # resolved via DataLoader
 }
 
-# SAFE Deprecation: Keep field while usage &gt; 0 in registry metrics
-type Order {
-  legacyCode: String @deprecated(reason: "Use trackingCode")
+type Customer {
+  id: ID!
+  name: String!
 }
 
-# BREAKING (Blocked by Registry if queried by clients):
-# - Removing or renaming an active field
-# - Changing nullable String -&gt; non-null String!
-# - Adding a required argument without a default value</pre>
+enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }</code></pre>
             </div>
           </div>
         </div>
 
-        <!-- Tab 3: Implementation with NuObject (S3) + Elasticsearch -->
-        <div id="reg-panel-impl" class="flex flex-col gap-4">
-          <p class="text-xs sm:text-sm" style="color: var(--on-surface-variant);">
-            In enterprise environments, a self-hosted Schema Registry commonly uses the <strong>Blob Store + Search/Metadata Index</strong> pattern: <strong>NuObject</strong> (S3-compatible object storage) stores immutable versioned SDL &amp; composed supergraph artifacts, while <strong>Elasticsearch</strong> indexes schema metadata, search catalogs, compatibility reports, and field-level operation telemetry.
-          </p>
-
-          <div class="card-dim p-4">
-            <pre class="code-block m-0">[Java Subgraph CI] ──(1. Check / Publish SDL)──► [Registry Control-Plane API]
-                                                        │
-                        ┌───────────────────────────────┴───────────────────────────────┐
-                        ▼                                                               ▼
-      [NuObject (S3-Compatible Storage)]                                     [Elasticsearch Cluster]
-  • subgraphs/orders/v42/schema.graphqls                              • Index: gql_schema_versions (metadata, diffs)
-  • supergraphs/prod/rev-108/supergraph.graphqls                      • Index: gql_type_catalog (full-text type/field search)
-  • supergraphs/prod/latest.graphqls (atomic pointer)                 • Index: gql_operation_metrics (field usage &amp; latency)
-                        │                                                               ▲
-                        ▼ (2. Gateway polls / fetches latest supergraph)                │ (3. Async usage telemetry)
-               [GraphQL Gateway / Router] ──────────────────────────────────────────────┘</pre>
+        <!-- Tab 2: Operations -->
+        <div class="tab-panel" id="comp-ops">
+          <div class="grid-3">
+            <div class="mini-card">
+              <span class="mini-label" style="color: var(--java-accent);">Read</span>
+              <h4>Query</h4>
+              <p>Fetches nested data without side effects. Top-level fields execute in parallel.</p>
+            </div>
+            <div class="mini-card">
+              <span class="mini-label" style="color: var(--primary);">Write</span>
+              <h4>Mutation</h4>
+              <p>Creates/updates/deletes data. Top-level fields execute sequentially for predictable state.</p>
+            </div>
+            <div class="mini-card">
+              <span class="mini-label" style="color: var(--positive);">Stream</span>
+              <h4>Subscription</h4>
+              <p>Pushes real-time updates to clients over WebSocket/SSE when events occur.</p>
+            </div>
           </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>// Always pass dynamic inputs in "variables" (never string-concatenate):
+{
+  "query": "query GetOrder($id: ID!) { order(id: $id) { id status total customer { name } } }",
+  "variables": { "id": "ord-101" }
+}</code></pre>
+          </div>
+        </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl flex flex-col gap-2" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-sm" style="color: var(--java-accent);">NuObject (S3-Compatible) — Immutable Artifacts</h4>
-                <span class="mono text-[10.5px] px-2 py-0.5 rounded-full" style="background: var(--surface); border: 1px solid var(--border-subtle);">Object Storage</span>
-              </div>
-              <ul class="text-xs flex flex-col gap-1.5 pl-4 list-disc" style="color: var(--on-surface-variant);">
-                <li><strong>What is stored:</strong> Raw subgraph <span class="mono">.graphqls</span> files, composed supergraph SDL files, and SHA-256 content hashes.</li>
-                <li><strong>Why it fits:</strong> High durability, cheap immutable versioning (<span class="mono">s3://gql-registry/supergraphs/prod/&lt;sha&gt;.graphqls</span>), and fast direct downloads by gateways/routers with ETag caching.</li>
-                <li><strong>Consistency practice:</strong> Registry service writes the immutable artifact to NuObject <em>first</em>, then updates the active pointer and Elasticsearch index.</li>
+        <!-- Tab 3: Resolvers & DataLoader -->
+        <div class="tab-panel" id="comp-resolvers">
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>DGS DataFetchers (Resolvers)</h4>
+              <p>Java methods annotated in a <code>@DgsComponent</code> class:</p>
+              <ul>
+                <li><code>@DgsQuery</code> — handles root <code>Query</code> fields.</li>
+                <li><code>@DgsMutation</code> — handles root <code>Mutation</code> fields.</li>
+                <li><code>@DgsData(parentType = "Order", field = "customer")</code> — resolves nested fields on demand.</li>
+                <li><code>@InputArgument</code> — binds GraphQL arguments to Java parameters.</li>
               </ul>
             </div>
+            <div class="mini-card">
+              <h4>DataLoader (Solving N+1 Queries)</h4>
+              <p>If a query fetches <strong>N orders</strong> and each order's <code>customer</code>, a naive resolver runs <strong>1 + N DB queries</strong>. A <code>@DgsDataLoader</code> collects all requested customer IDs and executes <strong>1 single batched query</strong> (<code>WHERE id IN (...)</code>), reducing total DB calls to <strong>2</strong>.</p>
+            </div>
+          </div>
 
-            <div class="p-4 rounded-xl flex flex-col gap-2" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">
-              <div class="flex items-center justify-between">
-                <h4 class="font-bold text-sm" style="color: var(--primary);">Elasticsearch — Metadata, Search &amp; Telemetry</h4>
-                <span class="mono text-[10.5px] px-2 py-0.5 rounded-full" style="background: var(--surface); border: 1px solid var(--border-subtle);">Search &amp; Analytics</span>
+          <div class="mini-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <strong>Interactive N+1 Impact Preview — Orders requested: <span id="n1-val" class="mono" style="color:var(--primary);">25</span></strong>
+              <input id="n1-range" type="range" min="5" max="100" value="25" style="width:180px;accent-color:var(--primary);" />
+            </div>
+            <div class="grid-2" style="margin-top:6px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                  <span>Naive <code>@DgsData</code></span>
+                  <strong id="n1-naive-txt" class="mono" style="color:var(--danger);">26 queries</strong>
+                </div>
+                <div class="bar-track"><div id="n1-naive-bar" class="bar-fill" style="width:26%;background:var(--danger);"></div></div>
               </div>
-              <ul class="text-xs flex flex-col gap-1.5 pl-4 list-disc" style="color: var(--on-surface-variant);">
-                <li><strong>Schema catalog &amp; history:</strong> Indexes subgraph owners, environments (<span class="mono">dev/stage/prod</span>), NuObject S3 keys, git SHAs, and full-text searchable types/fields/descriptions.</li>
-                <li><strong>Operation &amp; field telemetry:</strong> Ingests query execution metrics from the router so CI breaking-change checks know which fields are actively queried in production.</li>
-                <li><strong>Concurrency guard:</strong> Uses optimistic concurrency (<span class="mono">if_seq_no</span> / <span class="mono">if_primary_term</span>) in the registry service when promoting a new active supergraph revision.</li>
-              </ul>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                  <span>Batched <code>@DgsDataLoader</code></span>
+                  <strong class="mono" style="color:var(--positive);">2 queries</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--positive);"></div></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Key Takeaway: Spec defines query/schema rules; Java frameworks execute resolvers; Registry governs &amp; composes schemas across services.</span>
-          <button class="btn complete-btn" data-complete="mod-0">Mark Prerequisite Complete</button>
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: SDL defines the shape, Operations select fields, DGS DataFetchers + DataLoaders fetch data.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-2" aria-pressed="false">Mark Part 2 Complete</button>
         </div>
       </section>
 
-      <!-- MODULE 1: Mental Model -->
-      <section id="mod-1" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
+      <!-- ================================================================== -->
+      <!-- SECTION 3: BUILD A GRAPHQL QUERY API 1-2-3 (NETFLIX DGS)            -->
+      <!-- ================================================================== -->
+      <section class="module-card" id="mod-3">
+        <div class="module-header">
           <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 1 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Developer Mental Model: Using GraphQL vs. Implementing the Spec</h3>
+            <span class="eyebrow">Part 3 of 4 · Hands-On Netflix DGS</span>
+            <h2 class="module-title">3. Start Building a GraphQL Query API: 1-2-3</h2>
           </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Separation of Concerns</span>
+          <span class="inspector-badge">Spring Boot 3 + Netflix DGS</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl flex flex-col gap-3" style="background: var(--java-bg); border: 1px solid var(--java-accent);">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-sm sm:text-base" style="color: var(--java-accent);">What You Own (App Developer)</h4>
-              <span class="mono text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--surface); color: var(--java-accent);">Your Code</span>
-            </div>
-            <ul class="text-sm flex flex-col gap-2 pl-4 list-disc" style="color: var(--on-surface);">
-              <li><strong>UI-First Schema (<span class="mono">schema.graphqls</span>):</strong> Define types, inputs, queries, and mutations tailored to your UI screens.</li>
-              <li><strong>DTO Mapping (Java 21 <span class="mono">record</span>s):</strong> Clean data shapes matching your GraphQL types.</li>
-              <li><strong>Controller Wiring:</strong> Map operations with <span class="mono">@QueryMapping</span>, <span class="mono">@MutationMapping</span>, and <span class="mono">@BatchMapping</span>.</li>
-              <li><strong>Business Logic &amp; Security:</strong> Keep services, transactions, and <span class="mono">@PreAuthorize</span> decoupled from GraphQL.</li>
-              <li><strong>N+1 Prevention:</strong> Batch nested database calls using DataLoader / <span class="mono">@BatchMapping</span>.</li>
-            </ul>
-          </div>
+        <!-- Step 1 -->
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <h3 style="font-size: 17px;">Add Netflix DGS Starter &amp; Configure Project</h3>
+        </div>
+        <p style="font-size: 13.5px;">Add the DGS BOM and Spring Boot starter to your <code>pom.xml</code>. DGS auto-discovers schemas inside <code>src/main/resources/schema/</code> and exposes GraphiQL at <code>http://localhost:8080/graphiql</code>.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.netflix.graphql.dgs&lt;/groupId&gt;
+      &lt;artifactId&gt;graphql-dgs-platform-dependencies&lt;/artifactId&gt;
+      &lt;version&gt;10.0.4&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
 
-          <div class="card-dim p-5 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-sm sm:text-base" style="color: var(--on-surface);">What Spring / graphql-java Handles</h4>
-              <span class="mono text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--surface-elevated); color: var(--on-surface-muted);">Runtime</span>
-            </div>
-            <ul class="text-sm flex flex-col gap-2 pl-4 list-disc" style="color: var(--on-surface-variant);">
-              <li><strong>Parsing &amp; Lexing:</strong> Turning incoming query strings into an Abstract Syntax Tree (AST).</li>
-              <li><strong>Query Validation:</strong> Checking field names, argument types, and nullability before your code runs.</li>
-              <li><strong>Execution Engine:</strong> Calling your resolvers in the right order and assembling the nested JSON response.</li>
-              <li><strong>Introspection &amp; GraphiQL:</strong> Auto-generating schema documentation and playground UIs.</li>
-              <li><strong>Transport Wiring:</strong> Handling HTTP POST <span class="mono">/graphql</span>, JSON serialization, and WebSocket subscriptions.</li>
-            </ul>
-          </div>
+&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.netflix.graphql.dgs&lt;/groupId&gt;
+    &lt;artifactId&gt;graphql-dgs-spring-graphql-starter&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
         </div>
 
-        <div class="card-dim p-5 flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h4 class="font-bold text-sm sm:text-base">REST Endpoints vs. GraphQL Schema for an E-Commerce Dashboard</h4>
-              <p class="text-xs mt-0.5" style="color: var(--on-surface-variant);">UI Goal: Display User profile name + recent Orders + each Order's Item names in one screen.</p>
-            </div>
-            <div class="flex gap-2">
-              <button class="btn is-active" data-compare-mode="side">Side-by-Side</button>
-              <button class="btn" data-compare-mode="flow">Round-Trip Focus</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-subtle); background: var(--surface);">
-            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
-              <thead>
-                <tr style="background: var(--surface-dim); border-bottom: 1px solid var(--border-subtle);">
-                  <th class="p-3 font-mono text-[11px] uppercase" style="color: var(--on-surface-muted);">Aspect</th>
-                  <th class="p-3 font-semibold">Classic REST API</th>
-                  <th class="p-3 font-semibold" style="color: var(--primary);">GraphQL Query Style</th>
-                </tr>
-              </thead>
-              <tbody id="compare-tbody">
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-medium">Network Round-Trips</td>
-                  <td class="p-3"><strong>3+ sequential calls:</strong><br><span class="mono text-xs">GET /users/1</span> → <span class="mono text-xs">GET /users/1/orders</span> → <span class="mono text-xs">GET /orders/99/items</span></td>
-                  <td class="p-3"><strong>1 single request:</strong><br><span class="mono text-xs">POST /graphql</span> fetching User + Orders + Items together.</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-medium">Payload Shape</td>
-                  <td class="p-3">Fixed server DTOs (often over-fetching unused fields like billing addresses or timestamps).</td>
-                  <td class="p-3">Client-shaped: UI selects only the exact fields it renders.</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-subtle);">
-                  <td class="p-3 font-medium">Java Backend Pattern</td>
-                  <td class="p-3"><span class="mono text-xs">@RestController</span> with <span class="mono text-xs">@GetMapping</span> / <span class="mono text-xs">@PostMapping</span></td>
-                  <td class="p-3"><span class="mono text-xs">@Controller</span> with <span class="mono text-xs">@QueryMapping</span> / <span class="mono text-xs">@MutationMapping</span> / <span class="mono text-xs">@BatchMapping</span></td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-medium">Contract &amp; Typing</td>
-                  <td class="p-3">Separate OpenAPI/Swagger spec (often generated after code).</td>
-                  <td class="p-3">Schema-first <span class="mono text-xs">schema.graphqls</span> enforced at runtime by <span class="mono">graphql-java</span>.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="compare-flow-note" class="hidden p-3.5 rounded-xl text-xs leading-relaxed" style="background: var(--positive-bg); color: var(--on-surface); border-left: 3px solid var(--positive);">
-            <strong>Latency Win:</strong> On mobile networks (e.g., 80ms RTT), 3 sequential REST waterfall calls take <strong>~240ms+</strong> just in network transit. A single GraphQL query pays the network RTT <strong>once (~80ms)</strong> while Spring resolves nested fields in parallel or batched DB queries on the backend.
-          </div>
+        <!-- Step 2 -->
+        <div class="step-header" style="margin-top: 8px;">
+          <span class="step-num">2</span>
+          <h3 style="font-size: 17px;">Define the Schema &amp; Java 21 Records</h3>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Key Takeaway: Focus on schema &amp; Java data fetching, not spec internals.</span>
-          <button class="btn complete-btn" data-complete="mod-1">Mark Module 1 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 2: Schema-First & SDL Mastery -->
-      <section id="mod-2" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 2 of 8 · From SDL Guide</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Schema-First &amp; SDL Mastery (Mapping to Java 21)</h3>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="sdl-tabs">
-            <button type="button" class="btn btn-java is-active" data-sdl="types">Types &amp; Inputs</button>
-            <button type="button" class="btn btn-java" data-sdl="enums-unions">Enums, Interfaces &amp; Unions</button>
-            <button type="button" class="btn btn-java" data-sdl="pagination">Relay Connections &amp; Directives</button>
-          </div>
-        </div>
-
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          Before writing resolvers, master the core Schema Definition Language (SDL) constructs in <span class="mono">src/main/resources/graphql/*.graphqls</span>: custom scalars, object types, input types, enums, interfaces, unions, directives, and cursor pagination.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="card-dim p-4 flex flex-col gap-2">
-            <h4 class="font-bold text-sm">Schema SDL (<span class="mono">schema.graphqls</span>)</h4>
-            <pre id="sdl-code" class="code-block m-0 h-full">scalar BigDecimal
-scalar Instant
-
+        <div class="grid-2">
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># src/main/resources/schema/schema.graphqls
 type Query {
   order(id: ID!): Order
-  ordersByCustomer(customerId: ID!, limit: Int = 20): [Order!]!
-}
-
-type Mutation {
-  createOrder(input: CreateOrderInput!): OrderPayload!
+  orders(status: OrderStatus, limit: Int = 20): [Order!]!
 }
 
 type Order {
   id: ID!
   customerId: ID!
-  totalAmount: BigDecimal!
   status: OrderStatus!
-  createdAt: Instant!
+  totalAmount: Float!
   customer: Customer!
 }
 
-input CreateOrderInput {
-  customerId: ID!
-  items: [OrderItemInput!]!
-}
-
-input OrderItemInput {
-  sku: String!
-  quantity: Int!
-}
-
-type OrderPayload {
-  order: Order
-  errors: [UserError!]!
-}</pre>
-          </div>
-          <div class="card-dim p-4 flex flex-col gap-2">
-            <h4 class="font-bold text-sm" style="color: var(--java-accent);">Corresponding Java Records &amp; Rules</h4>
-            <pre id="java-sdl-code" class="code-block m-0 h-full">// Java 21 records mirror SDL object &amp; input types
-public record Order(
-    String id,
-    String customerId,
-    BigDecimal totalAmount,
-    OrderStatus status,
-    Instant createdAt
-) {}
-
-public record CreateOrderInput(
-    String customerId,
-    List&lt;OrderItemInput&gt; items
-) {}
-
-// ! means non-null; [Order!]! means non-null list of non-null Orders</pre>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Key Takeaway: Keep schema changes additive (add nullable fields to avoid breaking clients).</span>
-          <button class="btn complete-btn" data-complete="mod-2">Mark Module 2 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 3: Domain Schema Explorer -->
-      <section id="mod-3" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 3 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Domain Schema Explorer (E-Commerce Example)</h3>
-          </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Interactive Explorer</span>
-        </div>
-
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          In Spring for GraphQL, your contract lives in <span class="mono">src/main/resources/graphql/schema.graphqls</span>. Click any type or operation below to inspect its SDL definition, nullability rules (<span class="mono">!</span>), and the exact UI problem it solves.
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-4">
-          <div class="card-dim p-4 flex flex-col gap-3">
-            <div>
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--on-surface-muted);">Types &amp; Enums</span>
-              <div class="flex flex-col gap-1.5 mt-2">
-                <button class="btn justify-start is-active" data-schema-key="User">type User</button>
-                <button class="btn justify-start" data-schema-key="Order">type Order</button>
-                <button class="btn justify-start" data-schema-key="OrderItem">type OrderItem</button>
-                <button class="btn justify-start" data-schema-key="OrderStatus">enum OrderStatus</button>
-                <button class="btn justify-start" data-schema-key="CreateOrderInput">input CreateOrderInput</button>
-              </div>
-            </div>
-            <div class="pt-2 border-t" style="border-color: var(--border-subtle);">
-              <span class="mono text-[10.5px] uppercase font-semibold" style="color: var(--on-surface-muted);">Operations</span>
-              <div class="flex flex-col gap-1.5 mt-2">
-                <button class="btn justify-start" data-schema-key="userById">Query.userById</button>
-                <button class="btn justify-start" data-schema-key="orders">Query.orders</button>
-                <button class="btn justify-start" data-schema-key="createOrder">Mutation.createOrder</button>
-                <button class="btn justify-start" data-schema-key="orderStatusUpdated">Subscription.orderStatusUpdated</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-dim p-5 flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 id="schema-title" class="text-base font-bold font-mono" style="color: var(--primary);">type User</h4>
-              <span id="schema-badge" class="mono text-[11px] px-2.5 py-0.5 rounded-full" style="background: var(--surface); border: 1px solid var(--border-subtle);">Object Type</span>
-            </div>
-            <pre id="schema-sdl" class="code-block m-0">type User {
+type Customer {
   id: ID!
-  fullName: String!
+  name: String!
   email: String!
-  orders: [Order!]!
-}</pre>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
-              <div class="p-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <strong class="block mb-1" style="color: var(--on-surface);">UI Problem Solved</strong>
-                <span id="schema-ui-note" style="color: var(--on-surface-variant);">Powers the dashboard header profile card and anchors the user’s nested order history in one single query.</span>
-              </div>
-              <div class="p-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border-subtle);">
-                <strong class="block mb-1" style="color: var(--java-accent);">Nullability (<span class="mono">!</span>) &amp; Java Mapping</strong>
-                <span id="schema-java-note" style="color: var(--on-surface-variant);">Maps to Java record User(Long id, String fullName, String email). Non-null "!" guarantees UI receives values without null checks.</span>
-              </div>
-            </div>
+}
+
+enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }</code></pre>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Tip: Use <span class="mono">[Order!]!</span> so the UI never has to guard against null arrays or null elements.</span>
-          <button class="btn complete-btn" data-complete="mod-3">Mark Module 3 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 4: Client Query & Mutation Builder -->
-      <section id="mod-4" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 4 of 8 · From Client Guide</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Client Query, Mutation, Variable &amp; Subscription Builder</h3>
-          </div>
-          <span class="mono text-xs px-3 py-1 rounded-full font-semibold" style="background: var(--positive-bg); color: var(--positive);">Live Client Payload + Java Handler</span>
-        </div>
-
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          See how frontend clients construct HTTP/WebSocket payloads (<span class="mono">query</span> + <span class="mono">variables</span>) using field selection, aliases, fragments, mutations, and subscriptions—and the exact Spring for GraphQL Java handler invoked on the backend.
-        </p>
-
-        <div class="flex flex-wrap gap-2" id="op-mode-bar">
-          <button type="button" class="btn is-active" data-op="query">Fetch Data (query)</button>
-          <button type="button" class="btn" data-op="mutation">Update / Create (mutation)</button>
-          <button type="button" class="btn" data-op="alias-frag">Aliases &amp; Fragments</button>
-          <button type="button" class="btn" data-op="subscription">Live Updates (subscription)</button>
-        </div>
-
-        <div class="card-dim p-4 flex flex-col gap-2" id="field-toggles">
-          <span class="mono text-[11px] uppercase font-semibold" style="color: var(--on-surface-muted);">Client Field Selection (Avoid Over-Fetching)</span>
-          <div class="flex flex-wrap gap-2" id="field-chip-list"><label class="toggle-chip"><input type="checkbox" class="accent-pink-500" data-fid="id" checked=""> id</label><label class="toggle-chip"><input type="checkbox" class="accent-pink-500" data-fid="status" checked=""> status</label><label class="toggle-chip"><input type="checkbox" class="accent-pink-500" data-fid="totalAmount" checked=""> totalAmount</label><label class="toggle-chip"><input type="checkbox" class="accent-pink-500" data-fid="customer"> customer { name }</label></div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="card-dim p-4 flex flex-col gap-2">
-            <h4 class="font-bold text-sm">Client HTTP/WS Payload (<span class="mono">query</span> + <span class="mono">variables</span>)</h4>
-            <pre id="client-payload-out" class="code-block m-0 h-full">{
-  "query": "query GetOrder($orderId: ID!) {\n  order(id: $orderId) {\n      id\n      status\n      totalAmount\n  }\n}",
-  "variables": {
-    "orderId": "ord-1042"
-  }
-}</pre>
-          </div>
-          <div class="card-dim p-4 flex flex-col gap-2">
-            <h4 class="font-bold text-sm" style="color: var(--java-accent);">Spring for GraphQL Java Handler</h4>
-            <pre id="java-handler-out" class="code-block m-0 h-full">@QueryMapping
-public Order order(@Argument String orderId) {
-    return orderService.findById(orderId);
-}</pre>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Always pass dynamic values in <span class="mono">variables</span> rather than string-concatenating queries.</span>
-          <button class="btn complete-btn" data-complete="mod-4">Mark Module 4 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 5: Java Backend Implementation -->
-      <section id="mod-5" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 5 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Implementing the Java Backend (Spring for GraphQL + Java 21 Records)</h3>
-          </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--java-bg); color: var(--java-accent); border: 1px solid var(--java-accent);">Copyable Project Code</span>
-        </div>
-
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          Java 21 <span class="mono">record</span>s pair naturally with GraphQL because Spring for GraphQL automatically matches record accessor methods to schema field names with zero boilerplate getters/setters. Switch tabs below to explore each file in a clean, production-style project layout.
-        </p>
-
-        <div class="flex flex-col gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5" role="tablist">
-              <button class="btn btn-java is-active" data-code-tab="schema">schema.graphqls</button>
-              <button class="btn btn-java" data-code-tab="records">DomainRecords.java</button>
-              <button class="btn btn-java" data-code-tab="controller">OrderController.java</button>
-              <button class="btn btn-java" data-code-tab="service">OrderService.java</button>
-              <button class="btn btn-java" data-code-tab="pom">pom.xml</button>
-            </div>
-            <button id="copy-code-btn" class="btn text-xs">Copy Code</button>
-          </div>
-          <div id="code-tab-desc" class="text-xs px-3 py-2 rounded-lg" style="background: var(--surface-dim); color: var(--on-surface-variant);">src/main/resources/graphql/schema.graphqls — The single source of truth shared with your frontend team.</div>
-          <pre id="code-tab-content" class="code-block m-0">type Query {
-  userById(id: ID!): User
-  orders(limit: Int = 20): [Order!]!
-}
-
-type Mutation {
-  createOrder(input: CreateOrderInput!): Order!
-}
-
-type User {
-  id: ID!
-  fullName: String!
-  email: String!
-  orders: [Order!]!
-}
-
-type Order {
-  id: ID!
-  status: OrderStatus!
-  totalAmount: Float!
-  items: [OrderItem!]!
-}
-
-type OrderItem {
-  sku: String!
-  productName: String!
-  quantity: Int!
-  unitPrice: Float!
-}
-
-enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }
-
-input CreateOrderInput {
-  userId: ID!
-  sku: String!
-  quantity: Int!
-}</pre>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Spring auto-wires <span class="mono">@Controller</span> methods by matching method name &amp; type name.</span>
-          <button class="btn complete-btn" data-complete="mod-5">Mark Module 5 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 6: Solving N+1 Queries -->
-      <section id="mod-6" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 6 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Solving the #1 Backend Trap: N+1 Queries with <span class="mono">@BatchMapping</span></h3>
-          </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning);">Interactive Simulator</span>
-        </div>
-
-        <p class="text-sm" style="color: var(--on-surface-variant);">
-          If a UI asks for <strong>N orders</strong> along with each order's <strong>items</strong>, a naive <span class="mono">@SchemaMapping</span> executes 1 query for orders and then <strong>N separate SQL queries</strong> for items. Spring for GraphQL's <span class="mono">@BatchMapping</span> automatically collects all parent <span class="mono">Order</span>s into a single batch and fetches everything in <strong>2 queries total</strong>.
-        </p>
-
-        <div class="card-dim p-5 flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3 flex-wrap">
-              <span class="text-sm font-semibold">Orders requested by UI:</span>
-              <div class="flex gap-1.5">
-                <button class="btn" data-n1-count="5">5</button>
-                <button class="btn is-active" data-n1-count="20">20</button>
-                <button class="btn" data-n1-count="100">100</button>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 w-full sm:w-56">
-              <input id="n1-slider" type="range" min="1" max="100" value="20" class="w-full accent-pink-500">
-              <span id="n1-count-label" class="mono text-sm font-bold w-10 text-right">20</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl flex flex-col gap-3" style="background: var(--surface); border: 1px solid var(--danger);">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-sm" style="color: var(--danger);">Naive @SchemaMapping</span>
-                <span id="n1-naive-queries" class="mono text-sm font-bold" style="color: var(--danger);">21 DB Queries</span>
-              </div>
-              <div class="bar-track"><div id="n1-naive-bar" class="bar-fill" style="width: 20.7921%; background: var(--danger);"></div></div>
-              <div class="flex items-center justify-between text-xs" style="color: var(--on-surface-variant);">
-                <span>Est. DB latency (5ms/query):</span>
-                <strong id="n1-naive-ms" class="mono">105 ms</strong>
-              </div>
-              <div id="n1-naive-sql" class="mono text-[11px] p-2.5 rounded-lg" style="background: var(--code-bg); color: #fca5a5;">1. SELECT * FROM orders LIMIT 20<br>2. SELECT * FROM order_items WHERE order_id = 1<br>3. SELECT * FROM order_items WHERE order_id = 2<br>4. SELECT * FROM order_items WHERE order_id = 3<br>... +17 more separate SQL queries!</div>
-            </div>
-
-            <div class="p-4 rounded-xl flex flex-col gap-3" style="background: var(--surface); border: 1px solid var(--positive);">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-sm" style="color: var(--positive);">@BatchMapping (Batched)</span>
-                <span id="n1-batch-queries" class="mono text-sm font-bold" style="color: var(--positive);">2 DB Queries</span>
-              </div>
-              <div class="bar-track"><div id="n1-batch-bar" class="bar-fill" style="width: 4%; background: var(--positive);"></div></div>
-              <div class="flex items-center justify-between text-xs" style="color: var(--on-surface-variant);">
-                <span>Est. DB latency (5ms + 7ms):</span>
-                <strong id="n1-batch-ms" class="mono">12 ms</strong>
-              </div>
-              <div class="mono text-[11px] p-2.5 rounded-lg" style="background: var(--code-bg); color: #6ee7b7;">
-                1. SELECT * FROM orders LIMIT N<br>
-                2. SELECT * FROM order_items WHERE order_id IN (1, 2, ... N)
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div>
-              <span class="mono text-xs font-semibold block mb-2" style="color: var(--on-surface-muted);">Synchronous <span class="mono">@BatchMapping</span> in OrderController.java:</span>
-              <pre class="code-block m-0">@BatchMapping(typeName = "Order", field = "items")
-public Map&lt;Order, List&lt;OrderItem&gt;&gt; items(List&lt;Order&gt; orders) {
-    List&lt;Long&gt; orderIds = orders.stream().map(Order::id).toList();
-    Map&lt;Long, List&lt;OrderItem&gt;&gt; itemsByOrderId =
-        orderService.findItemsByOrderIds(orderIds);
-    return orders.stream().collect(Collectors.toMap(
-        order -&gt; order,
-        order -&gt; itemsByOrderId.getOrDefault(order.id(), List.of())
-    ));
-}</pre>
-            </div>
-            <div>
-              <span class="mono text-xs font-semibold block mb-2" style="color: var(--on-surface-muted);">Reactive <span class="mono">Mono</span> Variant &amp; Additive Evolution:</span>
-              <pre class="code-block m-0">@BatchMapping
-public Mono&lt;Map&lt;Order, Customer&gt;&gt; customer(List&lt;Order&gt; orders) {
-    // Fetches all needed customers in ONE batch query
-    return customerService.findByOrderIdsBatch(orders);
-}
-
-# Safe schema evolution: add nullable fields
-type Order {
-  id: ID!
-  status: OrderStatus!
-  trackingCode: String  # non-breaking for existing clients
-}</pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Always use <span class="mono">@BatchMapping</span> for nested 1:N or N:1 database lookups.</span>
-          <button class="btn complete-btn" data-complete="mod-6">Mark Module 6 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 7: Interactive GraphQL Playground -->
-      <section id="mod-7" class="card p-6 sm:p-8 flex flex-col gap-5 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 7 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Interactive GraphQL Playground (Mock UI Query Simulator)</h3>
-          </div>
-          <span class="mono text-xs px-3 py-1 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container);">Live Client-Side Simulator</span>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button class="btn is-active" data-pg-preset="dashboard">Get Dashboard</button>
-          <button class="btn" data-pg-preset="profile">Minimal Profile Only</button>
-          <button class="btn" data-pg-preset="create">Create Order Mutation</button>
-          <button class="btn" data-pg-preset="deep">Deep Nested Query</button>
-        </div>
-
-        <div id="pg-field-toggles" class="card-dim p-3.5 flex flex-wrap items-center gap-4 text-xs">
-          <span class="font-semibold mono uppercase" style="color: var(--on-surface-muted);">Toggle Fields:</span>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-email" checked="" class="accent-pink-500"> email</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-orders" checked="" class="accent-pink-500"> orders</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-items" checked="" class="accent-pink-500"> items</label>
-          <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="chk-price" checked="" class="accent-pink-500"> unitPrice</label>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="flex flex-col gap-2">
-            <span class="mono text-xs font-semibold" style="color: var(--on-surface-muted);">GraphQL Request Document</span>
-            <pre id="pg-request" class="code-block m-0 h-full min-h-[220px]">query GetUser {
-  userById(id: "1") {
-    id
-    fullName
-    email
-    orders {
-      id
-      status
-      totalAmount
-      items {
-        sku
-        productName
-        unitPrice
-      }
-    }
-  }
-}</pre>
-          </div>
-          <div class="flex flex-col gap-2">
-            <div class="flex items-center justify-between">
-              <span class="mono text-xs font-semibold" style="color: var(--on-surface-muted);">Shaped JSON Response</span>
-              <span id="pg-size-badge" class="mono text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--positive-bg); color: var(--positive);">705 bytes</span>
-            </div>
-            <pre id="pg-response" class="code-block m-0 h-full min-h-[220px]">{
-  "data": {
-    "userById": {
-      "id": "1",
-      "fullName": "Alex Rivera",
-      "email": "alex@example.com",
-      "orders": [
-        {
-          "id": "101",
-          "status": "PAID",
-          "totalAmount": 79.98,
-          "items": [
-            {
-              "sku": "KB-01",
-              "productName": "Mechanical Keyboard",
-              "unitPrice": 79.98
-            }
-          ]
-        },
-        {
-          "id": "102",
-          "status": "SHIPPED",
-          "totalAmount": 149,
-          "items": [
-            {
-              "sku": "MN-27",
-              "productName": "27\" Monitor",
-              "unitPrice": 149
-            }
-          ]
-        }
-      ]
-    }
-  }
-}</pre>
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs" style="background: var(--java-bg); border: 1px solid var(--java-accent);">
-          <div>
-            <strong style="color: var(--java-accent);">Java Controller Method(s) Invoked:</strong>
-            <span id="pg-java-handler" class="mono ml-1">@QueryMapping userById(1) → @BatchMapping userOrders → @BatchMapping orderItems</span>
-          </div>
-          <span id="pg-rest-savings" class="mono font-semibold" style="color: var(--positive);">~52% smaller than fixed REST payload</span>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <span class="mono text-xs" style="color: var(--on-surface-muted);">Toggle checkboxes above to watch payload size and backend resolver calls update live.</span>
-          <button class="btn complete-btn" data-complete="mod-7">Mark Module 7 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 8: Production Readiness Checklist & Quiz -->
-      <section id="mod-8" class="card p-6 sm:p-8 flex flex-col gap-6 scroll-mt-24">
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="mono text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Module 8 of 8</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-1">Production Readiness Checklist &amp; Quick Quiz</h3>
-          </div>
-          <span id="quiz-score-badge" class="mono text-xs px-3 py-1 rounded-full font-semibold" style="background: var(--surface-dim); border: 1px solid var(--border-subtle);">Quiz: 0 / 5</span>
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-sm sm:text-base">Java GraphQL Production Checklist</h4>
-            <span id="checklist-count" class="mono text-xs" style="color: var(--on-surface-muted);">0 / 4 checked</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <label class="card-dim p-4 flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" class="mt-1 accent-pink-500 prod-chk">
-              <div class="text-xs leading-relaxed">
-                <strong class="block text-sm mb-0.5">Error Handling (<span class="mono">DataFetcherExceptionResolverAdapter</span>)</strong>
-                <span style="color: var(--on-surface-variant);">Map domain exceptions (e.g., <span class="mono">OrderNotFoundException</span>) to clean <span class="mono">GraphQLError</span> types (<span class="mono">NOT_FOUND</span>, <span class="mono">BAD_REQUEST</span>) without leaking stack traces.</span>
-              </div>
-            </label>
-            <label class="card-dim p-4 flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" class="mt-1 accent-pink-500 prod-chk">
-              <div class="text-xs leading-relaxed">
-                <strong class="block text-sm mb-0.5">Method-Level Security (<span class="mono">@PreAuthorize</span>)</strong>
-                <span style="color: var(--on-surface-variant);">Since all operations hit <span class="mono">POST /graphql</span>, apply Spring Security annotations directly on your <span class="mono">@Controller</span> or <span class="mono">@Service</span> methods.</span>
-              </div>
-            </label>
-            <label class="card-dim p-4 flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" class="mt-1 accent-pink-500 prod-chk">
-              <div class="text-xs leading-relaxed">
-                <strong class="block text-sm mb-0.5">Query Depth &amp; Complexity Limits</strong>
-                <span style="color: var(--on-surface-variant);">Register <span class="mono">MaxQueryDepthInstrumentation</span> and <span class="mono">MaxQueryComplexityInstrumentation</span> to block malicious deep nesting.</span>
-              </div>
-            </label>
-            <label class="card-dim p-4 flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" class="mt-1 accent-pink-500 prod-chk">
-              <div class="text-xs leading-relaxed">
-                <strong class="block text-sm mb-0.5">Integration Tests (<span class="mono">GraphQlTester</span>)</strong>
-                <span style="color: var(--on-surface-variant);">Use <span class="mono">@GraphQlTest(OrderController.class)</span> with <span class="mono">GraphQlTester</span> to assert exact JSON paths, errors, and batching behavior.</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <h4 class="font-bold text-sm sm:text-base">Quick Knowledge Check (5 Questions)</h4>
-          <div id="quiz-container" class="flex flex-col gap-4"><div class="card-dim p-4 flex flex-col gap-2.5"><div class="font-semibold text-sm">1. In Spring for GraphQL, who is responsible for parsing incoming query strings and validating them against schema.graphqls?</div><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">The GraphQL runtime (Spring for GraphQL / graphql-java) automatically handles parsing and validation.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">You must write a custom regex parser inside every @Controller method.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">The frontend React/Vue app compiles SQL directly.</button></div><div class="card-dim p-4 flex flex-col gap-2.5"><div class="font-semibold text-sm">2. Why are Java 21 records a great fit for GraphQL DTOs in Spring for GraphQL?</div><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">They are immutable and their accessor names map automatically to schema fields without boilerplate getters.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">They automatically create Kafka topics.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">They disable nullability checks in GraphQL.</button></div><div class="card-dim p-4 flex flex-col gap-2.5"><div class="font-semibold text-sm">3. If the UI requests 50 orders and each order’s items, how many database queries does a properly written @BatchMapping execute?</div><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">2 queries total (1 for orders + 1 batched IN query for items).</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">51 queries (1 + 50).</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">100 queries.</button></div><div class="card-dim p-4 flex flex-col gap-2.5"><div class="font-semibold text-sm">4. Where should you place @PreAuthorize security checks in a Spring for GraphQL app?</div><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">On your @Controller or @Service methods (method-level security), since all GraphQL requests hit POST /graphql.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">Only on separate GET /orders URLs.</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">Inside the browser JavaScript.</button></div><div class="card-dim p-4 flex flex-col gap-2.5"><div class="font-semibold text-sm">5. Which Spring Boot test helper is built specifically for testing GraphQL controllers and asserting JSON paths?</div><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">GraphQlTester (with @GraphQlTest)</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">JdbcTemplate</button><button class="btn justify-start text-left rounded-xl py-2 px-3 h-auto">RestTemplate</button></div></div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-          <button id="reset-quiz-btn" class="btn">Reset Quiz</button>
-          <button class="btn is-active complete-btn" data-complete="mod-8">Complete Tutorial</button>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <script>
-    // --- Module 2: SDL Mastery Data ---
-    const SDL_DATA = {
-      types: {
-        sdl: `scalar BigDecimal
-scalar Instant
-
-type Query {
-  order(id: ID!): Order
-  ordersByCustomer(customerId: ID!, limit: Int = 20): [Order!]!
-}
-
-type Mutation {
-  createOrder(input: CreateOrderInput!): OrderPayload!
-}
-
-type Order {
-  id: ID!
-  customerId: ID!
-  totalAmount: BigDecimal!
-  status: OrderStatus!
-  createdAt: Instant!
-  customer: Customer!
-}
-
-input CreateOrderInput {
-  customerId: ID!
-  items: [OrderItemInput!]!
-}
-
-input OrderItemInput {
-  sku: String!
-  quantity: Int!
-}
-
-type OrderPayload {
-  order: Order
-  errors: [UserError!]!
-}`,
-        java: `// Java 21 records mirror SDL object & input types
-public record Order(
-    String id,
-    String customerId,
-    BigDecimal totalAmount,
-    OrderStatus status,
-    Instant createdAt
-) {}
-
-public record CreateOrderInput(
-    String customerId,
-    List<OrderItemInput> items
-) {}
-
-// ! means non-null; [Order!]! means non-null list of non-null Orders`
-      },
-      'enums-unions': {
-        sdl: `enum OrderStatus {
-  PENDING
-  PAID
-  SHIPPED
-  CANCELLED
-}
-
-interface Node {
-  id: ID!
-}
-
-type Invoice implements Node {
-  id: ID!
-  amountDue: BigDecimal!
-}
-
-union SearchResult = Order | Invoice
-
-type Query {
-  search(term: String!): [SearchResult!]!
-}`,
-        java: `public enum OrderStatus {
-    PENDING, PAID, SHIPPED, CANCELLED
-}
-
-public sealed interface SearchResult
-    permits Order, Invoice {}
-
-public record Invoice(String id, BigDecimal amountDue)
-    implements SearchResult {}
-
-// Client uses inline fragments (... on Order { ... }) for unions/interfaces`
-      },
-      pagination: {
-        sdl: `directive @auth(role: String!) on FIELD_DEFINITION
-
-type OrderEdge {
-  cursor: String!
-  node: Order!
-}
-
-type PageInfo {
-  hasNextPage: Boolean!
-  endCursor: String
-}
-
-type OrderConnection {
-  edges: [OrderEdge!]!
-  pageInfo: PageInfo!
-}
-
-type Query {
-  orders(first: Int = 10, after: String): OrderConnection! @auth(role: "USER")
-}`,
-        java: `// Cursor pagination avoids offset drift when new rows are inserted
-// @auth directive is enforced via security/wiring rules in Spring`
-      }
-    };
-
-    // --- Module 3: Domain Schema Explorer Data ---
-    const SCHEMA_ITEMS = {
-      User: {
-        badge: 'Object Type',
-        sdl: `type User {\n  id: ID!\n  fullName: String!\n  email: String!\n  orders: [Order!]!\n}`,
-        ui: 'Powers the dashboard header profile card and anchors the user’s nested order history in one single query.',
-        java: 'Maps to Java record User(Long id, String fullName, String email). Non-null "!" guarantees UI receives values without null checks.'
-      },
-      Order: {
-        badge: 'Object Type',
-        sdl: `type Order {\n  id: ID!\n  status: OrderStatus!\n  totalAmount: Float!\n  items: [OrderItem!]!\n}`,
-        ui: 'Displays each order row with live status badge, total price, and expandable line items.',
-        java: 'Maps to record Order(Long id, OrderStatus status, BigDecimal totalAmount). Nested "items" is resolved via @BatchMapping.'
-      },
-      OrderItem: {
-        badge: 'Object Type',
-        sdl: `type OrderItem {\n  sku: String!\n  productName: String!\n  quantity: Int!\n  unitPrice: Float!\n}`,
-        ui: 'Shows line-item breakdown inside an order card or receipt view.',
-        java: 'Maps to record OrderItem(String sku, String productName, int quantity, BigDecimal unitPrice).'
-      },
-      OrderStatus: {
-        badge: 'Enum',
-        sdl: `enum OrderStatus {\n  PENDING\n  PAID\n  SHIPPED\n  CANCELLED\n}`,
-        ui: 'Provides type-safe status pills in the UI instead of arbitrary magic strings.',
-        java: 'Maps directly to a Java enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }.'
-      },
-      CreateOrderInput: {
-        badge: 'Input Type',
-        sdl: `input CreateOrderInput {\n  userId: ID!\n  sku: String!\n  quantity: Int!\n}`,
-        ui: 'Collects structured form data from the UI checkout button into one strongly typed mutation argument.',
-        java: 'Maps to record CreateOrderInput(Long userId, String sku, int quantity) used with @Argument.'
-      },
-      userById: {
-        badge: 'Query Operation',
-        sdl: `type Query {\n  userById(id: ID!): User\n}`,
-        ui: 'Primary entry point for loading the user profile and optionally nesting orders + items.',
-        java: 'Handled by @QueryMapping public User userById(@Argument Long id). Nullable return lets backend return null if not found.'
-      },
-      orders: {
-        badge: 'Query Operation',
-        sdl: `type Query {\n  orders(status: OrderStatus, limit: Int = 20): [Order!]!\n}`,
-        ui: 'Powers filterable order list tables with optional status dropdown and default limit.',
-        java: 'Handled by @QueryMapping public List<Order> orders(@Argument OrderStatus status, @Argument int limit).'
-      },
-      createOrder: {
-        badge: 'Mutation Operation',
-        sdl: `type Mutation {\n  createOrder(input: CreateOrderInput!): Order!\n}`,
-        ui: 'Submits a new order and immediately returns the newly created Order fields the UI needs to refresh.',
-        java: 'Handled by @MutationMapping public Order createOrder(@Argument CreateOrderInput input).'
-      },
-      orderStatusUpdated: {
-        badge: 'Subscription Operation',
-        sdl: `type Subscription {\n  orderStatusUpdated(orderId: ID!): Order!\n}`,
-        ui: 'Streams live shipping/payment updates to the UI over WebSocket without polling.',
-        java: 'Handled by @SubscriptionMapping returning a Reactor Flux<Order>.'
-      }
-    };
-
-    // --- Module 4: Client Query & Mutation Builder Data ---
-    const OP_CONFIGS = {
-      query: {
-        fields: [
-          { id: 'id', label: 'id', snippet: '      id', defaultOn: true },
-          { id: 'status', label: 'status', snippet: '      status', defaultOn: true },
-          { id: 'totalAmount', label: 'totalAmount', snippet: '      totalAmount', defaultOn: true },
-          { id: 'customer', label: 'customer { name }', snippet: '      customer {\n        id\n        name\n      }', defaultOn: false }
-        ],
-        buildQuery: (selected) => `query GetOrder($orderId: ID!) {\n  order(id: $orderId) {\n${selected.join('\n')}\n  }\n}`,
-        variables: { orderId: 'ord-1042' },
-        java: `@QueryMapping\npublic Order order(@Argument String orderId) {\n    return orderService.findById(orderId);\n}`
-      },
-      mutation: {
-        fields: [
-          { id: 'orderId', label: 'order { id status }', snippet: '      order {\n        id\n        status\n      }', defaultOn: true },
-          { id: 'errors', label: 'errors { message }', snippet: '      errors {\n        field\n        message\n      }', defaultOn: true }
-        ],
-        buildQuery: (selected) => `mutation CreateOrder($input: CreateOrderInput!) {\n  createOrder(input: $input) {\n${selected.join('\n')}\n  }\n}`,
-        variables: { input: { customerId: 'cust-88', items: [{ sku: 'STONE-TILE-01', quantity: 4 }] } },
-        java: `@MutationMapping\npublic OrderPayload createOrder(@Argument CreateOrderInput input) {\n    return orderService.createOrder(input);\n}`
-      },
-      'alias-frag': {
-        fields: [
-          { id: 'aliases', label: 'Aliased orders', snippet: '  recent: ordersByCustomer(customerId: $cid, limit: 3) {\n    ...OrderSummary\n  }\n  archive: ordersByCustomer(customerId: $cid, limit: 1) {\n    ...OrderSummary\n  }', defaultOn: true },
-          { id: 'frag', label: 'OrderSummary fragment', snippet: 'fragment OrderSummary on Order {\n  id\n  status\n  totalAmount\n}', defaultOn: true }
-        ],
-        buildQuery: (selected) => {
-          const aliasBlock = selected.find(s => s.includes('recent:')) || '';
-          const fragBlock = selected.find(s => s.startsWith('fragment')) || '';
-          return `query CustomerOrders($cid: ID!) {\n${aliasBlock}\n}\n\n${fragBlock}`.trim();
-        },
-        variables: { cid: 'cust-88' },
-        java: `@QueryMapping\npublic List<Order> ordersByCustomer(@Argument String customerId, @Argument int limit) {\n    return orderService.findByCustomer(customerId, limit);\n}`
-      },
-      subscription: {
-        fields: [
-          { id: 'id', label: 'id', snippet: '    id', defaultOn: true },
-          { id: 'status', label: 'status', snippet: '    status', defaultOn: true },
-          { id: 'totalAmount', label: 'totalAmount', snippet: '    totalAmount', defaultOn: false }
-        ],
-        buildQuery: (selected) => `subscription OnOrderUpdated($customerId: ID!) {\n  orderUpdated(customerId: $customerId) {\n${selected.join('\n')}\n  }\n}`,
-        variables: { customerId: 'cust-88' },
-        java: `@SubscriptionMapping\npublic Flux<Order> orderUpdated(@Argument String customerId) {\n    return orderEventStream.updatesFor(customerId);\n}`
-      }
-    };
-
-    // --- Module 5: Code Tabs Data ---
-    const CODE_TABS = {
-      schema: {
-        desc: 'src/main/resources/graphql/schema.graphqls — The single source of truth shared with your frontend team.',
-        code: `type Query {
-  userById(id: ID!): User
-  orders(limit: Int = 20): [Order!]!
-}
-
-type Mutation {
-  createOrder(input: CreateOrderInput!): Order!
-}
-
-type User {
-  id: ID!
-  fullName: String!
-  email: String!
-  orders: [Order!]!
-}
-
-type Order {
-  id: ID!
-  status: OrderStatus!
-  totalAmount: Float!
-  items: [OrderItem!]!
-}
-
-type OrderItem {
-  sku: String!
-  productName: String!
-  quantity: Int!
-  unitPrice: Float!
-}
-
-enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }
-
-input CreateOrderInput {
-  userId: ID!
-  sku: String!
-  quantity: Int!
-}`
-      },
-      records: {
-        desc: 'DomainRecords.java — Clean, immutable Java 21 records. Zero getter/setter boilerplate.',
-        code: `package com.example.shop.graphql;
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>// DomainRecords.java
+package com.example.shop.model;
 
 import java.math.BigDecimal;
 
@@ -1441,533 +1027,413 @@ public enum OrderStatus {
     PENDING, PAID, SHIPPED, CANCELLED
 }
 
-public record User(Long id, String fullName, String email) {}
+public record Order(
+    String id,
+    String customerId,
+    OrderStatus status,
+    BigDecimal totalAmount
+) {}
 
-public record Order(Long id, Long userId, OrderStatus status, BigDecimal totalAmount) {}
+public record Customer(
+    String id,
+    String name,
+    String email
+) {}</code></pre>
+          </div>
+        </div>
 
-public record OrderItem(String sku, String productName, int quantity, BigDecimal unitPrice) {}
+        <!-- Step 3 -->
+        <div class="step-header" style="margin-top: 8px;">
+          <span class="step-num">3</span>
+          <h3 style="font-size: 17px;">Implement DGS DataFetcher &amp; Batched DataLoader</h3>
+        </div>
+        <div class="grid-2">
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>// OrderDataFetcher.java
+package com.example.shop.graphql;
 
-public record CreateOrderInput(Long userId, String sku, int quantity) {}`
-      },
-      controller: {
-        desc: 'OrderController.java — Thin GraphQL adapter delegating real logic to OrderService.',
-        code: `package com.example.shop.graphql;
+import com.example.shop.model.*;
+import com.netflix.graphql.dgs.*;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import org.dataloader.DataLoader;
 
-import org.springframework.graphql.data.method.annotation.*;
-import org.springframework.stereotype.Controller;
-import java.util.*;
+@DgsComponent
+public class OrderDataFetcher {
+
+    private static final List&lt;Order&gt; ORDERS = List.of(
+        new Order("ord-101", "c-1", OrderStatus.PAID, new BigDecimal("79.98")),
+        new Order("ord-102", "c-2", OrderStatus.SHIPPED, new BigDecimal("149.00"))
+    );
+
+    @DgsQuery
+    public Order order(@InputArgument String id) {
+        return ORDERS.stream()
+            .filter(o -&gt; o.id().equals(id))
+            .findFirst().orElse(null);
+    }
+
+    @DgsQuery
+    public List&lt;Order&gt; orders(@InputArgument OrderStatus status,
+                              @InputArgument Integer limit) {
+        int max = limit != null ? limit : 20;
+        return ORDERS.stream()
+            .filter(o -&gt; status == null || o.status() == status)
+            .limit(max).toList();
+    }
+
+    // Nested field resolved via DataLoader (prevents N+1)
+    @DgsData(parentType = "Order", field = "customer")
+    public CompletableFuture&lt;Customer&gt; customer(DgsDataFetchingEnvironment dfe) {
+        Order order = dfe.getSource();
+        DataLoader&lt;String, Customer&gt; loader = dfe.getDataLoader(CustomerDataLoader.class);
+        return loader.load(order.customerId());
+    }
+}</code></pre>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>// CustomerDataLoader.java
+package com.example.shop.graphql;
+
+import com.example.shop.model.Customer;
+import com.netflix.graphql.dgs.DgsDataLoader;
+import org.dataloader.MappedBatchLoader;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionStage;
 import java.util.stream.Collectors;
 
-@Controller
-public class OrderController {
-    private final OrderService orderService;
+@DgsDataLoader(name = "customers")
+public class CustomerDataLoader implements MappedBatchLoader&lt;String, Customer&gt; {
 
-    public OrderController(OrderService orderService) {
-        this.orderService = orderService;
-    }
+    private static final Map&lt;String, Customer&gt; DB = Map.of(
+        "c-1", new Customer("c-1", "Alex Rivera", "alex@example.com"),
+        "c-2", new Customer("c-2", "Sam Chen", "sam@example.com")
+    );
 
-    @QueryMapping
-    public User userById(@Argument Long id) {
-        return orderService.findUserById(id);
-    }
-
-    @QueryMapping
-    public List<Order> orders(@Argument int limit) {
-        return orderService.findRecentOrders(limit);
-    }
-
-    @MutationMapping
-    public Order createOrder(@Argument CreateOrderInput input) {
-        return orderService.createOrder(input);
-    }
-
-    @BatchMapping(typeName = "User", field = "orders")
-    public Map<User, List<Order>> userOrders(List<User> users) {
-        List<Long> ids = users.stream().map(User::id).toList();
-        Map<Long, List<Order>> grouped = orderService.findOrdersByUserIds(ids);
-        return users.stream().collect(Collectors.toMap(
-            u -> u, u -> grouped.getOrDefault(u.id(), List.of())
-        ));
-    }
-
-    @BatchMapping(typeName = "Order", field = "items")
-    public Map<Order, List<OrderItem>> orderItems(List<Order> orders) {
-        List<Long> ids = orders.stream().map(Order::id).toList();
-        Map<Long, List<OrderItem>> grouped = orderService.findItemsByOrderIds(ids);
-        return orders.stream().collect(Collectors.toMap(
-            o -> o, o -> grouped.getOrDefault(o.id(), List.of())
-        ));
-    }
-}`
-      },
-      service: {
-        desc: 'OrderService.java — Pure Java business logic & batched persistence, completely unaware of GraphQL.',
-        code: `package com.example.shop.graphql;
-
-import org.springframework.stereotype.Service;
-import java.math.BigDecimal;
-import java.util.*;
-
-@Service
-public class OrderService {
-
-    public User findUserById(Long id) {
-        return new User(id, "Alex Rivera", "alex@example.com");
-    }
-
-    public List<Order> findRecentOrders(int limit) {
-        return List.of(
-            new Order(101L, 1L, OrderStatus.PAID, new BigDecimal("79.98")),
-            new Order(102L, 1L, OrderStatus.SHIPPED, new BigDecimal("149.00"))
+    @Override
+    public CompletionStage&lt;Map&lt;String, Customer&gt;&gt; load(Set&lt;String&gt; keys) {
+        // In production: customerRepo.findAllById(keys) (ONE SQL IN query)
+        return CompletableFuture.supplyAsync(() -&gt;
+            keys.stream()
+                .filter(DB::containsKey)
+                .collect(Collectors.toMap(k -&gt; k, DB::get))
         );
     }
+}</code></pre>
+          </div>
+        </div>
 
-    public Map<Long, List<Order>> findOrdersByUserIds(List<Long> userIds) {
-        return Map.of(1L, findRecentOrders(20));
-    }
+        <!-- Try It Mock Query Simulator -->
+        <div class="mini-card" style="gap: 12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size: 14px;">Try the Query (Live Mock Simulator)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;">
+              <label class="toggle-chip"><input type="checkbox" id="sim-status" checked /> status</label>
+              <label class="toggle-chip"><input type="checkbox" id="sim-total" checked /> totalAmount</label>
+              <label class="toggle-chip"><input type="checkbox" id="sim-customer" checked /> customer { name }</label>
+            </div>
+          </div>
+          <div class="grid-2">
+            <pre><code id="sim-req"></code></pre>
+            <pre><code id="sim-res"></code></pre>
+          </div>
+          <div class="callout-banner">
+            <strong>DGS Execution Trace:</strong> <span id="sim-trace" class="mono"></span>
+          </div>
+        </div>
 
-    public Map<Long, List<OrderItem>> findItemsByOrderIds(List<Long> orderIds) {
-        return Map.of(
-            101L, List.of(new OrderItem("KB-01", "Mechanical Keyboard", 1, new BigDecimal("79.98"))),
-            102L, List.of(new OrderItem("MN-27", "27\" Monitor", 1, new BigDecimal("149.00")))
-        );
-    }
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Test your knowledge with the 6-question quiz.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-3" aria-pressed="false">Mark Part 3 Complete</button>
+        </div>
+      </section>
 
-    public Order createOrder(CreateOrderInput input) {
-        return new Order(103L, input.userId(), OrderStatus.PENDING, new BigDecimal("49.50"));
-    }
-}`
-      },
-      pom: {
-        desc: 'pom.xml — Minimal Spring Boot 3.x dependencies to run GraphQL with GraphiQL enabled.',
-        code: `<dependencies>
-  <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-graphql</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-  </dependency>
-  <dependency>
-    <groupId>org.springframework.graphql</groupId>
-    <artifactId>spring-graphql-test</artifactId>
-    <scope>test</scope>
-  </dependency>
-</dependencies>`
-      }
-    };
+      <!-- ================================================================== -->
+      <!-- SECTION 4: QUIZ                                                     -->
+      <!-- ================================================================== -->
+      <section class="module-card" id="mod-4">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Part 4 of 4 · Self-Assessment</span>
+            <h2 class="module-title">4. Quiz</h2>
+          </div>
+          <span id="quiz-score-badge" class="inspector-badge">Score: 0 / 6</span>
+        </div>
 
-    // --- Module 8: Quiz Data ---
-    const QUIZ = [
-      {
-        q: '1. In Spring for GraphQL, who is responsible for parsing incoming query strings and validating them against schema.graphqls?',
-        opts: [
-          'The GraphQL runtime (Spring for GraphQL / graphql-java) automatically handles parsing and validation.',
-          'You must write a custom regex parser inside every @Controller method.',
-          'The frontend React/Vue app compiles SQL directly.'
-        ],
-        ans: 0,
-        exp: 'You focus on the schema and Java data fetchers; the runtime handles parsing, AST validation, and execution.'
-      },
-      {
-        q: '2. Why are Java 21 records a great fit for GraphQL DTOs in Spring for GraphQL?',
-        opts: [
-          'They are immutable and their accessor names map automatically to schema fields without boilerplate getters.',
-          'They automatically create Kafka topics.',
-          'They disable nullability checks in GraphQL.'
-        ],
-        ans: 0,
-        exp: 'Spring for GraphQL resolves record accessors (like user.fullName()) directly against schema field names.'
-      },
-      {
-        q: '3. If the UI requests 50 orders and each order’s items, how many database queries does a properly written @BatchMapping execute?',
-        opts: ['2 queries total (1 for orders + 1 batched IN query for items).', '51 queries (1 + 50).', '100 queries.'],
-        ans: 0,
-        exp: '@BatchMapping collects all parent Order instances and runs a single batched SQL query using WHERE order_id IN (...).'
-      },
-      {
-        q: '4. Where should you place @PreAuthorize security checks in a Spring for GraphQL app?',
-        opts: [
-          'On your @Controller or @Service methods (method-level security), since all GraphQL requests hit POST /graphql.',
-          'Only on separate GET /orders URLs.',
-          'Inside the browser JavaScript.'
-        ],
-        ans: 0,
-        exp: 'Because GraphQL shares a single HTTP endpoint, method-level security protects individual queries and mutations cleanly.'
-      },
-      {
-        q: '5. Which Spring Boot test helper is built specifically for testing GraphQL controllers and asserting JSON paths?',
-        opts: ['GraphQlTester (with @GraphQlTest)', 'JdbcTemplate', 'RestTemplate'],
-        ans: 0,
-        exp: 'GraphQlTester executes query documents against your controller slice and provides fluent JSON path assertions.'
-      }
-    ];
+        <div id="quiz-list" style="display:flex;flex-direction:column;gap:14px;"></div>
 
-    const state = {
-      completed: new Set(),
-      pgPreset: 'dashboard',
-      quizAnswers: {},
-      currentSdl: 'types',
-      currentOp: 'query',
-      selectedFieldIds: new Set(OP_CONFIGS.query.fields.filter(f => f.defaultOn).map(f => f.id))
-    };
+        <div class="module-footer">
+          <button type="button" class="btn" id="reset-quiz-btn">Reset Quiz</button>
+          <button type="button" class="btn btn-primary complete-btn" data-complete="mod-4" aria-pressed="false">Complete Tutorial</button>
+        </div>
+      </section>
 
-    // Theme Toggle
-    const themeBtn = document.getElementById('theme-toggle');
-    themeBtn.addEventListener('click', () => {
+      <div class="footer-note">
+        Part of <strong>EngHub</strong> &middot;
+        <a href="index.html">Home</a> &middot;
+        <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
+        <a href="data_storage_and_nosql.html">Data Storage &amp; NoSQL</a> &middot;
+        <a href="#mod-1">Back to top &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
       const root = document.documentElement;
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      themeBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
-    });
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const layoutShell = document.getElementById('layout-shell');
+      const completed = new Set();
+      const totalMods = 4;
 
-    // TOC Collapse Toggle
-    const tocBtn = document.getElementById('toc-toggle-btn');
-    const shell = document.getElementById('layout-shell');
-    const sidebar = document.getElementById('toc-sidebar');
-    tocBtn.addEventListener('click', () => {
-      const hidden = sidebar.classList.toggle('hidden');
-      if (hidden) {
-        shell.classList.remove('lg:grid-cols-[260px_minmax(0,1fr)]');
-        tocBtn.textContent = 'Show Menu';
-        tocBtn.setAttribute('aria-expanded', 'false');
-      } else {
-        shell.classList.add('lg:grid-cols-[260px_minmax(0,1fr)]');
-        tocBtn.textContent = 'Hide Menu';
-        tocBtn.setAttribute('aria-expanded', 'true');
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
       }
-    });
-
-    // Progress & Completion
-    function updateProgress() {
-      const count = state.completed.size;
-      document.getElementById('progress-label').textContent = `${count} / 9 Modules`;
-      document.getElementById('progress-fill').style.width = `${Math.round((count / 9) * 100)}%`;
-      document.querySelectorAll('.toc-link').forEach(a => {
-        a.classList.toggle('is-done', state.completed.has(a.dataset.mod));
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('enghub-theme', next); } catch (_) {}
       });
+
+      let tocCollapsed = false;
+      tocToggleBtn?.addEventListener('click', () => {
+        tocCollapsed = !tocCollapsed;
+        layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+        tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      function updateProgress() {
+        const count = completed.size;
+        document.getElementById('progress-label').textContent = `${count} / ${totalMods} Modules`;
+        document.getElementById('progress-fill').style.width = `${Math.round((count / totalMods) * 100)}%`;
+        const btns = Array.from(document.querySelectorAll('.complete-btn'));
+        btns.forEach((btn, i) => {
+          const done = completed.has(btn.getAttribute('data-complete'));
+          btn.classList.toggle('is-active', done);
+          btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+          btn.textContent = i === btns.length - 1
+            ? (done ? 'Tutorial Completed ✓' : 'Complete Tutorial')
+            : (done ? `Part ${i + 1} Completed ✓` : `Mark Part ${i + 1} Complete`);
+        });
+        document.querySelectorAll('.toc-link').forEach(link => {
+          link.classList.toggle('is-done', completed.has(link.getAttribute('data-mod')));
+        });
+      }
       document.querySelectorAll('.complete-btn').forEach(btn => {
-        const done = state.completed.has(btn.dataset.complete);
-        btn.classList.toggle('is-active', done);
-        btn.textContent = btn.dataset.complete === 'mod-8'
-          ? (done ? 'Tutorial Completed ✓' : 'Complete Tutorial')
-          : btn.dataset.complete === 'mod-0'
-            ? (done ? 'Prerequisite Completed ✓' : 'Mark Prerequisite Complete')
-            : (done ? `Module ${btn.dataset.complete.slice(-1)} Completed ✓` : `Mark Module ${btn.dataset.complete.slice(-1)} Complete`);
-      });
-    }
-    document.querySelectorAll('.complete-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.complete;
-        state.completed.has(id) ? state.completed.delete(id) : state.completed.add(id);
-        updateProgress();
-      });
-    });
-
-    // Immediate active state & smooth scroll on side menu click (works in file://, sandboxed previews, and saved HTML)
-    document.querySelectorAll('#toc-list .toc-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const modId = link.dataset.mod || (link.hash ? link.hash.slice(1) : null);
-        const targetEl = modId ? document.getElementById(modId) : null;
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          try {
-            history.replaceState(null, '', '#' + modId);
-          } catch (_) {}
-          document.querySelectorAll('#toc-list .toc-link').forEach(a => {
-            a.classList.toggle('is-current', a === link);
-          });
-        }
-      });
-    });
-
-    // Scroll Spy
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          document.querySelectorAll('.toc-link').forEach(a => {
-            a.classList.toggle('is-current', a.dataset.mod === e.target.id);
-          });
-        }
-      });
-    }, { rootMargin: '-20% 0px -65% 0px' });
-    document.querySelectorAll('main section[id^="mod-"]').forEach(s => obs.observe(s));
-
-    // Prerequisite: Schema Registry Tabs
-    document.querySelectorAll('[data-reg-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.regTab;
-        document.querySelectorAll('[data-reg-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
-        ['concepts', 'role', 'workflow', 'impl'].forEach(panel => {
-          const el = document.getElementById(`reg-panel-${panel}`);
-          if (el) el.classList.toggle('hidden', panel !== target);
-        });
-      });
-    });
-
-    // Module 1 Comparison Toggle
-    document.querySelectorAll('[data-compare-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-compare-mode]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        document.getElementById('compare-flow-note').classList.toggle('hidden', btn.dataset.compareMode !== 'flow');
-      });
-    });
-
-    // Module 2 SDL Mastery
-    function renderSdl() {
-      const item = SDL_DATA[state.currentSdl];
-      document.getElementById('sdl-code').textContent = item.sdl;
-      document.getElementById('java-sdl-code').textContent = item.java;
-      document.querySelectorAll('#sdl-tabs .btn').forEach(b => b.classList.toggle('is-active', b.dataset.sdl === state.currentSdl));
-    }
-    document.querySelectorAll('#sdl-tabs .btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.currentSdl = btn.dataset.sdl;
-        renderSdl();
-      });
-    });
-    renderSdl();
-
-    // Module 3 Schema Explorer
-    function renderSchema(key) {
-      const item = SCHEMA_ITEMS[key];
-      document.getElementById('schema-title').textContent = key.includes('userById') || key === 'orders' ? `Query.${key}` : key === 'createOrder' ? `Mutation.${key}` : key === 'orderStatusUpdated' ? `Subscription.${key}` : item.badge === 'Enum' ? `enum ${key}` : item.badge === 'Input Type' ? `input ${key}` : `type ${key}`;
-      document.getElementById('schema-badge').textContent = item.badge;
-      document.getElementById('schema-sdl').textContent = item.sdl;
-      document.getElementById('schema-ui-note').textContent = item.ui;
-      document.getElementById('schema-java-note').textContent = item.java;
-      document.querySelectorAll('[data-schema-key]').forEach(b => b.classList.toggle('is-active', b.dataset.schemaKey === key));
-    }
-    document.querySelectorAll('[data-schema-key]').forEach(b => b.addEventListener('click', () => renderSchema(b.dataset.schemaKey)));
-    renderSchema('User');
-
-    // Module 4 Client Query & Mutation Builder
-    function renderClientBuilder() {
-      const cfg = OP_CONFIGS[state.currentOp];
-      document.querySelectorAll('#op-mode-bar .btn').forEach(b => b.classList.toggle('is-active', b.dataset.op === state.currentOp));
-
-      const chipsEl = document.getElementById('field-chip-list');
-      chipsEl.innerHTML = cfg.fields.map(f => {
-        const checked = state.selectedFieldIds.has(f.id);
-        return `<label class="toggle-chip"><input type="checkbox" class="accent-pink-500" data-fid="${f.id}" ${checked ? 'checked' : ''} /> ${f.label}</label>`;
-      }).join('');
-
-      chipsEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          if (cb.checked) state.selectedFieldIds.add(cb.dataset.fid);
-          else state.selectedFieldIds.delete(cb.dataset.fid);
-          updateClientPreview();
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-complete');
+          if (completed.has(id)) completed.delete(id); else completed.add(id);
+          updateProgress();
         });
       });
 
-      updateClientPreview();
-    }
-
-    function updateClientPreview() {
-      const cfg = OP_CONFIGS[state.currentOp];
-      const chosen = cfg.fields.filter(f => state.selectedFieldIds.has(f.id)).map(f => f.snippet);
-      const queryText = cfg.buildQuery(chosen.length ? chosen : [cfg.fields[0].snippet]);
-      const payload = { query: queryText, variables: cfg.variables };
-      document.getElementById('client-payload-out').textContent = JSON.stringify(payload, null, 2);
-      document.getElementById('java-handler-out').textContent = cfg.java;
-    }
-
-    document.querySelectorAll('#op-mode-bar .btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.currentOp = btn.dataset.op;
-        state.selectedFieldIds = new Set(OP_CONFIGS[state.currentOp].fields.filter(f => f.defaultOn).map(f => f.id));
-        renderClientBuilder();
-      });
-    });
-    renderClientBuilder();
-
-    // Module 5 Code Tabs + Copy
-    let currentCode = '';
-    function renderCodeTab(tab) {
-      const data = CODE_TABS[tab];
-      currentCode = data.code;
-      document.getElementById('code-tab-desc').textContent = data.desc;
-      document.getElementById('code-tab-content').textContent = data.code;
-      document.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('is-active', b.dataset.codeTab === tab));
-    }
-    document.querySelectorAll('[data-code-tab]').forEach(b => b.addEventListener('click', () => renderCodeTab(b.dataset.codeTab)));
-    document.getElementById('copy-code-btn').addEventListener('click', () => {
-      const ta = document.createElement('textarea');
-      ta.value = currentCode;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      const btn = document.getElementById('copy-code-btn');
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => btn.textContent = 'Copy Code', 1500);
-    });
-    renderCodeTab('schema');
-
-    // Module 6 N+1 Simulator
-    const slider = document.getElementById('n1-slider');
-    function updateN1(n) {
-      n = Number(n);
-      slider.value = n;
-      document.getElementById('n1-count-label').textContent = n;
-      document.querySelectorAll('[data-n1-count]').forEach(b => b.classList.toggle('is-active', Number(b.dataset.n1Count) === n));
-
-      const naiveQ = 1 + n;
-      const naiveMs = naiveQ * 5;
-
-      document.getElementById('n1-naive-queries').textContent = `${naiveQ} DB Queries`;
-      document.getElementById('n1-naive-ms').textContent = `${naiveMs} ms`;
-      document.getElementById('n1-naive-bar').style.width = `${Math.min(100, (naiveQ / 101) * 100)}%`;
-      document.getElementById('n1-batch-bar').style.width = `${Math.max(4, (2 / 101) * 100)}%`;
-
-      const lines = ['1. SELECT * FROM orders LIMIT ' + n];
-      for (let i = 1; i <= Math.min(n, 3); i++) lines.push(`${i + 1}. SELECT * FROM order_items WHERE order_id = ${i}`);
-      if (n > 3) lines.push(`... +${n - 3} more separate SQL queries!`);
-      document.getElementById('n1-naive-sql').innerHTML = lines.join('<br>');
-    }
-    slider.addEventListener('input', e => updateN1(e.target.value));
-    document.querySelectorAll('[data-n1-count]').forEach(b => b.addEventListener('click', () => updateN1(b.dataset.n1Count)));
-    updateN1(20);
-
-    // Module 7 Mock Playground
-    function renderPlayground() {
-      const preset = state.pgPreset;
-      const toggles = document.getElementById('pg-field-toggles');
-      const chkEmail = document.getElementById('chk-email').checked;
-      const chkOrders = document.getElementById('chk-orders').checked;
-      const chkItems = document.getElementById('chk-items').checked;
-      const chkPrice = document.getElementById('chk-price').checked;
-
-      let req = '';
-      let resObj = {};
-      let handler = '';
-      let restBytes = 1480;
-
-      if (preset === 'create') {
-        toggles.classList.add('hidden');
-        req = `mutation CreateNewOrder {\n  createOrder(input: {\n    userId: "1"\n    sku: "KB-01"\n    quantity: 1\n  }) {\n    id\n    status\n    totalAmount\n  }\n}`;
-        resObj = { data: { createOrder: { id: '103', status: 'PENDING', totalAmount: 49.5 } } };
-        handler = '@MutationMapping createOrder(input)';
-        restBytes = 640;
-      } else {
-        toggles.classList.remove('hidden');
-        const showOrders = preset === 'profile' ? false : chkOrders;
-        const showItems = (preset === 'deep' || (preset === 'dashboard' && chkItems)) && showOrders;
-
-        const fields = ['    id', '    fullName'];
-        const userRes = { id: '1', fullName: 'Alex Rivera' };
-        if (chkEmail && preset !== 'profile') {
-          fields.push('    email');
-          userRes.email = 'alex@example.com';
-        }
-        if (showOrders) {
-          const orderFields = ['      id', '      status', '      totalAmount'];
-          if (showItems) {
-            const itemFields = ['        sku', '        productName'];
-            if (chkPrice) itemFields.push('        unitPrice');
-            orderFields.push(`      items {\n${itemFields.join('\n')}\n      }`);
-          }
-          fields.push(`    orders {\n${orderFields.join('\n')}\n    }`);
-          userRes.orders = [
-            {
-              id: '101', status: 'PAID', totalAmount: 79.98,
-              ...(showItems ? { items: [{ sku: 'KB-01', productName: 'Mechanical Keyboard', ...(chkPrice ? { unitPrice: 79.98 } : {}) }] } : {})
-            },
-            {
-              id: '102', status: 'SHIPPED', totalAmount: 149.0,
-              ...(showItems ? { items: [{ sku: 'MN-27', productName: '27" Monitor', ...(chkPrice ? { unitPrice: 149.0 } : {}) }] } : {})
+      // Scroll-spy
+      const sections = Array.from(document.querySelectorAll('main section[id^="mod-"]'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-mod') === id));
             }
-          ];
-        }
-        req = `query GetUser {\n  userById(id: "1") {\n${fields.join('\n')}\n  }\n}`;
-        resObj = { data: { userById: userRes } };
-
-        const calls = ['@QueryMapping userById(1)'];
-        if (showOrders) calls.push('@BatchMapping userOrders');
-        if (showItems) calls.push('@BatchMapping orderItems');
-        handler = calls.join(' → ');
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(s => observer.observe(s));
       }
 
-      const jsonStr = JSON.stringify(resObj, null, 2);
-      const bytes = jsonStr.length;
-      const saved = Math.max(0, Math.round(((restBytes - bytes) / restBytes) * 100));
-
-      document.getElementById('pg-request').textContent = req;
-      document.getElementById('pg-response').textContent = jsonStr;
-      document.getElementById('pg-size-badge').textContent = `${bytes} bytes`;
-      document.getElementById('pg-java-handler').textContent = handler;
-      document.getElementById('pg-rest-savings').textContent = saved > 0 ? `~${saved}% smaller than fixed REST payload` : 'Exact mutation payload';
-    }
-    document.querySelectorAll('[data-pg-preset]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.pgPreset = btn.dataset.pgPreset;
-        document.querySelectorAll('[data-pg-preset]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        renderPlayground();
-      });
-    });
-    ['chk-email', 'chk-orders', 'chk-items', 'chk-price'].forEach(id => {
-      document.getElementById(id).addEventListener('change', renderPlayground);
-    });
-    renderPlayground();
-
-    // Module 8 Checklist
-    document.querySelectorAll('.prod-chk').forEach(chk => {
-      chk.addEventListener('change', () => {
-        const done = document.querySelectorAll('.prod-chk:checked').length;
-        document.getElementById('checklist-count').textContent = `${done} / 4 checked`;
-      });
-    });
-
-    // Module 8 Quiz
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = '';
-      let score = 0;
-      QUIZ.forEach((item, qi) => {
-        const picked = state.quizAnswers[qi];
-        if (picked === item.ans) score++;
-        const card = document.createElement('div');
-        card.className = 'card-dim p-4 flex flex-col gap-2.5';
-        const q = document.createElement('div');
-        q.className = 'font-semibold text-sm';
-        q.textContent = item.q;
-        card.appendChild(q);
-        item.opts.forEach((opt, oi) => {
-          const btn = document.createElement('button');
-          btn.className = 'btn justify-start text-left rounded-xl py-2 px-3 h-auto';
-          btn.textContent = opt;
-          if (picked !== undefined) {
-            if (oi === item.ans) {
-              btn.style.background = 'var(--positive-bg)';
-              btn.style.borderColor = 'var(--positive)';
-            } else if (oi === picked) {
-              btn.style.background = 'var(--danger-bg)';
-              btn.style.borderColor = 'var(--danger)';
-            }
-          }
-          btn.addEventListener('click', () => { state.quizAnswers[qi] = oi; renderQuiz(); });
-          card.appendChild(btn);
+      // Component tabs (Part 2)
+      document.querySelectorAll('[data-comp-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-comp-tab');
+          document.querySelectorAll('[data-comp-tab]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'comp-' + tab));
         });
-        if (picked !== undefined) {
-          const fb = document.createElement('div');
-          fb.className = 'text-xs p-2.5 rounded-lg';
-          fb.style.background = 'var(--surface)';
-          fb.innerHTML = `<strong style="color:${picked === item.ans ? 'var(--positive)' : 'var(--danger)'}">${picked === item.ans ? 'Correct: ' : 'Not quite: '}</strong>${item.exp}`;
-          card.appendChild(fb);
-        }
-        container.appendChild(card);
       });
-      document.getElementById('quiz-score-badge').textContent = `Quiz: ${score} / ${QUIZ.length}`;
-    }
-    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
-      state.quizAnswers = {};
-      renderQuiz();
-    });
-    renderQuiz();
-  </script>
 
-</body></html>
+      // N+1 slider (Part 2)
+      const n1Range = document.getElementById('n1-range');
+      n1Range?.addEventListener('input', () => {
+        const n = Number(n1Range.value);
+        document.getElementById('n1-val').textContent = String(n);
+        document.getElementById('n1-naive-txt').textContent = `${1 + n} queries`;
+        document.getElementById('n1-naive-bar').style.width = `${Math.min(100, ((1 + n) / 101) * 100)}%`;
+      });
+
+      // Live Query Simulator (Part 3)
+      function updateSim() {
+        const showStatus = document.getElementById('sim-status').checked;
+        const showTotal = document.getElementById('sim-total').checked;
+        const showCust = document.getElementById('sim-customer').checked;
+
+        const fields = ['    id'];
+        if (showStatus) fields.push('    status');
+        if (showTotal) fields.push('    totalAmount');
+        if (showCust) fields.push('    customer {\n      name\n    }');
+
+        document.getElementById('sim-req').textContent = `query RecentOrders {\n  orders(limit: 2) {\n${fields.join('\n')}\n  }\n}`;
+
+        const rows = [
+          { id: 'ord-101', status: 'PAID', totalAmount: 79.98, customer: { name: 'Alex Rivera' } },
+          { id: 'ord-102', status: 'SHIPPED', totalAmount: 149.0, customer: { name: 'Sam Chen' } }
+        ].map(o => {
+          const obj = { id: o.id };
+          if (showStatus) obj.status = o.status;
+          if (showTotal) obj.totalAmount = o.totalAmount;
+          if (showCust) obj.customer = o.customer;
+          return obj;
+        });
+
+        document.getElementById('sim-res').textContent = JSON.stringify({ data: { orders: rows } }, null, 2);
+        document.getElementById('sim-trace').textContent = showCust
+          ? '@DgsQuery orders(limit=2) → @DgsData Order.customer → CustomerDataLoader.load({"c-1","c-2"}) (2 queries total)'
+          : '@DgsQuery orders(limit=2) (1 query — customer DataLoader skipped!)';
+      }
+      ['sim-status', 'sim-total', 'sim-customer'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', updateSim);
+      });
+      updateSim();
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pre = btn.nextElementSibling;
+          const code = pre ? pre.innerText : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Quiz (Part 4)
+      const QUIZ = [
+        {
+          q: '1. In the GraphQL taxonomy, what is the role of graphql-java compared to Netflix DGS?',
+          opts: [
+            'graphql-java is the core spec engine (parsing, validation, execution); Netflix DGS is the Spring Boot framework wrapping it with HTTP, annotations, and DataLoaders.',
+            'graphql-java is a database; Netflix DGS is a browser UI framework.',
+            'They are identical names for the GraphQL specification itself.'
+          ],
+          ans: 0,
+          exp: 'Netflix DGS builds on top of graphql-java to provide Spring Boot plumbing, @DgsComponent annotations, DataLoaders, and federation support.'
+        },
+        {
+          q: '2. In a GraphQL Schema Registry, why do teams often pair object storage (like S3/NuObject) with Elasticsearch?',
+          opts: [
+            'Object storage holds immutable versioned SDL & supergraph artifacts; Elasticsearch indexes searchable metadata, diffs, and field usage telemetry.',
+            'Because Elasticsearch cannot store JSON documents.',
+            'Because S3 runs GraphQL queries directly without a server.'
+          ],
+          ans: 0,
+          exp: 'Separating immutable artifact storage (S3/NuObject) from searchable metadata and telemetry (Elasticsearch) keeps the registry fast and reliable.'
+        },
+        {
+          q: '3. What does [Order!]! mean in a GraphQL SDL schema?',
+          opts: [
+            'A non-null list containing non-null Order elements.',
+            'A nullable list of nullable Order elements.',
+            'A list that can contain at most one Order.'
+          ],
+          ans: 0,
+          exp: 'The inner ! makes each Order element non-null; the outer ! makes the list itself non-null.'
+        },
+        {
+          q: '4. Which Netflix DGS annotation marks a method that handles a root Query field?',
+          opts: ['@DgsQuery', '@GetMapping', '@DgsSchemaRegistry'],
+          ans: 0,
+          exp: '@DgsQuery inside a @DgsComponent class maps directly to a field on type Query.'
+        },
+        {
+          q: '5. How does @DgsDataLoader solve the N+1 query problem when resolving Order.customer for 50 orders?',
+          opts: [
+            'It collects all 50 customer IDs and fetches them in one batched call (2 queries total instead of 51).',
+            'It converts the GraphQL query into 50 parallel REST calls from the browser.',
+            'It caches every order permanently in localStorage.'
+          ],
+          ans: 0,
+          exp: 'DataLoader batches keys across the execution phase so the backend executes 1 orders query + 1 batched customers query.'
+        },
+        {
+          q: '6. Which schema change is generally SAFE (non-breaking) for existing GraphQL clients?',
+          opts: [
+            'Adding a new nullable field (e.g., trackingCode: String).',
+            'Removing an active field that clients still query.',
+            'Changing a nullable String field to non-null String!.'
+          ],
+          ans: 0,
+          exp: 'Additive nullable fields do not break existing client queries; removing fields or tightening nullability can break them.'
+        }
+      ];
+
+      const answers = {};
+      function renderQuiz() {
+        const list = document.getElementById('quiz-list');
+        list.innerHTML = '';
+        let score = 0;
+        QUIZ.forEach((item, qi) => {
+          const picked = answers[qi];
+          if (picked === item.ans) score++;
+          const card = document.createElement('div');
+          card.className = 'quiz-item';
+          const qEl = document.createElement('div');
+          qEl.className = 'quiz-q';
+          qEl.textContent = item.q;
+          card.appendChild(qEl);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'quiz-opts';
+          item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn quiz-opt';
+            btn.textContent = opt;
+            if (picked !== undefined) {
+              if (oi === item.ans) btn.classList.add('is-correct');
+              else if (oi === picked) btn.classList.add('is-wrong');
+            }
+            btn.addEventListener('click', () => { answers[qi] = oi; renderQuiz(); });
+            optsWrap.appendChild(btn);
+          });
+          card.appendChild(optsWrap);
+
+          if (picked !== undefined) {
+            const fb = document.createElement('div');
+            fb.className = 'quiz-fb';
+            fb.innerHTML = `<strong style="color:${picked === item.ans ? 'var(--positive)' : 'var(--danger)'};">${picked === item.ans ? 'Correct: ' : 'Not quite: '}</strong>${item.exp}`;
+            card.appendChild(fb);
+          }
+          list.appendChild(card);
+        });
+        document.getElementById('quiz-score-badge').textContent = `Score: ${score} / ${QUIZ.length}`;
+      }
+
+      document.getElementById('reset-quiz-btn')?.addEventListener('click', () => {
+        Object.keys(answers).forEach(k => delete answers[k]);
+        renderQuiz();
+      });
+
+      renderQuiz();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

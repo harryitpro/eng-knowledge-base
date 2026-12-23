@@ -89,10 +89,10 @@
             Home
           </button>
 
-          <!-- Resources Dropdown -->
+          <!-- Documents Dropdown -->
           <div class="relative dropdown-group" id="dd-resources">
             <button type="button" data-dropdown-toggle="dd-resources" id="nav-resources" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-              <span>Resources</span>
+              <span>Documents</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
@@ -105,28 +105,17 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-medium">Docs &amp; Tutorials (8)</div>
+                  <div class="text-sm font-medium">Docs &amp; Tutorials (7)</div>
                   <div class="text-xs text-slate-500 dark:text-slate-400">Interactive HTML guides</div>
-                </div>
-              </button>
-              <button type="button" data-route="github" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-slate-500/15 text-slate-700 dark:text-slate-300 shrink-0">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">GitHub (harryitpro)</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Repos &amp; source code</div>
                 </div>
               </button>
             </div>
           </div>
 
-          <!-- Features Dropdown -->
+          <!-- Demos Dropdown -->
           <div class="relative dropdown-group" id="dd-features">
             <button type="button" data-dropdown-toggle="dd-features" id="nav-features" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-              <span>Features</span>
+              <span>Demos</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
@@ -141,17 +130,6 @@
                 <div>
                   <div class="text-sm font-medium">Algorithm Demos</div>
                   <div class="text-xs text-slate-500 dark:text-slate-400">Sorting, Search, BFS/DFS</div>
-                </div>
-              </button>
-              <button type="button" data-route="java-patterns" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">Java Patterns</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">REST, GraphQL, Kafka &amp; more</div>
                 </div>
               </button>
             </div>
@@ -224,12 +202,10 @@
         <div id="mobile-global-search-results" class="hidden mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-xl"></div>
       </div>
       <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Resources</div>
-      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docs &amp; Tutorials (8)</button>
-      <button type="button" data-route="github" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GitHub (harryitpro)</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Features</div>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Documents</div>
+      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docs &amp; Tutorials (7)</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Demos</div>
       <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
-      <button type="button" data-route="java-patterns" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Java Patterns</button>
     </div>
   </header>
 
@@ -287,7 +263,7 @@
           <span class="text-blue-600 dark:text-[#60a5fa]">Modern Systems</span>
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-          A curated hub featuring 8 interactive HTML tutorials, open-source GitHub repositories, live algorithm visualizations, and extensible Java architecture patterns.
+          A curated hub featuring 7 interactive HTML tutorials and live algorithm &amp; data structure visualizations.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button type="button" data-route="docs" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all">
@@ -296,35 +272,19 @@
           <button type="button" data-route="algorithms" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
             Algorithm Demos
           </button>
-          <button type="button" data-route="java-patterns" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
-            Java Patterns
-          </button>
-          <a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm inline-flex items-center gap-1.5 transition-all">
-            GitHub (@harryitpro)
-          </a>
         </div>
       </div>
 
-      <!-- 4-Pillar Overview Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 2-Pillar Overview Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
         <button type="button" data-route="docs" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-[#60a5fa]/60 transition-all hover:shadow-lg">
           <div class="w-11 h-11 rounded-xl bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] flex items-center justify-center mb-4">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
           </div>
           <div class="text-[11px] font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
           <h3 class="font-semibold text-lg mb-2">Docs &amp; Tutorials</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">8 interactive HTML guides covering Architecture, Platform/K8s, Data &amp; NoSQL, GraphQL, DSA, Apache Kafka, and Interview Prep.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">7 interactive HTML guides covering Architecture, Platform/K8s, Data &amp; NoSQL, GraphQL, DSA, Apache Kafka, and Interview Prep.</p>
           <span class="text-sm font-medium text-blue-600 dark:text-[#60a5fa] group-hover:underline">Browse tutorials →</span>
-        </button>
-
-        <button type="button" data-route="github" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-slate-400 dark:hover:border-slate-500 transition-all hover:shadow-lg">
-          <div class="w-11 h-11 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          </div>
-          <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1">RESOURCES / GITHUB</div>
-          <h3 class="font-semibold text-lg mb-2">GitHub (@harryitpro)</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Direct links to source code, sample microservices, and starter kits.</p>
-          <span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:underline">Browse repos →</span>
         </button>
 
         <button type="button" data-route="algorithms" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-cyan-500/50 transition-all hover:shadow-lg">
@@ -336,16 +296,6 @@
           <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Animated, step-by-step demos for Sorting, Binary Search, and BFS/DFS.</p>
           <span class="text-sm font-medium text-cyan-600 dark:text-cyan-400 group-hover:underline">Launch visualizer →</span>
         </button>
-
-        <button type="button" data-route="java-patterns" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-amber-500/50 transition-all hover:shadow-lg">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-          </div>
-          <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400 mb-1">FEATURES / JAVA</div>
-          <h3 class="font-semibold text-lg mb-2">Java Patterns</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">REST API, GraphQL, Kafka Retry/DLQ, and Circuit Breaker with code.</p>
-          <span class="text-sm font-medium text-amber-600 dark:text-amber-400 group-hover:underline">Inspect patterns →</span>
-        </button>
       </div>
 
       <!-- Recently Added & In Progress Feed -->
@@ -353,7 +303,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h2 class="text-xl font-bold">Recently Added &amp; In Progress</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">New tutorials, interactive demos, and Java implementations are added continuously.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">New tutorials and interactive demos are added continuously.</p>
           </div>
           <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#1a2234] text-xs font-mono text-slate-600 dark:text-slate-300">Clean Build · Zero Syntax Errors</span>
         </div>
@@ -393,20 +343,6 @@
             </div>
             <span class="text-xs font-mono text-slate-400">Resources / Docs</span>
           </div>
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>
-              <button type="button" data-route="java-patterns" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Kafka Retry &amp; DLQ, REST API, GraphQL &amp; Circuit Breaker</button>
-            </div>
-            <span class="text-xs font-mono text-slate-400">Java Patterns</span>
-          </div>
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/15 text-amber-600 dark:text-amber-400">In Progress</span>
-              <span class="font-medium text-sm">Transactional Outbox Pattern (Spring Boot + Debezium)</span>
-            </div>
-            <span class="text-xs font-mono text-slate-400">Java Patterns · Planned</span>
-          </div>
         </div>
       </div>
     </section>
@@ -417,7 +353,7 @@
         <div>
           <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
           <h1 class="text-3xl font-bold tracking-tight">Docs &amp; Tutorials</h1>
-          <p class="text-slate-600 dark:text-slate-400 mt-1">8 interactive HTML tutorials &amp; reference libraries bound inside EngHub.</p>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">7 interactive HTML tutorials &amp; reference libraries bound inside EngHub.</p>
         </div>
         <div class="w-full md:w-72 relative">
           <input id="docs-search" type="text" placeholder="Filter titles, topics, keywords..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
@@ -430,14 +366,13 @@
         <div class="space-y-1">
           <div class="text-xs font-mono font-semibold text-blue-600 dark:text-[#60a5fa]">Local Tutorial Folder Layout</div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Keep all 8 HTML files in the same folder as <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code> so <strong>Read Full Guide</strong> loads them in the embedded viewer.
+            Keep all 7 HTML files in the same folder as <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code> so <strong>Read Full Guide</strong> loads them in the embedded viewer.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <pre id="folder-layout-snippet" class="px-3 py-2 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-[11px] leading-snug border border-[#243047] overflow-x-auto">./index.html
 ./software_architecture_taxonomy.html
 ./graphql_application_development_in_java.html
-./dsa_code_challenges.html
 ./dsa_patterns_in_java.html
 ./apache_kafka_foundations.html
 ./interview_questions.html
@@ -452,42 +387,6 @@
 
       <div id="docs-filters" class="flex flex-wrap gap-2"></div>
       <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- 3. RESOURCES > GITHUB VIEW -->
-    <section id="view-github" class="spa-view hidden space-y-8">
-      <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div class="flex items-center gap-5">
-          <div class="w-16 h-16 rounded-2xl bg-[#0b0f17] text-white flex items-center justify-center border border-[#243047] shrink-0">
-            <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          </div>
-          <div>
-            <h1 class="text-2xl font-bold">Harry <span class="text-slate-500 dark:text-slate-400 font-mono text-lg">(@harryitpro)</span></h1>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Open-source reference implementations, architecture demos, and developer tools.</p>
-            <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span><strong class="text-slate-900 dark:text-white">6</strong> Featured Repos</span>
-              <span>•</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Java</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>HTML / JS</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Python</span>
-            </div>
-          </div>
-        </div>
-        <a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] font-semibold text-sm hover:opacity-90 transition-opacity">
-          Visit GitHub Profile
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-        </a>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-        <div id="github-filters" class="flex flex-wrap gap-2"></div>
-        <div class="w-full sm:w-64 relative">
-          <input id="github-search" type="text" placeholder="Filter repositories..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-        </div>
-      </div>
-
-      <div id="github-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- 4. FEATURES > ALGORITHM DEMOS VIEW (loaded from separate algorithm_demos.html) -->
@@ -515,29 +414,7 @@
       </div>
     </section>
 
-    <!-- 5. FEATURES > JAVA PATTERNS VIEW -->
-    <section id="view-java-patterns" class="spa-view hidden space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">FEATURES / JAVA PATTERNS</div>
-          <h1 class="text-3xl font-bold tracking-tight">Java Architecture Patterns</h1>
-          <p class="text-slate-600 dark:text-slate-400 mt-1">Extensible catalog of production-ready Java implementations.</p>
-        </div>
-        <div class="w-full md:w-72 relative">
-          <input id="pattern-search" type="text" placeholder="Search patterns..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div id="pattern-status-filters" class="flex flex-wrap gap-2"></div>
-        <div id="pattern-topic-filters" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div id="patterns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-  </main>
+    </main>
 
   <!-- FOOTER -->
   <footer id="site-footer" class="border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] mt-auto">
@@ -547,9 +424,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
         <button type="button" data-route="docs" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Docs</button>
-        <button type="button" data-route="github" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">GitHub</button>
         <button type="button" data-route="algorithms" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Algorithm Demos</button>
-        <button type="button" data-route="java-patterns" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Java Patterns</button>
       </div>
     </div>
   </footer>
@@ -590,45 +465,6 @@
     </div>
   </div>
 
-  <!-- MODAL: JAVA PATTERN DETAIL -->
-  <div id="pattern-modal" class="fixed inset-0 z-50 hidden">
-    <div data-close-modal="pattern-modal" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-    <div class="absolute inset-4 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-3xl max-h-[90vh] bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="p-6 border-b border-slate-200 dark:border-[#243047] flex items-start justify-between gap-4">
-        <div>
-          <div id="pattern-modal-badges" class="flex flex-wrap gap-2 mb-2"></div>
-          <h2 id="pattern-modal-title" class="text-xl font-bold"></h2>
-        </div>
-        <button type="button" data-close-modal="pattern-modal" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-slate-500" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-      <div class="flex-1 overflow-y-auto p-6 space-y-5">
-        <div>
-          <h4 class="text-xs font-mono uppercase text-slate-400 mb-1.5">Architecture Overview</h4>
-          <p id="pattern-modal-overview" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-        </div>
-        <div>
-          <h4 class="text-xs font-mono uppercase text-slate-400 mb-1.5">Key Trade-offs</h4>
-          <p id="pattern-modal-tradeoffs" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-        </div>
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-mono uppercase text-slate-400">Java Implementation Snippet</h4>
-            <button type="button" id="copy-pattern-code-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-mono transition-colors">
-              Copy Code
-            </button>
-          </div>
-          <pre class="p-4 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-[#243047]"><code id="pattern-modal-code"></code></pre>
-        </div>
-      </div>
-      <div class="p-5 border-t border-slate-200 dark:border-[#243047] flex items-center justify-between bg-slate-50 dark:bg-[#0b0f17]/60">
-        <a id="pattern-modal-repo" href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-[#60a5fa] hover:underline">View on GitHub (@harryitpro) →</a>
-        <button type="button" data-close-modal="pattern-modal" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#243047] text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#1a2234]">Close</button>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-[#60a5fa] text-white dark:text-[#0b0f17] text-sm font-semibold shadow-xl"></div>
 
@@ -654,7 +490,7 @@
       }
 
       /* ------------------------------------------------------------------- */
-      /* DATA: 8 REAL HTML TUTORIALS                                         */
+      /* DATA: 7 REAL HTML TUTORIALS                                         */
       /* ------------------------------------------------------------------- */
       var DOCS_DATA = [
         {
@@ -708,24 +544,6 @@
             '6. Solving N+1 Queries (@BatchMapping)',
             '7. Mock GraphQL Playground',
             '8. Prod Checklist & Quiz'
-          ]
-        },
-        {
-          id: 'dsa-code-challenges',
-          filename: 'dsa_code_challenges.html',
-          title: 'Java DSA Technical Library (Challenges)',
-          category: 'DSA & Algorithms',
-          meta: 'Reference Library · 3 Challenges · Java 17+',
-          tags: ['Java 17+', 'DSA', 'Two Pointers', 'Hash Map', 'Complexity'],
-          keywords: [
-            'palindrome', 'two sum', 'container with most water', 'two pointers',
-            'hash map', 'arrays', 'strings', 'java 17', 'kafka', 'complexity', 'dsa'
-          ],
-          desc: 'Production-grade Java utility implementations with step-by-step dry runs, complexity analysis, and edge-case design notes following a consistent 4-part blueprint.',
-          bullets: [
-            '#01 Palindrome Check (Two Pointers, O(n)/O(1))',
-            '#02 Two Sum (One-Pass Hash Map & Index-Preserving Two Pointers)',
-            '#03 Container With Most Water (Greedy Two Pointers + Indices Variant)'
           ]
         },
         {
@@ -849,147 +667,6 @@
       ];
 
       /* ------------------------------------------------------------------- */
-      /* DATA: GITHUB REPOS (@harryitpro)                                    */
-      /* ------------------------------------------------------------------- */
-      var GITHUB_REPOS = [
-        { name: 'java-architecture-patterns', desc: 'Spring Boot reference implementations: REST API, GraphQL, Kafka Retry/DLQ, and Resilience4j.', lang: 'Java', langColor: 'bg-amber-500', stars: 142, forks: 38, topics: ['spring-boot', 'kafka', 'graphql'] },
-        { name: 'algo-visualizer-web', desc: 'Interactive HTML/CSS/JS playground demonstrating sorting, searching, and graph traversal algorithms.', lang: 'HTML / JS', langColor: 'bg-cyan-500', stars: 89, forks: 21, topics: ['algorithms', 'visualization', 'vanilla-js'] },
-        { name: 'sre-observability-starter', desc: 'Docker Compose stack with Prometheus, Grafana, OpenTelemetry Collector, and sample Java service.', lang: 'Java', langColor: 'bg-amber-500', stars: 64, forks: 15, topics: ['opentelemetry', 'prometheus', 'sre'] },
-        { name: 'engineering-html-tutorials', desc: 'Source repository for the 8 standalone interactive HTML engineering tutorials.', lang: 'HTML / JS', langColor: 'bg-cyan-500', stars: 53, forks: 12, topics: ['docs', 'tutorials', 'architecture'] },
-        { name: 'log-anomaly-detector', desc: 'Lightweight Python CLI tool that parses structured JSON logs and flags latency spikes.', lang: 'Python', langColor: 'bg-emerald-500', stars: 37, forks: 9, topics: ['python', 'observability', 'cli'] },
-        { name: 'distributed-rate-limiter', desc: 'Token bucket and sliding window rate limiter implementations using Redis Lua scripts.', lang: 'Java', langColor: 'bg-amber-500', stars: 76, forks: 19, topics: ['redis', 'rate-limiting'] }
-      ];
-
-      /* ------------------------------------------------------------------- */
-      /* DATA: JAVA PATTERNS                                                 */
-      /* ------------------------------------------------------------------- */
-      var JAVA_PATTERNS = [
-        {
-          id: 'rest-api',
-          title: 'REST API (Controller & DTO Pattern)',
-          status: 'Published',
-          topic: 'API',
-          summary: 'Clean separation between domain entities and external API contracts using Java Records, Bean Validation, and RFC 7807 errors.',
-          overview: 'Decouples persistence from HTTP serialization by mapping domain models to immutable Java Record DTOs.',
-          tradeoffs: 'Minor mapping boilerplate, dramatically improved API stability, security, and validation clarity.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: [
-            '@RestController',
-            '@RequestMapping("/api/v1/orders")',
-            'public class OrderController {',
-            '    private final OrderService orderService;',
-            '    public OrderController(OrderService orderService) {',
-            '        this.orderService = orderService;',
-            '    }',
-            '    @PostMapping',
-            '    public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest req) {',
-            '        OrderResponse created = orderService.createOrder(req);',
-            '        return ResponseEntity.created(URI.create("/api/v1/orders/" + created.id())).body(created);',
-            '    }',
-            '    public record CreateOrderRequest(@NotNull UUID customerId, @Positive BigDecimal amount) {}',
-            '    public record OrderResponse(UUID id, String status, BigDecimal amount) {}',
-            '}'
-          ].join('\n')
-        },
-        {
-          id: 'graphql-query',
-          title: 'GraphQL Query API (Schema-First)',
-          status: 'Published',
-          topic: 'API',
-          summary: 'Spring for GraphQL query resolver with typed schema mapping and @BatchMapping to prevent N+1 queries.',
-          overview: 'Clients request only needed fields while @BatchMapping aggregates nested lookups into one database query.',
-          tradeoffs: 'Eliminates over-fetching, though HTTP caching requires more care than REST.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: [
-            '@Controller',
-            'public class BookQueryController {',
-            '    private final BookService bookService;',
-            '    private final AuthorService authorService;',
-            '    @QueryMapping',
-            '    public Book bookById(@Argument String id) {',
-            '        return bookService.findById(id);',
-            '    }',
-            '    @BatchMapping(typeName = "Book", field = "author")',
-            '    public Map<Book, Author> authors(List<Book> books) {',
-            '        List<String> ids = books.stream().map(Book::authorId).toList();',
-            '        Map<String, Author> byId = authorService.findAllByIds(ids);',
-            '        return books.stream().collect(Collectors.toMap(b -> b, b -> byId.get(b.authorId())));',
-            '    }',
-            '}'
-          ].join('\n')
-        },
-        {
-          id: 'kafka-retry-dlq',
-          title: 'Apache Kafka (Producer/Consumer & Retry/DLQ)',
-          status: 'Published',
-          topic: 'Messaging',
-          summary: 'Non-blocking retry topics with exponential backoff and a Dead Letter Queue (DLQ) for poison-pill isolation.',
-          overview: 'Routes failed events to delayed retry topics instead of blocking the main consumer partition.',
-          tradeoffs: 'High throughput and failure isolation, at the cost of relaxed per-key ordering during retries.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: [
-            '@Component',
-            'public class PaymentEventConsumer {',
-            '    @RetryableTopic(attempts = "4", backoff = @Backoff(delay = 2000, multiplier = 2.0))',
-            '    @KafkaListener(topics = "payments.created", groupId = "billing-service")',
-            '    public void onPaymentCreated(PaymentEvent event) {',
-            '        billingService.recordPayment(event);',
-            '    }',
-            '    @DltHandler',
-            '    public void handleDeadLetter(PaymentEvent event, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {',
-            '        log.error("Sent to DLQ from topic={} eventId={}", topic, event.eventId());',
-            '    }',
-            '}'
-          ].join('\n')
-        },
-        {
-          id: 'circuit-breaker',
-          title: 'Circuit Breaker & Retry (Resilience4j)',
-          status: 'Published',
-          topic: 'Resilience',
-          summary: 'Protects microservice threads from cascading failures when calling slow or unavailable downstream APIs.',
-          overview: 'Tracks failure rates in a sliding window and trips open to return fast fallbacks during outages.',
-          tradeoffs: 'Prevents thread pool exhaustion; fallback states must be clearly communicated to callers.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: [
-            '@Service',
-            'public class InventoryClient {',
-            '    private final RestClient restClient;',
-            '    @CircuitBreaker(name = "inventoryService", fallbackMethod = "fallbackStock")',
-            '    public StockStatus checkStock(String sku) {',
-            '        return restClient.get().uri("/internal/stock/{sku}", sku).retrieve().body(StockStatus.class);',
-            '    }',
-            '    public StockStatus fallbackStock(String sku, Throwable ex) {',
-            '        return new StockStatus(sku, false, "TEMPORARILY_UNKNOWN");',
-            '    }',
-            '}'
-          ].join('\n')
-        },
-        {
-          id: 'outbox',
-          title: 'Transactional Outbox Pattern',
-          status: 'Coming Soon',
-          topic: 'Messaging',
-          summary: 'Guarantees atomic database updates and Kafka event publishing without distributed 2PC locks.',
-          overview: 'Coming soon: full Spring Boot + PostgreSQL + Debezium CDC example.',
-          tradeoffs: 'Eliminates dual-write inconsistencies with minimal eventual consistency lag.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: '// Implementation coming soon...'
-        },
-        {
-          id: 'cqrs-es',
-          title: 'CQRS & Event Sourcing',
-          status: 'Coming Soon',
-          topic: 'Concurrency',
-          summary: 'Separates read and write models with an append-only event store for auditability and independent scaling.',
-          overview: 'Coming soon: lightweight Java record-based event store and projection builder.',
-          tradeoffs: 'Strong audit trail and read scalability, with higher conceptual complexity.',
-          repoUrl: 'https://github.com/harryitpro',
-          code: '// Implementation coming soon...'
-        }
-      ];
-
-      /* ------------------------------------------------------------------- */
       /* UNIFIED CLIENT-SIDE SEARCH_INDEX                                    */
       /* ------------------------------------------------------------------- */
       var ALGO_SEARCH_ITEMS = [
@@ -1006,15 +683,6 @@
           title: d.title,
           badge: d.category,
           fields: [d.title, d.filename, d.category, d.desc].concat(d.tags, d.bullets, d.keywords)
-        });
-      });
-      JAVA_PATTERNS.forEach(function (p) {
-        SEARCH_INDEX.push({
-          type: 'pattern',
-          id: p.id,
-          title: p.title,
-          badge: p.topic,
-          fields: [p.title, p.topic, p.status, p.summary, p.overview, p.tradeoffs]
         });
       });
       ALGO_SEARCH_ITEMS.forEach(function (a) {
@@ -1035,10 +703,7 @@
         currentDocId: null,
         modalDocId: null,
         docCategory: 'All',
-        repoLang: 'All',
-        patternStatus: 'All',
-        patternTopic: 'All',
-        currentPatternCode: ''
+
       };
 
       /* ------------------------------------------------------------------- */
@@ -1136,7 +801,6 @@
 
       function closeAllModals() {
         closeModal('doc-modal');
-        closeModal('pattern-modal');
       }
 
       function updateThemeLabel() {
@@ -1164,7 +828,6 @@
         }
         var ql = q.toLowerCase();
         var docs = [];
-        var patterns = [];
         var algos = [];
 
         SEARCH_INDEX.forEach(function (entry) {
@@ -1174,12 +837,11 @@
           if (matched) {
             var payload = { entry: entry, snippet: findSnippet(entry.fields, ql) };
             if (entry.type === 'doc') docs.push(payload);
-            else if (entry.type === 'pattern') patterns.push(payload);
             else algos.push(payload);
           }
         });
 
-        var total = docs.length + patterns.length + algos.length;
+        var total = docs.length + algos.length;
         containerEl.classList.remove('hidden');
 
         if (total === 0) {
@@ -1208,7 +870,6 @@
         }
 
         renderGroup('Docs & Tutorials', 'text-blue-600 dark:text-[#60a5fa]', docs, 'doc');
-        renderGroup('Java Patterns', 'text-amber-600 dark:text-amber-400', patterns, 'pattern');
         renderGroup('Algorithm Demos', 'text-cyan-600 dark:text-cyan-400', algos, 'algo');
         parts.push('</div>');
         containerEl.innerHTML = parts.join('');
@@ -1266,7 +927,7 @@
             return;
           }
         } else {
-          var valid = ['home', 'docs', 'github', 'algorithms', 'java-patterns'];
+          var valid = ['home', 'docs', 'algorithms'];
           var viewId = valid.indexOf(route) !== -1 ? route : 'home';
           state.route = viewId;
           activeSection = viewId;
@@ -1283,9 +944,9 @@
         });
         if (activeSection === 'home') {
           document.getElementById('nav-home').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
-        } else if (activeSection === 'docs' || activeSection === 'github') {
+        } else if (activeSection === 'docs') {
           document.getElementById('nav-resources').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
-        } else if (activeSection === 'algorithms' || activeSection === 'java-patterns') {
+        } else if (activeSection === 'algorithms') {
           document.getElementById('nav-features').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         }
 
@@ -1364,113 +1025,7 @@
         document.getElementById('doc-modal').classList.remove('hidden');
       }
 
-      function renderGithubFilters() {
-        var langs = ['All', 'Java', 'HTML / JS', 'Python'];
-        document.getElementById('github-filters').innerHTML = langs.map(function (l) {
-          var active = state.repoLang === l;
-          var cls = active
-            ? 'bg-slate-900 text-white dark:bg-[#60a5fa] dark:text-[#0b0f17] border-transparent font-semibold'
-            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
-          return '<button type="button" data-repo-lang="' + escapeHtml(l) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(l) + '</button>';
-        }).join('');
-      }
-
-      function renderRepos() {
-        var q = (document.getElementById('github-search').value || '').trim().toLowerCase();
-        var filtered = GITHUB_REPOS.filter(function (r) {
-          var matchLang = state.repoLang === 'All' || r.lang === state.repoLang;
-          var hay = (r.name + ' ' + r.desc + ' ' + r.topics.join(' ')).toLowerCase();
-          return matchLang && (!q || hay.indexOf(q) !== -1);
-        });
-        document.getElementById('github-grid').innerHTML = filtered.map(function (r) {
-          var topicsHtml = r.topics.map(function (t) {
-            return '<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0b0f17] font-mono text-[10px] text-slate-500">' + escapeHtml(t) + '</span>';
-          }).join('');
-          return '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col justify-between hover:border-[#60a5fa]/50 transition-all">' +
-            '<div>' +
-              '<div class="flex items-start justify-between gap-3 mb-2">' +
-                '<a href="https://github.com/harryitpro" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-base text-blue-600 dark:text-[#60a5fa] hover:underline">' + escapeHtml(r.name) + '</a>' +
-                '<span class="text-xs font-mono text-slate-400">★ ' + r.stars + ' · ⑂ ' + r.forks + '</span>' +
-              '</div>' +
-              '<p class="text-sm text-slate-600 dark:text-slate-400 mb-4">' + escapeHtml(r.desc) + '</p>' +
-            '</div>' +
-            '<div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-[#243047] text-xs">' +
-              '<span class="flex items-center gap-1.5 font-mono"><span class="w-2.5 h-2.5 rounded-full ' + r.langColor + '"></span>' + escapeHtml(r.lang) + '</span>' +
-              '<div class="flex flex-wrap gap-1">' + topicsHtml + '</div>' +
-            '</div>' +
-          '</div>';
-        }).join('');
-      }
-
-      function renderPatternFilters() {
-        var statuses = ['All', 'Published', 'Coming Soon'];
-        document.getElementById('pattern-status-filters').innerHTML = statuses.map(function (s) {
-          var active = state.patternStatus === s;
-          var cls = active
-            ? 'bg-amber-500 text-white border-amber-500 font-semibold'
-            : 'bg-white dark:bg-[#131926] border-slate-200 dark:border-[#243047] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
-          return '<button type="button" data-pat-status="' + escapeHtml(s) + '" class="px-3.5 py-1.5 rounded-full border text-xs transition-colors ' + cls + '">' + escapeHtml(s) + '</button>';
-        }).join('');
-
-        var topics = ['All', 'API', 'Messaging', 'Resilience', 'Concurrency'];
-        document.getElementById('pattern-topic-filters').innerHTML = topics.map(function (t) {
-          var active = state.patternTopic === t;
-          var cls = active
-            ? 'bg-slate-200 dark:bg-[#1a2234] text-slate-900 dark:text-white'
-            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1a2234]';
-          return '<button type="button" data-pat-topic="' + escapeHtml(t) + '" class="px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ' + cls + '">' + escapeHtml(t) + '</button>';
-        }).join('');
-      }
-
-      function renderPatterns() {
-        var q = (document.getElementById('pattern-search').value || '').trim().toLowerCase();
-        var filtered = JAVA_PATTERNS.filter(function (p) {
-          var ms = state.patternStatus === 'All' || p.status === state.patternStatus;
-          var mt = state.patternTopic === 'All' || p.topic === state.patternTopic;
-          var hay = (p.title + ' ' + p.summary + ' ' + p.topic).toLowerCase();
-          return ms && mt && (!q || hay.indexOf(q) !== -1);
-        });
-        if (!filtered.length) {
-          document.getElementById('patterns-grid').innerHTML = '<p class="text-sm text-slate-500 col-span-full py-10 text-center">No patterns matched your filters.</p>';
-          return;
-        }
-        document.getElementById('patterns-grid').innerHTML = filtered.map(function (p) {
-          var pub = p.status === 'Published';
-          var badge = pub
-            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-600 dark:text-amber-400">Coming Soon</span>';
-          return '<div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 flex flex-col justify-between hover:border-amber-500/50 transition-all">' +
-            '<div>' +
-              '<div class="flex items-center justify-between gap-2 mb-3">' + badge + '<span class="text-[11px] font-mono text-slate-400">' + escapeHtml(p.topic) + '</span></div>' +
-              '<h3 class="font-semibold text-base mb-2">' + escapeHtml(p.title) + '</h3>' +
-              '<p class="text-sm text-slate-600 dark:text-slate-400 mb-5">' + escapeHtml(p.summary) + '</p>' +
-            '</div>' +
-            '<button type="button" data-open-pattern="' + escapeHtml(p.id) + '" class="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors">' +
-              (pub ? 'View Code & Trade-offs ->' : 'View Roadmap Note') +
-            '</button>' +
-          '</div>';
-        }).join('');
-      }
-
-      function openPatternModal(id) {
-        var p = JAVA_PATTERNS.find(function (x) { return x.id === id; });
-        if (!p) return;
-        state.currentPatternCode = p.code;
-        document.getElementById('pattern-modal-title').textContent = p.title;
-        document.getElementById('pattern-modal-overview').textContent = p.overview;
-        document.getElementById('pattern-modal-tradeoffs').textContent = p.tradeoffs;
-        document.getElementById('pattern-modal-code').textContent = p.code;
-        document.getElementById('pattern-modal-repo').href = p.repoUrl;
-        var stCls = p.status === 'Published'
-          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
-        document.getElementById('pattern-modal-badges').innerHTML =
-          '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono ' + stCls + '">' + escapeHtml(p.status) + '</span>' +
-          '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">' + escapeHtml(p.topic) + '</span>';
-        document.getElementById('pattern-modal').classList.remove('hidden');
-      }
-
-      /* ------------------------------------------------------------------- */
+/* ------------------------------------------------------------------- */
       /* INITIALIZATION                                                      */
       /* ------------------------------------------------------------------- */
       function init() {
@@ -1481,10 +1036,6 @@
 
         renderDocFilters();
         renderDocs();
-        renderGithubFilters();
-        renderRepos();
-        renderPatternFilters();
-        renderPatterns();
 
         // Single document-level delegated click listener
         document.addEventListener('click', function (e) {
@@ -1510,9 +1061,6 @@
             closeGlobalSearch();
             if (act.indexOf('doc:') === 0) {
               navigateTo('doc:' + act.slice(4));
-            } else if (act.indexOf('pattern:') === 0) {
-              navigateTo('java-patterns');
-              openPatternModal(act.slice(8));
             } else if (act.indexOf('algo:') === 0) {
               navigateTo('algorithms');
             }
@@ -1544,36 +1092,6 @@
           var openDocBtn = e.target.closest('[data-open-doc-modal]');
           if (openDocBtn) {
             openDocModal(openDocBtn.getAttribute('data-open-doc-modal'));
-            return;
-          }
-
-          var repoLangBtn = e.target.closest('[data-repo-lang]');
-          if (repoLangBtn) {
-            state.repoLang = repoLangBtn.getAttribute('data-repo-lang');
-            renderGithubFilters();
-            renderRepos();
-            return;
-          }
-
-          var patStatusBtn = e.target.closest('[data-pat-status]');
-          if (patStatusBtn) {
-            state.patternStatus = patStatusBtn.getAttribute('data-pat-status');
-            renderPatternFilters();
-            renderPatterns();
-            return;
-          }
-
-          var patTopicBtn = e.target.closest('[data-pat-topic]');
-          if (patTopicBtn) {
-            state.patternTopic = patTopicBtn.getAttribute('data-pat-topic');
-            renderPatternFilters();
-            renderPatterns();
-            return;
-          }
-
-          var openPatBtn = e.target.closest('[data-open-pattern]');
-          if (openPatBtn) {
-            openPatternModal(openPatBtn.getAttribute('data-open-pattern'));
             return;
           }
 
@@ -1685,19 +1203,14 @@
         document.getElementById('copy-layout-btn').addEventListener('click', function () {
           copyText(document.getElementById('folder-layout-snippet').textContent, 'Folder layout copied!');
         });
-        document.getElementById('copy-pattern-code-btn').addEventListener('click', function () {
-          copyText(state.currentPatternCode, 'Java code copied!');
-        });
 
         document.getElementById('docs-search').addEventListener('input', renderDocs);
-        document.getElementById('github-search').addEventListener('input', renderRepos);
-        document.getElementById('pattern-search').addEventListener('input', renderPatterns);
 
 
         // Boot initial route
         var rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
         if (rawHash.indexOf('docs/') === 0) navigateTo('doc:' + rawHash.slice(5));
-        else if (['home', 'docs', 'github', 'algorithms', 'java-patterns'].indexOf(rawHash) !== -1) navigateTo(rawHash);
+        else if (['home', 'docs', 'algorithms'].indexOf(rawHash) !== -1) navigateTo(rawHash);
         else navigateTo('home');
       }
 
