@@ -1075,6 +1075,41 @@ enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }</code></pre>
           </div>
         </div>
 
+        <!-- Schema-First & SDL Mastery (Mapping to Java 21) -->
+        <div class="mini-card" id="sdl-mastery" style="gap: 14px; margin-top: 6px; padding: 18px 20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);">
+            <div>
+              <h3 style="font-size: 18px; font-weight: 700;">Schema-First &amp; SDL Mastery (Mapping to Java 21)</h3>
+            </div>
+            <div class="tab-bar" id="sdl-tabs" role="tablist" aria-label="SDL Mastery tabs">
+              <button type="button" class="btn btn-java is-active" data-sdl="types" aria-selected="true">Types &amp; Inputs</button>
+              <button type="button" class="btn btn-java" data-sdl="enums-unions" aria-selected="false">Enums, Interfaces &amp; Unions</button>
+              <button type="button" class="btn btn-java" data-sdl="pagination" aria-selected="false">Relay Connections &amp; Directives</button>
+            </div>
+          </div>
+
+          <p style="font-size: 13px; color: var(--on-surface-variant);">
+            Before writing resolvers, master the core Schema Definition Language (SDL) constructs in <code>src/main/resources/schema/*.graphqls</code> (or <code>graphql/*.graphqls</code>): custom scalars, object types, input types, enums, interfaces, unions, directives, and cursor pagination.
+          </p>
+
+          <div class="grid-2">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <h4 style="font-size: 13.5px; font-weight: 600;">Schema SDL (<code>schema.graphqls</code>)</h4>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+                <pre><code id="sdl-code"></code></pre>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <h4 style="font-size: 13.5px; font-weight: 600; color: var(--java-accent);">Corresponding Java 21 Records &amp; Rules</h4>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+                <pre><code id="java-sdl-code"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: SDL defines the shape, Operations select fields, DGS DataFetchers + DataLoaders fetch data.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-2" aria-pressed="false">Mark Part 2 Complete</button>
@@ -1407,6 +1442,136 @@ public class CustomerDataLoader implements MappedBatchLoader&lt;String, Customer
           document.querySelectorAll('[id^="l5-"]').forEach(p => p.classList.toggle('is-active', p.id === 'l5-' + tab));
         });
       });
+
+      // Schema-First & SDL Mastery (Part 2)
+      const SDL_DATA = {
+        types: {
+          sdl: `scalar BigDecimal
+scalar Instant
+
+type Query {
+  order(id: ID!): Order
+  ordersByCustomer(customerId: ID!, limit: Int = 20): [Order!]!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): OrderPayload!
+}
+
+type Order {
+  id: ID!
+  customerId: ID!
+  totalAmount: BigDecimal!
+  status: OrderStatus!
+  createdAt: Instant!
+  customer: Customer!
+}
+
+input CreateOrderInput {
+  customerId: ID!
+  items: [OrderItemInput!]!
+}
+
+input OrderItemInput {
+  sku: String!
+  quantity: Int!
+}
+
+type OrderPayload {
+  order: Order
+  errors: [UserError!]!
+}`,
+          java: `// Java 21 records mirror SDL object & input types
+public record Order(
+    String id,
+    String customerId,
+    BigDecimal totalAmount,
+    OrderStatus status,
+    Instant createdAt
+) {}
+
+public record CreateOrderInput(
+    String customerId,
+    List<OrderItemInput> items
+) {}
+
+// ! means non-null; [Order!]! means non-null list of non-null Orders`
+        },
+        'enums-unions': {
+          sdl: `enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  CANCELLED
+}
+
+interface Node {
+  id: ID!
+}
+
+type Invoice implements Node {
+  id: ID!
+  amountDue: BigDecimal!
+}
+
+union SearchResult = Order | Invoice
+
+type Query {
+  search(term: String!): [SearchResult!]!
+}`,
+          java: `public enum OrderStatus {
+    PENDING, PAID, SHIPPED, CANCELLED
+}
+
+public sealed interface SearchResult
+    permits Order, Invoice {}
+
+public record Invoice(String id, BigDecimal amountDue)
+    implements SearchResult {}
+
+// Client uses inline fragments (... on Order { ... }) for unions/interfaces`
+        },
+        pagination: {
+          sdl: `directive @auth(role: String!) on FIELD_DEFINITION
+
+type OrderEdge {
+  cursor: String!
+  node: Order!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type OrderConnection {
+  edges: [OrderEdge!]!
+  pageInfo: PageInfo!
+}
+
+type Query {
+  orders(first: Int = 10, after: String): OrderConnection! @auth(role: "USER")
+}`,
+          java: `// Cursor pagination avoids offset drift when new rows are inserted
+// @auth directive is enforced via security/wiring rules in DGS / Spring`
+        }
+      };
+
+      function renderSdl(key) {
+        const item = SDL_DATA[key];
+        if (!item) return;
+        document.getElementById('sdl-code').textContent = item.sdl;
+        document.getElementById('java-sdl-code').textContent = item.java;
+        document.querySelectorAll('#sdl-tabs [data-sdl]').forEach(b => {
+          const active = b.getAttribute('data-sdl') === key;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+      document.querySelectorAll('#sdl-tabs [data-sdl]').forEach(btn => {
+        btn.addEventListener('click', () => renderSdl(btn.getAttribute('data-sdl')));
+      });
+      renderSdl('types');
 
       // Component tabs (Part 2)
       document.querySelectorAll('[data-comp-tab]').forEach(btn => {
