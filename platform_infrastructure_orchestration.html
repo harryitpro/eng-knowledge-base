@@ -612,7 +612,7 @@
         <div class="brand-badge" aria-hidden="true">OPS</div>
         <div>
           <div class="brand-title">Platform, Infrastructure &amp; Orchestration</div>
-          <span class="brand-subtitle">EngHub Companion Guide · CI/CD Toolchain, Load Balancing, Kubernetes &amp; Observability Stack</span>
+          <span class="brand-subtitle">EngHub Companion Guide · CI/CD, Load Balancing, API Gateway, Kubernetes &amp; Observability Stack</span>
         </div>
       </div>
 
@@ -620,7 +620,7 @@
         <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
         <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
         <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 7 Modules</span>
+          <span id="progress-label">0 / 8 Modules</span>
           <div class="progress-bar-mini" aria-hidden="true">
             <div class="progress-bar-fill" id="progress-fill"></div>
           </div>
@@ -634,16 +634,17 @@
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
       <div class="toc-top-row">
         <span class="toc-heading">Side Menu · Modules</span>
-        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">7 Sections</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">8 Sections</span>
       </div>
       <ul class="toc-list" id="toc-list">
         <li><a class="toc-link is-current" href="#mod-boundary" data-mod="mod-boundary"><span>1. Boundary &amp; 2 Sub-Layers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-compute" data-mod="mod-compute"><span>2. Compute &amp; Image Registries</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-cicd" data-mod="mod-cicd"><span>3. CI/CD Delivery Pipeline</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-lb" data-mod="mod-lb"><span>4. Load Balancer &amp; Reverse Proxy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-k8s" data-mod="mod-k8s"><span>5. Kubernetes Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-obs" data-mod="mod-obs"><span>6. Observability &amp; Resilience Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-mapping" data-mod="mod-mapping"><span>7. Mapping &amp; Hosting Tiers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-apigw" data-mod="mod-apigw"><span>5. API Gateway &amp; Edge Policies</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-k8s" data-mod="mod-k8s"><span>6. Kubernetes Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-obs" data-mod="mod-obs"><span>7. Observability &amp; Resilience Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-mapping" data-mod="mod-mapping"><span>8. Mapping &amp; Hosting Tiers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
       </ul>
 
       <div class="toc-quick-box">
@@ -685,7 +686,7 @@
       <section class="module-card" id="mod-boundary">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 1 of 7 · Layer Boundaries</span>
+            <span class="eyebrow">Module 1 of 8 · Layer Boundaries</span>
             <h2 class="module-title">Boundary: Application Architecture vs. Platform Substrate</h2>
           </div>
           <span class="inspector-badge">2 Platform Sub-Layers</span>
@@ -738,7 +739,7 @@
       <section class="module-card" id="mod-compute">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 2 of 7 · Packaging &amp; Artifacts</span>
+            <span class="eyebrow">Module 2 of 8 · Packaging &amp; Artifacts</span>
             <h2 class="module-title">Compute, Containers &amp; Image Registries</h2>
           </div>
           <span class="inspector-badge">OCI Stack</span>
@@ -807,7 +808,7 @@ docker push ghcr.io/harryitpro/my-app:v1</code></pre>
       <section class="module-card" id="mod-cicd">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 3 of 7 · Delivery Toolchain</span>
+            <span class="eyebrow">Module 3 of 8 · Delivery Toolchain</span>
             <h2 class="module-title">CI/CD: Build, Register &amp; Release Pipeline</h2>
           </div>
           <span class="inspector-badge">GitHub · Jenkins · Actions · CD</span>
@@ -870,7 +871,7 @@ jobs:
       <section class="module-card" id="mod-lb">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 4 of 7 · Infrastructure Edge (Overlap w/ 4.4)</span>
+            <span class="eyebrow">Module 4 of 8 · Infrastructure Edge (Overlap w/ 4.4)</span>
             <h2 class="module-title">Load Balancer &amp; Reverse Proxy</h2>
           </div>
           <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
@@ -911,8 +912,97 @@ jobs:
         </div>
 
         <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: 6-Layer Kubernetes orchestration taxonomy.</span>
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: API Gateway interceptor chains, policies, and protocols.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-lb" aria-pressed="false">Mark Module 4 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 5: API GATEWAY & EDGE POLICIES -->
+      <section class="module-card" id="mod-apigw">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 5 of 8 · Edge &amp; Cross-Cutting Policies (Overlap w/ Layer 4.4)</span>
+            <h2 class="module-title">API Gateway &amp; Edge Policies</h2>
+          </div>
+          <span class="inspector-badge">Filters · Policies · PEP</span>
+        </div>
+
+        <p>
+          Internally, an <strong>API Gateway</strong> works like a <strong>distributed, network-level Servlet <code>FilterChain</code></strong>: every request passes through a chain of single-responsibility interceptors (the <em>Chain of Responsibility</em> / <em>Pipe-and-Filter</em> pattern) before reaching backend services. Its <strong>pattern &amp; boundary</strong> belong in <a href="software_architecture_taxonomy.html#edge-composition">Software Architecture (Layer 4.4)</a>, while the <strong>deployed product, configs &amp; operations</strong> live here in Platform / Ops.
+        </p>
+
+        <div class="flow-diagram" aria-label="API Gateway interceptor chain">
+          <div class="flow-node">1. Receive &amp; Terminate<small>HTTPS / TLS</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">2. Validate &amp; Protect<small>WAF &middot; Rate Limit &middot; JWT</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">3. Route &amp; Forward<small>Path / Header / Trace ID</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">4. Return &amp; Observe<small>Metrics &middot; Logs &middot; Timeouts</small></div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Coarse Validation vs. Domain AuthZ</h4>
+            <p>The gateway enforces <strong>coarse, shared policies</strong> ("have / not-have" plus cryptographic validity): missing headers, JWT signature/issuer/audience/expiry, coarse scopes (<code>read:orders</code>), WAF, and rate limits (<code>429</code>). Fine-grained <strong>domain &amp; ownership checks</strong> (e.g., <em>"does User X own Order Y?"</em>) stay inside backend services (<code>@PreAuthorize</code>).</p>
+          </div>
+          <div class="concept-box">
+            <h4>Key Terminology: Policy vs. Filter</h4>
+            <p>A <strong>policy</strong> is the individual rule itself (JWT validation, CORS, rate limit). A <strong>filter / middleware / plugin / interceptor</strong> is the pipeline component that executes it. In security architecture, the gateway acts as a <strong>Policy Enforcement Point (PEP)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Deployment Approach</th>
+                <th>Separate Layer?</th>
+                <th>Where Rules Live</th>
+                <th>Representative Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Infra / Server Config Gateway</strong> <em>(Most Common)</em></td>
+                <td><strong>Yes</strong></td>
+                <td>YAML, JSON, Terraform, or K8s CRDs</td>
+                <td><strong>Kong</strong>, <strong>Envoy</strong>, <strong>Apache APISIX</strong>, <strong>Traefik</strong>, AWS/GCP API Gateway, NGINX Plus</td>
+              </tr>
+              <tr>
+                <td><strong>Code-Based Gateway Service</strong></td>
+                <td><strong>Yes</strong></td>
+                <td>Dedicated gateway repo + <code>application.yml</code></td>
+                <td><strong>Spring Cloud Gateway</strong> (Java), YARP (.NET)</td>
+              </tr>
+              <tr>
+                <td><strong>In-App Middleware</strong> <em>(Not a true Gateway)</em></td>
+                <td><strong>No</strong></td>
+                <td>Inside the business app codebase</td>
+                <td>Spring Security <code>SecurityFilterChain</code>, Servlet Filters</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Terminology Across Major Gateways</h4>
+            <p><strong>Apigee / Azure APIM / MuleSoft:</strong> <em>Policy</em> &middot; <strong>Spring Cloud Gateway / Envoy:</strong> <em>Filter</em> (<code>GlobalFilter</code>, <code>GatewayFilter</code>) &middot; <strong>Kong / Apache APISIX:</strong> <em>Plugin</em> &middot; <strong>Traefik:</strong> <em>Middleware</em>.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Supported Protocols</h4>
+            <p><strong>Universal:</strong> HTTP/HTTPS (REST, GraphQL). <strong>Common:</strong> WebSocket (upgrade handshake auth), gRPC (HTTP/2), SSE. <strong>Light proxy only:</strong> Raw TCP/UDP/TLS passthrough. Non-HTTP brokers (<strong>Kafka, RabbitMQ</strong>) typically bypass web API gateways.</p>
+          </div>
+        </div>
+
+        <div class="callout-banner">
+          <strong>Can NGINX Act as an API Gateway?</strong> Yes: <strong>NGINX Open Source</strong> handles routing, TLS, load balancing, basic <code>limit_req</code> rate limiting, and <code>auth_request</code> subrequests. <strong>NGINX Plus</strong> adds native JWT/OIDC, active health checks, and a live reconfiguration API. <strong>Kong</strong> and <strong>Apache APISIX</strong> are built on top of NGINX (OpenResty/Lua) to provide full plugin-based API gateways.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: 6-Layer Kubernetes orchestration taxonomy.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-apigw" aria-pressed="false">Mark Module 5 Complete</button>
         </div>
       </section>
 
@@ -920,7 +1010,7 @@ jobs:
       <section class="module-card" id="mod-k8s">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 5 of 7 · Runtime Orchestration</span>
+            <span class="eyebrow">Module 6 of 8 · Runtime Orchestration</span>
             <h2 class="module-title">Container Orchestration &amp; Kubernetes Taxonomy</h2>
           </div>
           <span class="inspector-badge">Cluster · Node · Pod</span>
@@ -1011,7 +1101,7 @@ spec:
       <section class="module-card" id="mod-obs">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 6 of 7 · Operational Stack (Overlap w/ Modules 5–6)</span>
+            <span class="eyebrow">Module 7 of 8 · Operational Stack (Overlap w/ Modules 5–6)</span>
             <h2 class="module-title">Observability &amp; Resilience Tooling Stack</h2>
           </div>
           <span class="inspector-badge">Sensors · Alerting · Runtime Guards</span>
@@ -1068,7 +1158,7 @@ spec:
       <section class="module-card" id="mod-mapping">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 7 of 7 · Synthesis</span>
+            <span class="eyebrow">Module 8 of 8 · Synthesis</span>
             <h2 class="module-title">Taxonomy Mapping &amp; Practical Hosting Progression</h2>
           </div>
           <span class="inspector-badge">Firebase &rarr; Cloud Run &rarr; K8s</span>
@@ -1141,7 +1231,7 @@ spec:
       const tocToggleBtn = document.getElementById('toc-toggle-btn');
       const layoutShell = document.getElementById('layout-shell');
       const completed = new Set();
-      const totalMods = 7;
+      const totalMods = 8;
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
