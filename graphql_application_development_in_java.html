@@ -749,6 +749,145 @@
           <p>Outside the GraphQL spec itself. In multi-service orgs, each team owns a <strong>subgraph</strong>; a <strong>Schema Registry</strong> stores versioned SDL artifacts (e.g., object storage like S3/NuObject), indexes catalog metadata &amp; field usage (e.g., Elasticsearch), blocks breaking PR changes, and composes one unified <strong>supergraph</strong> for the router/gateway.</p>
         </div>
 
+        <!-- Deep-dive: How Layer 5 (Schema Registry & Federation) Is Implemented -->
+        <div class="mini-card" style="gap: 14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="mini-label" style="color: var(--primary);">Deep-Dive · Implementation</span>
+              <h4 style="margin-top:2px;">How Schema Registry &amp; Federation Are Implemented</h4>
+            </div>
+            <span class="inspector-badge">5 Building Blocks</span>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Schema Registry & Federation implementation tabs">
+            <button type="button" class="btn is-active" data-l5-tab="subgraph" aria-selected="true">1. Subgraph</button>
+            <button type="button" class="btn" data-l5-tab="storage" aria-selected="false">2. S3 / NuObject</button>
+            <button type="button" class="btn" data-l5-tab="es" aria-selected="false">3. Elasticsearch</button>
+            <button type="button" class="btn" data-l5-tab="ci" aria-selected="false">4. Breaking PR Check</button>
+            <button type="button" class="btn" data-l5-tab="router" aria-selected="false">5. Supergraph &amp; Router</button>
+          </div>
+
+          <div class="tab-panel is-active" id="l5-subgraph">
+            <p style="font-size:13px;">Each team owns a GraphQL service (e.g., Netflix DGS) and marks shared domain types with <code>@key</code> so other subgraphs can reference or extend them:</p>
+            <div class="grid-2">
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+                <pre><code># Orders Subgraph (src/main/resources/schema/orders.graphqls)
+type Order @key(fields: "id") {
+  id: ID!
+  status: String!
+  customer: Customer!
+}
+
+type Customer @key(fields: "id") {
+  id: ID!
+}</code></pre>
+              </div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">Copy</button>
+                <pre><code>// Netflix DGS Entity Fetcher
+@DgsComponent
+public class OrderEntityFetcher {
+    @DgsEntityFetcher(name = "Order")
+    public Order order(Map&lt;String, Object&gt; values) {
+        String id = (String) values.get("id");
+        return orderService.findById(id);
+    }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="l5-storage">
+            <p style="font-size:13px;">The registry hashes uploaded <code>.graphqls</code> files with SHA-256 and persists immutable versioned artifacts to S3-compatible object storage (e.g., AWS S3 / NuObject). Always write the immutable object <strong>first</strong>, then update the active pointer and search index.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>s3://gql-registry/
+  subgraphs/orders/v42/schema.graphqls
+  subgraphs/customers/v19/schema.graphqls
+  supergraphs/prod/rev-108/supergraph.graphqls
+  supergraphs/prod/latest.graphqls    &lt;-- atomic pointer / ETag-cached</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="l5-es">
+            <p style="font-size:13px;">Elasticsearch indexes structured metadata for fast search, version history, and usage-based safety checks:</p>
+            <ul style="font-size:13px;">
+              <li><code>gql_schema_versions</code> — subgraph name, env (<code>dev</code>/<code>stage</code>/<code>prod</code>), git SHA, owner team, S3 key, diffs.</li>
+              <li><code>gql_type_catalog</code> — flattened types, fields, arguments, and descriptions for full-text schema search.</li>
+              <li><code>gql_operation_metrics</code> — async telemetry from the gateway counting which fields are actually queried in prod:</li>
+            </ul>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>{
+  "timestamp": "2026-12-23T05:10:00Z",
+  "env": "prod",
+  "operationName": "GetOrder",
+  "fieldsQueried": ["Order.id", "Order.status", "Customer.name"],
+  "latencyMs": 42
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="l5-ci">
+            <p style="font-size:13px;">Every PR runs a check (e.g., <strong>Apollo Rover</strong> or <strong>GraphQL Inspector</strong>) that performs (1) a <strong>composition check</strong> against live prod subgraphs, and (2) an <strong>AST diff + usage check</strong> against <code>gql_operation_metrics</code> in Elasticsearch. If an actively queried field is removed or narrowed (<code>String</code> &rarr; <code>String!</code>), CI fails and blocks the merge.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>rover subgraph check commerce-prod \
+  --name orders \
+  --schema src/main/resources/schema/orders.graphqls</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="l5-router">
+            <p style="font-size:13px;">On merge, CI publishes the subgraph and composes all active subgraphs into one unified <strong>supergraph</strong> SDL containing routing metadata (<code>@join__type</code>, <code>@join__field</code>). The <strong>Router / Gateway</strong> (e.g., Apollo Router or Cosmo Router) polls and hot-reloads the supergraph, builds a <strong>Query Plan</strong> per request, calls Java/DGS subgraphs in parallel/sequence, stitches JSON, and ships usage telemetry back to Elasticsearch.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>rover supergraph compose --config ./supergraph-config.yaml &gt; supergraph.graphqls</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ecosystem / Platform Concepts Reference Table -->
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Ecosystem Term</th>
+                <th>Federation Only?</th>
+                <th>What It Actually Is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Query Registry</strong></td>
+                <td>No (Single or Federated)</td>
+                <td>Catalog of approved, pre-registered client queries (persisted operations), keyed by SHA-256 hash/ID for allow-listing and breaking-change checks.</td>
+              </tr>
+              <tr>
+                <td><strong>Query Store</strong></td>
+                <td>No (Single or Federated)</td>
+                <td>Backing storage (S3, Redis, or DB) mapping query IDs/hashes to actual query text. <em>(Distinct from SQL Server's built-in Query Store.)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Query Plan</strong></td>
+                <td>Mostly Yes (Router)</td>
+                <td>Execution strategy built by a federated router deciding which subgraphs to call, in what order (parallel/sequential), and how to merge JSON.</td>
+              </tr>
+              <tr>
+                <td><strong>Query Composer</strong></td>
+                <td>No (Any GraphQL API)</td>
+                <td>Visual IDE/UI tool letting developers click through a schema to build valid GraphQL queries (e.g., GraphiQL Explorer).</td>
+              </tr>
+              <tr>
+                <td><strong>Query Scout</strong></td>
+                <td>Not a standard term</td>
+                <td>Typically a vendor- or company-internal tool name for discovering/analyzing queries across repos, logs, or telemetry.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="matrix-scroll">
           <table class="matrix-table">
             <thead>
@@ -1255,6 +1394,19 @@ public class CustomerDataLoader implements MappedBatchLoader&lt;String, Customer
         }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
         sections.forEach(s => observer.observe(s));
       }
+
+      // Layer 5 implementation tabs (Part 1)
+      document.querySelectorAll('[data-l5-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-l5-tab');
+          document.querySelectorAll('[data-l5-tab]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('[id^="l5-"]').forEach(p => p.classList.toggle('is-active', p.id === 'l5-' + tab));
+        });
+      });
 
       // Component tabs (Part 2)
       document.querySelectorAll('[data-comp-tab]').forEach(btn => {
