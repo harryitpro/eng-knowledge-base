@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Storage &amp; NoSQL Databases — EngHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen">
+
+  <!-- Sticky Sub-Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] shrink-0">Data &amp; Storage</span>
+        <span class="font-semibold text-sm sm:text-base truncate">Data Storage &amp; NoSQL Databases</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <a href="#s1" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">Landscape</a>
+          <a href="#s2" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">Data Shapes</a>
+          <a href="#s3" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">K/V</a>
+          <a href="#s4" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">Document</a>
+          <a href="#s5" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">Object Store</a>
+          <a href="#s6" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">Search</a>
+          <a href="#s7" class="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-[#1a2234] hover:text-slate-900 dark:hover:text-white">More</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors">
+          Light
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Hero -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/10 text-blue-600 dark:text-[#60a5fa] text-xs font-mono border border-[#60a5fa]/30">
+        Companion Guide · Storage &amp; Persistence Layer
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        Data Storage &amp; <span class="text-blue-600 dark:text-[#60a5fa]">NoSQL Databases</span>
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
+        A practical guide to the storage and persistence layer underneath your application architecture—clearly separating
+        <strong>NoSQL databases</strong> (Key-Value &amp; Document), <strong>Object Storage</strong> (cloud blobs),
+        <strong>Search Engines</strong> (OpenSearch / Elasticsearch), and commonly confused look-alike terms.
+      </p>
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-4 text-sm text-slate-700 dark:text-slate-300">
+        <strong class="text-amber-700 dark:text-amber-400">Key taxonomy note:</strong>
+        <strong>Object Storage (AWS S3, GCS)</strong> is <em>not</em> a NoSQL database—it is cloud blob storage. It lives in this guide because engineers constantly compare and pair it with Document and Key-Value databases.
+      </div>
+    </section>
+
+    <!-- Section 1: Storage Landscape & Look-Alike Terms -->
+    <section id="s1" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">01</span>
+        The Storage Landscape &amp; Look-Alike Terms
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Before diving into individual engines, lock down the four pairs of terms that are easiest to mix up in architecture discussions:
+      </p>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs font-mono uppercase bg-slate-100 dark:bg-[#1a2234] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-[#243047]">
+            <tr>
+              <th class="px-4 py-3">Term</th>
+              <th class="px-4 py-3">Category</th>
+              <th class="px-4 py-3">What It Stores</th>
+              <th class="px-4 py-3">Examples</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+            <tr>
+              <td class="px-4 py-3 font-semibold">Document Store / Document Database</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">NoSQL DB</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Structured / semi-structured JSON or BSON records queried by field</td>
+              <td class="px-4 py-3 font-mono text-xs">MongoDB, DynamoDB, Firestore, NuData</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Document Storage (DMS)</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-slate-500/15 text-slate-600 dark:text-slate-300">File Collaboration</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Human-readable files &amp; folders (PDF, <code>.docx</code>, <code>.xlsx</code>)</td>
+              <td class="px-4 py-3 font-mono text-xs">Google Drive, SharePoint, Dropbox</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Key-Value (K/V) Database</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">NoSQL DB</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Opaque values/blobs looked up strictly by unique key</td>
+              <td class="px-4 py-3 font-mono text-xs">Redis, Valkey, etcd, RocksDB, eBay/Jungle</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Object Store / Object Storage</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">Cloud Blob Storage</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Raw binary blobs + metadata in flat buckets over HTTP</td>
+              <td class="px-4 py-3 font-mono text-xs">AWS S3, GCS, Azure Blob Storage</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Object Database (OODBMS)</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-violet-500/15 text-violet-600 dark:text-violet-400">Niche DB</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">OOP language objects (classes, inheritance, object graphs)</td>
+              <td class="px-4 py-3 font-mono text-xs">ObjectDB, ObjectStore</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Search &amp; Analytics Engine</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/15 text-amber-600 dark:text-amber-400">Secondary Index</span></td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">JSON docs indexed into Lucene inverted indexes for full-text search</td>
+              <td class="px-4 py-3 font-mono text-xs">OpenSearch, Elasticsearch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Structured vs Semi-Structured vs Unstructured -->
+    <section id="s2" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">02</span>
+        Structured vs. Semi-Structured vs. Unstructured Data
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        The word <strong>"semi-"</strong> in <em>semi-structured</em> means the data sits halfway between a rigid SQL table and raw binary files: it carries self-describing tags/keys (like JSON), so apps can query inside it, without enforcing identical columns across every record.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-blue-600 dark:text-[#60a5fa]">Structured</div>
+          <h3 class="font-semibold">Rigid, Fixed Schema</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Every row obeys the exact same columns and data types. Adding a column requires <code>ALTER TABLE</code>.</p>
+          <div class="pt-2 text-xs font-mono text-slate-500 dark:text-slate-400">PostgreSQL, MySQL, Oracle</div>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/40 bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400">Semi-Structured</div>
+          <h3 class="font-semibold">Self-Describing, Flexible</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Each record carries its own keys/nesting (JSON, BSON, XML). Records in the same collection can have different fields.</p>
+          <div class="pt-2 text-xs font-mono text-slate-500 dark:text-slate-400">MongoDB, DynamoDB, Firestore</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-cyan-600 dark:text-cyan-400">Unstructured</div>
+          <h3 class="font-semibold">Opaque Binary Blobs</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">No internal field schema for a database to query directly—just raw bytes (images, videos, PDFs, backups).</p>
+          <div class="pt-2 text-xs font-mono text-slate-500 dark:text-slate-400">AWS S3, GCS, Azure Blob</div>
+        </div>
+      </div>
+
+      <pre class="p-4 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-[#243047]"><code>// Both semi-structured records live side-by-side in the same "products" collection:
+{ "_id": "prod_1", "title": "DDIA", "price": 45.00, "author": "Martin Kleppmann", "pages": 616 }
+{ "_id": "prod_2", "title": "MacBook Pro", "price": 1999.00, "specs": { "chip": "M4", "ramGb": 24 } }</code></pre>
+    </section>
+
+    <!-- Section 3: Key-Value (K/V) Databases -->
+    <section id="s3" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">03</span>
+        Key-Value (K/V) Databases
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Think of a K/V database as a massive distributed hash map (<code>Map&lt;Key, Value&gt;</code>). You look up data strictly by its unique key; the value is typically treated as opaque bytes, strings, or simple structures.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-amber-600 dark:text-amber-400">In-Memory / Cache</div>
+          <h3 class="font-semibold">Redis, Valkey, Memcached</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Sub-millisecond latency for API caching, user sessions, shopping carts, TTL expiration, and rate-limiting counters.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-blue-600 dark:text-[#60a5fa]">Distributed / Coordination</div>
+          <h3 class="font-semibold">etcd, DynamoDB</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400"><code>etcd</code> stores Kubernetes cluster state with strong consistency. DynamoDB blends K/V speed with document flexibility.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400">Embedded Engines</div>
+          <h3 class="font-semibold">RocksDB, LevelDB, eBay/Jungle</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Local disk libraries running inside distributed DBs. <strong>eBay/Jungle</strong> (C++) adds sequence-numbered snapshots for Raft/Paxos logs (paired with <strong>NuRaft</strong> under <strong>NuData</strong>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Document Databases / Document Stores -->
+    <section id="s4" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">04</span>
+        Document Databases / Document Stores
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        <strong>Document database</strong> and <strong>document store</strong> are interchangeable terms for NoSQL databases that store self-contained JSON/BSON records (aggregates like orders, user profiles, or product listings) as your operational source of truth.
+      </p>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs font-mono uppercase bg-slate-100 dark:bg-[#1a2234] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-[#243047]">
+            <tr>
+              <th class="px-4 py-3">Relational (SQL)</th>
+              <th class="px-4 py-3">Document Store (NoSQL)</th>
+              <th class="px-4 py-3">Per-Record Size Limits</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+            <tr>
+              <td class="px-4 py-2.5">Table / Row / Column</td>
+              <td class="px-4 py-2.5">Collection / Document / Field</td>
+              <td class="px-4 py-2.5 font-mono text-xs">MongoDB: 16 MB / BSON doc</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5">Foreign Key + <code>JOIN</code></td>
+              <td class="px-4 py-2.5">Embedded nested objects &amp; arrays</td>
+              <td class="px-4 py-2.5 font-mono text-xs">DynamoDB: 400 KB / item</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5">Fixed schema (<code>ALTER TABLE</code>)</td>
+              <td class="px-4 py-2.5">Flexible / schema-on-read</td>
+              <td class="px-4 py-2.5 font-mono text-xs">Firestore: 1 MiB / doc</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        * Total database/collection size can still grow to terabytes or petabytes across shards—the limits above apply strictly to a <strong>single record</strong> to keep reads/writes fast in memory.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-emerald-500/30 bg-white dark:bg-[#131926] p-4 space-y-1.5">
+          <div class="font-semibold text-emerald-600 dark:text-emerald-400">Strengths</div>
+          <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1">
+            <li>Single-read fetch for self-contained aggregates (fewer joins).</li>
+            <li>Maps naturally to JSON APIs and Java/TS/Python objects.</li>
+            <li>Easy schema evolution &amp; horizontal sharding.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-rose-500/30 bg-white dark:bg-[#131926] p-4 space-y-1.5">
+          <div class="font-semibold text-rose-600 dark:text-rose-400">Trade-offs</div>
+          <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1">
+            <li>Duplicated embedded data must be updated in multiple places.</li>
+            <li>Many-to-many joins and ad-hoc BI reporting are weaker than SQL.</li>
+            <li>Single-document writes are fastest; cross-doc transactions cost more.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Object Storage -->
+    <section id="s5" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">05</span>
+        Object Storage (AWS S3 / GCS / Azure Blob)
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        <strong>Object storage</strong> (also called an <strong>object store</strong>) stores immutable binary blobs plus key-value metadata inside flat buckets, accessed over HTTP (<code>GET</code>, <code>PUT</code>, <code>DELETE</code>). Individual objects can range from bytes to terabytes.
+      </p>
+
+      <div class="rounded-2xl border border-[#60a5fa]/30 bg-[#60a5fa]/5 dark:bg-[#131926] p-5 space-y-3">
+        <div class="text-xs font-mono uppercase font-semibold text-blue-600 dark:text-[#60a5fa]">Standard Pairing Pattern: Object Store + Document Store</div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          Never stuff large PDFs, videos, or images into a Document DB. Put the <strong>raw binary file</strong> in S3/GCS, and store its <strong>metadata and pointer</strong> in MongoDB/Firestore/DynamoDB:
+        </p>
+        <pre class="p-3.5 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-xs overflow-x-auto border border-[#243047]"><code>{
+  "_id": "inv_2026_091",
+  "userId": "u_123",
+  "fileName": "invoice.pdf",
+  "storageUri": "s3://enghub-assets/invoices/2026/inv_2026_091.pdf",
+  "sizeBytes": 482910,
+  "uploadedAt": "2026-12-22T18:30:00Z"
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Section 6: Search & Analytics Engines -->
+    <section id="s6" class="space-y-5 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">06</span>
+        Search &amp; Analytics Engines (OpenSearch / Elasticsearch)
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Neither OpenSearch nor Elasticsearch uses MongoDB or a separate K/V database to persist data. Both write directly to the local filesystem via <strong>Apache Lucene</strong> segment files (and commonly use S3 for snapshots/remote-backed storage):
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4">
+          <div class="font-mono text-xs text-amber-600 dark:text-amber-400 mb-1">Inverted Index</div>
+          <p class="text-slate-600 dark:text-slate-400">Maps every analyzed word/token to matching doc IDs—powers full-text search, fuzzy matching, and relevance ranking.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4">
+          <div class="font-mono text-xs text-amber-600 dark:text-amber-400 mb-1">Stored Fields (<code>_source</code>)</div>
+          <p class="text-slate-600 dark:text-slate-400">Saves the original raw JSON on disk so search hits can return the full record without hitting the primary DB.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4">
+          <div class="font-mono text-xs text-amber-600 dark:text-amber-400 mb-1">Doc Values</div>
+          <p class="text-slate-600 dark:text-slate-400">Columnar on-disk structure built for fast sorting, faceted filtering, and aggregations (<code>COUNT</code>, histograms).</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4">
+          <div class="font-mono text-xs text-amber-600 dark:text-amber-400 mb-1">Translog (WAL)</div>
+          <p class="text-slate-600 dark:text-slate-400">Write-ahead log capturing incoming writes before flush into immutable Lucene segments to survive crashes.</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        <strong>Common architecture:</strong> Write to your primary DB (SQL / Document / K/V) → stream changes asynchronously (e.g., CDC / Debezium / Kafka) → index into OpenSearch for full-text search and analytics.
+      </p>
+    </section>
+
+    <!-- Section 7: Other NoSQL Families -->
+    <section id="s7" class="space-y-4 scroll-mt-20 pb-8">
+      <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">07</span>
+        Other NoSQL Families (Next to Explore)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-[#243047] bg-white/60 dark:bg-[#131926]/60 p-5">
+          <div class="text-xs font-mono uppercase text-slate-400 mb-1">Planned</div>
+          <h3 class="font-semibold mb-1">Wide-Column Stores</h3>
+          <p class="text-slate-600 dark:text-slate-400">High-write distributed tables organized by partition key and column families (<strong>Cassandra</strong>, <strong>ScyllaDB</strong>, <strong>HBase</strong>).</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-[#243047] bg-white/60 dark:bg-[#131926]/60 p-5">
+          <div class="text-xs font-mono uppercase text-slate-400 mb-1">Planned</div>
+          <h3 class="font-semibold mb-1">Graph Databases</h3>
+          <p class="text-slate-600 dark:text-slate-400">Nodes and edges built for relationship traversals like social graphs or fraud detection (<strong>Neo4j</strong>, <strong>Amazon Neptune</strong>).</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-[#243047] bg-white/60 dark:bg-[#131926]/60 p-5">
+          <div class="text-xs font-mono uppercase text-slate-400 mb-1">Planned</div>
+          <h3 class="font-semibold mb-1">Time-Series &amp; Vector DBs</h3>
+          <p class="text-slate-600 dark:text-slate-400">Metrics/logs over time (<strong>InfluxDB</strong>, <strong>TimescaleDB</strong>) and embedding similarity search for AI (<strong>Pinecone</strong>, <strong>pgvector</strong>, <strong>Qdrant</strong>).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function syncLabel() {
+        btn.textContent = document.documentElement.classList.contains('dark') ? 'Light' : 'Dark';
+      }
+      try {
+        if (window.localStorage.getItem('enghub-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (_) {}
+      syncLabel();
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { window.localStorage.setItem('enghub-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
