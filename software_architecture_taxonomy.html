@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v21)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v22)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v21 (+ Load Balancer &amp; Reverse Proxy in 4.4, Auto-Scaling, &amp; SRE Characteristics Measurability)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v22 (+ Platform/Ops &amp; Data/NoSQL Layer Splits)</span>
         </div>
       </div>
 
@@ -1221,6 +1221,14 @@
         <p class="hero-lead">
           Engineers frequently compare incomparable concepts—such as asking whether to use <em>"Microservices or REST"</em> or <em>"Event-Driven or a Monolith."</em> Those choices live on <strong>orthogonal (independent) axes</strong>. Even within communication, <strong>communication patterns (logical interaction shapes / MEPs) are communication-mode agnostic</strong>—acting as behavioral <em>interaction contracts</em> distinct from data/schema contracts, while <strong>Layer 4.2 styles</strong> define semantic intent, rules, and scope across <strong>4.2A (Interface &amp; Query)</strong>, <strong>4.2B (System Coordination)</strong>, and <strong>4.2C (Dataflow &amp; Shared-State)</strong>.
         </p>
+        <div class="callout-banner" style="background: var(--surface-dim); color: var(--on-surface); border-left-color: var(--primary); margin-top: 2px;">
+          <strong>Companion Layers (Outside the 4 Axes):</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--on-surface-variant); font-size: 13px;">
+            <li><strong>Platform, Infrastructure &amp; Ops:</strong> CI/CD toolchain (GitHub, Jenkins, Actions, registries), L4/L7 Load Balancers &amp; Reverse Proxies, Kubernetes orchestration, and Observability/Resilience tooling (Prometheus, Grafana, OTel, Envoy/Istio) &rarr; <a href="./platform_infrastructure_orchestration.html" style="color: var(--primary); font-weight: 600;">Platform, Infrastructure &amp; Orchestration</a></li>
+            <li><strong>Data Persistence &amp; Storage:</strong> Key-Value DBs, Document Databases/Stores, Object Storage (S3/GCS), and Search Engines (OpenSearch/Elasticsearch) &rarr; <a href="./data_storage_and_nosql.html" style="color: var(--primary); font-weight: 600;">Data Storage &amp; NoSQL Databases</a></li>
+          </ul>
+        </div>
+
         <div class="axis-pill-row">
           <div class="axis-mini-card">
             <strong>Axis 1 · Execution &amp; Role</strong>
@@ -2050,7 +2058,11 @@
             <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
           </div>
           <p style="font-size: 13.5px; line-height: 1.55;">
-            Sits at the logical boundary of the backend system (often directly in front of the API Gateway) to spread incoming traffic across healthy backend instances for horizontal scaling, high availability, and low-friction deployments.
+            Sits at the boundary between <strong>Platform / Infrastructure</strong> and <strong>Software Architecture</strong>:
+            <strong>L4 Load Balancer</strong> (TCP/UDP, IP+port) is pure infrastructure &rarr;
+            <strong>L7 Reverse Proxy</strong> (<code>nginx</code>, <code>httpd</code>, Envoy, ALB) is mostly infrastructure &rarr;
+            <strong>API Gateway / BFF</strong> (AuthN/AuthZ, rate limiting, composition) is software architecture.
+            For runtime ops &amp; control planes, see <a href="./platform_infrastructure_orchestration.html#mod-lb" style="color: var(--primary); font-weight: 600;">Platform &amp; Ops · Module 4</a>.
           </p>
           <div class="concept-grid">
             <div class="concept-box" style="background: var(--surface);">
@@ -2341,11 +2353,14 @@
         <div class="agnostic-panel" id="sre-tooling-panel">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">COMMON TOOLING · STACK MAPPING</span>
+              <span class="attr-label">OVERLAP WITH PLATFORM &amp; OPS · MODULE 6</span>
               <h3 class="inspector-title">Goal → Sensors → Scorecard: Common Tools &amp; Stacks</h3>
             </div>
             <span class="inspector-badge">Open-Source &amp; Managed</span>
           </div>
+          <p style="font-size: 13px; line-height: 1.55;">
+            <strong>Split of responsibility:</strong> Choosing resilience behavior, domain fallbacks, and SLI/SLO targets stays here in <em>Software Architecture</em>. Operating the generic telemetry backends, alerting pipelines, and service-mesh enforcement lives in <a href="./platform_infrastructure_orchestration.html#mod-obs" style="color: var(--primary); font-weight: 600;">Platform, Infrastructure &amp; Orchestration · Module 6 &rarr;</a>.
+          </p>
 
           <div class="matrix-scroll">
             <table class="matrix-table" aria-label="SRE Tooling Mapped to Goal, Sensors, and Scorecard">
@@ -4510,6 +4525,7 @@
       document.documentElement.setAttribute('data-theme', theme);
       const btn = document.getElementById('theme-toggle');
       if (btn) btn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      try { localStorage.setItem('enghub-theme', theme); } catch (_) {}
     }
 
     function toggleToc() {
@@ -4754,6 +4770,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('enghub-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      } catch (_) {}
       applyTheme(state.theme);
       renderInspector('insp-overview', 'svg-overview');
       renderInspector('insp-structural', 'svg-structural');
