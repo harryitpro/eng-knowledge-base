@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v22)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v23)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v22 (+ Platform/Ops &amp; Data/NoSQL Layer Splits)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v23 (+ Mini-Monolith Mental Model, Platform/Ops &amp; Data/NoSQL Layer Splits)</span>
         </div>
       </div>
 
@@ -1201,6 +1201,7 @@
 
       <div class="toc-quick-box">
         <span class="toc-heading">Quick Jump &amp; Inspectors</span>
+        <button type="button" class="btn toc-quick-btn" id="jump-mini-mono-btn">Microservice as Mini-Monolith</button>
         <button type="button" class="btn toc-quick-btn" id="jump-rest-btn">Inspect REST &amp; 6 Constraints</button>
         <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
@@ -1465,6 +1466,70 @@
 
         <div class="callout-banner" style="background: var(--surface-dim); color: var(--on-surface); border-left-color: var(--on-surface-muted);">
           <strong>Axis 2 vs. Axis 3 (and vs. 4.2B Coordination Styles):</strong> <strong>Axis 2 (Deployment Granularity)</strong> counts physical runtime units (1 monolith, 3–12 coarse services, N fine services/functions, or N peers) and governs deployability, runtime isolation, and data boundaries. <strong>Axis 3 (Logical Partitioning)</strong> defines internal code boundaries or overlay routing inside those units. By contrast, <strong>4.2B System Coordination Styles (EDA, MDA, Orchestration / Saga)</strong> govern <em>component coordination along Axis 4</em>—they do not define a complete system architecture on their own and can operate inside a modular monolith or across microservices.
+        </div>
+
+        <div class="agnostic-panel" id="micro-vs-mono-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">MENTAL MODEL · ZOOMED IN VS. ZOOMED OUT</span>
+              <h3 class="inspector-title">Each Microservice as a “Small Monolith”</h3>
+            </div>
+            <span class="inspector-badge">Pattern 9 vs. Patterns 2–4 &amp; 12</span>
+          </div>
+
+          <p style="font-size: 13px; line-height: 1.55;">
+            From an internal and deployment perspective, <strong>each microservice behaves very much like a small monolith scoped to a single business domain</strong> (often informally called a <em>mini-monolith</em>): it is packaged as one deployable unit, uses in-process calls across its internal layers, and can rely on local ACID transactions inside its own database. The difference appears when you <strong>zoom out</strong> to cross-domain boundaries:
+          </p>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Comparison of Traditional Monolith vs. One Microservice">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Traditional Monolith</th>
+                  <th>One Microservice (Zoomed Out)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Domain Scope</strong></td>
+                  <td>Owns <em>all</em> business domains in one codebase</td>
+                  <td>Owns <em>one</em> bounded context (e.g., Billing, Orders)</td>
+                </tr>
+                <tr>
+                  <td><strong>Cross-Domain Calls</strong></td>
+                  <td>In-process method calls</td>
+                  <td>Network calls (REST, gRPC, messaging/events)</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Consistency</strong></td>
+                  <td>Single DB with ACID transactions across domains</td>
+                  <td>Database-per-service; cross-domain consistency is usually eventual</td>
+                </tr>
+                <tr>
+                  <td><strong>Scaling &amp; Deployment</strong></td>
+                  <td>Whole application scales and deploys together</td>
+                  <td>Deployed, scaled, and isolated independently</td>
+                </tr>
+                <tr>
+                  <td><strong>Failure Mode</strong></td>
+                  <td>One severe bug can crash the entire app</td>
+                  <td>Failures are isolated (with timeouts, retries, and circuit breakers)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Modular Monolith (Pattern 4)</h4>
+              <p>One deployable app internally divided into strict domain-specific modules that <em>could</em> be extracted later without a full rewrite.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Distributed Monolith (Pattern 12 · Anti-Pattern)</h4>
+              <p>Separate deployments that remain tightly coupled (shared DB schema or lockstep releases)—distributed complexity with monolith rigidity.</p>
+            </div>
+          </div>
         </div>
 
         <div class="diagram-stage">
@@ -3070,12 +3135,12 @@
       p9_micro: {
         axis: 'PATTERN 9 · FINE MULTI-UNIT',
         title: '9. Microservices Architecture',
-        subtitle: 'Bounded Contexts · Database-per-Service',
+        subtitle: 'Domain-Scoped “Mini-Monoliths” · DB-per-Service',
         ancestors: ['root', 'part_struct', 'dist_paradigm', 'client_server', 'tier_fine'],
         labels: ['System Execution (Axis 1)', 'App-Tier Execution', 'Deployment Units (Axis 2)', 'Deployment Independence', 'Logical Partitioning (Axis 3)'],
         values: [
-          'Distributed client-server mesh of finely scoped, autonomous services',
-          'Dozens/hundreds of single-purpose service processes',
+          'Distributed mesh where each service behaves like a small monolith scoped to one business domain',
+          'Dozens/hundreds of single-purpose service processes (in-process layers inside each)',
           'N fine-grained units (1 container + 1 private datastore per service)',
           'Maximum: fully autonomous CI/CD pipelines per team and service',
           'Strict DDD Bounded Contexts with zero shared database tables'
@@ -4832,6 +4897,7 @@
       document.getElementById('theme-toggle')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
       document.getElementById('toc-toggle-btn')?.addEventListener('click', toggleToc);
 
+      document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => document.getElementById('micro-vs-mono-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-rest-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_rest', 'rest-constraints-panel'));
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
