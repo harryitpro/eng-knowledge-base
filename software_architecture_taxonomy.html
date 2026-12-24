@@ -1767,7 +1767,7 @@
               </div>
               <div class="layer-contrast-item">
                 <strong>Edge &amp; Composition (4.4) = Higher-Level Patterns</strong>
-                <span>How traffic is distributed, guarded, shaped, and unified at the edge: <strong>Load Balancer / Reverse Proxy</strong>, <strong>API Gateway</strong>, <strong>BFF</strong>, and <strong>Federated GraphQL</strong>.</span>
+                <span><strong>Traffic &amp; Governance Edge:</strong> Load Balancer / Reverse Proxy, API Gateway. <strong>Composition &amp; Client Experience:</strong> <strong>API Composition (Aggregator)</strong>, <strong>BFF</strong>, and <strong>Federated GraphQL</strong>.</span>
               </div>
             </div>
           </div>
@@ -2150,48 +2150,53 @@
           </div>
         </div>
 
-        <!-- BFF vs API Gateway vs Federated GraphQL -->
+        <!-- API Composition (Aggregator) vs BFF vs API Gateway vs Federated GraphQL -->
         <div class="agnostic-panel" id="bff-comparison-panel" style="margin-top: 8px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">EDGE &amp; COMPOSITION PATTERNS · BOUNDARY COMPARISON</span>
-              <h3 class="inspector-title">BFF vs. API Gateway vs. Federated GraphQL</h3>
+              <h3 class="inspector-title">API Gateway vs. API Composition (Aggregator) vs. BFF vs. Federated GraphQL</h3>
             </div>
-            <span class="inspector-badge">Complementary Layers, Different Jobs</span>
+            <span class="inspector-badge">Traffic Edge vs. Composition</span>
           </div>
 
           <div class="matrix-scroll">
-            <table class="matrix-table" aria-label="Comparison of API Gateway, BFF, and Federated GraphQL">
+            <table class="matrix-table" aria-label="Comparison of API Gateway, API Composition (Aggregator), BFF, and Federated GraphQL">
               <thead>
                 <tr>
                   <th>Dimension</th>
-                  <th>API Gateway</th>
-                  <th>BFF (Backend for Frontend)</th>
-                  <th>Federated GraphQL (Supergraph)</th>
+                  <th>API Gateway<br><span class="mono" style="font-size:10px;text-transform:none;">Traffic &amp; Governance</span></th>
+                  <th>API Composition (Aggregator)<br><span class="mono" style="font-size:10px;text-transform:none;">Read/Data Merging</span></th>
+                  <th>BFF (Backend for Frontend)<br><span class="mono" style="font-size:10px;text-transform:none;">Per-Client Experience</span></th>
+                  <th>Federated GraphQL (Supergraph)<br><span class="mono" style="font-size:10px;text-transform:none;">Unified Domain Graph</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Primary Job</strong></td>
                   <td>Cross-cutting edge concerns: routing, TLS, auth/JWT, rate limiting, WAF, global telemetry.</td>
-                  <td>Client-specific aggregation, payload shaping, protocol translation, and screen-level orchestration.</td>
+                  <td>Combines responses from multiple microservices (usually parallel read fan-out) into one payload with timeouts &amp; partial-failure fallbacks.</td>
+                  <td>Dedicated backend per client type (Web, Mobile, TV) that shapes payloads, translates auth/cookies, and commonly uses API Composition internally.</td>
                   <td>Composing multiple team-owned GraphQL subgraphs into one unified, queryable domain graph.</td>
                 </tr>
                 <tr>
                   <td><strong>Typical Ownership</strong></td>
                   <td>Platform / Infrastructure / SRE team.</td>
+                  <td>Shared API / backend team (or embedded inside a BFF / Gateway).</td>
                   <td>Co-owned with each frontend experience team (Web, Mobile, TV).</td>
                   <td>Shared router (Platform) + subgraphs owned by backend domain teams.</td>
                 </tr>
                 <tr>
                   <td><strong>Granularity</strong></td>
                   <td>Usually 1 centralized gateway (or 1 per environment/zone).</td>
+                  <td>1 shared aggregator service/endpoint or per-BFF fan-out handler.</td>
                   <td>1 per distinct user experience / client channel.</td>
                   <td>1 supergraph endpoint stitched from N domain subgraphs.</td>
                 </tr>
                 <tr>
                   <td><strong>Best Pairing</strong></td>
-                  <td>Fronts <em>both</em> BFFs and Federated GraphQL routers for security &amp; traffic policy.</td>
+                  <td>Fronts BFFs, Aggregators, and Federated GraphQL routers for security &amp; traffic policy.</td>
+                  <td>Simple parallel fan-out &amp; merge (typically read-only); for sequencing, branching, retries, or stateful writes (<em>or</em> complex reads), use an <strong>Orchestrator</strong> or <strong>Choreography</strong> (Module 6).</td>
                   <td>May call REST, gRPC, or GraphQL internally; pairs naturally with opaque browser sessions.</td>
                   <td>Can feed multiple clients directly—or sit <em>behind</em> client-specific BFFs.</td>
                 </tr>
@@ -2395,6 +2400,7 @@
               <button type="button" class="btn pattern-chip-btn" data-select-obs="nf_cache" aria-pressed="false">Cache-Aside &amp; CDN Edge Caching</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="nf_backpressure" aria-pressed="false">Backpressure &amp; Rate Limiting</button>
               <button type="button" class="btn pattern-chip-btn" data-select-obs="nf_outbox" aria-pressed="false">Transactional Outbox &amp; Saga</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-obs="nf_orch_choreo" aria-pressed="false">Orchestration vs. Choreography (Workflow)</button>
             </div>
           </div>
 
@@ -2458,6 +2464,36 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <div class="agnostic-panel" id="workflow-coordination-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">MODULE 6 · DISTRIBUTED WORKFLOW COORDINATION</span>
+              <h3 class="inspector-title">Orchestration (Orchestrator) vs. Choreography</h3>
+            </div>
+            <span class="inspector-badge">Write Workflows vs. API Composition</span>
+          </div>
+          <p style="font-size: 13px; line-height: 1.55;">
+            <strong>Aggregator</strong> and <strong>Orchestrator</strong> are <strong>distributed / microservices architectural patterns</strong> used to coordinate calls across independent services over a network—they are <em>not</em> Gang of Four (GoF) code-level OOP patterns (though their closest GoF cousins are <strong>Facade</strong> and <strong>Mediator</strong>). Unlike <strong>API Composition (Aggregator)</strong> in Layer 4.4—which handles simple parallel fan-out &amp; merge—<strong>Orchestration</strong> coordinates multi-step workflows across services (both stateful <em>writes</em> <strong>and</strong> complex <em>read-only</em> calls with dependencies, branching, retries, or timeouts):
+          </p>
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Orchestration (Orchestrator)</h4>
+              <p>A <strong>central conductor</strong> coordinates multi-step workflows—supporting both write-heavy/long-running flows (retries, compensating rollbacks) <strong>and read-only calls across multiple services</strong> when sequential dependencies, conditional branching, or strict multi-step deadlines apply (e.g., Saga Orchestrator, Temporal, AWS Step Functions).</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Choreography (Event-Driven)</h4>
+              <p><strong>No central conductor</strong>; services react independently to domain events (e.g., via Apache Kafka topics: <code>OrderCreated</code> &rarr; <code>StockReserved</code> &rarr; <code>PaymentCharged</code>), minimizing coupling at the cost of distributed visibility.</p>
+            </div>
+          </div>
+          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
+            <strong>Disambiguation &amp; Pattern Level:</strong>
+            <ul style="margin: 6px 0 0; padding-left: 18px; font-size: 12.8px; color: var(--on-surface-variant);">
+              <li><strong>App Layer vs. Platform Layer:</strong> A <strong>workflow/Saga orchestrator</strong> (application layer) is distinct from a <strong>container orchestrator</strong> like Kubernetes (platform layer — see <a href="./platform_infrastructure_orchestration.html" style="color: var(--primary); font-weight: 600;">platform_infrastructure_orchestration.html</a>).</li>
+              <li><strong>Distributed Pattern vs. GoF Pattern:</strong> Aggregator and Orchestrator are <strong>distributed / microservices architectural patterns</strong> coordinating calls over a network—not GoF patterns (closest GoF cousins: <em>Aggregator &approx; Facade</em>, <em>Orchestrator &approx; Mediator</em>).</li>
+            </ul>
           </div>
         </div>
 
@@ -3927,6 +3963,20 @@
           'Consumers must deduplicate via event_id'
         ],
         tradeoffs: { latency: 'Low CDC delay', scale: 'No 2PC locks', avail: 'Survives broker blip', cons: 'Atomic publish' }
+      },
+      nf_orch_choreo: {
+        axis: 'DISTRIBUTED WORKFLOW COORDINATION',
+        title: 'Orchestration (Orchestrator) vs. Choreography',
+        subtitle: 'Distributed Architectural Patterns (Not GoF)',
+        labels: ['Orchestration (Orchestrator)', 'Read-Only Orchestration', 'Vs. Aggregator (4.4)', 'Pattern Level & Disambiguation', 'Tools / Examples'],
+        values: [
+          'Central conductor drives step order, branching, retries, and compensating transactions (rollbacks)',
+          'Can also be used for read-only calls across multiple services (dependent lookups, conditional branching, multi-stage checks)',
+          'Aggregator merges independent parallel calls; Orchestrator handles sequencing, branching, retries, or rollbacks',
+          'Distributed/microservices patterns (≠ GoF; cousins: Facade/Mediator) & ≠ Kubernetes container orchestrator',
+          'Orchestration: Temporal, AWS Step Functions, Saga Orchestrator · Choreography: Kafka OrderCreated → StockReserved'
+        ],
+        tradeoffs: { latency: 'State persistence hops', scale: 'Stateless workers / topics', avail: 'Durable replay / retries', cons: 'Saga compensations' }
       },
       obs_golden: {
         axis: 'OBSERVABILITY · 4 GOLDEN SIGNALS',

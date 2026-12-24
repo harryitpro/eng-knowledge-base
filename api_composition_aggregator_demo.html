@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Composition / Aggregator Demo — Parallel Promotion Fan-Out (Java 21 &amp; Spring Boot)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --teal: #0d9488;
+      --teal-bg: #ccfbf1;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --teal: #5eead4;
+      --teal-bg: rgba(20, 184, 166, 0.2);
+
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    ul { margin: 0; padding-left: 1.3rem; color: var(--on-surface-variant); }
+    li { margin-bottom: 0.35rem; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    p code, li code, td code {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.87em;
+      color: var(--on-surface);
+    }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    :root[data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Layout Shell */
+    .layout-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    @media (max-width: 900px) { .toc-sidebar { position: static; max-height: none; } }
+    .toc-top-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+
+    .toc-quick-box {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-quick-link {
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .toc-quick-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+
+    /* Content */
+    .tutorial-stream { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    .hero-card, .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-margin-top: 84px;
+    }
+    @media (max-width: 600px) {
+      .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-title { font-size: clamp(23px, 3.1vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 76ch; }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .module-title { font-size: 20px; font-weight: 700; margin-top: 3px; }
+    .badge {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 700px) { .concept-grid { grid-template-columns: minmax(0, 1fr); } }
+    .concept-box {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .concept-box h4 { font-size: 14px; font-weight: 700; }
+
+    .callout-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 13.3px;
+      line-height: 1.55;
+    }
+    .callout-banner strong { color: var(--on-primary-container); }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.2px;
+      line-height: 1.52;
+      color: var(--code-text);
+    }
+    .copy-btn {
+      padding: 3px 9px;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    /* Simulator */
+    .sim-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sim-service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sim-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 150px 120px;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+    @media (max-width: 780px) {
+      .sim-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    }
+    .sim-svc-name { font-size: 13px; font-weight: 700; }
+    .sim-svc-sub { font-family: var(--ff-mono); font-size: 10.5px; color: var(--on-surface-muted); }
+    .sim-track {
+      position: relative;
+      height: 16px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .sim-deadline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 66.66%;
+      width: 2px;
+      background: var(--danger);
+      z-index: 2;
+    }
+    .sim-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      transition: width 0.08s linear;
+    }
+    .sim-bar.is-ok { background: var(--positive); }
+    .sim-bar.is-timeout { background: var(--warning); }
+    .sim-bar.is-error { background: var(--danger); }
+
+    .sim-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+    .sim-ctrl input[type="range"] { width: 84px; accent-color: var(--primary); }
+    .sim-ctrl select {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+    }
+
+    .sim-pill {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      text-align: center;
+      background: var(--surface-dim);
+      color: var(--on-surface-muted);
+    }
+    .sim-pill.is-ok { background: var(--positive-bg); color: var(--positive); }
+    .sim-pill.is-timeout { background: var(--warning-bg); color: var(--warning); }
+    .sim-pill.is-error { background: var(--danger-bg); color: var(--danger); }
+
+    .sim-output {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-muted);
+      font-size: 12.5px;
+      padding: 8px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">AGG</div>
+        <div>
+          <div class="brand-title">API Composition / Aggregator Demo</div>
+          <span class="brand-subtitle">EngHub Demo · Parallel Promotion Fan-Out · 1s Timeout · Partial-Failure Tolerance</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · Sections</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">5 Parts</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#sec-scenario" data-sec="sec-scenario"><span>1. Scenario &amp; Pattern Fit</span></a></li>
+        <li><a class="toc-link" href="#sec-sim" data-sec="sec-sim"><span>2. Interactive 1s Fan-Out Sim</span></a></li>
+        <li><a class="toc-link" href="#sec-java" data-sec="sec-java"><span>3. Java 21 / Spring Boot Code</span></a></li>
+        <li><a class="toc-link" href="#sec-webflux" data-sec="sec-webflux"><span>4. Reactive WebFlux Variant</span></a></li>
+        <li><a class="toc-link" href="#sec-prod" data-sec="sec-prod"><span>5. Production Guardrails</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy &rarr;</a>
+        <a class="toc-quick-link" href="gof_design_patterns_demo.html">GoF Design Patterns Demo &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
+      </div>
+    </aside>
+
+    <main class="tutorial-stream">
+      <!-- HERO -->
+      <section class="hero-card" id="sec-scenario">
+        <span class="eyebrow">Distributed Architectural Pattern · Layer 4.4 (Edge &amp; Composition)</span>
+        <h1 class="hero-title">Classic API Composition / Aggregator: Parallel Promotion Fetch</h1>
+        <p class="hero-lead">
+          A customer may qualify for multiple promotions hosted by independent domain services (Coupon, Loyalty, Partner Rewards, Shipping Promo). All calls have <strong>no ordering or dependency</strong>, must execute <strong>in parallel within a 1-second time limit</strong>, and any service that <strong>times out or fails is ignored</strong> so the rest of the qualified promotions are still returned.
+        </p>
+
+        <div class="callout-banner">
+          <strong>Why API Composition (Aggregator) — and Not Stateful Orchestration or GoF:</strong>
+          Because the calls are independent, read-only, parallel, and merged with partial-failure tolerance, this is the textbook <strong>API Composition (Aggregator)</strong> pattern—a <strong>distributed / microservices architectural pattern</strong> (not a GoF pattern, though its closest GoF cousin is <strong>Facade</strong>). By contrast, an <strong>Orchestrator</strong> is used when you need sequential ordering, branching, retries, or rollbacks (for writes <em>or</em> complex dependent reads).
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SIMULATOR -->
+      <section class="module-card" id="sec-sim">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 2 · Live Behavior</span>
+            <h2 class="module-title">Interactive Parallel Fan-Out &amp; 1-Second Timeout Simulator</h2>
+          </div>
+          <span class="badge">Shared Deadline: 1000 ms (Red Line)</span>
+        </div>
+
+        <p style="font-size: 13.5px;">Adjust each promotion service's simulated latency (up to 1500 ms) or force an HTTP 500 error, then click <strong>Run Parallel Fetch</strong> to see how the aggregator merges every healthy response that finishes within <strong>1000 ms</strong> and silently ignores slow or failed providers.</p>
+
+        <div class="sim-panel">
+          <div class="sim-toolbar">
+            <div>
+              <strong style="font-size: 14px;">GET /api/customers/cust-1042/promotions</strong>
+              <span class="mono" style="display:block;font-size:11px;color:var(--on-surface-muted);">Timeline scale: 0 ms → 1500 ms · Red line = 1000 ms deadline</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="sim-run-btn">Run Parallel Fetch</button>
+              <button type="button" class="btn" id="sim-reset-btn">Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="sim-service-list" id="sim-list"></div>
+
+          <div class="sim-output" id="sim-output">// Click "Run Parallel Fetch" to simulate PromotionAggregatorService.getQualifiedPromotions("cust-1042")</div>
+        </div>
+      </section>
+
+      <!-- JAVA 21 / SPRING BOOT IMPLEMENTATION -->
+      <section class="module-card" id="sec-java">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 3 · Reference Implementation</span>
+            <h2 class="module-title">Java 21 / Spring Boot: <code>CompletableFuture</code> + Virtual Threads</h2>
+          </div>
+          <span class="badge">Spring Boot 3 · Java 21</span>
+        </div>
+
+        <p style="font-size: 13.5px;">Define a uniform port interface so Spring automatically injects every promotion domain client as a <code>List&lt;PromotionProvider&gt;</code>, keeping the aggregator open for new promotion services without modifying fan-out code.</p>
+
+        <div class="code-wrap">
+          <div class="code-bar"><span>PromotionProvider.java — Uniform Domain Port</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public record Promotion(String provider, String code, String description) {}
+
+public interface PromotionProvider {
+    String name();
+    List&lt;Promotion&gt; fetchPromotions(String customerId);
+}</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-bar"><span>PromotionAggregatorService.java — Parallel Fan-Out with 1s Timeout &amp; Ignore-on-Failure</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>import jakarta.annotation.PreDestroy;
+import java.time.Duration;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PromotionAggregatorService {
+    private static final Logger log = LoggerFactory.getLogger(PromotionAggregatorService.class);
+    private static final Duration OVERALL_TIMEOUT = Duration.ofSeconds(1);
+
+    private final List&lt;PromotionProvider&gt; providers;
+    private final ExecutorService executor;
+
+    public PromotionAggregatorService(List&lt;PromotionProvider&gt; providers) {
+        this.providers = providers;
+        // Virtual threads fit I/O-bound HTTP/gRPC fan-out cleanly in Java 21+
+        this.executor = Executors.newVirtualThreadPerTaskExecutor();
+    }
+
+    public List&lt;Promotion&gt; getQualifiedPromotions(String customerId) {
+        long timeoutMs = OVERALL_TIMEOUT.toMillis();
+
+        List&lt;CompletableFuture&lt;List&lt;Promotion&gt;&gt;&gt; futures = providers.stream()
+            .map(provider -&gt; CompletableFuture
+                .supplyAsync(() -&gt; provider.fetchPromotions(customerId), executor)
+                // Ignore a single service timeout -&gt; return empty list
+                .completeOnTimeout(List.of(), timeoutMs, TimeUnit.MILLISECONDS)
+                // Ignore a single service error (5xx, connection reset, etc.)
+                .exceptionally(ex -&gt; {
+                    log.warn("Promotion provider [{}] failed for customer {}: {}",
+                        provider.name(), customerId, ex.getMessage());
+                    return List.of();
+                }))
+            .toList();
+
+        // Wait for all futures (each is already bounded by timeoutMs)
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).join();
+
+        // Merge non-empty results into one list
+        return futures.stream()
+            .map(CompletableFuture::join)
+            .flatMap(Collection::stream)
+            .toList();
+    }
+
+    @PreDestroy
+    public void shutdown() {
+        executor.close();
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- WEBFLUX VARIANT -->
+      <section class="module-card" id="sec-webflux">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 4 · Non-Blocking Alternative</span>
+            <h2 class="module-title">Spring WebFlux (Reactive <code>Flux</code>) Variant</h2>
+          </div>
+          <span class="badge">End-to-End Non-Blocking</span>
+        </div>
+
+        <p style="font-size: 13.5px;">If your BFF or aggregator already runs on Spring WebFlux with <code>WebClient</code>, stay fully non-blocking by merging reactive publishers with per-call timeouts and <code>onErrorResume</code>:</p>
+
+        <div class="code-wrap">
+          <div class="code-bar"><span>ReactivePromotionAggregator.java</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public Mono&lt;List&lt;Promotion&gt;&gt; getQualifiedPromotions(String customerId) {
+    return Flux.fromIterable(providers)
+        .flatMap(provider -&gt; provider.fetchPromotionsReactive(customerId)
+            .timeout(Duration.ofSeconds(1))
+            .onErrorResume(ex -&gt; {
+                log.warn("Promotion provider [{}] skipped: {}", provider.name(), ex.getMessage());
+                return Flux.empty();
+            }))
+        .collectList();
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- PRODUCTION GUARDRAILS -->
+      <section class="module-card" id="sec-prod">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 5 · Checklist</span>
+            <h2 class="module-title">Production Guardrails That Matter</h2>
+          </div>
+          <span class="badge">Real-World Hardening</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>1. Set HTTP Socket Timeouts Too</h4>
+            <p><code>completeOnTimeout(...)</code> stops the <em>aggregator</em> from waiting after 1s, <strong>not</strong> the underlying TCP socket from hanging. Configure a connect/read timeout (e.g., 900 ms) on your <code>RestClient</code>, <code>WebClient</code>, or <code>HttpClient</code>.</p>
+          </div>
+          <div class="concept-box">
+            <h4>2. Close the Executor Cleanly</h4>
+            <p>Use <code>@PreDestroy</code> to call <code>executor.close()</code>—or declare the <code>ExecutorService</code> as a Spring <code>@Bean(destroyMethod = "close")</code>—so graceful shutdowns don't leak threads.</p>
+          </div>
+          <div class="concept-box">
+            <h4>3. Track Partial-Failure Metrics</h4>
+            <p>Emit counters like <code>promotions.provider.timeout</code> and <code>promotions.provider.error</code> tagged by <code>provider.name()</code> so a silently failing service doesn't degrade every checkout unnoticed.</p>
+          </div>
+          <div class="concept-box">
+            <h4>4. Distinguish Critical vs. Optional</h4>
+            <p>Decide explicitly which downstream services can be safely ignored (promotions, reviews) and which must fail the request (core pricing, inventory allocation).</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        Part of <strong>EngHub</strong> &middot;
+        <a href="index.html">Home</a> &middot;
+        <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
+        <a href="gof_design_patterns_demo.html">GoF Design Patterns Demo</a> &middot;
+        <a href="#sec-scenario">Back to top &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocBtn = document.getElementById('toc-toggle-btn');
+      const shell = document.getElementById('layout-shell');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('enghub-theme', next); } catch (_) {}
+      });
+
+      let collapsed = false;
+      tocBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        shell?.classList.toggle('toc-collapsed', collapsed);
+        tocBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        tocBtn.textContent = collapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      // Scroll-spy
+      const links = Array.from(document.querySelectorAll('.toc-link[data-sec]'));
+      const sections = links.map(l => document.getElementById(l.getAttribute('data-sec'))).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-sec') === id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => obs.observe(s));
+      }
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrap = btn.closest('.code-wrap');
+          const code = wrap ? wrap.querySelector('pre code')?.innerText || '' : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Parallel Fan-Out Simulator (Deadline = 1000 ms, Scale = 1500 ms)
+      const DEADLINE_MS = 1000;
+      const MAX_MS = 1500;
+      const DEFAULT_SERVICES = [
+        { id: 'coupon', name: 'Coupon Service', promo: 'SAVE10 (10% off)', latency: 320, mode: 'ok' },
+        { id: 'loyalty', name: 'Loyalty Service', promo: 'VIP200 (200 pts bonus)', latency: 680, mode: 'ok' },
+        { id: 'partner', name: 'Partner Rewards', promo: 'CARD5 ($5 cashback)', latency: 1280, mode: 'ok' },
+        { id: 'shipping', name: 'Shipping Promo', promo: 'FREESHIP', latency: 410, mode: 'error' }
+      ];
+      let services = DEFAULT_SERVICES.map(s => ({ ...s }));
+      let animTimers = [];
+
+      const simList = document.getElementById('sim-list');
+      const simOut = document.getElementById('sim-output');
+      const runBtn = document.getElementById('sim-run-btn');
+      const resetBtn = document.getElementById('sim-reset-btn');
+
+      function renderSimRows() {
+        simList.innerHTML = services.map((s, idx) => `
+          <div class="sim-row" data-idx="${idx}">
+            <div>
+              <div class="sim-svc-name">${s.name}</div>
+              <div class="sim-svc-sub">${s.promo}</div>
+            </div>
+            <div class="sim-track" title="Red line = 1000ms deadline">
+              <div class="sim-deadline-line"></div>
+              <div class="sim-bar" id="bar-${s.id}"></div>
+            </div>
+            <div class="sim-ctrl">
+              <input type="range" min="100" max="1500" step="20" value="${s.latency}" data-lat="${idx}" aria-label="${s.name} latency" />
+              <span id="lat-lbl-${s.id}">${s.latency}ms</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">
+              <select data-mode="${idx}" aria-label="${s.name} response status" style="font-family:var(--ff-mono);font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--border-subtle);background:var(--surface-dim);color:var(--on-surface);">
+                <option value="ok" ${s.mode === 'ok' ? 'selected' : ''}>200 OK</option>
+                <option value="error" ${s.mode === 'error' ? 'selected' : ''}>500 Err</option>
+              </select>
+              <span class="sim-pill" id="pill-${s.id}">IDLE</span>
+            </div>
+          </div>
+        `).join('');
+
+        simList.querySelectorAll('input[data-lat]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.getAttribute('data-lat'));
+            services[i].latency = Number(inp.value);
+            document.getElementById('lat-lbl-' + services[i].id).textContent = `${services[i].latency}ms`;
+          });
+        });
+        simList.querySelectorAll('select[data-mode]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const i = Number(sel.getAttribute('data-mode'));
+            services[i].mode = sel.value;
+          });
+        });
+      }
+
+      function clearTimers() {
+        animTimers.forEach(t => clearInterval(t));
+        animTimers = [];
+      }
+
+      runBtn.addEventListener('click', () => {
+        clearTimers();
+        runBtn.disabled = true;
+        const start = performance.now();
+        const results = {};
+        simOut.textContent = '// Executing 4 PromotionProvider calls in parallel (deadline = 1000 ms)...';
+
+        services.forEach(s => {
+          const bar = document.getElementById('bar-' + s.id);
+          const pill = document.getElementById('pill-' + s.id);
+          bar.className = 'sim-bar';
+          bar.style.width = '0%';
+          pill.className = 'sim-pill';
+          pill.textContent = 'RUNNING';
+        });
+
+        const timer = setInterval(() => {
+          const elapsed = performance.now() - start;
+          let allDone = true;
+
+          services.forEach(s => {
+            if (results[s.id]) return;
+            const bar = document.getElementById('bar-' + s.id);
+            const pill = document.getElementById('pill-' + s.id);
+            const visualMs = Math.min(elapsed, s.latency, DEADLINE_MS);
+            bar.style.width = `${Math.min(100, (visualMs / MAX_MS) * 100)}%`;
+
+            if (elapsed >= s.latency && s.latency <= DEADLINE_MS) {
+              if (s.mode === 'ok') {
+                results[s.id] = { status: 'ok', promo: s.promo, ms: s.latency };
+                bar.classList.add('is-ok');
+                pill.className = 'sim-pill is-ok';
+                pill.textContent = `OK ${s.latency}ms`;
+              } else {
+                results[s.id] = { status: 'error', ms: s.latency };
+                bar.classList.add('is-error');
+                pill.className = 'sim-pill is-error';
+                pill.textContent = `ERR ${s.latency}ms`;
+              }
+            } else if (elapsed >= DEADLINE_MS) {
+              results[s.id] = { status: 'timeout', ms: DEADLINE_MS };
+              bar.classList.add('is-timeout');
+              pill.className = 'sim-pill is-timeout';
+              pill.textContent = 'TIMEOUT';
+            } else {
+              allDone = false;
+            }
+          });
+
+          if (allDone) {
+            clearTimers();
+            runBtn.disabled = false;
+            const kept = services.filter(s => results[s.id].status === 'ok').map(s => `  "${s.promo}"`);
+            const ignored = services.filter(s => results[s.id].status !== 'ok').map(s => `${s.name} (${results[s.id].status})`);
+            const totalWall = Math.min(DEADLINE_MS, Math.max(...services.map(s => Math.min(s.latency, DEADLINE_MS))));
+            simOut.textContent =
+              `// Aggregator finished in ${totalWall} ms (deadline: 1000 ms)\n` +
+              `// Ignored: ${ignored.length ? ignored.join(', ') : 'none'}\n` +
+              `HTTP 200 OK\n[\n${kept.join(',\n')}\n]`;
+          }
+        }, 25);
+        animTimers.push(timer);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        clearTimers();
+        runBtn.disabled = false;
+        services = DEFAULT_SERVICES.map(s => ({ ...s }));
+        renderSimRows();
+        simOut.textContent = '// Click "Run Parallel Fetch" to simulate PromotionAggregatorService.getQualifiedPromotions("cust-1042")';
+      });
+
+      renderSimRows();
+    })();
+  </script>
+</body>
+</html>
