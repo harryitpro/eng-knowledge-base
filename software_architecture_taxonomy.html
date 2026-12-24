@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v23)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v26)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v23 (+ Mini-Monolith Mental Model, Platform/Ops &amp; Data/NoSQL Layer Splits)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v26 (Streamlined Module 4 Mental Model &amp; 3-Group Layer 4.4 Scope Split)</span>
         </div>
       </div>
 
@@ -1191,7 +1191,7 @@
         <li><a class="toc-link is-current" href="#mod-1" data-mod="mod-1"><span>1. Why 4 Orthogonal Axes?</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-2" data-mod="mod-2"><span>2. Axis 1: Execution &amp; Role</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-3" data-mod="mod-3"><span>3. Axes 2–3: Client-Server &amp; P2P</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-4" data-mod="mod-4"><span>4. Axis 4: Mode-Agnostic MEPs</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-4" data-mod="mod-4"><span>4. Axis 4: Communication Stack</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-5" data-mod="mod-5"><span>5. SRE &amp; System Characteristics</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-6" data-mod="mod-6"><span>6. Observability, Resilience &amp; Patterns</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-auth" data-mod="mod-auth"><span>7. AuthN, AuthZ &amp; Sessions</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
@@ -1208,6 +1208,7 @@
         <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles's Focus (4.2)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">Edge &amp; Load Balancer (4.4)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-ms-patterns-btn">Layer 4.4 Scope Grouping</button>
         <button type="button" class="btn toc-quick-btn" id="jump-measurability-btn">SRE Measurability Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-auth-btn">AuthN/AuthZ 4-Layer Stack</button>
         <button type="button" class="btn toc-quick-btn" id="jump-cookie-matrix-btn">Cookie &amp; Session Matrix</button>
@@ -1665,140 +1666,42 @@
         <div class="module-header">
           <div>
             <span class="eyebrow">Module 4 of 9 · Axis 4</span>
-            <h2 class="module-title" id="mod-4-title">Communication Stack: Mode-Agnostic Patterns, Styles Focus, REST (6 Constraints), Stream-Processing, GraphQL &amp; Webhooks</h2>
+            <h2 class="module-title" id="mod-4-title">Communication Stack (4.1–4.4): Patterns, Styles, Protocols &amp; Edge</h2>
           </div>
-          <span class="inspector-badge">Pattern vs. Mode &amp; Style Focus</span>
+          <span class="inspector-badge">4-Layer Mental Model</span>
         </div>
 
-        <p>
-          A common misconception in diagrams is that a <strong>communication pattern (logical shape / MEP)</strong> "belongs to" a single <strong>communication mode (timing, waiting, connection lifetime, and delivery coupling)</strong>. In reality, <strong>communication patterns are communication-mode agnostic</strong> and act as behavioral <em>interaction contracts</em> (distinct from payload/schema contracts): a pattern describes <em>who talks to whom, in what direction, and with what response expectation</em>, while the mode governs <em>how execution waits, streams, or decouples over the wire</em>.
-        </p>
-
-        <div class="agnostic-panel" id="agnostic-matrix-panel">
-          <div class="inspector-header">
-            <div>
-              <span class="attr-label">CORE PRINCIPLE · PATTERN VS. MODE</span>
-              <h3 class="inspector-title">Why Communication Patterns Are Communication-Mode Agnostic</h3>
-            </div>
-            <span class="inspector-badge">Orthogonal Axis 4 Design</span>
-          </div>
-
-          <p style="font-size: 13px; line-height: 1.55;">
-            When you realize a pattern across different modes, its <strong>logical interaction shape stays intact</strong>, while its <strong>operational mechanics shift</strong> (correlation IDs, timeouts/retries, stream flow control, or broker/callback durability). Select a pattern below to highlight its cross-mode realizations:
-          </p>
-
-          <div class="pattern-pill-bar" role="group" aria-label="Highlight communication pattern across modes">
-            <button type="button" class="btn is-active" data-matrix-pat="reqres" aria-pressed="true">Request-Response</button>
-            <button type="button" class="btn" data-matrix-pat="oneway" aria-pressed="false">One-Way (Fire-and-Forget)</button>
-            <button type="button" class="btn" data-matrix-pat="pubsub" aria-pressed="false">Publish-Subscribe (Pub/Sub)</button>
-            <button type="button" class="btn" data-matrix-pat="queue" aria-pressed="false">P2P Work Queue</button>
-            <button type="button" class="btn" data-matrix-pat="streaming" aria-pressed="false">Streaming / Continuous Flow</button>
-          </div>
-
-          <div class="matrix-scroll">
-            <table class="matrix-table" aria-label="Communication Pattern by Communication Mode Matrix">
-              <thead>
-                <tr>
-                  <th>Pattern (Logical Shape)</th>
-                  <th>Synchronous Mode (Blocking / Live Call)</th>
-                  <th>Persistent Stream Mode (Long-Lived Frames)</th>
-                  <th>Asynchronous Decoupled Mode (Broker / Callback / Log)</th>
-                </tr>
-              </thead>
-              <tbody id="pattern-mode-tbody">
-                <tr data-pat-row="reqres" class="is-pattern-selected">
-                  <td><strong>Request-Response</strong><br><span class="mono" style="font-size: 11px;">1:1 query/command + reply</span></td>
-                  <td>Caller blocks on active connection awaiting reply (HTTP REST, unary gRPC).</td>
-                  <td>Correlated request/reply frames multiplexed over a persistent stream (HTTP/2, gRPC Bidi, WebSocket RPC frames).</td>
-                  <td>Request message carries <code>correlationId</code> + <code>replyTo</code> topic/queue/webhook; reply arrives later via callback or polling.</td>
-                </tr>
-                <tr data-pat-row="oneway">
-                  <td><strong>One-Way (Fire-and-Forget)</strong><br><span class="mono" style="font-size: 11px;">No response payload expected</span></td>
-                  <td>Caller blocks until receiver accepts/validates the call (e.g., <code>200</code>/<code>202</code> ack) before returning.</td>
-                  <td>Unpaired one-way frames pushed over an open stream without waiting for a per-frame reply (SSE event frame, WS push).</td>
-                  <td>Producer hands off immediately to a broker, queue, UDP/gossip, or outbound webhook worker with no synchronous wait on downstream work.</td>
-                </tr>
-                <tr data-pat-row="pubsub">
-                  <td><strong>Publish-Subscribe</strong><br><span class="mono" style="font-size: 11px;">1:N topic/event fan-out</span></td>
-                  <td>Publisher invokes subscribers inline within a synchronous call chain (tighter temporal/failure coupling).</td>
-                  <td>Subscribers receive continuous live topic updates over a persistent connection (SSE stream, WebSocket topic subscription).</td>
-                  <td>Publisher emits to a durable broker/event bus (Kafka, SNS, EventBridge) decoupling publishers and slow consumers in time &amp; space.</td>
-                </tr>
-                <tr data-pat-row="queue">
-                  <td><strong>P2P Work Queue</strong><br><span class="mono" style="font-size: 11px;">Competing consumers / load leveling</span></td>
-                  <td>Direct synchronous handoff or worker call when immediate inline execution is required.</td>
-                  <td>Persistent worker connections or streaming channels pulling/pushing tasks with active flow control.</td>
-                  <td>Durable queue buffers tasks (SQS, RabbitMQ) so competing workers pull at their own pace with acks, retries, and DLQs.</td>
-                </tr>
-                <tr data-pat-row="streaming">
-                  <td><strong>Streaming / Continuous Flow</strong><br><span class="mono" style="font-size: 11px;">Unbounded / chunked flow</span></td>
-                  <td>Bounded chunked or streaming response over a single request-response exchange (e.g., chunked HTTP transfer).</td>
-                  <td>Continuous live bidirectional or unidirectional stream with active connection/backpressure management (gRPC streams, WebSocket).</td>
-                  <td>Append-only partitioned log stream (Kafka) where consumers read, replay, and checkpoint offsets asynchronously at their own pace.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="agnostic-panel" id="styles-focus-panel">
-          <div class="inspector-header">
-            <div>
-              <span class="attr-label">LAYER 4.2 · SEMANTIC INTENT, RULES &amp; SCOPE</span>
-              <h3 class="inspector-title">What Is Communication Styles's Focus? (Layer 4.2)</h3>
-            </div>
-            <span class="inspector-badge">3 Scope Sub-Layers</span>
-          </div>
-
-          <div class="callout-banner">
-            <strong>One-Line Summary Across Layers 4.1–4.4:</strong>
-            <div class="layer-contrast-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
-              <div class="layer-contrast-item">
-                <strong>Patterns (4.1) = Interaction Shape</strong>
-                <span>The envelope and delivery flow — <em>"What is the shape of this interaction?"</em> (e.g., Request–Response, Pub/Sub, Streaming)</span>
-              </div>
-              <div class="layer-contrast-item">
-                <strong>Styles (4.2) = API &amp; Semantic Styles</strong>
-                <span>Interface/query rules (<strong>API architectural styles</strong> in 4.2A), coordination (4.2B), and dataflow (4.2C).</span>
-              </div>
-              <div class="layer-contrast-item">
-                <strong>Protocols / Tools (4.3) = Concrete Wire &amp; Runtime</strong>
-                <span>How bytes move &amp; execute: HTTP/JSON, gRPC, GraphQL (HTTP), WebSocket, SSE, Webhooks, Kafka, Temporal.</span>
-              </div>
-              <div class="layer-contrast-item">
-                <strong>Edge &amp; Composition (4.4) = Higher-Level Patterns</strong>
-                <span><strong>Traffic &amp; Governance Edge:</strong> Load Balancer / Reverse Proxy, API Gateway. <strong>Composition &amp; Client Experience:</strong> <strong>API Composition (Aggregator)</strong>, <strong>BFF</strong>, and <strong>Federated GraphQL</strong>.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-            <div class="concept-box" style="background: var(--surface);">
-              <span class="attr-label">4.2A · Interface &amp; Query (API Architectural Styles)</span>
-              <h4>Caller-to-Service Boundary</h4>
-              <p><strong>Focus:</strong> How a caller interacts with a service's boundary (API contract &amp; semantics).</p>
-              <p><strong>Key Question:</strong> <em>"Are we exposing resources, remote procedures, or a queryable data graph?"</em></p>
-              <p><strong>Examples:</strong> <strong>REST Style</strong> (resources, nouns/URIs, 6 constraints), <strong>RPC Style</strong> (fixed operations/actions, verbs), <strong>GraphQL</strong> (client-shaped graph queries; mutations ≈ RPC).</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <span class="attr-label">4.2B · System Coordination Styles</span>
-              <h4>Cross-Component Collaboration</h4>
-              <p><strong>Focus:</strong> How independent components coordinate work, state changes, and intent across the system.</p>
-              <p><strong>Key Question:</strong> <em>"Are components reacting to past facts, executing directed commands, or following a managed workflow?"</em></p>
-              <p><strong>Examples:</strong> <strong>Event-Driven (EDA)</strong> (immutable facts like <code>OrderPlaced</code>), <strong>Message-Driven (MDA)</strong> (directed commands like <code>ChargeCard</code>), <strong>Orchestration / Saga</strong> (centralized workflow state &amp; compensating rollbacks).</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <span class="attr-label">4.2C · Dataflow &amp; Shared-State Styles</span>
-              <h4>Continuous Transformation &amp; Workspaces</h4>
-              <p><strong>Focus:</strong> How data moves, transforms, or accumulates over time across stages or workspaces.</p>
-              <p><strong>Key Question:</strong> <em>"How do we compute, filter, or collaborate on continuous/shared data?"</em></p>
-              <p><strong>Examples:</strong> <strong>Stream-Processing</strong> (continuous stateful computation over append-only logs), <strong>Pipe-and-Filter</strong> (composable stateless transformation stages), <strong>Blackboard</strong> (shared-state collaboration workspace).</p>
-            </div>
-          </div>
-        </div>
-
+        <!-- STEP 1: ONE-GLANCE MENTAL MODEL -->
         <div class="callout-banner">
-          <strong>Inspect Style Principles &amp; Wire Mechanics:</strong> Click <strong>REST Style</strong>, <strong>Stream-Processing</strong>, <strong>Kafka / Streams / RabbitMQ</strong>, or <strong>GraphQL / Federated GraphQL</strong> in the diagram below—or use the quick-access buttons—to view their dedicated principles &amp; operational rules panels.
+          <strong>Start Here — One-Glance 4-Layer Mental Model:</strong> Every communication choice fits into one of four distinct layers.
+          <div class="layer-contrast-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+            <div class="layer-contrast-item">
+              <strong>4.1 · Patterns (MEPs)</strong>
+              <span><em>Shape of the exchange</em> — mode-agnostic interaction contracts (Req-Res, One-Way, Pub/Sub, Queue, Streaming).</span>
+            </div>
+            <div class="layer-contrast-item">
+              <strong>4.2 · Styles</strong>
+              <span><em>Semantic rules by scope</em> — Interface (4.2A: REST, RPC, GraphQL), Coordination (4.2B), Dataflow (4.2C).</span>
+            </div>
+            <div class="layer-contrast-item">
+              <strong>4.3 · Protocols &amp; Runtimes</strong>
+              <span><em>Concrete wire &amp; tools</em> — HTTP/JSON, gRPC, GraphQL (HTTP), WebSocket, SSE, Webhooks, Kafka, Temporal.</span>
+            </div>
+            <div class="layer-contrast-item">
+              <strong>4.4 · Edge &amp; Composition</strong>
+              <span><em>Higher-level patterns</em> wrapping 4.2A–4.3 — LB/Reverse Proxy, API Gateway, BFF, Federated GraphQL, Sidecar.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: INTERACTIVE STACK DIAGRAM & INSPECTOR -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <span style="font-size: 13px; color: var(--on-surface-variant);">Click any node in the stack to highlight its lineage and inspect its rules.</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <button type="button" class="btn" style="min-height: 30px; padding: 4px 10px; font-size: 12px;" id="open-rest-6-btn">REST 6 Constraints</button>
+            <button type="button" class="btn" style="min-height: 30px; padding: 4px 10px; font-size: 12px;" id="open-stream-principles-btn">Stream-Processing Rules</button>
+            <button type="button" class="btn" style="min-height: 30px; padding: 4px 10px; font-size: 12px;" id="open-graphql-principles-btn">GraphQL &amp; Federation</button>
+          </div>
         </div>
 
         <div class="diagram-stage">
@@ -1967,7 +1870,7 @@
                 <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">WebRTC · libp2p · DHT/Gossip</text>
               </g>
 
-              <text x="20" y="610" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--primary)">LAYER 4.4 — API COMPOSITION, EDGE &amp; CROSS-CUTTING PATTERNS</text>
+              <text x="20" y="610" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--primary)">LAYER 4.4 — API COMPOSITION, EDGE &amp; CROSS-CUTTING PATTERNS (HIGHER-LEVEL · WRAPS 4.2A–4.3)</text>
               <rect x="14" y="618" width="648" height="62" rx="16" fill="none" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.65" pointer-events="none"></rect>
 
               <g class="svg-node is-dimmed" data-node-id="wire_graphql_fed" data-inspector="insp-comm" transform="translate(20, 629)" tabindex="0" role="button">
@@ -1988,229 +1891,331 @@
 
         <div class="inspector-deck" id="insp-comm" aria-live="polite"></div>
 
-        <!-- REST 6 Constraints Panel -->
+        <!-- Deep-Dive Panel: REST 6 Constraints -->
         <div class="rest-constraints-panel" id="rest-constraints-panel" style="display: none;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">ROY FIELDING'S DISSERTATION · REST ARCHITECTURAL STYLE</span>
+              <span class="attr-label">LAYER 4.2A · ROY FIELDING'S DISSERTATION</span>
               <h3 class="inspector-title">REST's 6 Architectural Constraints</h3>
             </div>
-            <span class="inspector-badge">5 Required + 1 Optional Constraint</span>
+            <span class="inspector-badge">5 Required + 1 Optional</span>
           </div>
-
           <div class="rest-constraints-grid">
-            <div class="rest-constraint-card">
-              <strong>1. Client–Server</strong>
-              <p>Separates user interface concerns from data storage and backend processing so clients and servers evolve independently across a network boundary.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>2. Stateless</strong>
-              <p>Each request from client to server must contain all context needed to understand it; no session state is stored on the server between requests, improving visibility, reliability, and horizontal scalability.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>3. Cacheable</strong>
-              <p>Responses must explicitly or implicitly label themselves as cacheable or non-cacheable so clients or intermediaries can reuse responses, reducing latency and network load.</p>
-            </div>
+            <div class="rest-constraint-card"><strong>1. Client–Server</strong><p>Separates UI from data storage so both evolve independently.</p></div>
+            <div class="rest-constraint-card"><strong>2. Stateless</strong><p>Each request carries all context needed; no server session state between calls.</p></div>
+            <div class="rest-constraint-card"><strong>3. Cacheable</strong><p>Responses declare cacheability so clients/proxies can safely reuse them.</p></div>
             <div class="rest-constraint-card">
               <strong>4. Uniform Interface (4 Sub-Constraints)</strong>
               <ul class="subconstraints-list">
-                <li><strong>Identification of resources:</strong> URIs name resources conceptually (e.g., <code>/orders/42</code>).</li>
-                <li><strong>Manipulation via representations:</strong> Clients act on representations (JSON + headers) to mutate state.</li>
-                <li><strong>Self-descriptive messages:</strong> Includes media type, status/method semantics, and cache headers.</li>
-                <li><strong>HATEOAS:</strong> Representations include links guiding valid next state transitions.</li>
+                <li><strong>Resource IDs:</strong> URIs name resources (e.g., <code>/orders/42</code>).</li>
+                <li><strong>Representations:</strong> Mutate state via JSON/media payloads + headers.</li>
+                <li><strong>Self-descriptive messages:</strong> Media type, status/method, cache headers.</li>
+                <li><strong>HATEOAS:</strong> Links guiding valid next state transitions.</li>
               </ul>
             </div>
-            <div class="rest-constraint-card">
-              <strong>5. Layered System</strong>
-              <p>A component cannot ordinarily "see" beyond the immediate layer it interacts with, allowing proxies, gateways, load balancers, and caches to be inserted transparently.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>6. Code on Demand (Optional)</strong>
-              <p>Allows servers to temporarily extend client functionality by transferring executable code (such as JavaScript).</p>
-            </div>
+            <div class="rest-constraint-card"><strong>5. Layered System</strong><p>Callers only see the immediate layer, enabling transparent proxies, gateways, and caches.</p></div>
+            <div class="rest-constraint-card"><strong>6. Code on Demand (Optional)</strong><p>Servers may transfer executable code (e.g., JS) to extend client behavior.</p></div>
           </div>
         </div>
 
-        <!-- Stream-Processing Principles Panel -->
+        <!-- Deep-Dive Panel: Stream-Processing Principles -->
         <div class="rest-constraints-panel" id="stream-principles-panel" style="display: none;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">LAYER 4.2C · DATAFLOW &amp; SHARED-STATE STYLE</span>
-              <h3 class="inspector-title">Stream-Processing: Core Principles &amp; Operational Rules</h3>
+              <span class="attr-label">LAYER 4.2C · DATAFLOW STYLE</span>
+              <h3 class="inspector-title">Stream-Processing: Principles &amp; Rules</h3>
             </div>
             <span class="inspector-badge">Continuous Log Dataflow</span>
           </div>
-
-          <div class="principles-section-heading">Core Principles</div>
           <div class="rest-constraints-grid">
-            <div class="rest-constraint-card">
-              <strong>Unbounded Ordered Record Streams</strong>
-              <p>Models data as a continuous, append-only sequence of immutable records rather than static batch tables.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Continuous Stateful Computation</strong>
-              <p>Maintains local or changelog-backed state across events—powering windowed aggregations, joins, and materialized views.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Event Time vs. Processing Time &amp; Watermarks</strong>
-              <p>Separates when an event occurred from when a worker observed it, using watermarks to handle out-of-order arrivals.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Partitioned Parallelism &amp; Ordering Locality</strong>
-              <p>Partitions streams by key so related events stay ordered within a partition while scaling horizontally.</p>
-            </div>
-          </div>
-
-          <div class="principles-section-heading">Key Rules &amp; Operational Constraints</div>
-          <div class="rest-constraints-grid">
-            <div class="rest-constraint-card">
-              <strong>Idempotency &amp; Effective-Once Semantics</strong>
-              <p>Tolerates duplicate delivery via idempotent writes, transactional commits, or deduplication keys.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Bounded State &amp; Retention Management</strong>
-              <p>Expires windows/state stores (TTL) and backs them with durable changelogs/checkpoints for fast recovery.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Backpressure &amp; Consumer-Lag Awareness</strong>
-              <p>Monitors consumer lag and scales partitions when upstream throughput spikes.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Schema Evolution Compatibility</strong>
-              <p>Evolves Avro/Protobuf/JSON schemas with backward/forward compatibility rules for rolling upgrades.</p>
-            </div>
+            <div class="rest-constraint-card"><strong>Unbounded Ordered Logs</strong><p>Continuous append-only immutable records rather than static batch tables.</p></div>
+            <div class="rest-constraint-card"><strong>Stateful Windows &amp; Joins</strong><p>Local/changelog-backed state for aggregations, joins, and materialized views.</p></div>
+            <div class="rest-constraint-card"><strong>Event Time &amp; Watermarks</strong><p>Separates occurrence time from arrival time to handle out-of-order events.</p></div>
+            <div class="rest-constraint-card"><strong>Partitioned Parallelism</strong><p>Key-based partitions preserve order locally while scaling horizontally.</p></div>
+            <div class="rest-constraint-card"><strong>Idempotency &amp; Checkpoints</strong><p>Tolerates duplicates with idempotent writes, TTL-bounded state, and replayable offsets.</p></div>
+            <div class="rest-constraint-card"><strong>Lag &amp; Schema Evolution</strong><p>Track consumer lag/backpressure and keep backward/forward-compatible schemas.</p></div>
           </div>
         </div>
 
-        <!-- GraphQL & Federated GraphQL Principles Panel -->
+        <!-- Deep-Dive Panel: GraphQL & Federated GraphQL -->
         <div class="rest-constraints-panel" id="graphql-principles-panel" style="display: none;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">LAYER 4.2A &amp; 4.3 · QUERY-DRIVEN GRAPH &amp; SUPERGRAPH</span>
-              <h3 class="inspector-title">GraphQL &amp; Federated GraphQL: Core Principles &amp; Rules</h3>
+              <span class="attr-label">LAYER 4.2A &amp; 4.4 · GRAPH QUERY &amp; SUPERGRAPH</span>
+              <h3 class="inspector-title">GraphQL &amp; Federated GraphQL: Core Rules</h3>
             </div>
-            <span class="inspector-badge">Client-Shaped Graph + Subgraphs</span>
+            <span class="inspector-badge">Client-Shaped Graph</span>
           </div>
-
-          <div class="principles-section-heading">Core Principles · GraphQL</div>
           <div class="rest-constraints-grid">
-            <div class="rest-constraint-card">
-              <strong>Client-Shaped Selection</strong>
-              <p>Clients specify the exact nested fields needed in a single query, reducing over-fetching and under-fetching.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Strongly Typed Schema Contract</strong>
-              <p>Types, fields, nullability, and operations (<code>Query</code>, <code>Mutation</code>, <code>Subscription</code>) form a single introspectable contract.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>Domain-Owned Subgraphs (Federation)</strong>
-              <p>Each domain team owns its subgraph schema and resolvers, while a federated router plans cross-subgraph queries.</p>
-            </div>
-            <div class="rest-constraint-card">
-              <strong>N+1 Batching &amp; Depth/Cost Guards</strong>
-              <p>Use DataLoader / <code>@BatchMapping</code> to avoid N+1 round-trips and enforce query depth/complexity limits.</p>
-            </div>
+            <div class="rest-constraint-card"><strong>Client-Shaped Selection</strong><p>Clients request exact nested fields in one round-trip, avoiding over/under-fetching.</p></div>
+            <div class="rest-constraint-card"><strong>Typed Schema Contract</strong><p>Introspectable <code>Query</code>, <code>Mutation</code> (≈RPC), and <code>Subscription</code> types.</p></div>
+            <div class="rest-constraint-card"><strong>Domain-Owned Subgraphs</strong><p>In Federation (4.4), teams own subgraphs while a router composes the supergraph.</p></div>
+            <div class="rest-constraint-card"><strong>N+1 &amp; Cost Guards</strong><p>Batch with DataLoader / <code>@BatchMapping</code> and enforce query depth/complexity limits.</p></div>
           </div>
         </div>
 
-        <!-- Layer 4.4: Edge & Composition Anchor + Load Balancer & Reverse Proxy -->
-        <div id="edge-composition" class="agnostic-panel" style="margin-top: 8px; scroll-margin-top: 84px;">
+        <!-- STEP 3: LAYER 4.1 — PATTERN × MODE MATRIX -->
+        <div class="agnostic-panel" id="agnostic-matrix-panel">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">LAYER 4.4 · INFRASTRUCTURE EDGE</span>
-              <h3 class="inspector-title">Load Balancer &amp; Reverse Proxy</h3>
+              <span class="attr-label">LAYER 4.1 · INTERACTION SHAPE VS. DELIVERY MODE</span>
+              <h3 class="inspector-title">Why Patterns Are Mode-Agnostic</h3>
             </div>
-            <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
+            <span class="inspector-badge">Orthogonal Mechanics</span>
           </div>
-          <p style="font-size: 13.5px; line-height: 1.55;">
-            Sits at the boundary between <strong>Platform / Infrastructure</strong> and <strong>Software Architecture</strong>:
-            <strong>L4 Load Balancer</strong> (TCP/UDP, IP+port) is pure infrastructure &rarr;
-            <strong>L7 Reverse Proxy</strong> (<code>nginx</code>, <code>httpd</code>, Envoy, ALB) is mostly infrastructure &rarr;
-            <strong>API Gateway / BFF</strong> (AuthN/AuthZ, rate limiting, composition) is software architecture.
-            For runtime ops &amp; control planes, see <a href="./platform_infrastructure_orchestration.html#mod-lb" style="color: var(--primary); font-weight: 600;">Platform &amp; Ops · Module 4</a>.
+          <p style="font-size: 13px; line-height: 1.5;">
+            A <strong>pattern</strong> defines <em>who talks to whom and whether a reply is expected</em>; the <strong>mode</strong> governs <em>waiting, streaming, or broker decoupling</em>. Pick a pattern to see how its mechanics shift across modes:
           </p>
-          <div class="concept-grid">
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>L4 (Transport) vs. L7 (Application)</h4>
-              <p><strong>L4</strong> forwards TCP/UDP packets using IP &amp; port only (NAT, DSR, IPVS/eBPF) for raw throughput. <strong>L7</strong> terminates TLS and inspects HTTP paths, headers, and cookies for smarter routing (nginx, HAProxy, Envoy, Apache <code>httpd</code>).</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Routing Algorithms &amp; vs. API Gateway</h4>
-              <p>Common algorithms: <strong>Round Robin</strong>, <strong>Weighted Round Robin</strong>, <strong>Least Connections</strong>, and <strong>IP Hash</strong>. A Load Balancer handles <em>infrastructure traffic distribution</em> (health checks, failover); an API Gateway sits behind it for <em>API policy</em> (AuthN/AuthZ, rate limiting, quotas).</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Dynamic Auto-Scaling Environments</h4>
-              <p>Replaces static <code>upstream</code> lists with automated control planes and connection draining: cloud-managed Target Groups (AWS ALB / GCP LB), Kubernetes <code>EndpointSlice</code>, or in-memory APIs (Envoy xDS, HAProxy Runtime API). Apache <code>httpd</code> supports runtime edits via <code>BalancerGrowth</code> / <code>balancer-manager</code> and active checks via <code>mod_proxy_hcheck</code>.</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Hands-On Implementation Guide</h4>
-              <p>Includes L4/L7 internals, <code>nginx</code> vs. Apache <code>httpd</code> (<code>mod_proxy_balancer</code> &amp; Tomcat) comparison, and the multi-port <code>Harrys-Mac-mini.local</code> lab.<br />
-              <a href="load_balancing_with_nginx_httpd.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Open Load Balancing with nginx &amp; Apache httpd &rarr;</a></p>
-            </div>
+          <div class="pattern-pill-bar" role="group" aria-label="Highlight communication pattern across modes">
+            <button type="button" class="btn is-active" data-matrix-pat="reqres" aria-pressed="true">Request-Response</button>
+            <button type="button" class="btn" data-matrix-pat="oneway" aria-pressed="false">One-Way</button>
+            <button type="button" class="btn" data-matrix-pat="pubsub" aria-pressed="false">Pub/Sub</button>
+            <button type="button" class="btn" data-matrix-pat="queue" aria-pressed="false">Work Queue</button>
+            <button type="button" class="btn" data-matrix-pat="streaming" aria-pressed="false">Streaming</button>
           </div>
-        </div>
-
-        <!-- API Composition (Aggregator) vs BFF vs API Gateway vs Federated GraphQL -->
-        <div class="agnostic-panel" id="bff-comparison-panel" style="margin-top: 8px;">
-          <div class="inspector-header">
-            <div>
-              <span class="attr-label">EDGE &amp; COMPOSITION PATTERNS · BOUNDARY COMPARISON</span>
-              <h3 class="inspector-title">API Gateway vs. API Composition (Aggregator) vs. BFF vs. Federated GraphQL</h3>
-            </div>
-            <span class="inspector-badge">Traffic Edge vs. Composition</span>
-          </div>
-
           <div class="matrix-scroll">
-            <table class="matrix-table" aria-label="Comparison of API Gateway, API Composition (Aggregator), BFF, and Federated GraphQL">
+            <table class="matrix-table" aria-label="Communication Pattern by Communication Mode Matrix">
               <thead>
                 <tr>
-                  <th>Dimension</th>
-                  <th>API Gateway<br><span class="mono" style="font-size:10px;text-transform:none;">Traffic &amp; Governance</span></th>
-                  <th>API Composition (Aggregator)<br><span class="mono" style="font-size:10px;text-transform:none;">Read/Data Merging</span></th>
-                  <th>BFF (Backend for Frontend)<br><span class="mono" style="font-size:10px;text-transform:none;">Per-Client Experience</span></th>
-                  <th>Federated GraphQL (Supergraph)<br><span class="mono" style="font-size:10px;text-transform:none;">Unified Domain Graph</span></th>
+                  <th>Pattern (Shape)</th>
+                  <th>Synchronous (Blocking Call)</th>
+                  <th>Persistent Stream (Live Frames)</th>
+                  <th>Async Decoupled (Broker / Callback)</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Primary Job</strong></td>
-                  <td>Cross-cutting edge concerns: routing, TLS, auth/JWT, rate limiting, WAF, global telemetry.</td>
-                  <td>Combines responses from multiple microservices (usually parallel read fan-out) into one payload with timeouts &amp; partial-failure fallbacks.</td>
-                  <td>Dedicated backend per client type (Web, Mobile, TV) that shapes payloads, translates auth/cookies, and commonly uses API Composition internally.</td>
-                  <td>Composing multiple team-owned GraphQL subgraphs into one unified, queryable domain graph.</td>
+              <tbody id="pattern-mode-tbody">
+                <tr data-pat-row="reqres" class="is-pattern-selected">
+                  <td><strong>Request-Response</strong><br><span class="mono" style="font-size: 11px;">1:1 query/cmd + reply</span></td>
+                  <td>Blocks until reply (REST, unary gRPC).</td>
+                  <td>Multiplexed correlated frames (HTTP/2, gRPC Bidi, WS).</td>
+                  <td><code>correlationId</code> + <code>replyTo</code> queue/webhook callback.</td>
                 </tr>
-                <tr>
-                  <td><strong>Typical Ownership</strong></td>
-                  <td>Platform / Infrastructure / SRE team.</td>
-                  <td>Shared API / backend team (or embedded inside a BFF / Gateway).</td>
-                  <td>Co-owned with each frontend experience team (Web, Mobile, TV).</td>
-                  <td>Shared router (Platform) + subgraphs owned by backend domain teams.</td>
+                <tr data-pat-row="oneway">
+                  <td><strong>One-Way</strong><br><span class="mono" style="font-size: 11px;">No payload reply</span></td>
+                  <td>Blocks only for <code>200</code>/<code>202</code> receipt ack.</td>
+                  <td>Unpaired frames pushed over open stream (SSE, WS).</td>
+                  <td>Handed off to broker, UDP/gossip, or webhook worker.</td>
                 </tr>
-                <tr>
-                  <td><strong>Granularity</strong></td>
-                  <td>Usually 1 centralized gateway (or 1 per environment/zone).</td>
-                  <td>1 shared aggregator service/endpoint or per-BFF fan-out handler.</td>
-                  <td>1 per distinct user experience / client channel.</td>
-                  <td>1 supergraph endpoint stitched from N domain subgraphs.</td>
+                <tr data-pat-row="pubsub">
+                  <td><strong>Publish-Subscribe</strong><br><span class="mono" style="font-size: 11px;">1:N fan-out</span></td>
+                  <td>Inline call chain (tight failure coupling).</td>
+                  <td>Live topic stream (SSE, WS subscriptions).</td>
+                  <td>Durable bus (Kafka, SNS, EventBridge) decoupling consumers.</td>
                 </tr>
-                <tr>
-                  <td><strong>Best Pairing</strong></td>
-                  <td>Fronts BFFs, Aggregators, and Federated GraphQL routers for security &amp; traffic policy.</td>
-                  <td>Simple parallel fan-out &amp; merge (typically read-only); for sequencing, branching, retries, or stateful writes (<em>or</em> complex reads), use an <strong>Orchestrator</strong> or <strong>Choreography</strong> (Module 6).</td>
-                  <td>May call REST, gRPC, or GraphQL internally; pairs naturally with opaque browser sessions.</td>
-                  <td>Can feed multiple clients directly—or sit <em>behind</em> client-specific BFFs.</td>
+                <tr data-pat-row="queue">
+                  <td><strong>P2P Work Queue</strong><br><span class="mono" style="font-size: 11px;">Competing consumers</span></td>
+                  <td>Direct inline handoff to a worker.</td>
+                  <td>Persistent worker stream with flow control.</td>
+                  <td>Durable queue (SQS, RabbitMQ) with acks, retries &amp; DLQ.</td>
+                </tr>
+                <tr data-pat-row="streaming">
+                  <td><strong>Streaming</strong><br><span class="mono" style="font-size: 11px;">Continuous / chunked</span></td>
+                  <td>Chunked HTTP response on one call.</td>
+                  <td>Live uni/bidi stream with backpressure (gRPC, WS).</td>
+                  <td>Append-only log (Kafka) with offset replay.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="module-footer">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="btn" id="open-rest-6-btn">REST 6 Constraints</button>
-            <button type="button" class="btn" id="open-stream-principles-btn">Stream-Processing Principles</button>
-            <button type="button" class="btn" id="open-graphql-principles-btn">GraphQL &amp; Fed GQL Principles</button>
+        <!-- STEP 4: LAYER 4.2 — SEMANTIC STYLES BY SCOPE -->
+        <div class="agnostic-panel" id="styles-focus-panel">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.2 · SEMANTIC INTENT &amp; RULES</span>
+              <h3 class="inspector-title">Communication Styles by Scope (4.2A–C)</h3>
+            </div>
+            <span class="inspector-badge">3 Scope Sub-Layers</span>
           </div>
+          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">4.2A · Interface &amp; Query (API Style)</span>
+              <h4>Caller &rarr; Service Boundary</h4>
+              <p><em>"Resources, verbs, or a graph?"</em></p>
+              <p><strong>REST</strong> (nouns/URIs, 6 constraints) · <strong>RPC</strong> (fixed operations) · <strong>GraphQL</strong> (client-shaped queries; mutations ≈ RPC).</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">4.2B · System Coordination</span>
+              <h4>Cross-Component Collaboration</h4>
+              <p><em>"Facts, commands, or workflows?"</em></p>
+              <p><strong>EDA</strong> (facts like <code>OrderPlaced</code>) · <strong>MDA</strong> (commands like <code>ChargeCard</code>) · <strong>Orchestration / Saga</strong> (state + rollbacks).</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">4.2C · Dataflow &amp; Shared-State</span>
+              <h4>Continuous Compute &amp; Workspaces</h4>
+              <p><em>"Transform streams or share state?"</em></p>
+              <p><strong>Stream-Processing</strong> (stateful logs) · <strong>Pipe-and-Filter</strong> (stateless stages) · <strong>Blackboard</strong> (shared workspace).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: LAYER 4.4 — EDGE & COMPOSITION (REQUEST FLOW + SCOPE) -->
+        <div id="edge-composition" class="agnostic-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.4 · EDGE REQUEST FLOW &amp; COMPONENTS</span>
+              <h3 class="inspector-title">Load Balancer, Reverse Proxy &amp; API Gateway</h3>
+            </div>
+            <span class="inspector-badge">Infrastructure &rarr; API Policy</span>
+          </div>
+
+          <pre class="mono" style="margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border-subtle); font-size: 12px; line-height: 1.5; overflow-x: auto; color: var(--on-surface);">Client
+  │
+  ▼
+[ Load Balancer / Reverse Proxy ]   ← Outer edge: distributes replicas, TLS, static routes
+  │
+  ▼
+[ API Gateway ]                     ← Inner edge: ONE process doing Policy + Gateway Routing
+  │  (Auth/JWT, rate limits, /v1/orders → Order Service, /v2/users → User Service)
+  │
+  ├──► [ BFF ] (optional per-client shaping &amp; cookie-to-JWT swap)
+  └──► [ Backend Services / Federated GraphQL Router ]</pre>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Edge Components vs. Gateway Patterns">
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Kind</th>
+                  <th>Core Job</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>L4 / L7 Load Balancer</strong></td>
+                  <td>Infra component</td>
+                  <td>Spread traffic across identical app replicas; health checks &amp; failover.</td>
+                  <td>L4 = IP/port (TCP/UDP); L7 = HTTP path/header/cookie.</td>
+                </tr>
+                <tr>
+                  <td><strong>L7 Reverse Proxy</strong></td>
+                  <td>Infra component</td>
+                  <td>Forward requests, terminate TLS, compress, cache, map paths (<code>nginx</code>, <code>httpd</code>, Envoy).</td>
+                  <td>Implements <strong>Gateway Routing</strong> mechanics; <a href="load_balancing_with_nginx_httpd.html" style="color: var(--primary); font-weight: 600;">Hands-on Lab &rarr;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>API Gateway</strong></td>
+                  <td>Edge process</td>
+                  <td>Single entry point hosting policy (AuthN/AuthZ, rate limit, WAF, telemetry) + routing.</td>
+                  <td>Platform/SRE owned; avoids UI view models &amp; domain logic.</td>
+                </tr>
+                <tr>
+                  <td><strong>Gateway Routing</strong></td>
+                  <td>Pattern (1-to-1)</td>
+                  <td>Matches path/header/version to forward to one backend service unchanged.</td>
+                  <td>Declarative config inside the API Gateway (or standalone proxy in tiny setups).</td>
+                </tr>
+                <tr>
+                  <td><strong>Gateway Aggregation</strong></td>
+                  <td>Pattern (1-to-N)</td>
+                  <td>Parallel read fan-out to multiple services merged into one response.</td>
+                  <td>For branching, retries, or writes, use an <strong>Orchestrator</strong> (Module 6).</td>
+                </tr>
+                <tr>
+                  <td><strong>Gateway Offloading</strong></td>
+                  <td>Pattern (shared)</td>
+                  <td>Moves TLS, CORS, compression, and auth validation out of services.</td>
+                  <td>Runtime ops &amp; K8s control planes: <a href="./platform_infrastructure_orchestration.html#mod-lb" style="color: var(--primary); font-weight: 600;">Platform &amp; Ops &rarr;</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Composition Boundary Comparison -->
+        <div class="agnostic-panel" id="bff-comparison-panel">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.4 · COMPOSITION BOUNDARIES</span>
+              <h3 class="inspector-title">API Gateway vs. Aggregator vs. BFF vs. Federated GraphQL</h3>
+            </div>
+            <span class="inspector-badge">Who Owns What</span>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Comparison of API Gateway, Aggregator, BFF, and Federated GraphQL">
+              <thead>
+                <tr>
+                  <th>Pattern</th>
+                  <th>Primary Job</th>
+                  <th>Ownership</th>
+                  <th>Granularity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>API Gateway</strong></td>
+                  <td>Cross-cutting edge policy: routing, TLS, JWT, rate limits, WAF.</td>
+                  <td>Platform / SRE</td>
+                  <td>1 central gateway (per zone/env)</td>
+                </tr>
+                <tr>
+                  <td><strong>API Composition (Aggregator)</strong></td>
+                  <td>Merges parallel read calls from multiple services with fallbacks.</td>
+                  <td>Shared API / backend team</td>
+                  <td>1 aggregator endpoint or embedded in BFF/GW</td>
+                </tr>
+                <tr>
+                  <td><strong>BFF (Backend for Frontend)</strong></td>
+                  <td>Shapes payloads &amp; translates auth (cookies &harr; JWT) per client channel.</td>
+                  <td>Co-owned with UI team (Web/Mobile/TV)</td>
+                  <td>1 per distinct client experience</td>
+                </tr>
+                <tr>
+                  <td><strong>Federated GraphQL</strong></td>
+                  <td>Stitches team-owned GraphQL subgraphs into one queryable supergraph.</td>
+                  <td>Platform router + domain subgraphs</td>
+                  <td>1 supergraph over N subgraphs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Scope Grouping (General vs. Multi-Client vs. Multi-Service) -->
+        <div class="agnostic-panel" id="layer44-siblings-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.4 · ACCURATE SCOPE GROUPING</span>
+              <h3 class="inspector-title">Which Patterns Require Microservices? (3-Group Split)</h3>
+            </div>
+            <span class="inspector-badge">Monolith vs. Multi-Client vs. Multi-Service</span>
+          </div>
+          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">1. General Edge</span>
+              <h4>Monolith &amp; Microservices</h4>
+              <ul class="subconstraints-list">
+                <li><strong>Load Balancer:</strong> Replica workload balancing &amp; failover.</li>
+                <li><strong>Reverse Proxy:</strong> TLS, compression, caching &amp; static path routing.</li>
+              </ul>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">2. Multi-Client / Channel-Driven</span>
+              <h4>Monolith or Microservices</h4>
+              <ul class="subconstraints-list">
+                <li><strong>BFF:</strong> Driven by distinct UIs (Web, Mobile, TV)—not strictly microservices.</li>
+                <li><strong>Token Handler:</strong> Browser OAuth proxy holding <code>HttpOnly</code> opaque cookies.</li>
+                <li><strong>Anti-Corruption Layer (ACL):</strong> Wraps legacy or 3rd-party models cleanly.</li>
+              </ul>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <span class="attr-label">3. Multi-Service / Microservices-Driven</span>
+              <h4>Microservices, SOA &amp; SBA</h4>
+              <ul class="subconstraints-list">
+                <li><strong>API Gateway:</strong> Gateway Routing, Aggregation &amp; Offloading.</li>
+                <li><strong>Federated GraphQL:</strong> Composes team-owned subgraphs.</li>
+                <li><strong>Composite Service / Orchestrator:</strong> Multi-step branching/rollbacks.</li>
+                <li><strong>Sidecar / Ambassador / Egress GW:</strong> Mesh &amp; outbound traffic policy.</li>
+                <li><strong>Strangler Fig &amp; Micro-Frontends:</strong> Incremental migration &amp; UI slicing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: 4.1 Shape &rarr; 4.2 Semantics &rarr; 4.3 Wire &rarr; 4.4 Edge &amp; Composition.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-4" aria-pressed="false">Mark Module 4 Complete</button>
         </div>
       </section>
@@ -3592,10 +3597,14 @@
         axis: 'LAYER 4.4 · EDGE & COMPOSITION PATTERN',
         title: 'BFF (Backend for Frontend)',
         subtitle: 'Experience-Specific Shaping Layer',
-        ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_rpc'],
+        ancestors: [
+          'root', 'part_comm', 'l41_mep', 'mep_reqres',
+          'style_rest', 'style_rpc', 'style_graphql',
+          'wire_rest', 'wire_grpc', 'wire_graphql_http'
+        ],
         labels: ['Nature', 'Soft Constraints', 'Ownership', 'AuthN/AuthZ Fit', 'Watch-Outs'],
         values: [
-          'Edge-composition pattern',
+          'Higher-level edge-composition pattern (interface-style agnostic; wraps 4.2A/4.3)',
           '1 BFF per user experience; keep thin',
           'Co-owned with frontend team',
           'Ideal home for opaque HttpOnly cookie sessions + downstream Bearer JWTs',
@@ -4954,6 +4963,7 @@
       document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => document.getElementById('agnostic-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => document.getElementById('styles-focus-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-bff-btn')?.addEventListener('click', () => document.getElementById('edge-composition')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-ms-patterns-btn')?.addEventListener('click', () => document.getElementById('layer44-siblings-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-measurability-btn')?.addEventListener('click', () => document.getElementById('sre-measurability-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-auth-btn')?.addEventListener('click', () => document.getElementById('mod-auth')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       document.getElementById('jump-cookie-matrix-btn')?.addEventListener('click', () => document.getElementById('cookie-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
