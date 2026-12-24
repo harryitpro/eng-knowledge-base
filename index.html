@@ -97,7 +97,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-80 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
               <button type="button" data-route="docs" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
                 <div class="p-1.5 rounded-md bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] shrink-0">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -105,8 +105,64 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-medium">Docs &amp; Tutorials (5)</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Interactive HTML guides</div>
+                  <div class="text-sm font-medium">All Docs &amp; Tutorials (5)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Browse &amp; filter all guides</div>
+                </div>
+              </button>
+              <div class="my-1 border-t border-slate-200 dark:border-[#243047]"></div>
+              <button type="button" data-route="doc:software-architecture-taxonomy" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">4-Axis Architecture Taxonomy</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Architecture · MEPs, REST, SRE</div>
+                </div>
+              </button>
+              <button type="button" data-route="doc:apache-kafka-foundations" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">Apache Kafka Foundations</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Distributed Systems · Stream Processing</div>
+                </div>
+              </button>
+              <button type="button" data-route="doc:interview-questions" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">Engineering Interview Playbook</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Interview Prep · SRE &amp; System Design</div>
+                </div>
+              </button>
+              <button type="button" data-route="doc:platform-infrastructure-orchestration" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">Platform, Infra &amp; Orchestration</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Platform &amp; Ops · CI/CD &amp; Kubernetes</div>
+                </div>
+              </button>
+              <button type="button" data-route="doc:data-storage-nosql" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-teal-500/15 text-teal-600 dark:text-teal-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">Data Storage &amp; NoSQL Databases</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Data &amp; Storage · K/V, Doc, S3, Search</div>
                 </div>
               </button>
             </div>
@@ -258,7 +314,12 @@
       </div>
       <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Documents</div>
-      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docs &amp; Tutorials (5)</button>
+      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (5)</button>
+      <button type="button" data-route="doc:software-architecture-taxonomy" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">4-Axis Architecture Taxonomy</button>
+      <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
+      <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Engineering Interview Playbook</button>
+      <button type="button" data-route="doc:platform-infrastructure-orchestration" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Platform, Infra &amp; Orchestration</button>
+      <button type="button" data-route="doc:data-storage-nosql" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Data Storage &amp; NoSQL Databases</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Demos</div>
       <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
       <button type="button" data-route="fastapi-pr" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">FastAPI GitHub PR Demo</button>
