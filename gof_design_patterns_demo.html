@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoF Design Patterns Demo (Java &amp; Spring Framework) — EngHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --creational: #059669;
+      --creational-bg: #d1fae5;
+      --structural: #7c3aed;
+      --structural-bg: #ede9fe;
+      --behavioral: #d97706;
+      --behavioral-bg: #fef3c7;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --creational: #34d399;
+      --creational-bg: rgba(16, 185, 129, 0.18);
+      --structural: #c4b5fd;
+      --structural-bg: rgba(139, 92, 246, 0.2);
+      --behavioral: #fbbf24;
+      --behavioral-bg: rgba(245, 158, 11, 0.18);
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    ul { margin: 0; padding-left: 1.3rem; color: var(--on-surface-variant); }
+    li { margin-bottom: 0.3rem; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    p code, li code, td code {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: var(--on-surface);
+    }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--behavioral-bg);
+      color: var(--behavioral);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .search-box {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      font-size: 13px;
+      width: 185px;
+      font-family: var(--ff-sans);
+    }
+    .search-box:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .progress-bar-mini {
+      width: 58px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+    .btn.is-active, .btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Layout Shell */
+    .layout-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 920px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Side Menu */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    @media (max-width: 920px) {
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    .toc-top-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+    }
+    .toc-group-label {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 8px 2px;
+      font-weight: 700;
+    }
+    .toc-group-label.c-creational { color: var(--creational); }
+    .toc-group-label.c-structural { color: var(--structural); }
+    .toc-group-label.c-behavioral { color: var(--behavioral); }
+
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 12.8px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-check {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .toc-link.is-done .toc-check { background: var(--positive); border-color: var(--positive); color: #ffffff; }
+    .toc-quick-box {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-quick-link {
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .toc-quick-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+
+    /* Main Content Stream */
+    .tutorial-stream { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    .hero-card, .pattern-card, .matrix-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-margin-top: 84px;
+    }
+    .pattern-card.is-hidden { display: none; }
+    @media (max-width: 600px) {
+      .hero-card, .pattern-card, .matrix-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-title { font-size: clamp(24px, 3.2vw, 31px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 76ch; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .cat-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .cat-pills { grid-template-columns: minmax(0, 1fr); } }
+    .cat-summary {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cat-summary strong { font-size: 13.5px; }
+    .cat-summary span { font-size: 12px; color: var(--on-surface-variant); }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-title { font-size: 20px; font-weight: 700; margin-top: 3px; }
+
+    .cat-badge {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .cat-badge.creational { background: var(--creational-bg); color: var(--creational); }
+    .cat-badge.structural { background: var(--structural-bg); color: var(--structural); }
+    .cat-badge.behavioral { background: var(--behavioral-bg); color: var(--behavioral); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .meta-grid { grid-template-columns: minmax(0, 1fr); } }
+    .meta-box {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta-box strong { color: var(--on-surface); font-size: 12px; font-family: var(--ff-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .framework-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .framework-box strong { color: var(--on-primary-container); }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.2px;
+      line-height: 1.52;
+      color: var(--code-text);
+    }
+    .copy-btn {
+      padding: 3px 9px;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    .matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 12.6px;
+      text-align: left;
+    }
+    table.matrix-table th, table.matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    table.matrix-table th {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-muted);
+      background: var(--surface-dim);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .search-status {
+      display: none;
+      font-family: var(--ff-mono);
+      font-size: 12.5px;
+      color: var(--on-surface-muted);
+      padding: 0 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-muted);
+      font-size: 12.5px;
+      padding: 8px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">GoF</div>
+        <div>
+          <div class="brand-title">GoF Design Patterns Demo</div>
+          <span class="brand-subtitle">EngHub Demo · 12 Core Patterns in Java &amp; Spring Framework with Real-World Usage</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="Filter patterns, Spring..." aria-label="Filter design patterns" />
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 12 Reviewed</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · 12 Patterns</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">GoF</span>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link is-current" href="#sec-matrix" data-pat="sec-matrix"><span>Quick Reference Matrix</span></a></li>
+      </ul>
+
+      <div class="toc-group-label c-creational">Creational (4)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#pat-singleton" data-pat="pat-singleton"><span>1. Singleton</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-factory-method" data-pat="pat-factory-method"><span>2. Factory Method</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-abstract-factory" data-pat="pat-abstract-factory"><span>3. Abstract Factory</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-builder" data-pat="pat-builder"><span>4. Builder</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-group-label c-structural">Structural (4)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#pat-adapter" data-pat="pat-adapter"><span>5. Adapter</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-decorator" data-pat="pat-decorator"><span>6. Decorator</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-facade" data-pat="pat-facade"><span>7. Facade</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-proxy" data-pat="pat-proxy"><span>8. Proxy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-group-label c-behavioral">Behavioral (4)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#pat-strategy" data-pat="pat-strategy"><span>9. Strategy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-observer" data-pat="pat-observer"><span>10. Observer</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-template-method" data-pat="pat-template-method"><span>11. Template Method</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#pat-chain" data-pat="pat-chain"><span>12. Chain of Responsibility</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy &rarr;</a>
+        <a class="toc-quick-link" href="algorithm_demos.html">Algorithm Demos &amp; DSA &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
+      </div>
+    </aside>
+
+    <main class="tutorial-stream">
+      <!-- HERO -->
+      <section class="hero-card">
+        <span class="eyebrow">EngHub Demo · Gang of Four (GoF) in Production</span>
+        <h1 class="hero-title">GoF Design Patterns in Java &amp; Spring Framework</h1>
+        <p class="hero-lead">
+          The <strong>12 most commonly used Gang of Four (GoF) design patterns</strong> in day-to-day backend engineering—complete with idiomatic <strong>Java / Spring Boot code snippets</strong> and exact notes on where each pattern lives inside the JDK, Spring Framework, Spring Security, and real-world projects.
+        </p>
+
+        <div class="cat-pills">
+          <div class="cat-summary">
+            <strong style="color: var(--creational);">Creational (4)</strong>
+            <span>How objects are instantiated &amp; wired without hard-coding concrete classes.</span>
+          </div>
+          <div class="cat-summary">
+            <strong style="color: var(--structural);">Structural (4)</strong>
+            <span>How classes &amp; objects compose into larger, flexible structures.</span>
+          </div>
+          <div class="cat-summary">
+            <strong style="color: var(--behavioral);">Behavioral (4)</strong>
+            <span>How objects collaborate, route requests, and swap algorithms cleanly.</span>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter by GoF category">
+          <button type="button" class="btn is-active" data-cat-filter="all">All (12)</button>
+          <button type="button" class="btn" data-cat-filter="creational">Creational (4)</button>
+          <button type="button" class="btn" data-cat-filter="structural">Structural (4)</button>
+          <button type="button" class="btn" data-cat-filter="behavioral">Behavioral (4)</button>
+        </div>
+      </section>
+
+      <div id="searchStatus" class="search-status"></div>
+
+      <!-- QUICK REFERENCE MATRIX -->
+      <section class="matrix-card" id="sec-matrix">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Overview · Cheat Sheet</span>
+            <h2 class="card-title">Real-World Java &amp; Spring Usage Matrix</h2>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">12 Core Patterns</span>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Pattern</th>
+                <th>Category</th>
+                <th>Core Problem Solved</th>
+                <th>JDK / Spring / Framework Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#pat-singleton"><strong>Singleton</strong></a></td><td>Creational</td><td>One shared instance across a scope</td><td><code>Runtime.getRuntime()</code>, Spring default <code>singleton</code> bean scope</td></tr>
+              <tr><td><a href="#pat-factory-method"><strong>Factory Method</strong></a></td><td>Creational</td><td>Delegate object creation to subclasses/methods</td><td><code>Calendar.getInstance()</code>, Spring <code>FactoryBean</code>, <code>BeanFactory</code></td></tr>
+              <tr><td><a href="#pat-abstract-factory"><strong>Abstract Factory</strong></a></td><td>Creational</td><td>Create families of related objects</td><td><code>DocumentBuilderFactory</code>, Spring <code>ApplicationContext</code>, <code>ClientHttpRequestFactory</code></td></tr>
+              <tr><td><a href="#pat-builder"><strong>Builder</strong></a></td><td>Creational</td><td>Construct complex immutable objects step by step</td><td><code>StringBuilder</code>, <code>Stream.Builder</code>, Spring <code>UriComponentsBuilder</code>, <code>ResponseEntity</code></td></tr>
+              <tr><td><a href="#pat-adapter"><strong>Adapter</strong></a></td><td>Structural</td><td>Bridge incompatible interfaces</td><td><code>Arrays.asList()</code>, Spring MVC <code>HandlerAdapter</code>, Spring <code>JpaVendorAdapter</code></td></tr>
+              <tr><td><a href="#pat-decorator"><strong>Decorator</strong></a></td><td>Structural</td><td>Add behavior dynamically without subclassing</td><td><code>BufferedInputStream</code>, <code>Collections.synchronizedList()</code>, Spring <code>BeanDefinitionDecorator</code></td></tr>
+              <tr><td><a href="#pat-facade"><strong>Facade</strong></a></td><td>Structural</td><td>Hide subsystem complexity behind one clean API</td><td>Spring <code>JdbcTemplate</code>, <code>RestClient</code>, SLF4J <code>LoggerFactory</code></td></tr>
+              <tr><td><a href="#pat-proxy"><strong>Proxy</strong></a></td><td>Structural</td><td>Intercept calls for cross-cutting concerns</td><td>JDK <code>Proxy</code>, Spring AOP (<code>@Transactional</code>, <code>@Cacheable</code>, <code>@PreAuthorize</code>)</td></tr>
+              <tr><td><a href="#pat-strategy"><strong>Strategy</strong></a></td><td>Behavioral</td><td>Swap algorithms at runtime behind one interface</td><td><code>Comparator</code>, Spring <code>Resource</code>, Spring Security <code>AuthenticationProvider</code></td></tr>
+              <tr><td><a href="#pat-observer"><strong>Observer</strong></a></td><td>Behavioral</td><td>Decouple event publishers from subscribers</td><td>Spring <code>ApplicationEventPublisher</code> + <code>@EventListener</code>, Reactor/Kafka listeners</td></tr>
+              <tr><td><a href="#pat-template-method"><strong>Template Method</strong></a></td><td>Behavioral</td><td>Fix algorithm skeleton, let hooks customize steps</td><td><code>AbstractList</code>, Spring <code>JdbcTemplate</code>, <code>OncePerRequestFilter</code></td></tr>
+              <tr><td><a href="#pat-chain"><strong>Chain of Responsibility</strong></a></td><td>Behavioral</td><td>Pass request through ordered handlers/filters</td><td>Servlet <code>FilterChain</code>, Spring Security <code>SecurityFilterChain</code>, Spring MVC <code>HandlerInterceptor</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== CREATIONAL ===================== -->
+
+      <!-- 1. SINGLETON -->
+      <article class="pattern-card" id="pat-singleton" data-cat="creational">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Creational · 1 of 12</span>
+            <h2 class="card-title">Singleton</h2>
+          </div>
+          <span class="cat-badge creational">Creational</span>
+        </div>
+        <p>Ensures a class has only one shared instance within a defined scope (JVM or container) and provides a global access point to it.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Stateless services, configuration holders, thread pools, and shared client pools (HTTP, DB DataSource).</div>
+          <div class="meta-box"><strong>Watch Out For</strong>Classic static singletons hurt unit testability and hold hidden global state. Prefer Spring's IoC container managing lifecycle instead.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Every Spring bean (<code>@Service</code>, <code>@Repository</code>, <code>@Component</code>) defaults to <code>singleton</code> scope—<strong>one instance per Spring <code>ApplicationContext</code></strong> (not strictly per JVM like a classic GoF singleton). In the JDK: <code>java.lang.Runtime.getRuntime()</code> and <code>java.awt.Desktop.getDesktop()</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Container-Managed Singleton Bean</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>@Service // Default scope = ConfigurableBeanFactory.SCOPE_SINGLETON
+public class PricingService {
+    // Stateless &amp; thread-safe: shared across all concurrent HTTP threads
+    public BigDecimal applyDiscount(BigDecimal price, BigDecimal rate) {
+        return price.multiply(BigDecimal.ONE.subtract(rate));
+    }
+}
+
+// Injecting the same singleton instance wherever needed
+@RestController
+@RequiredArgsConstructor
+public class CheckoutController {
+    private final PricingService pricingService; // Same instance per ApplicationContext
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Scope: 1 instance per ApplicationContext</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-singleton" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 2. FACTORY METHOD -->
+      <article class="pattern-card" id="pat-factory-method" data-cat="creational">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Creational · 2 of 12</span>
+            <h2 class="card-title">Factory Method</h2>
+          </div>
+          <span class="cat-badge creational">Creational</span>
+        </div>
+        <p>Defines an interface/method for creating an object while letting subclasses or providers decide which concrete class to instantiate.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Complex initialization logic, hiding concrete implementations, or selecting implementations dynamically from config/runtime data.</div>
+          <div class="meta-box"><strong>Key Benefit</strong>Callers depend only on the abstraction (e.g., <code>PaymentClient</code>), keeping construction decoupled from usage.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring's <strong><code>BeanFactory.getBean(...)</code></strong> and <strong><code>FactoryBean&lt;T&gt;</code></strong> (for example, MyBatis's <code>SqlSessionFactoryBean</code>). In the JDK: <code>Calendar.getInstance()</code>, <code>NumberFormat.getInstance()</code>, and <code>List.of(...)</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Notification Sender Factory</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public interface NotificationSender {
+    String channel();
+    void send(String to, String message);
+}
+
+@Component
+public class NotificationSenderFactory {
+    private final Map&lt;String, NotificationSender&gt; senders;
+
+    // Spring automatically injects all NotificationSender beans
+    public NotificationSenderFactory(List&lt;NotificationSender&gt; beans) {
+        this.senders = beans.stream()
+            .collect(Collectors.toMap(NotificationSender::channel, Function.identity()));
+    }
+
+    public NotificationSender getSender(String channel) {
+        NotificationSender sender = senders.get(channel);
+        if (sender == null) throw new IllegalArgumentException("Unsupported: " + channel);
+        return sender;
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Combines cleanly with Spring DI Map/List injection</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-factory-method" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 3. ABSTRACT FACTORY -->
+      <article class="pattern-card" id="pat-abstract-factory" data-cat="creational">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Creational · 3 of 12</span>
+            <h2 class="card-title">Abstract Factory</h2>
+          </div>
+          <span class="cat-badge creational">Creational</span>
+        </div>
+        <p>Provides an interface for creating <em>families</em> of related or dependent objects without specifying their concrete classes.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Factory Method vs. Abstract Factory</strong>Factory Method creates <strong>one product</strong>; Abstract Factory creates a <strong>matched suite of products</strong> (e.g., AWS vs. GCP storage + queue).</div>
+          <div class="meta-box"><strong>When to Use</strong>Multi-cloud adapters, switching database dialects, or environment-specific UI/client suites.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring's <strong><code>ClientHttpRequestFactory</code></strong>, <code>AbstractAutowireCapableBeanFactory</code>, and <strong><code>DocumentBuilderFactory.newInstance()</code></strong> / <code>SAXParserFactory</code> in JAXP.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Multi-Cloud Client Family Factory</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public interface CloudStorageFactory {
+    ObjectClient objectClient();
+    Presigner presigner();
+}
+
+@Configuration
+@Profile("aws")
+public class AwsStorageFactory implements CloudStorageFactory {
+    public ObjectClient objectClient() { return new S3ObjectClient(); }
+    public Presigner presigner() { return new S3Presigner(); }
+}
+
+@Configuration
+@Profile("gcp")
+public class GcpStorageFactory implements CloudStorageFactory {
+    public ObjectClient objectClient() { return new GcsObjectClient(); }
+    public Presigner presigner() { return new GcsSignedUrlPresigner(); }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Commonly paired with @Profile or @ConditionalOnProperty</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-abstract-factory" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 4. BUILDER -->
+      <article class="pattern-card" id="pat-builder" data-cat="creational">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Creational · 4 of 12</span>
+            <h2 class="card-title">Builder</h2>
+          </div>
+          <span class="cat-badge creational">Creational</span>
+        </div>
+        <p>Separates the construction of a complex object from its representation, enabling readable, step-by-step creation with optional parameters and immutability.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Objects with many optional fields (avoiding telescoping constructors), HTTP requests/responses, or immutable DTOs.</div>
+          <div class="meta-box"><strong>Key Benefit</strong>Prevents positional argument bugs (e.g., swapping two <code>String</code> parameters) and allows validation inside <code>build()</code>.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Used everywhere in Java &amp; Spring: <strong><code>UriComponentsBuilder</code></strong>, <strong><code>ResponseEntity.status(...).header(...).body(...)</code></strong>, <code>MockMvcRequestBuilders</code>, <strong><code>HttpRequest.newBuilder()</code></strong> (JDK 11+), <code>StringBuilder</code>, and Lombok <code>@Builder</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — ResponseEntity &amp; UriComponentsBuilder</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>URI location = UriComponentsBuilder
+    .fromPath("/api/orders/{id}")
+    .queryParam("expand", "items")
+    .buildAndExpand(order.id())
+    .toUri();
+
+return ResponseEntity
+    .created(location)
+    .header("X-Trace-Id", traceId)
+    .body(order);</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Ideal for immutable DTOs &amp; fluent Spring APIs</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-builder" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- ===================== STRUCTURAL ===================== -->
+
+      <!-- 5. ADAPTER -->
+      <article class="pattern-card" id="pat-adapter" data-cat="structural">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Structural · 5 of 12</span>
+            <h2 class="card-title">Adapter</h2>
+          </div>
+          <span class="cat-badge structural">Structural</span>
+        </div>
+        <p>Converts the interface of a class or third-party SDK into another interface clients expect, letting incompatible components work together without modifying source code.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Wrapping legacy APIs, isolating third-party SDKs (Stripe, GitHub API, payment gateways), or Hexagonal Architecture ports &amp; adapters.</div>
+          <div class="meta-box"><strong>Key Benefit</strong>If you swap the vendor SDK later, only the adapter class changes—domain code stays untouched.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring MVC's <strong><code>HandlerAdapter</code></strong> (lets <code>DispatcherServlet</code> invoke <code>@RequestMapping</code>, <code>HttpRequestHandler</code>, and functional endpoints uniformly), Spring Data's <strong><code>JpaVendorAdapter</code></strong> (Hibernate vs. EclipseLink), and JDK's <code>InputStreamReader</code> / <code>Arrays.asList()</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Adapting a Third-Party SDK to a Domain Port</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>// Domain port your service expects
+public interface PaymentGateway {
+    PaymentResult charge(OrderId id, BigDecimal amount);
+}
+
+// Adapter translating our domain call to an external Stripe-like SDK
+@Component
+@RequiredArgsConstructor
+public class StripePaymentAdapter implements PaymentGateway {
+    private final StripeClient stripeClient;
+
+    @Override
+    public PaymentResult charge(OrderId id, BigDecimal amount) {
+        long cents = amount.movePointRight(2).longValueExact();
+        StripeCharge resp = stripeClient.createCharge(cents, "USD", id.value());
+        return new PaymentResult(resp.id(), resp.paid());
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Core building block of Hexagonal (Ports &amp; Adapters)</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-adapter" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 6. DECORATOR -->
+      <article class="pattern-card" id="pat-decorator" data-cat="structural">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Structural · 6 of 12</span>
+            <h2 class="card-title">Decorator</h2>
+          </div>
+          <span class="cat-badge structural">Structural</span>
+        </div>
+        <p>Wraps an object dynamically inside another object implementing the <em>same interface</em> to layer extra behavior (caching, logging, buffering, compression) without subclass explosion.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Decorator vs. Proxy</strong>Decorator <strong>stacks enhancements</strong> chosen by the caller; Proxy usually <strong>controls access</strong> or transparently adds cross-cutting concerns.</div>
+          <div class="meta-box"><strong>When to Use</strong>Composable I/O streams, wrapping a repository with caching/metrics, or decorating HTTP requests/responses.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Classic JDK example: <strong><code>new BufferedInputStream(new GZIPInputStream(new FileInputStream(f)))</code></strong> and <code>Collections.synchronizedList(...)</code>. In Spring: <strong><code>ServerHttpRequestDecorator</code></strong> (WebFlux), <strong><code>ContentCachingRequestWrapper</code></strong>, and <code>BeanDefinitionDecorator</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java — Stacking Logging &amp; Caching Around a Reader</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public interface ExchangeRateClient {
+    BigDecimal rate(String pair);
+}
+
+public class CachingRateDecorator implements ExchangeRateClient {
+    private final ExchangeRateClient delegate;
+    private final Map&lt;String, BigDecimal&gt; cache = new ConcurrentHashMap&lt;&gt;();
+
+    public CachingRateDecorator(ExchangeRateClient delegate) {
+        this.delegate = delegate;
+    }
+
+    @Override
+    public BigDecimal rate(String pair) {
+        return cache.computeIfAbsent(pair, delegate::rate);
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Same interface in, same interface out</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-decorator" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 7. FACADE -->
+      <article class="pattern-card" id="pat-facade" data-cat="structural">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Structural · 7 of 12</span>
+            <h2 class="card-title">Facade</h2>
+          </div>
+          <span class="cat-badge structural">Structural</span>
+        </div>
+        <p>Provides a single, simplified interface over a complex subsystem of classes, libraries, or microservices so callers only deal with one entry point.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Coordinating multiple services in one workflow (e.g., checkout calling inventory, payment, and email) or simplifying noisy low-level APIs.</div>
+          <div class="meta-box"><strong>Architectural Link</strong>At the system level, a <strong>BFF (Backend for Frontend)</strong> often acts as a Facade over several internal microservices.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring's <strong><code>JdbcTemplate</code></strong> (hides connection acquisition, <code>PreparedStatement</code>, exception translation, and closing), <strong><code>RestClient</code> / <code>WebClient</code></strong>, and <strong>SLF4J <code>LoggerFactory</code></strong> (unified facade over Logback/Log4j2).
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Order Checkout Facade</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>@Service
+@RequiredArgsConstructor
+public class CheckoutFacade {
+    private final InventoryService inventory;
+    private final PaymentGateway payment;
+    private final NotificationSenderFactory notifications;
+
+    @Transactional
+    public OrderConfirmation placeOrder(OrderRequest req) {
+        inventory.reserve(req.sku(), req.qty());
+        PaymentResult charge = payment.charge(req.orderId(), req.total());
+        notifications.getSender("email").send(req.email(), "Order confirmed: " + charge.txId());
+        return new OrderConfirmation(req.orderId(), charge.txId());
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Keeps controllers thin and readable</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-facade" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 8. PROXY -->
+      <article class="pattern-card" id="pat-proxy" data-cat="structural">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Structural · 8 of 12</span>
+            <h2 class="card-title">Proxy</h2>
+          </div>
+          <span class="cat-badge structural">Structural</span>
+        </div>
+        <p>Provides a surrogate/placeholder object that stands in front of a real object to control access, defer creation, or run cross-cutting logic before and after method calls.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>How Spring Uses It</strong>When Spring sees <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code>, or <code>@PreAuthorize</code>, it injects a generated <strong>dynamic proxy</strong> wrapping your bean.</div>
+          <div class="meta-box"><strong>Classic Gotcha</strong><strong>Self-invocation</strong> (<code>this.myMethod()</code>) inside the same bean bypasses the Spring proxy, so <code>@Transactional</code> / <code>@Cacheable</code> won't fire!</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> <strong>Spring AOP</strong> (<code>JdkDynamicAopProxy</code> for interfaces, <strong>CGLIB</strong> subclass proxy for classes), <strong>Hibernate lazy-loading proxies</strong>, and <strong><code>java.lang.reflect.Proxy</code></strong> in the JDK.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Declarative Proxy Annotations in Action</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>@Service
+public class UserAccountService {
+
+    // Spring generates a proxy that: opens TX, checks role, checks cache,
+    // calls target method, commits/rolls back TX automatically.
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
+    @CacheEvict(value = "users", key = "#userId")
+    public void deactivateUser(String userId) {
+        // Pure business logic — zero transaction/auth boilerplate here
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">The backbone of Spring AOP &amp; Hibernate lazy loading</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-proxy" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- ===================== BEHAVIORAL ===================== -->
+
+      <!-- 9. STRATEGY -->
+      <article class="pattern-card" id="pat-strategy" data-cat="behavioral">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Behavioral · 9 of 12</span>
+            <h2 class="card-title">Strategy</h2>
+          </div>
+          <span class="cat-badge behavioral">Behavioral</span>
+        </div>
+        <p>Defines a family of interchangeable algorithms, encapsulates each one behind a common interface, and lets you swap them cleanly without giant <code>if/else</code> or <code>switch</code> blocks.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Multiple pricing/discount rules, sorting/ranking policies, export formats (CSV/PDF/JSON), or retry/backoff policies.</div>
+          <div class="meta-box"><strong>Key Benefit</strong>Satisfies the Open/Closed Principle: add a new strategy class without editing existing caller code.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> JDK's <strong><code>Comparator&lt;T&gt;</code></strong> passed to <code>List.sort(...)</code>. In Spring: <strong><code>Resource</code></strong> (<code>ClassPathResource</code>, <code>UrlResource</code>, <code>FileSystemResource</code>) and Spring Security's <strong><code>AuthenticationProvider</code></strong> / <code>PasswordEncoder</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Swappable Discount Strategies</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public interface DiscountStrategy {
+    boolean supports(String tier);
+    BigDecimal apply(BigDecimal price);
+}
+
+@Component
+public class VipDiscount implements DiscountStrategy {
+    public boolean supports(String tier) { return "VIP".equals(tier); }
+    public BigDecimal apply(BigDecimal price) { return price.multiply(new BigDecimal("0.85")); }
+}
+
+@Service
+@RequiredArgsConstructor
+public class PriceCalculator {
+    private final List&lt;DiscountStrategy&gt; strategies;
+
+    public BigDecimal calculate(String tier, BigDecimal basePrice) {
+        return strategies.stream()
+            .filter(s -&gt; s.supports(tier))
+            .findFirst()
+            .map(s -&gt; s.apply(basePrice))
+            .orElse(basePrice);
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Replaces brittle if/else &amp; switch ladders</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-strategy" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 10. OBSERVER -->
+      <article class="pattern-card" id="pat-observer" data-cat="behavioral">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Behavioral · 10 of 12</span>
+            <h2 class="card-title">Observer</h2>
+          </div>
+          <span class="cat-badge behavioral">Behavioral</span>
+        </div>
+        <p>Defines a one-to-many subscription dependency so when a subject changes state or publishes an event, all registered observers are notified automatically.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Decoupling side effects (send email, update search index, emit audit log) from core state transitions.</div>
+          <div class="meta-box"><strong>Distributed Counterpart</strong>At microservice scale, this evolves into <strong>Pub/Sub</strong> event-driven architecture (e.g., <strong>Apache Kafka</strong> topics &amp; consumer groups).</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring's <strong><code>ApplicationEventPublisher</code> + <code>@EventListener</code></strong> (and <code>@TransactionalEventListener(phase = AFTER_COMMIT)</code>). Also powers <strong>Project Reactor / RxJava</strong> and <strong><code>@KafkaListener</code></strong> consumers.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — ApplicationEventPublisher &amp; @EventListener</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>public record OrderPlacedEvent(String orderId, String customerEmail) {}
+
+@Service
+@RequiredArgsConstructor
+public class OrderService {
+    private final ApplicationEventPublisher events;
+
+    @Transactional
+    public void completeOrder(String orderId, String email) {
+        // ... persist order ...
+        events.publishEvent(new OrderPlacedEvent(orderId, email));
+    }
+}
+
+@Component
+public class AuditAndEmailListener {
+    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+    public void onOrderPlaced(OrderPlacedEvent event) {
+        // Runs only after DB commit succeeds
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Use AFTER_COMMIT for safe external side effects</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-observer" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 11. TEMPLATE METHOD -->
+      <article class="pattern-card" id="pat-template-method" data-cat="behavioral">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Behavioral · 11 of 12</span>
+            <h2 class="card-title">Template Method</h2>
+          </div>
+          <span class="cat-badge behavioral">Behavioral</span>
+        </div>
+        <p>Defines the fixed skeleton of an algorithm in a base class/template, while deferring specific customizable steps to subclasses or callback hooks.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>Multiple workflows sharing the exact same sequence (e.g., validate → transform → persist → audit) where only one or two steps differ.</div>
+          <div class="meta-box"><strong>Modern Spring Twist</strong>Spring favors <strong>Template + Callback</strong> (passing a lambda like <code>RowMapper</code>) instead of forcing inheritance.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Spring's signature <code>*Template</code> classes: <strong><code>JdbcTemplate</code></strong>, <strong><code>RestTemplate</code></strong>, <code>TransactionTemplate</code>, <code>RedisTemplate</code>, and <strong><code>AbstractPlatformTransactionManager</code></strong>. Also Servlet's <code>HttpServlet.service()</code> and Spring's <code>OncePerRequestFilter</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — JdbcTemplate (Template Method + Lambda Hook)</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>// JdbcTemplate owns the fixed workflow:
+// open connection -&gt; prepare SQL -&gt; execute -&gt; map rows -&gt; translate errors -&gt; close
+public List&lt;User&gt; findActiveUsers() {
+    String sql = "SELECT id, email FROM users WHERE active = true";
+    return jdbcTemplate.query(sql, (rs, rowNum) -&gt;
+        new User(rs.getString("id"), rs.getString("email")) // Customizable hook
+    );
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Eliminates repetitive try/catch/finally boilerplate</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-template-method" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <!-- 12. CHAIN OF RESPONSIBILITY -->
+      <article class="pattern-card" id="pat-chain" data-cat="behavioral">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Behavioral · 12 of 12</span>
+            <h2 class="card-title">Chain of Responsibility</h2>
+          </div>
+          <span class="cat-badge behavioral">Behavioral</span>
+        </div>
+        <p>Passes a request along an ordered chain of handlers. Each handler can inspect, transform, short-circuit (reject early), or forward the request to the next link in the chain.</p>
+        <div class="meta-grid">
+          <div class="meta-box"><strong>When to Use</strong>HTTP middleware pipelines, authentication/authorization checks, rate limiting, logging/tracing, and validation pipelines.</div>
+          <div class="meta-box"><strong>API Gateway Connection</strong>Every major API Gateway (Kong, Envoy, Spring Cloud Gateway) implements this exact pattern at the network edge.</div>
+        </div>
+        <div class="framework-box">
+          <strong>Real-World Usage:</strong> Jakarta Servlet <strong><code>FilterChain</code></strong>, <strong>Spring Security <code>SecurityFilterChain</code></strong>, <strong>Spring MVC <code>HandlerInterceptor</code></strong>, Netty <code>ChannelPipeline</code>, and <strong>Spring Cloud Gateway</strong> <code>GlobalFilter</code> chains.
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Java / Spring — Servlet Filter in a Security/Logging Chain</span><button type="button" class="copy-btn">Copy</button></div>
+          <pre><code>@Component
+public class TraceIdFilter extends OncePerRequestFilter {
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest req, HttpServletResponse res, FilterChain chain
+    ) throws ServletException, IOException {
+        String traceId = Optional.ofNullable(req.getHeader("X-Trace-Id"))
+            .orElse(UUID.randomUUID().toString());
+        res.setHeader("X-Trace-Id", traceId);
+
+        try (MDC.MDCCloseable ignored = MDC.putCloseable("traceId", traceId)) {
+            chain.doFilter(req, res); // Forward to next filter or controller
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="card-footer">
+          <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">Core pattern of Servlet, Spring Security &amp; API Gateways</span>
+          <button type="button" class="btn complete-btn" data-complete="pat-chain" aria-pressed="false">Mark Reviewed</button>
+        </div>
+      </article>
+
+      <div class="footer-note">
+        Part of <strong>EngHub</strong> &middot;
+        <a href="index.html">Home</a> &middot;
+        <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
+        <a href="algorithm_demos.html">Algorithm Demos</a> &middot;
+        <a href="#sec-matrix">Back to top &uarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const layoutShell = document.getElementById('layout-shell');
+      const reviewed = new Set();
+      const totalPatterns = 12;
+      let activeCategory = 'all';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('enghub-theme', next); } catch (_) {}
+      });
+
+      let tocCollapsed = false;
+      tocToggleBtn?.addEventListener('click', () => {
+        tocCollapsed = !tocCollapsed;
+        layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+        tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      function updateProgress() {
+        const count = reviewed.size;
+        const pct = Math.round((count / totalPatterns) * 100);
+        document.getElementById('progress-label').textContent = `${count} / ${totalPatterns} Reviewed`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+
+        document.querySelectorAll('.complete-btn').forEach(btn => {
+          const id = btn.getAttribute('data-complete');
+          const done = reviewed.has(id);
+          btn.classList.toggle('is-active', done);
+          btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+          btn.textContent = done ? 'Reviewed ✓' : 'Mark Reviewed';
+        });
+        document.querySelectorAll('.toc-link').forEach(link => {
+          link.classList.toggle('is-done', reviewed.has(link.getAttribute('data-pat')));
+        });
+      }
+
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-complete');
+          if (reviewed.has(id)) reviewed.delete(id);
+          else reviewed.add(id);
+          updateProgress();
+        });
+      });
+
+      // Category & Search Filtering
+      const cards = Array.from(document.querySelectorAll('.pattern-card'));
+      const searchInput = document.getElementById('searchInput');
+      const searchStatus = document.getElementById('searchStatus');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(card => {
+          const catMatch = activeCategory === 'all' || card.getAttribute('data-cat') === activeCategory;
+          const qMatch = !q || card.textContent.toLowerCase().includes(q);
+          const visible = catMatch && qMatch;
+          card.classList.toggle('is-hidden', !visible);
+          if (visible) shown++;
+        });
+        if (q || activeCategory !== 'all') {
+          searchStatus.style.display = 'block';
+          searchStatus.textContent = `Showing ${shown} of ${cards.length} GoF patterns` + (q ? ` matching "${searchInput.value.trim()}".` : '.');
+        } else {
+          searchStatus.style.display = 'none';
+        }
+      }
+
+      document.querySelectorAll('[data-cat-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat-filter');
+          document.querySelectorAll('[data-cat-filter]').forEach(b => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+      searchInput?.addEventListener('input', applyFilters);
+
+      // Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrap = btn.closest('.code-wrap');
+          const code = wrap ? wrap.querySelector('pre code')?.innerText || '' : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Scroll-spy for Side Menu
+      const sections = Array.from(document.querySelectorAll('#sec-matrix, .pattern-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-pat') === id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => obs.observe(s));
+      }
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
