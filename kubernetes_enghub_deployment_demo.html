@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes Cluster &amp; EngHub Deployment Demo — Local Mac mini Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --teal: #0d9488;
+      --teal-bg: #ccfbf1;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --purple: #c4b5fd;
+      --purple-bg: rgba(139, 92, 246, 0.22);
+      --teal: #5eead4;
+      --teal-bg: rgba(20, 184, 166, 0.2);
+
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--ff-sans);
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background-color: var(--bg-page);
+      color: var(--on-surface);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    ul, ol { margin: 0; padding-left: 1.35rem; color: var(--on-surface-variant); }
+    li { margin-bottom: 0.35rem; }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    p code, li code, td code {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--on-surface);
+    }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--purple-bg);
+      color: var(--purple);
+      font-family: var(--ff-mono);
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--ff-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+    .btn.is-active, .btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .progress-bar-mini {
+      width: 60px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width 0.25s ease;
+    }
+
+    /* Layout Shell */
+    .layout-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Side Menu */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    @media (max-width: 900px) {
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    .toc-top-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .toc-heading {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-muted);
+    }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .toc-link.is-done .toc-check { background: var(--positive); border-color: var(--positive); color: #ffffff; }
+    .toc-quick-box {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-quick-link {
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+    }
+    .toc-quick-link:hover { background: var(--surface-dim); color: var(--on-surface); }
+
+    /* Content Stream */
+    .tutorial-stream { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+    .hero-card, .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+    @media (max-width: 600px) {
+      .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); }
+    }
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-title { font-size: clamp(24px, 3.2vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; color: var(--on-surface-variant); max-width: 74ch; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 780px) {
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .spec-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .spec-card .spec-label {
+      font-family: var(--ff-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+    }
+    .spec-card strong { font-size: 14px; color: var(--on-surface); }
+    .spec-card span { font-size: 12px; color: var(--on-surface-variant); }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .module-title { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .badge {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .step-card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .step-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 14px 68px 14px 16px;
+      overflow-x: auto;
+      font-size: 12.4px;
+      line-height: 1.5;
+      color: var(--code-text);
+    }
+    .code-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--ff-mono);
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn.in-bar { position: static; }
+    .copy-btn:hover { background: #334155; }
+
+    .verify-box {
+      font-size: 12.8px;
+      color: var(--on-surface-variant);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border-left: 3px solid var(--positive);
+    }
+    .verify-box strong { color: var(--positive); }
+
+    .callout-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .callout-warn {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .concept-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .concept-box {
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .concept-box h4 { font-size: 14px; font-weight: 600; }
+    .concept-box p { font-size: 13px; line-height: 1.5; }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--positive);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .checklist label.is-checked {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 16px;
+      background: var(--surface-dim);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .flow-node.highlight {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .flow-node small { display: block; font-weight: 400; font-size: 11px; color: var(--on-surface-variant); }
+    .flow-node.highlight small { color: var(--on-primary-container); opacity: 0.9; }
+    .flow-arrow { color: var(--on-surface-muted); font-weight: 700; }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">LAB</div>
+        <div>
+          <div class="brand-title">Kubernetes &amp; EngHub Deployment Demo</div>
+          <span class="brand-subtitle">Local Mac mini Lab · 1 Control Plane + 2 Worker Nodes · 6 Pods · Remote Browser Access</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 4 Phases</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · Phases</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">4 Phases</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#phase-1" data-phase="phase-1"><span>1. Set Up the Cluster</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#phase-2" data-phase="phase-2"><span>2. Deploy EngHub Site</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#phase-3" data-phase="phase-3"><span>3. Verify Deployment</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#phase-4" data-phase="phase-4"><span>4. Remote Browser Access</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="kubernetes_taxonomy_hierarchy.html">K8s Taxonomy Hierarchy &rarr;</a>
+        <a class="toc-quick-link" href="platform_infrastructure_orchestration.html">Platform &amp; Orchestration &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
+      </div>
+    </aside>
+
+    <main class="tutorial-stream">
+      <!-- HERO -->
+      <section class="hero-card">
+        <span class="eyebrow">End-to-End Hands-On Lab · Harrys-Mac-mini.local</span>
+        <h1 class="hero-title">Set Up a Local Kubernetes Cluster &amp; Deploy EngHub</h1>
+        <p class="hero-lead">
+          Walk through building a headless <strong>3-node Kubernetes cluster</strong> on <code>Harrys-Mac-mini.local</code> using <strong>Colima + <code>kind</code></strong>, packaging and deploying <code>/Users/harryxu/WorkSpace/eng-knowledge-base</code> as <strong>6 single-container Pods</strong> (3 per worker node), verifying the rollout, and opening EngHub remotely in a browser from <code>Harrys-MacBook-Pro</code>.
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-card">
+            <span class="spec-label">Target Host</span>
+            <strong>Harrys-Mac-mini.local</strong>
+            <span>Colima VM (4 CPU · 6 GB RAM)</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Cluster Topology</span>
+            <strong>enghub-local</strong>
+            <span>1 Control Plane · 2 Workers</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">App Workload</span>
+            <strong>6 Replicas (nginx)</strong>
+            <span>3 Pods/node · 1 image/Pod</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Remote Access</span>
+            <strong>Port 30080 (HTTP)</strong>
+            <span>NodePort + kind port mapping</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 1: SET UP CLUSTER -->
+      <section class="module-card" id="phase-1">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Phase 1 of 4 · Cluster Provisioning</span>
+            <h2 class="module-title">Set Up the Kubernetes Cluster (1 Control Plane + 2 Workers)</h2>
+          </div>
+          <span class="badge">Colima + kind</span>
+        </div>
+
+        <p>SSH from <code>Harrys-MacBook-Pro</code> into <code>Harrys-Mac-mini.local</code>, install the CLI tools, start the Linux VM, and create the cluster with port <code>30080</code> exposed on all interfaces (<code>0.0.0.0</code>) so your browser can reach it remotely in Phase 4.</p>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">1.1</span> Install Colima, Docker CLI, kubectl &amp; kind</h3>
+            <span class="badge">Homebrew</span>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>ssh harryxu@Harrys-Mac-mini.local
+brew install colima docker kubectl kind</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Run <code>kind version &amp;&amp; kubectl version --client</code> and confirm both return version numbers.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">1.2</span> Start the Linux VM with Desired Specs</h3>
+            <span class="badge">4 vCPU · 6 GB RAM · 40 GB Disk</span>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>colima start --cpu 4 --memory 6 --disk 40 --network-address</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Run <code>docker info</code> and confirm the server section responds without connection errors.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">1.3</span> Create <code>kind-enghub.yaml</code> &amp; Launch the Cluster</h3>
+            <span class="badge">3 Nodes + Port 30080</span>
+          </div>
+          <p style="font-size: 13px;">The <code>extraPortMappings</code> block binds host port <code>30080</code> on <code>0.0.0.0</code> straight to NodePort <code>30080</code> inside the cluster so remote LAN requests reach your <code>Service</code>.</p>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>kind-enghub.yaml</span>
+              <button class="copy-btn in-bar" type="button">Copy</button>
+            </div>
+            <pre><code>cat &lt;&lt;'EOF' &gt; ~/kind-enghub.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        listenAddress: "0.0.0.0"
+        protocol: TCP
+  - role: worker
+  - role: worker
+EOF
+
+kind create cluster --name enghub-local --config ~/kind-enghub.yaml</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Run <code>kubectl get nodes -o wide</code> and confirm <code>enghub-local-control-plane</code>, <code>enghub-local-worker</code>, and <code>enghub-local-worker2</code> are all <code>Ready</code>.</div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Build the EngHub container image &amp; apply Kubernetes manifests.</span>
+          <button type="button" class="btn complete-btn" data-complete="phase-1" aria-pressed="false">Mark Phase 1 Complete</button>
+        </div>
+      </section>
+
+      <!-- PHASE 2: DEPLOY ENGHUB SITE -->
+      <section class="module-card" id="phase-2">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Phase 2 of 4 · Build &amp; Deploy</span>
+            <h2 class="module-title">Deploy the EngHub Static Site to the Cluster</h2>
+          </div>
+          <span class="badge">6 Replicas · 3 per Worker Node</span>
+        </div>
+
+        <p>Package <code>/Users/harryxu/WorkSpace/eng-knowledge-base</code> into an immutable <code>nginx</code> image tagged <code>v1</code>, load it into all <code>kind</code> nodes, and deploy a 6-replica <code>Deployment</code> with <code>topologySpreadConstraints</code> so Kubernetes places exactly <strong>3 Pods on each worker node</strong>.</p>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">2.1</span> Add a Minimal <code>Dockerfile</code> &amp; Build <code>enghub:v1</code></h3>
+            <span class="badge">nginx:alpine</span>
+          </div>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>/Users/harryxu/WorkSpace/eng-knowledge-base/Dockerfile</span>
+              <button class="copy-btn in-bar" type="button">Copy</button>
+            </div>
+            <pre><code>cd /Users/harryxu/WorkSpace/eng-knowledge-base
+
+cat &lt;&lt;'EOF' &gt; Dockerfile
+FROM nginx:alpine
+COPY . /usr/share/nginx/html
+EXPOSE 80
+EOF
+
+docker build -t enghub:v1 .</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Run <code>docker images enghub</code> and confirm <code>enghub:v1</code> appears.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">2.2</span> Load the Image into All Cluster Nodes</h3>
+            <span class="badge">kind load</span>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>kind load docker-image enghub:v1 --name enghub-local</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Command exits cleanly after copying <code>enghub:v1</code> to the control-plane and both worker nodes.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">2.3</span> Apply <code>Deployment</code> (6 Pods) &amp; <code>NodePort Service</code> (30080)</h3>
+            <span class="badge">enghub-k8s.yaml</span>
+          </div>
+          <div class="code-wrap">
+            <div class="code-label">
+              <span>enghub-k8s.yaml</span>
+              <button class="copy-btn in-bar" type="button">Copy</button>
+            </div>
+            <pre><code>cat &lt;&lt;'EOF' &gt; ~/enghub-k8s.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enghub
+  labels:
+    app: enghub
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: enghub
+  template:
+    metadata:
+      labels:
+        app: enghub
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: enghub
+      containers:
+        - name: nginx
+          image: enghub:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /index.html
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /index.html
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enghub-svc
+spec:
+  type: NodePort
+  selector:
+    app: enghub
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30080
+EOF
+
+kubectl apply -f ~/enghub-k8s.yaml</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Output reports <code>deployment.apps/enghub created</code> and <code>service/enghub-svc created</code>.</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">2.4</span> Promoting a Future Content Update (<code>v1</code> &rarr; <code>v2</code>)</h3>
+            <span class="badge">Zero-Downtime RollingUpdate</span>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code>cd /Users/harryxu/WorkSpace/eng-knowledge-base
+docker build -t enghub:v2 .
+kind load docker-image enghub:v2 --name enghub-local
+kubectl set image deployment/enghub nginx=enghub:v2
+kubectl rollout status deployment/enghub
+
+# Instant rollback if needed:
+# kubectl rollout undo deployment/enghub</code></pre>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Verify rollout health, node placement, and Service endpoints.</span>
+          <button type="button" class="btn complete-btn" data-complete="phase-2" aria-pressed="false">Mark Phase 2 Complete</button>
+        </div>
+      </section>
+
+      <!-- PHASE 3: VERIFY DEPLOYMENT -->
+      <section class="module-card" id="phase-3">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Phase 3 of 4 · Validation &amp; Health Checks</span>
+            <h2 class="module-title">Verify the Success of Your Deployment</h2>
+          </div>
+          <span class="badge">CLI + Endpoint Checks</span>
+        </div>
+
+        <p>Run these four checks on <code>Harrys-Mac-mini.local</code> to confirm the <code>Deployment</code>, <code>ReplicaSet</code>, all 6 Pods, and the <code>Service</code> routing table are healthy.</p>
+
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code># 1. Rollout status
+kubectl rollout status deployment/enghub
+
+# 2. Deployment &amp; ReplicaSet summary
+kubectl get deployment,replicaset -l app=enghub
+
+# 3. Pod distribution across both worker nodes (expect 3 + 3)
+kubectl get pods -o wide -l app=enghub
+
+# 4. Service &amp; EndpointSlice wiring (expect 6 Pod IPs)
+kubectl get svc enghub-svc
+kubectl get endpointslices -l kubernetes.io/service-name=enghub-svc
+
+# 5. Local HTTP smoke test directly against NodePort 30080
+curl -I http://127.0.0.1:30080/index.html</code></pre>
+        </div>
+
+        <ul class="checklist" id="verify-checklist">
+          <li><label><input type="checkbox" /> <span><code>rollout status</code> reports <strong><code>deployment "enghub" successfully rolled out</code></strong>.</span></label></li>
+          <li><label><input type="checkbox" /> <span><code>kubectl get pods -o wide</code> lists <strong>6 Pods</strong> in <code>Running</code> (<code>1/1 READY</code>): 3 on <code>enghub-local-worker</code> and 3 on <code>enghub-local-worker2</code>.</span></label></li>
+          <li><label><input type="checkbox" /> <span><code>endpointslices</code> shows <strong>6 healthy Pod IPs</strong> attached to port <code>80</code>.</span></label></li>
+          <li><label><input type="checkbox" /> <span><code>curl -I http://127.0.0.1:30080/index.html</code> returns <strong><code>HTTP/1.1 200 OK</code></strong> with <code>Server: nginx/...</code>.</span></label></li>
+        </ul>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Open EngHub from a remote browser on your MacBook Pro.</span>
+          <button type="button" class="btn complete-btn" data-complete="phase-3" aria-pressed="false">Mark Phase 3 Complete</button>
+        </div>
+      </section>
+
+      <!-- PHASE 4: REMOTE BROWSER ACCESS -->
+      <section class="module-card" id="phase-4">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Phase 4 of 4 · Remote Browser Access</span>
+            <h2 class="module-title">Make EngHub Accessible Through a Browser Remotely</h2>
+          </div>
+          <span class="badge">LAN + SSH Tunnel Options</span>
+        </div>
+
+        <div class="flow-diagram" aria-label="Remote browser request path">
+          <div class="flow-node">Browser (MacBook Pro)<small>http://Harrys-Mac-mini.local:30080</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">kind Host Port<small>0.0.0.0:30080 on Mac mini</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">enghub-svc (NodePort)<small>Port 30080 &#8594; 80</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">6 EngHub Pods<small>3 on Worker 1 · 3 on Worker 2</small></div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Option A — Direct LAN Browser URL (Same Wi-Fi/Network)</h4>
+            <p>Because Phase 1 mapped <code>listenAddress: "0.0.0.0"</code> for port <code>30080</code>, open this URL directly on <code>Harrys-MacBook-Pro</code>:</p>
+            <div class="code-wrap" style="margin-top:6px;">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>http://Harrys-Mac-mini.local:30080</code></pre>
+            </div>
+            <p style="font-size:12px;margin-top:4px;">If mDNS doesn't resolve, replace with the Mac mini's LAN IP (check via <code>ipconfig getifaddr en0</code>).</p>
+          </div>
+          <div class="concept-box">
+            <h4>Option B — SSH Tunnel (Zero Firewall Changes)</h4>
+            <p>Run this from <code>Harrys-MacBook-Pro</code> to securely tunnel your local port <code>8080</code> straight to the Mac mini's NodePort <code>30080</code>:</p>
+            <div class="code-wrap" style="margin-top:6px;">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>ssh -L 8080:127.0.0.1:30080 harryxu@Harrys-Mac-mini.local
+# Then browse to: http://localhost:8080</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-warn">
+          <strong>macOS Firewall Check:</strong> If Option A times out from <code>Harrys-MacBook-Pro</code>, check <em>System Settings &rarr; Network &rarr; Firewall</em> on the Mac mini and ensure incoming connections are allowed for Colima/<code>limactl</code>, or use Option B (SSH tunnel) over port <code>22</code>.
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <h3><span class="step-num">4.1</span> Final Remote Verification &amp; Cleanup</h3>
+            <span class="badge">Smoke Test</span>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button">Copy</button>
+            <pre><code># From Harrys-MacBook-Pro terminal:
+curl -I http://Harrys-Mac-mini.local:30080/index.html
+
+# When finished with the lab (run on Mac mini):
+# kind delete cluster --name enghub-local
+# colima stop</code></pre>
+          </div>
+          <div class="verify-box"><strong>Verify:</strong> Hard-refresh (<code>Cmd+Shift+R</code>) in Chrome/Safari on <code>Harrys-MacBook-Pro</code> and confirm the EngHub home page, embedded docs, and dark/light toggle all load cleanly.</div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">All 4 phases complete — ready for local rolling-update experiments.</span>
+          <button type="button" class="btn complete-btn" data-complete="phase-4" aria-pressed="false">Mark Phase 4 Complete</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const layoutShell = document.getElementById('layout-shell');
+      const completed = new Set();
+      const totalPhases = 4;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+      themeBtn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('enghub-theme', next); } catch (_) {}
+      });
+
+      let tocCollapsed = false;
+      tocToggleBtn?.addEventListener('click', () => {
+        tocCollapsed = !tocCollapsed;
+        layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+        tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+        tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      function updateProgress() {
+        const count = completed.size;
+        const pct = Math.round((count / totalPhases) * 100);
+        document.getElementById('progress-label').textContent = `${count} / ${totalPhases} Phases`;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+
+        document.querySelectorAll('.complete-btn').forEach((btn, idx) => {
+          const id = btn.getAttribute('data-complete');
+          const done = completed.has(id);
+          btn.classList.toggle('is-active', done);
+          btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+          btn.textContent = done ? `Phase ${idx + 1} Completed ✓` : `Mark Phase ${idx + 1} Complete`;
+        });
+        document.querySelectorAll('.toc-link').forEach(link => {
+          link.classList.toggle('is-done', completed.has(link.getAttribute('data-phase')));
+        });
+      }
+
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-complete');
+          if (completed.has(id)) completed.delete(id);
+          else completed.add(id);
+          updateProgress();
+        });
+      });
+
+      // Checklist highlight
+      document.querySelectorAll('#verify-checklist input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          cb.closest('label')?.classList.toggle('is-checked', cb.checked);
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wrap = btn.closest('.code-wrap');
+          const code = wrap ? wrap.querySelector('pre code')?.innerText || '' : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Scroll-spy
+      const sections = Array.from(document.querySelectorAll('main .module-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-phase') === id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => obs.observe(s));
+      }
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
