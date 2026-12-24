@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v26)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v27)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v26 (Streamlined Module 4 Mental Model &amp; 3-Group Layer 4.4 Scope Split)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v27 (+ 5 Visual Mental-Model Diagrams Across Modules 3–7)</span>
         </div>
       </div>
 
@@ -1521,6 +1521,89 @@
             </table>
           </div>
 
+                    <div class="diagram-stage">
+            <div class="diagram-viewport">
+              <svg class="arch-svg" viewBox="0 0 700 228" role="img" aria-label="Modular Monolith vs Microservices vs Distributed Monolith">
+                <defs>
+                  <marker id="arr-m3" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="arr-m3-p" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="arr-m3-d" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--danger)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <!-- Panel 1: Modular Monolith -->
+                <rect x="10" y="10" width="214" height="208" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="117" y="30" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Modular Monolith</text>
+                <text x="117" y="45" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-muted)">1 Deploy Unit · 1 Shared DB</text>
+                <rect x="24" y="56" width="186" height="92" rx="12" fill="var(--surface-dim)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <rect x="34" y="68" width="50" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+                <text x="59" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">Orders</text>
+                <rect x="92" y="68" width="50" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+                <text x="117" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">Billing</text>
+                <rect x="150" y="68" width="50" height="44" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+                <text x="175" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">Users</text>
+                <line x1="84" y1="90" x2="92" y2="90" stroke="var(--primary)" stroke-width="1.4"/>
+                <line x1="142" y1="90" x2="150" y2="90" stroke="var(--primary)" stroke-width="1.4"/>
+                <text x="117" y="132" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-variant)">in-process calls (ns)</text>
+                <line x1="117" y1="148" x2="117" y2="165" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m3-p)"/>
+                <rect x="52" y="168" width="130" height="32" rx="10" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="117" y="188" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Shared DB (ACID)</text>
+
+                <!-- Panel 2: Microservices -->
+                <rect x="243" y="10" width="214" height="208" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="350" y="30" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Microservices</text>
+                <text x="350" y="45" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--positive)">N Deploy Units · DB-per-Service</text>
+                <!-- 3 mini-monoliths -->
+                <rect x="255" y="64" width="56" height="58" rx="10" fill="var(--surface-dim)" stroke="var(--positive)" stroke-width="1.4"/>
+                <text x="283" y="88" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">Order</text>
+                <text x="283" y="103" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">Svc</text>
+                <rect x="322" y="64" width="56" height="58" rx="10" fill="var(--surface-dim)" stroke="var(--positive)" stroke-width="1.4"/>
+                <text x="350" y="88" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">Billing</text>
+                <text x="350" y="103" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">Svc</text>
+                <rect x="389" y="64" width="56" height="58" rx="10" fill="var(--surface-dim)" stroke="var(--positive)" stroke-width="1.4"/>
+                <text x="417" y="88" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">User</text>
+                <text x="417" y="103" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">Svc</text>
+                <line x1="311" y1="93" x2="322" y2="93" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <line x1="378" y1="93" x2="389" y2="93" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <text x="350" y="140" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-surface-variant)">REST / gRPC / Events</text>
+                <line x1="283" y1="122" x2="283" y2="164" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m3)"/>
+                <line x1="350" y1="145" x2="350" y2="164" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m3)"/>
+                <line x1="417" y1="122" x2="417" y2="164" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m3)"/>
+                <rect x="259" y="168" width="48" height="32" rx="8" fill="var(--surface-container)" stroke="var(--positive)" stroke-width="1.1"/>
+                <text x="283" y="188" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface)">DB 1</text>
+                <rect x="326" y="168" width="48" height="32" rx="8" fill="var(--surface-container)" stroke="var(--positive)" stroke-width="1.1"/>
+                <text x="350" y="188" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface)">DB 2</text>
+                <rect x="393" y="168" width="48" height="32" rx="8" fill="var(--surface-container)" stroke="var(--positive)" stroke-width="1.1"/>
+                <text x="417" y="188" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface)">DB 3</text>
+
+                <!-- Panel 3: Distributed Monolith (Anti-Pattern) -->
+                <rect x="476" y="10" width="214" height="208" rx="14" fill="var(--surface)" stroke="var(--danger)" stroke-width="1.2" stroke-opacity="0.7"/>
+                <text x="583" y="30" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--danger)">Distributed Monolith</text>
+                <text x="583" y="45" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--danger)">Anti-Pattern · Coupled Deploys</text>
+                <rect x="488" y="64" width="56" height="58" rx="10" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.3"/>
+                <text x="516" y="97" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">Svc A</text>
+                <rect x="555" y="64" width="56" height="58" rx="10" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.3"/>
+                <text x="583" y="97" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">Svc B</text>
+                <rect x="622" y="64" width="56" height="58" rx="10" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.3"/>
+                <text x="650" y="97" text-anchor="middle" font-family="var(--ff-sans)" font-size="10" font-weight="600" fill="var(--on-surface)">Svc C</text>
+                <line x1="544" y1="86" x2="555" y2="86" stroke="var(--danger)" stroke-width="1.6"/>
+                <line x1="611" y1="86" x2="622" y2="86" stroke="var(--danger)" stroke-width="1.6"/>
+                <line x1="544" y1="102" x2="555" y2="102" stroke="var(--danger)" stroke-width="1.6"/>
+                <line x1="611" y1="102" x2="622" y2="102" stroke="var(--danger)" stroke-width="1.6"/>
+                <line x1="516" y1="122" x2="562" y2="165" stroke="var(--danger)" stroke-width="1.3" marker-end="url(#arr-m3-d)"/>
+                <line x1="583" y1="122" x2="583" y2="165" stroke="var(--danger)" stroke-width="1.3" marker-end="url(#arr-m3-d)"/>
+                <line x1="650" y1="122" x2="604" y2="165" stroke="var(--danger)" stroke-width="1.3" marker-end="url(#arr-m3-d)"/>
+                <text x="583" y="143" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" fill="var(--danger)">lockstep schema</text>
+                <rect x="518" y="168" width="130" height="32" rx="10" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.3"/>
+                <text x="583" y="188" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.2" font-weight="600" fill="var(--on-surface)">Shared DB Tables</text>
+              </svg>
+            </div>
+          </div>
           <div class="concept-grid">
             <div class="concept-box" style="background: var(--surface);">
               <h4>Modular Monolith (Pattern 4)</h4>
@@ -2060,17 +2143,73 @@
             <span class="inspector-badge">Infrastructure &rarr; API Policy</span>
           </div>
 
-          <pre class="mono" style="margin: 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border-subtle); font-size: 12px; line-height: 1.5; overflow-x: auto; color: var(--on-surface);">Client
-  │
-  ▼
-[ Load Balancer / Reverse Proxy ]   ← Outer edge: distributes replicas, TLS, static routes
-  │
-  ▼
-[ API Gateway ]                     ← Inner edge: ONE process doing Policy + Gateway Routing
-  │  (Auth/JWT, rate limits, /v1/orders → Order Service, /v2/users → User Service)
-  │
-  ├──► [ BFF ] (optional per-client shaping &amp; cookie-to-JWT swap)
-  └──► [ Backend Services / Federated GraphQL Router ]</pre>
+          <div class="diagram-stage">
+            <div class="diagram-viewport">
+              <svg class="arch-svg" viewBox="0 0 700 220" role="img" aria-label="Layer 4.4 Edge and Composition Request Flow">
+                <defs>
+                  <marker id="arr-m4" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <!-- Wrapper showing Layer 4.4 spans over 4.2A-4.3 -->
+                <rect x="292" y="14" width="396" height="192" rx="16" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.65"/>
+                <text x="306" y="32" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">LAYER 4.4 · EDGE &amp; COMPOSITION (WRAPS 4.2A–4.3)</text>
+
+                <!-- Client -->
+                <rect x="12" y="78" width="88" height="64" rx="14" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                <text x="56" y="106" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface)">Clients</text>
+                <text x="56" y="122" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">Web · Mobile</text>
+
+                <!-- Outer LB / Reverse Proxy -->
+                <rect x="130" y="64" width="132" height="92" rx="14" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                <text x="196" y="92" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Load Balancer /</text>
+                <text x="196" y="108" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Reverse Proxy</text>
+                <text x="196" y="126" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-surface-variant)">Outer edge · TLS</text>
+                <text x="196" y="140" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-surface-variant)">replicas &amp; static</text>
+
+                <!-- API Gateway -->
+                <rect x="306" y="56" width="134" height="108" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="373" y="84" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-primary-container)">API Gateway</text>
+                <text x="373" y="102" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-primary-container)">Policy: JWT · Rate</text>
+                <text x="373" y="117" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-primary-container)">+ Gateway Routing</text>
+                <text x="373" y="132" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-primary-container)">/v1/orders → Svc</text>
+                <text x="373" y="147" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-primary-container)">/v2/users → Svc</text>
+
+                <!-- Composition Column -->
+                <rect x="476" y="46" width="96" height="42" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.3"/>
+                <text x="524" y="65" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">BFF</text>
+                <text x="524" y="79" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">per client UI</text>
+
+                <rect x="476" y="96" width="96" height="42" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.3"/>
+                <text x="524" y="115" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Aggregator</text>
+                <text x="524" y="129" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">fan-out merge</text>
+
+                <rect x="476" y="146" width="96" height="42" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.3"/>
+                <text x="524" y="165" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Fed. GraphQL</text>
+                <text x="524" y="179" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" fill="var(--on-surface-muted)">supergraph</text>
+
+                <!-- Microservices -->
+                <rect x="602" y="52" width="74" height="32" rx="8" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="639" y="72" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Orders</text>
+                <rect x="602" y="96" width="74" height="32" rx="8" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="639" y="116" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Billing</text>
+                <rect x="602" y="140" width="74" height="32" rx="8" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="639" y="160" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Users</text>
+                <text x="639" y="191" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.2" fill="var(--on-surface-muted)">REST/gRPC/GQL</text>
+
+                <!-- Arrows -->
+                <line x1="100" y1="110" x2="127" y2="110" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-m4)"/>
+                <line x1="262" y1="110" x2="303" y2="110" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-m4)"/>
+                <path d="M 440 88 L 458 88 Q 464 88 464 82 L 464 73 Q 464 67 470 67 L 473 67" fill="none" stroke="var(--primary)" stroke-width="1.4" marker-end="url(#arr-m4)"/>
+                <line x1="440" y1="117" x2="473" y2="117" stroke="var(--primary)" stroke-width="1.4" marker-end="url(#arr-m4)"/>
+                <path d="M 440 144 L 458 144 Q 464 144 464 150 L 464 161 Q 464 167 470 167 L 473 167" fill="none" stroke="var(--primary)" stroke-width="1.4" marker-end="url(#arr-m4)"/>
+                <line x1="572" y1="68" x2="599" y2="68" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m4)"/>
+                <line x1="572" y1="112" x2="599" y2="112" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m4)"/>
+                <line x1="572" y1="156" x2="599" y2="156" stroke="var(--on-surface-variant)" stroke-width="1.2" marker-end="url(#arr-m4)"/>
+              </svg>
+            </div>
+          </div>
 
           <div class="matrix-scroll">
             <table class="matrix-table" aria-label="Edge Components vs. Gateway Patterns">
@@ -2249,6 +2388,51 @@
               <strong>3. Scorecard (Bridge) · SLI / SLO / Error Budget</strong>
               <span>Turns raw sensor data into a ratio (<strong>SLI</strong>), a target over a window (<strong>SLO</strong>), and an <strong>Error Budget</strong> to guide change velocity.</span>
             </div>
+          </div>
+        </div>
+
+                <div class="diagram-stage">
+          <div class="diagram-viewport">
+            <svg class="arch-svg" viewBox="0 0 700 184" role="img" aria-label="SRE Closed Loop: Goal, Sensors, Scorecard, and Error Budget Policy">
+              <defs>
+                <marker id="arr-m5" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-m5-w" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--warning)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Node 1: Goal -->
+              <rect x="20" y="24" width="190" height="84" rx="16" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="115" y="48" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">1. GOAL (ACHIEVE)</text>
+              <text x="115" y="69" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="700" fill="var(--on-surface)">Key Characteristics</text>
+              <text x="115" y="88" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-surface-variant)">Availability · Latency</text>
+              <text x="115" y="100" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-surface-variant)">Durability · Freshness</text>
+
+              <!-- Node 2: Sensors -->
+              <rect x="255" y="24" width="190" height="84" rx="16" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <text x="350" y="48" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--on-surface-muted)">2. SENSORS (SEE)</text>
+              <text x="350" y="69" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="700" fill="var(--on-surface)">Telemetry &amp; Signals</text>
+              <text x="350" y="88" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-surface-variant)">4 Golden Signals · RED/USE</text>
+              <text x="350" y="100" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-surface-variant)">Traces · Logs · Lag / DLQ</text>
+
+              <!-- Node 3: Scorecard -->
+              <rect x="490" y="24" width="190" height="84" rx="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="585" y="48" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--on-primary-container)">3. SCORECARD (BRIDGE)</text>
+              <text x="585" y="69" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="700" fill="var(--on-primary-container)">SLI &rarr; SLO &rarr; Budget</text>
+              <text x="585" y="88" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-primary-container)">good / total over 30d</text>
+              <text x="585" y="100" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-primary-container)">Budget = 100% − SLO</text>
+
+              <!-- Forward arrows -->
+              <line x1="210" y1="66" x2="252" y2="66" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-m5)"/>
+              <line x1="445" y1="66" x2="487" y2="66" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-m5)"/>
+
+              <!-- Feedback loop: Error Budget Policy -->
+              <path d="M 585 108 L 585 142 Q 585 154 573 154 L 127 154 Q 115 154 115 142 L 115 112" fill="none" stroke="var(--warning)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-m5-w)"/>
+              <rect x="208" y="138" width="284" height="30" rx="15" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.2"/>
+              <text x="350" y="157" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.8" font-weight="600" fill="var(--on-surface)">Error Budget Policy: Ship Features vs. Fix Reliability</text>
+            </svg>
           </div>
         </div>
 
@@ -2483,6 +2667,95 @@
           <p style="font-size: 13px; line-height: 1.55;">
             <strong>Aggregator</strong> and <strong>Orchestrator</strong> are <strong>distributed / microservices architectural patterns</strong> used to coordinate calls across independent services over a network—they are <em>not</em> Gang of Four (GoF) code-level OOP patterns (though their closest GoF cousins are <strong>Facade</strong> and <strong>Mediator</strong>). Unlike <strong>API Composition (Aggregator)</strong> in Layer 4.4—which handles simple parallel fan-out &amp; merge—<strong>Orchestration</strong> coordinates multi-step workflows across services (both stateful <em>writes</em> <strong>and</strong> complex <em>read-only</em> calls with dependencies, branching, retries, or timeouts):
           </p>
+                    <div class="diagram-stage">
+            <div class="diagram-viewport">
+              <svg class="arch-svg" viewBox="0 0 700 202" role="img" aria-label="Orchestration vs Choreography">
+                <defs>
+                  <marker id="arr-m6" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="arr-m6-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--positive)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <!-- Left: Orchestration (Hub & Spoke) -->
+                <rect x="10" y="10" width="332" height="182" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="176" y="30" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Orchestration (Central Conductor)</text>
+                <text x="176" y="45" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">Temporal · Step Functions · Saga Orchestrator</text>
+                <rect x="106" y="60" width="140" height="38" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.6"/>
+                <text x="176" y="83" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">Orchestrator</text>
+                <rect x="30" y="136" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="72" y="158" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Orders</text>
+                <rect x="134" y="136" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="176" y="158" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Inventory</text>
+                <rect x="238" y="136" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="280" y="158" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Payments</text>
+                <line x1="142" y1="98" x2="78" y2="133" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m6)"/>
+                <line x1="176" y1="98" x2="176" y2="133" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m6)"/>
+                <line x1="210" y1="98" x2="274" y2="133" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m6)"/>
+
+                <!-- Right: Choreography (Event Bus) -->
+                <rect x="358" y="10" width="332" height="182" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="524" y="30" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Choreography (Event-Driven)</text>
+                <text x="524" y="45" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">No Central Conductor · React to Facts</text>
+                <rect x="378" y="64" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="420" y="86" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Orders</text>
+                <rect x="482" y="64" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="524" y="86" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Inventory</text>
+                <rect x="586" y="64" width="84" height="36" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="628" y="86" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="600" fill="var(--on-surface)">Payments</text>
+                <rect x="384" y="136" width="280" height="36" rx="18" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+                <text x="524" y="158" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.2" font-weight="600" fill="var(--on-surface)">Kafka / Event Bus (OrderCreated &rarr; Paid)</text>
+                <line x1="420" y1="100" x2="420" y2="133" stroke="var(--positive)" stroke-width="1.5" marker-end="url(#arr-m6-g)"/>
+                <line x1="524" y1="136" x2="524" y2="103" stroke="var(--positive)" stroke-width="1.5" marker-end="url(#arr-m6-g)"/>
+                <line x1="628" y1="136" x2="628" y2="103" stroke="var(--positive)" stroke-width="1.5" marker-end="url(#arr-m6-g)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="diagram-stage">
+            <div class="diagram-viewport">
+              <svg class="arch-svg" viewBox="0 0 700 132" role="img" aria-label="Circuit Breaker States and Transactional Outbox Pattern">
+                <defs>
+                  <marker id="arr-m6b" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <!-- Left: Circuit Breaker -->
+                <rect x="10" y="8" width="332" height="116" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="176" y="28" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Circuit Breaker State Machine</text>
+                <rect x="24" y="48" width="84" height="36" rx="18" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.4"/>
+                <text x="66" y="70" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Closed</text>
+                <rect x="134" y="48" width="84" height="36" rx="18" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.4"/>
+                <text x="176" y="70" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Open</text>
+                <rect x="244" y="48" width="84" height="36" rx="18" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.4"/>
+                <text x="286" y="70" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Half-Open</text>
+                <line x1="108" y1="66" x2="131" y2="66" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#arr-m6b)"/>
+                <line x1="218" y1="66" x2="241" y2="66" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#arr-m6b)"/>
+                <path d="M 286 84 L 286 102 Q 286 108 280 108 L 72 108 Q 66 108 66 102 L 66 87" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr-m6b)"/>
+                <text x="176" y="102" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.2" fill="var(--on-surface-muted)">probe succeeds &rarr; Closed</text>
+
+                <!-- Right: Transactional Outbox -->
+                <rect x="358" y="8" width="332" height="116" rx="14" fill="var(--surface)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+                <text x="524" y="28" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Transactional Outbox (Atomic Write)</text>
+                <rect x="372" y="46" width="114" height="58" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.4"/>
+                <text x="429" y="64" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" font-weight="700" fill="var(--on-primary-container)">1 LOCAL TX (DB)</text>
+                <text x="429" y="80" text-anchor="middle" font-family="var(--ff-sans)" font-size="9.5" fill="var(--on-primary-container)">1. Entity Table</text>
+                <text x="429" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="9.5" fill="var(--on-primary-container)">2. Outbox Table</text>
+                <rect x="512" y="54" width="68" height="42" rx="10" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="546" y="72" text-anchor="middle" font-family="var(--ff-sans)" font-size="9.5" font-weight="600" fill="var(--on-surface)">CDC /</text>
+                <text x="546" y="86" text-anchor="middle" font-family="var(--ff-sans)" font-size="9.5" font-weight="600" fill="var(--on-surface)">Relay</text>
+                <rect x="606" y="54" width="70" height="42" rx="10" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.3"/>
+                <text x="641" y="79" text-anchor="middle" font-family="var(--ff-mono)" font-size="10" font-weight="600" fill="var(--on-surface)">Kafka</text>
+                <line x1="486" y1="75" x2="509" y2="75" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#arr-m6b)"/>
+                <line x1="580" y1="75" x2="603" y2="75" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#arr-m6b)"/>
+                <text x="524" y="114" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.2" fill="var(--on-surface-muted)">avoids dual-write crash between DB &amp; broker</text>
+              </svg>
+            </div>
+          </div>
+
           <div class="concept-grid">
             <div class="concept-box" style="background: var(--surface);">
               <h4>Orchestration (Orchestrator)</h4>
@@ -2589,6 +2862,59 @@
         </div>
 
         <div class="inspector-deck" id="insp-auth" aria-live="polite"></div>
+
+                <!-- BFF / Token Handler Auth Flow Diagram -->
+        <div class="diagram-stage">
+          <div class="diagram-viewport">
+            <svg class="arch-svg" viewBox="0 0 700 206" role="img" aria-label="BFF Token Handler Authentication Flow">
+              <defs>
+                <marker id="arr-m7" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-m7-r" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--positive)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <text x="350" y="20" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.5" font-weight="600" fill="var(--primary)">BFF / TOKEN HANDLER FLOW — OPAQUE COOKIE AT EDGE, STATELESS JWT + mTLS INTERNALLY</text>
+
+              <!-- Lifelines -->
+              <line x1="80" y1="74" x2="80" y2="192" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="260" y1="74" x2="260" y2="192" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="440" y1="74" x2="440" y2="192" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="615" y1="74" x2="615" y2="192" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+              <!-- Actor Headers -->
+              <rect x="26" y="36" width="108" height="38" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3"/>
+              <text x="80" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Browser</text>
+
+              <rect x="200" y="36" width="120" height="38" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="260" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">BFF / Edge</text>
+
+              <rect x="380" y="36" width="120" height="38" rx="10" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.4"/>
+              <text x="440" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" font-weight="700" fill="var(--on-surface)">Redis Session</text>
+
+              <rect x="546" y="36" width="138" height="38" rx="10" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.4"/>
+              <text x="615" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="11" font-weight="700" fill="var(--on-surface)">API GW / Services</text>
+
+              <!-- Step 1 -->
+              <line x1="80" y1="98" x2="256" y2="98" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-m7)"/>
+              <text x="168" y="92" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-surface)">1. Cookie: __Host-SID (HttpOnly)</text>
+
+              <!-- Step 2 -->
+              <line x1="260" y1="126" x2="436" y2="126" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-m7)"/>
+              <text x="348" y="120" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" fill="var(--on-surface)">2. lookup SID (&sim;1ms)</text>
+
+              <!-- Step 3 -->
+              <line x1="440" y1="150" x2="264" y2="150" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-m7-r)"/>
+              <text x="352" y="144" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" fill="var(--on-surface-variant)">3. returns access JWT (refresh stays here)</text>
+
+              <!-- Step 4 -->
+              <line x1="260" y1="178" x2="611" y2="178" stroke="var(--positive)" stroke-width="1.8" marker-end="url(#arr-m7-r)"/>
+              <text x="438" y="172" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" font-weight="600" fill="var(--on-surface)">4. Authorization: Bearer &lt;JWT&gt; (+ mTLS)</text>
+            </svg>
+          </div>
+        </div>
 
         <!-- Opaque Cookie vs JWT vs Sticky Sessions Matrix -->
         <div class="agnostic-panel" id="cookie-matrix-panel">
