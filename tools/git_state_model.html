@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git State Model &amp; CLI Guide · Developer Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--ff-sans); background: var(--bg-page); color: var(--on-surface); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; line-height: 1.6; background: var(--bg-page); color: var(--on-surface); overflow-x: hidden; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    pre { margin: 0; padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-subtle); overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: var(--on-surface); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: var(--primary-container); color: var(--primary);
+      font-family: var(--ff-mono); font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 13px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--on-surface);
+      font-family: var(--ff-sans); font-size: 12.5px; font-weight: 500; cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+
+    .layout-shell {
+      max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .toc-sidebar {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    @media (max-width: 900px) { .toc-sidebar { position: static; max-height: none; } }
+    .toc-heading { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-muted); padding: 0 6px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: block; padding: 8px 10px; border-radius: var(--radius-md);
+      text-decoration: none; font-size: 13px; font-weight: 500; color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-links-group { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px; }
+
+    .content-stream { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    .hero-card, .module-card {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); padding: 26px 28px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 84px;
+    }
+    @media (max-width: 600px) { .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); } }
+    .eyebrow { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-title { font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+    .module-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .module-title { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .badge {
+      font-family: var(--ff-mono); font-size: 11.5px; padding: 3px 10px; border-radius: var(--radius-full);
+      background: var(--surface-dim); border: 1px solid var(--border-subtle); color: var(--on-surface-variant);
+    }
+
+    .callout {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+      padding: 12px 16px; font-size: 13.5px; line-height: 1.5;
+    }
+    .callout strong { color: var(--on-primary-container); }
+
+    .diagram-stage {
+      background: var(--bg-page); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 14px; overflow-x: auto;
+    }
+    svg.arch-svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .info-box {
+      background: var(--surface-dim); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .info-box h4 { font-size: 14px; }
+    .info-box p { font-size: 13px; line-height: 1.5; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.8px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; line-height: 1.45; }
+    th { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--on-surface-muted); background: var(--surface-dim); }
+    tr:last-child td { border-bottom: none; }
+
+    .cmd-label { font-family: var(--ff-mono); font-size: 11px; font-weight: 600; color: var(--on-surface-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">GIT</div>
+        <div>
+          <div class="brand-title">Git State Model &amp; CLI Guide</div>
+          <span class="brand-subtitle">EngHub · Developer Tools (<code>tools/git_state_model.html</code>)</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a class="btn" href="../index.html">&larr; EngHub Home</a>
+        <a class="btn" href="./docker_cli_guide.html">Docker CLI Guide</a>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu">
+      <span class="toc-heading">Sections</span>
+      <ul class="toc-list">
+        <li><a class="toc-link is-current" href="#sec-model">1. 4-Stage State Model</a></li>
+        <li><a class="toc-link" href="#sec-daily">2. Daily Workflow Commands</a></li>
+        <li><a class="toc-link" href="#sec-sync">3. Fetch, Pull, Merge &amp; Rebase</a></li>
+        <li><a class="toc-link" href="#sec-undo">4. Undoing Changes Safely</a></li>
+        <li><a class="toc-link" href="#sec-enghub">5. EngHub Repo Example</a></li>
+      </ul>
+      <div class="toc-links-group">
+        <span class="toc-heading">Related Guides</span>
+        <a class="toc-link" href="./docker_cli_guide.html">Docker CLI &amp; Lifecycle</a>
+        <a class="toc-link" href="../platform_infrastructure_orchestration.html">Platform &amp; CI/CD Ops</a>
+        <a class="toc-link" href="../software_architecture_taxonomy.html">4-Axis Architecture</a>
+      </div>
+    </aside>
+
+    <main class="content-stream">
+      <section class="hero-card">
+        <span class="eyebrow">Developer Tools · Version Control</span>
+        <h1 class="hero-title">Understanding Git as a State-Transition Machine</h1>
+        <p>Every Git command simply moves snapshots of your files between four areas: <strong>Working Directory</strong>, <strong>Staging Area (Index)</strong>, <strong>Local Repository</strong>, and <strong>Remote Repository</strong>.</p>
+      </section>
+
+      <section class="module-card" id="sec-model">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 1 · Mental Model</span>
+            <h2 class="module-title">The 4-Stage State-Transition Diagram</h2>
+          </div>
+          <span class="badge">Core Diagram</span>
+        </div>
+
+        <div class="diagram-stage">
+          <svg class="arch-svg" viewBox="0 0 720 236" role="img" aria-label="Git 4-stage state transition diagram">
+            <defs>
+              <marker id="arr-p" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arr-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--positive)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arr-w" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--warning)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Boxes -->
+            <rect x="16" y="64" width="144" height="72" rx="14" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="88" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Working Dir</text>
+            <text x="88" y="114" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-muted)">editable files</text>
+
+            <rect x="196" y="64" width="144" height="72" rx="14" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="268" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Staging Area</text>
+            <text x="268" y="114" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-muted)">Index / next commit</text>
+
+            <rect x="376" y="64" width="144" height="72" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="448" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-primary-container)">Local Repo</text>
+            <text x="448" y="114" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-primary-container)">HEAD &amp; .git commits</text>
+
+            <rect x="556" y="64" width="148" height="72" rx="14" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.6"/>
+            <text x="630" y="94" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Remote Repo</text>
+            <text x="630" y="114" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-variant)">origin (GitHub)</text>
+
+            <!-- Forward arrows -->
+            <line x1="160" y1="88" x2="192" y2="88" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-p)"/>
+            <text x="176" y="54" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">git add</text>
+
+            <line x1="340" y1="88" x2="372" y2="88" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-p)"/>
+            <text x="356" y="54" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">git commit</text>
+
+            <line x1="520" y1="88" x2="552" y2="88" stroke="var(--positive)" stroke-width="1.8" marker-end="url(#arr-g)"/>
+            <text x="536" y="54" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--positive)">git push</text>
+
+            <!-- Reverse arrows -->
+            <line x1="556" y1="118" x2="524" y2="118" stroke="var(--positive)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+            <text x="538" y="154" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--positive)">git fetch</text>
+
+            <line x1="376" y1="118" x2="344" y2="118" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-w)"/>
+            <text x="358" y="154" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--warning)">reset --soft</text>
+
+            <line x1="196" y1="118" x2="164" y2="118" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-w)"/>
+            <text x="178" y="154" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--warning)">restore</text>
+
+            <!-- Long span: git pull & git diff -->
+            <path d="M 630 136 L 630 182 Q 630 192 620 192 L 98 192 Q 88 192 88 182 L 88 140" fill="none" stroke="var(--positive)" stroke-width="1.5" marker-end="url(#arr-g)"/>
+            <rect x="275" y="178" width="170" height="26" rx="13" fill="var(--surface)" stroke="var(--positive)" stroke-width="1.2"/>
+            <text x="360" y="195" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--on-surface)">git pull (fetch + merge)</text>
+
+            <path d="M 88 64 L 88 30 Q 88 20 98 20 L 438 20 Q 448 20 448 30 L 448 60" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="268" y="15" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">git status · git diff (working vs. index) · git diff --staged (index vs. HEAD)</text>
+          </svg>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-box">
+            <h4>Working Directory</h4>
+            <p>The plain files checked out on disk that you edit directly in your IDE or editor.</p>
+          </div>
+          <div class="info-box">
+            <h4>Staging Area (Index)</h4>
+            <p>A draft snapshot of exactly which edits will be included in the next commit.</p>
+          </div>
+          <div class="info-box">
+            <h4>Local Repository (<code>.git</code>)</h4>
+            <p>Immutable commit history and branches stored locally on your workstation.</p>
+          </div>
+          <div class="info-box">
+            <h4>Remote Repository (<code>origin</code>)</h4>
+            <p>Shared server copy (e.g., GitHub) used to collaborate and trigger CI/CD pipelines.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-daily">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 2 · Cheatsheet</span>
+            <h2 class="module-title">Daily Status, Stage &amp; Commit Commands</h2>
+          </div>
+          <span class="badge">Workstation Essentials</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Transition</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>git status</code></td><td>Inspect</td><td>Shows modified, staged, and untracked files across stages.</td></tr>
+              <tr><td><code>git diff</code></td><td>Working &harr; Staging</td><td>Line-by-line unstaged changes. Use <code>git diff --staged</code> for staged vs. HEAD.</td></tr>
+              <tr><td><code>git add &lt;path&gt;</code></td><td>Working &rarr; Staging</td><td>Stage specific files (or <code>git add -p</code> for interactive hunks).</td></tr>
+              <tr><td><code>git commit -m "..."</code></td><td>Staging &rarr; Local Repo</td><td>Records the staged snapshot as a permanent commit on the current branch.</td></tr>
+              <tr><td><code>git log --oneline -n 10</code></td><td>Inspect Local Repo</td><td>Compact graph of the last 10 commits.</td></tr>
+              <tr><td><code>git switch -c feat/name</code></td><td>Branch</td><td>Create and switch to a new feature branch.</td></tr>
+              <tr><td><code>git push -u origin main</code></td><td>Local &rarr; Remote</td><td>Upload commits and link upstream tracking branch.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-sync">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 3 · History &amp; Sync</span>
+            <h2 class="module-title">Fetch vs. Pull &amp; Merge vs. Rebase</h2>
+          </div>
+          <span class="badge">Branch Integration</span>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-box">
+            <h4><code>git fetch</code> vs. <code>git pull</code></h4>
+            <p><strong><code>fetch</code></strong> downloads remote commits into <code>origin/main</code> without touching your working branch—safe to inspect first. <strong><code>pull</code></strong> runs <code>fetch</code> followed immediately by <code>merge</code> (or <code>rebase</code> with <code>--rebase</code>).</p>
+          </div>
+          <div class="info-box">
+            <h4><code>git merge</code> vs. <code>git rebase</code></h4>
+            <p><strong><code>merge</code></strong> preserves exact branch history with a merge commit (safest for shared branches). <strong><code>rebase</code></strong> replays your local commits on top of the target branch for a linear history—only rebase commits you haven't pushed to a shared branch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-undo">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 4 · Recovery</span>
+            <h2 class="module-title">Undoing Changes Safely</h2>
+          </div>
+          <span class="badge">By Stage</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Goal</th><th>Command</th><th>Rewrites History?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Discard unstaged edit in working file</td><td><code>git restore &lt;file&gt;</code></td><td>No (overwrites working copy only)</td></tr>
+              <tr><td>Unstage a file (keep edits on disk)</td><td><code>git restore --staged &lt;file&gt;</code></td><td>No</td></tr>
+              <tr><td>Undo last commit, keep changes staged</td><td><code>git reset --soft HEAD~1</code></td><td>Yes (local only)</td></tr>
+              <tr><td>Undo a pushed commit safely</td><td><code>git revert &lt;commit-sha&gt;</code></td><td>No (creates a new inverse commit)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-enghub">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 5 · Concrete Example</span>
+            <h2 class="module-title">EngHub Repo Deployment Workflow</h2>
+          </div>
+          <span class="badge">GitHub Actions &rarr; Firebase</span>
+        </div>
+        <p>Pushing to <code>main</code> in <code>harryitpro/eng-knowledge-base</code> automatically triggers the GitHub Actions workflow that deploys to Firebase Hosting (<code>enghub-dev</code>):</p>
+        <pre>cd /Users/harryxu/WorkSpace/eng-knowledge-base
+git status
+git add tools/git_state_model.html tools/docker_cli_guide.html index.html
+git commit -m "Add Git and Docker guides under tools/"
+git push origin main</pre>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocBtn = document.getElementById('toc-toggle-btn');
+      const shell = document.getElementById('layout-shell');
+
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        if (themeBtn) themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        try { localStorage.setItem('enghub-theme', t); } catch (_) {}
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+        else applyTheme('dark');
+      } catch (_) { applyTheme('dark'); }
+
+      themeBtn?.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      let collapsed = false;
+      tocBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        shell?.classList.toggle('toc-collapsed', collapsed);
+        tocBtn.setAttribute('aria-expanded', String(!collapsed));
+        tocBtn.textContent = collapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      const sections = Array.from(document.querySelectorAll('main .module-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window && sections.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(s => obs.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

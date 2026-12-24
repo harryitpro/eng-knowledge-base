@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker CLI &amp; Lifecycle Guide · Developer Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--ff-sans); background: var(--bg-page); color: var(--on-surface); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; line-height: 1.6; background: var(--bg-page); color: var(--on-surface); overflow-x: hidden; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    pre { margin: 0; padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-subtle); overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: var(--on-surface); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: var(--primary-container); color: var(--primary);
+      font-family: var(--ff-mono); font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 13px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--on-surface);
+      font-family: var(--ff-sans); font-size: 12.5px; font-weight: 500; cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+
+    .layout-shell {
+      max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .toc-sidebar {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    @media (max-width: 900px) { .toc-sidebar { position: static; max-height: none; } }
+    .toc-heading { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-muted); padding: 0 6px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: block; padding: 8px 10px; border-radius: var(--radius-md);
+      text-decoration: none; font-size: 13px; font-weight: 500; color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-links-group { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px; }
+
+    .content-stream { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    .hero-card, .module-card {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); padding: 26px 28px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 84px;
+    }
+    @media (max-width: 600px) { .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); } }
+    .eyebrow { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-title { font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+    .module-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .module-title { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .badge {
+      font-family: var(--ff-mono); font-size: 11.5px; padding: 3px 10px; border-radius: var(--radius-full);
+      background: var(--surface-dim); border: 1px solid var(--border-subtle); color: var(--on-surface-variant);
+    }
+
+    .callout {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+      padding: 12px 16px; font-size: 13.5px; line-height: 1.5;
+    }
+    .callout strong { color: var(--on-primary-container); }
+
+    .diagram-stage {
+      background: var(--bg-page); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 14px; overflow-x: auto;
+    }
+    svg.arch-svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .info-box {
+      background: var(--surface-dim); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .info-box h4 { font-size: 14px; }
+    .info-box p { font-size: 13px; line-height: 1.5; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 12.8px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; line-height: 1.45; }
+    th { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--on-surface-muted); background: var(--surface-dim); }
+    tr:last-child td { border-bottom: none; }
+
+    .cmd-label { font-family: var(--ff-mono); font-size: 11px; font-weight: 600; color: var(--on-surface-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">DKR</div>
+        <div>
+          <div class="brand-title">Docker CLI &amp; Lifecycle Guide</div>
+          <span class="brand-subtitle">EngHub · Developer Tools (<code>tools/docker_cli_guide.html</code>)</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a class="btn" href="../index.html">&larr; EngHub Home</a>
+        <a class="btn" href="./git_state_model.html">Git State Model</a>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu">
+      <span class="toc-heading">Sections</span>
+      <ul class="toc-list">
+        <li><a class="toc-link is-current" href="#sec-model">1. Docker State Model</a></li>
+        <li><a class="toc-link" href="#sec-git-compare">2. Git vs. Docker Mapping</a></li>
+        <li><a class="toc-link" href="#sec-cli">3. Essential CLI Cheatsheet</a></li>
+        <li><a class="toc-link" href="#sec-lab">4. Mac Mini Kafka Lab</a></li>
+        <li><a class="toc-link" href="#sec-prod">5. Docker vs. Production Runtimes</a></li>
+      </ul>
+      <div class="toc-links-group">
+        <span class="toc-heading">Related Guides</span>
+        <a class="toc-link" href="./git_state_model.html">Git State Model &amp; CLI</a>
+        <a class="toc-link" href="../platform_infrastructure_orchestration.html">Platform &amp; Kubernetes</a>
+        <a class="toc-link" href="../software_architecture_taxonomy.html">4-Axis Architecture</a>
+      </div>
+    </aside>
+
+    <main class="content-stream">
+      <section class="hero-card">
+        <span class="eyebrow">Developer Tools · Containers</span>
+        <h1 class="hero-title">Docker Artifacts, Container Lifecycle &amp; Daily CLI</h1>
+        <p>Docker moves an application from a <strong>Dockerfile + Build Context</strong> into an immutable <strong>Image</strong> (stored locally or in a <strong>Registry</strong>), and stamps out runnable <strong>Containers</strong> from that image.</p>
+      </section>
+
+      <section class="module-card" id="sec-model">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 1 · Mental Model</span>
+            <h2 class="module-title">Docker State-Transition &amp; Lifecycle Diagram</h2>
+          </div>
+          <span class="badge">Build &rarr; Ship &rarr; Run</span>
+        </div>
+
+        <div class="diagram-stage">
+          <svg class="arch-svg" viewBox="0 0 720 264" role="img" aria-label="Docker artifact and container lifecycle state transition diagram">
+            <defs>
+              <marker id="d-arr-p" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="d-arr-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--positive)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="d-arr-m" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Build & Registry -->
+            <rect x="24" y="24" width="166" height="68" rx="14" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="107" y="54" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Dockerfile + Code</text>
+            <text x="107" y="72" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-muted)">Build Context</text>
+
+            <rect x="274" y="24" width="172" height="68" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="360" y="54" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-primary-container)">Local Image</text>
+            <text x="360" y="72" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-primary-container)">Immutable Layers</text>
+
+            <rect x="530" y="24" width="166" height="68" rx="14" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.6"/>
+            <text x="613" y="54" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Remote Registry</text>
+            <text x="613" y="72" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-surface-variant)">Docker Hub · GHCR · ECR</text>
+
+            <line x1="190" y1="58" x2="270" y2="58" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#d-arr-p)"/>
+            <text x="230" y="48" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" font-weight="600" fill="var(--primary)">docker build</text>
+
+            <line x1="446" y1="48" x2="526" y2="48" stroke="var(--positive)" stroke-width="1.7" marker-end="url(#d-arr-g)"/>
+            <text x="486" y="39" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" font-weight="600" fill="var(--positive)">docker push</text>
+
+            <line x1="530" y1="70" x2="450" y2="70" stroke="var(--positive)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#d-arr-g)"/>
+            <text x="490" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--positive)">docker pull</text>
+
+            <!-- Vertical arrow to Container Lifecycle -->
+            <line x1="360" y1="92" x2="360" y2="128" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#d-arr-p)"/>
+            <text x="424" y="114" font-family="var(--ff-mono)" font-size="9.2" font-weight="600" fill="var(--primary)">docker run / create</text>
+
+            <!-- Container Lifecycle Box -->
+            <rect x="24" y="132" width="672" height="114" rx="18" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <text x="42" y="154" font-family="var(--ff-mono)" font-size="10" font-weight="600" fill="var(--on-surface-muted)">CONTAINER LIFECYCLE (WRITABLE LAYER ON TOP OF IMAGE)</text>
+
+            <rect x="46" y="170" width="124" height="54" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3"/>
+            <text x="108" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface)">Created</text>
+
+            <rect x="220" y="170" width="132" height="54" rx="12" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.6"/>
+            <text x="286" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-surface)">Running</text>
+
+            <rect x="402" y="170" width="124" height="54" rx="12" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.4"/>
+            <text x="464" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface)">Paused</text>
+
+            <rect x="562" y="170" width="118" height="54" rx="12" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="1.4"/>
+            <text x="621" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface)">Exited</text>
+
+            <line x1="170" y1="197" x2="216" y2="197" stroke="var(--positive)" stroke-width="1.6" marker-end="url(#d-arr-g)"/>
+            <text x="193" y="189" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" fill="var(--on-surface-variant)">start</text>
+
+            <line x1="352" y1="189" x2="398" y2="189" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#d-arr-m)"/>
+            <line x1="402" y1="205" x2="356" y2="205" stroke="var(--on-surface-variant)" stroke-width="1.4" marker-end="url(#d-arr-m)"/>
+            <text x="377" y="181" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.4" fill="var(--on-surface-variant)">pause /</text>
+            <text x="377" y="218" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.4" fill="var(--on-surface-variant)">unpause</text>
+
+            <path d="M 286 224 L 286 236 Q 286 240 292 240 L 615 240 Q 621 240 621 236 L 621 227" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.3" marker-end="url(#d-arr-m)"/>
+            <text x="464" y="236" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" fill="var(--on-surface-variant)">docker stop / kill (docker rm deletes Exited container)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-git-compare">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 2 · Mental Model Bridge</span>
+            <h2 class="module-title">Git vs. Docker Comparison</h2>
+          </div>
+          <span class="badge">Side-by-Side</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Git Concept</th><th>Docker Equivalent</th><th>Key Difference</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Working Directory</strong></td><td><strong>Dockerfile + Build Context</strong></td><td>Editable source files and build recipe on disk.</td></tr>
+              <tr><td><strong>Staging Area</strong> (<code>git add</code>)</td><td><em>No exact stage</em> (build cache layers)</td><td><code>docker build</code> goes straight from Dockerfile to image.</td></tr>
+              <tr><td><strong>Local Repository</strong></td><td><strong>Local Image</strong> (<code>docker images</code>)</td><td>Immutable, read-only layered template—like a compiled commit.</td></tr>
+              <tr><td><strong>Remote Repository</strong> (<code>origin</code>)</td><td><strong>Registry</strong> (Docker Hub, GHCR, ECR)</td><td>Central store where images are shared via <code>push</code> / <code>pull</code>.</td></tr>
+              <tr><td><em>No direct equivalent</em></td><td><strong>Container</strong> (<code>docker ps</code>)</td><td>Live running instance stamped from an image with a thin writable layer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-cli">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 3 · Cheatsheet</span>
+            <h2 class="module-title">Essential Daily Docker CLI Commands</h2>
+          </div>
+          <span class="badge">Quick Reference</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Command</th><th>What It Does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Images</strong></td><td><code>docker build -t my-app:1.0 .</code></td><td>Build a local image from the current directory's <code>Dockerfile</code>.</td></tr>
+              <tr><td><strong>Images</strong></td><td><code>docker images</code> / <code>docker pull &lt;img&gt;</code></td><td>List local images or download one from a registry.</td></tr>
+              <tr><td><strong>Lifecycle</strong></td><td><code>docker ps</code> / <code>docker ps -a</code></td><td>List running containers (or all including <code>Exited</code>).</td></tr>
+              <tr><td><strong>Lifecycle</strong></td><td><code>docker start|stop|restart &lt;name&gt;</code></td><td>Move an existing container between <code>Running</code> and <code>Exited</code>.</td></tr>
+              <tr><td><strong>Debug</strong></td><td><code>docker logs --tail 30 &lt;name&gt;</code></td><td>Print recent stdout/stderr logs from a container.</td></tr>
+              <tr><td><strong>Debug</strong></td><td><code>docker exec -it &lt;name&gt; sh</code></td><td>Open an interactive shell inside a running container.</td></tr>
+              <tr><td><strong>Debug</strong></td><td><code>docker inspect &lt;name&gt;</code></td><td>Dump full JSON configuration, env vars, mounts, and network info.</td></tr>
+              <tr><td><strong>Cleanup</strong></td><td><code>docker rm &lt;name&gt;</code> / <code>docker rmi &lt;img&gt;</code></td><td>Delete a stopped container or remove a local image.</td></tr>
+              <tr><td><strong>Compose</strong></td><td><code>docker compose ls -a</code></td><td>List Docker Compose stacks and their project paths.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-lab">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 4 · Local Lab</span>
+            <h2 class="module-title">Example: Kafka &amp; Kafbat UI on <code>Harrys-Mac-mini.local</code></h2>
+          </div>
+          <span class="badge">Ports 9092 &amp; 8080</span>
+        </div>
+        <p>Your Mac mini runs two containers from a Compose stack (<code>docker_local</code>): <code>kafka</code> (<code>apache/kafka:latest</code> on port <code>9092</code>) and <code>docker_local-kafka-ui-1</code> (<code>ghcr.io/kafbat/kafka-ui:latest</code> on port <code>8080</code>).</p>
+
+        <div>
+          <span class="cmd-label">List topics &amp; inspect the <code>orders</code> topic</span>
+          <pre>docker exec kafka /opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh   --topic orders --from-beginning --bootstrap-server localhost:9092</pre>
+        </div>
+
+        <div class="callout">
+          <strong>Port 8080 note:</strong> Open Kafbat UI at <code>http://Harrys-Mac-mini.local:8080</code> from your MacBook Pro. Stop it with <code>docker stop docker_local-kafka-ui-1</code> whenever you need port <code>8080</code> free for the Nginx/Apache load-balancing lab.
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-prod">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 5 · Production Context</span>
+            <h2 class="module-title">Docker vs. Production Container Runtimes</h2>
+          </div>
+          <span class="badge">Dev vs. K8s</span>
+        </div>
+        <div class="card-grid">
+          <div class="info-box">
+            <h4>Local Dev &amp; CI Builds</h4>
+            <p><strong>Docker</strong> (Docker Desktop / Engine, <code>Dockerfile</code>, Compose) is the standard tool for building OCI images and running isolated multi-service stacks locally.</p>
+          </div>
+          <div class="info-box">
+            <h4>Production Kubernetes</h4>
+            <p>Clusters typically run <strong><code>containerd</code></strong> or <strong><code>CRI-O</code></strong> (backed by low-level OCI runtimes like <strong><code>runc</code></strong>). Because the image format is standardized, skills from the <code>docker</code> CLI transfer directly to <code>kubectl</code>, <code>nerdctl</code>, and <code>podman</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocBtn = document.getElementById('toc-toggle-btn');
+      const shell = document.getElementById('layout-shell');
+
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        if (themeBtn) themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        try { localStorage.setItem('enghub-theme', t); } catch (_) {}
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        if (saved === 'light' || saved === 'dark') applyTheme(saved);
+        else applyTheme('dark');
+      } catch (_) { applyTheme('dark'); }
+
+      themeBtn?.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      let collapsed = false;
+      tocBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        shell?.classList.toggle('toc-collapsed', collapsed);
+        tocBtn.setAttribute('aria-expanded', String(!collapsed));
+        tocBtn.textContent = collapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      const sections = Array.from(document.querySelectorAll('main .module-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window && sections.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(s => obs.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

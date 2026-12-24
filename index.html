@@ -245,6 +245,40 @@
               </button>
             </div>
           </div>
+
+          <!-- Developer Tools Dropdown -->
+          <div class="relative dropdown-group" id="dd-tools">
+            <button type="button" data-dropdown-toggle="dd-tools" id="nav-tools" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+              <span>Developer Tools</span>
+              <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
+              <button type="button" data-route="git-tool" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7a2 2 0 100-4 2 2 0 000 4zm0 14a2 2 0 100-4 2 2 0 000 4zm10-7a2 2 0 100-4 2 2 0 000 4zM8 7v10m0-5h8" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-medium">Git State Model &amp; CLI</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">tools/git_state_model.html</div>
+                </div>
+              </button>
+              <button type="button" data-route="docker-tool" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-medium">Docker CLI &amp; Lifecycle</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">tools/docker_cli_guide.html</div>
+                </div>
+              </button>
+            </div>
+          </div>
         </nav>
 
         <!-- Right Controls: Persistent Global Search + Theme Toggle + Mobile Menu -->
@@ -327,6 +361,9 @@
       <button type="button" data-route="graphql-java-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GraphQL Java Demo</button>
       <button type="button" data-route="gof-patterns-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GoF Design Patterns Demo</button>
       <button type="button" data-route="api-aggregator-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">API Aggregator Demo</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Developer Tools</div>
+      <button type="button" data-route="git-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Git State Model &amp; CLI</button>
+      <button type="button" data-route="docker-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docker CLI &amp; Lifecycle</button>
     </div>
   </header>
 
@@ -384,7 +421,7 @@
           <span class="text-blue-600 dark:text-[#60a5fa]">Modern Systems</span>
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-          A curated hub featuring 5 interactive HTML tutorials and 6 live interactive demos &amp; visualizations.
+          A curated hub featuring 5 interactive HTML tutorials, 6 live demos, and 2 developer tool guides.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button type="button" data-route="docs" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all">
@@ -435,6 +472,20 @@
           <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#1a2234] text-xs font-mono text-slate-600 dark:text-slate-300">Clean Build · Zero Syntax Errors</span>
         </div>
         <div class="divide-y divide-slate-200 dark:divide-[#243047]">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400">New Tool</span>
+              <button type="button" data-route="docker-tool" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Docker CLI &amp; Lifecycle Guide — Build, Ship &amp; Run</button>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Tools / docker_cli_guide.html</span>
+          </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-orange-500/15 text-orange-600 dark:text-orange-400">New Tool</span>
+              <button type="button" data-route="git-tool" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Git State Model &amp; CLI Guide — 4-Stage Transitions</button>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Tools / git_state_model.html</span>
+          </div>
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
               <span class="px-2 py-0.5 rounded text-xs font-mono bg-teal-500/15 text-teal-600 dark:text-teal-400">New Demo</span>
@@ -521,22 +572,26 @@
         <div class="space-y-1">
           <div class="text-xs font-mono font-semibold text-blue-600 dark:text-[#60a5fa]">Local Tutorial Folder Layout</div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Keep all 5 doc HTML files (and demo files) in the same folder as <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code> so <strong>Read Full Guide</strong> loads them in the embedded viewer.
+            Keep the 5 doc HTML files beside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code>, the 6 demos inside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">./demos/</code>, and the 2 tool guides inside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">./tools/</code>.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <pre id="folder-layout-snippet" class="px-3 py-2 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-[11px] leading-snug border border-[#243047] overflow-x-auto">./index.html
 ./software_architecture_taxonomy.html
-./graphql_application_development_in_java.html
 ./apache_kafka_foundations.html
 ./interview_questions.html
 ./platform_infrastructure_orchestration.html
 ./data_storage_and_nosql.html
-./algorithm_demos.html
-./fastapi_github_pr_demo.html
-./kubernetes_enghub_deployment_demo.html
-./gof_design_patterns_demo.html
-./api_composition_aggregator_demo.html</pre>
+./demos/
+  algorithm_demos.html
+  api_composition_aggregator_demo.html
+  fastapi_github_pr_demo.html
+  gof_design_patterns_demo.html
+  graphql_application_development_in_java.html
+  kubernetes_enghub_deployment_demo.html
+./tools/
+  docker_cli_guide.html
+  git_state_model.html</pre>
           <button type="button" id="copy-layout-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-xs font-semibold transition-colors shrink-0">
             Copy Layout
           </button>
@@ -554,17 +609,17 @@
           <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Algorithm Demos &amp; Data Structures</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./algorithm_demos.html</code> to keep <code>index.html</code> lightweight.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/algorithm_demos.html</code> to keep <code>index.html</code> lightweight.
           </p>
         </div>
-        <a href="./algorithm_demos.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/algorithm_demos.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="algo-demos-iframe"
-          src="./algorithm_demos.html"
+          src="./demos/algorithm_demos.html"
           title="Algorithm Demos & Fundamental Data Structures"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
@@ -579,17 +634,17 @@
           <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">DEMOS / FASTAPI</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">FastAPI GitHub PR Creator</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./fastapi_github_pr_demo.html</code> — interactive PR UI, 4-Axis overview, and <code>main.py</code> blueprint.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/fastapi_github_pr_demo.html</code> — interactive PR UI, 4-Axis overview, and <code>main.py</code> blueprint.
           </p>
         </div>
-        <a href="./fastapi_github_pr_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/fastapi_github_pr_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="fastapi-pr-iframe"
-          src="./fastapi_github_pr_demo.html"
+          src="./demos/fastapi_github_pr_demo.html"
           title="FastAPI GitHub PR Creator Demo"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
@@ -604,17 +659,17 @@
           <div class="text-xs font-mono text-purple-600 dark:text-purple-400 mb-1">DEMOS / KUBERNETES</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Kubernetes &amp; EngHub Deployment Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./kubernetes_enghub_deployment_demo.html</code> — local Mac mini Colima + <code>kind</code> cluster, 6-Pod rollout, verification, and remote browser access.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/kubernetes_enghub_deployment_demo.html</code> — local Mac mini Colima + <code>kind</code> cluster, 6-Pod rollout, verification, and remote browser access.
           </p>
         </div>
-        <a href="./kubernetes_enghub_deployment_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/kubernetes_enghub_deployment_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="k8s-deploy-demo-iframe"
-          src="./kubernetes_enghub_deployment_demo.html"
+          src="./demos/kubernetes_enghub_deployment_demo.html"
           title="Kubernetes Cluster and EngHub Deployment Demo"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
@@ -629,17 +684,17 @@
           <div class="text-xs font-mono text-pink-600 dark:text-pink-400 mb-1">DEMOS / GRAPHQL</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">GraphQL Application Development in Java</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./graphql_application_development_in_java.html</code> — Spring for GraphQL, SDL explorer, N+1 simulator, and mock playground.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/graphql_application_development_in_java.html</code> — Spring for GraphQL, SDL explorer, N+1 simulator, and mock playground.
           </p>
         </div>
-        <a href="./graphql_application_development_in_java.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/graphql_application_development_in_java.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="graphql-java-demo-iframe"
-          src="./graphql_application_development_in_java.html"
+          src="./demos/graphql_application_development_in_java.html"
           title="GraphQL Application Development in Java"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
@@ -654,17 +709,17 @@
           <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">DEMOS / GOF PATTERNS</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">GoF Design Patterns Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./gof_design_patterns_demo.html</code> — 12 core Creational, Structural &amp; Behavioral patterns with Java / Spring usage.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/gof_design_patterns_demo.html</code> — 12 core Creational, Structural &amp; Behavioral patterns with Java / Spring usage.
           </p>
         </div>
-        <a href="./gof_design_patterns_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/gof_design_patterns_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="gof-patterns-demo-iframe"
-          src="./gof_design_patterns_demo.html"
+          src="./demos/gof_design_patterns_demo.html"
           title="GoF Design Patterns Demo (Java and Spring Framework)"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
@@ -679,18 +734,68 @@
           <div class="text-xs font-mono text-teal-600 dark:text-teal-400 mb-1">DEMOS / ARCHITECTURE</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">API Composition / Aggregator Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./api_composition_aggregator_demo.html</code> — parallel promotion fan-out with 1s timeout &amp; Java 21 / Spring Boot code.
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/api_composition_aggregator_demo.html</code> — parallel promotion fan-out with 1s timeout &amp; Java 21 / Spring Boot code.
           </p>
         </div>
-        <a href="./api_composition_aggregator_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+        <a href="./demos/api_composition_aggregator_demo.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
           Open Standalone Page &rarr;
         </a>
       </div>
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
         <iframe
           id="api-aggregator-demo-iframe"
-          src="./api_composition_aggregator_demo.html"
+          src="./demos/api_composition_aggregator_demo.html"
           title="API Composition / Aggregator Demo"
+          class="w-full border-0"
+          style="height: 82vh; min-height: 680px;"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 10. DEVELOPER TOOLS > GIT STATE MODEL GUIDE -->
+    <section id="view-git-tool" class="spa-view hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-mono text-orange-600 dark:text-orange-400 mb-1">DEVELOPER TOOLS / GIT</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Git State Model &amp; CLI Guide</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./tools/git_state_model.html</code> — 4-stage transitions, daily commands, and safe recovery.
+          </p>
+        </div>
+        <a href="./tools/git_state_model.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+          Open Standalone Page &rarr;
+        </a>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
+        <iframe
+          id="git-tool-iframe"
+          src="./tools/git_state_model.html"
+          title="Git State Model and CLI Guide"
+          class="w-full border-0"
+          style="height: 82vh; min-height: 680px;"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 11. DEVELOPER TOOLS > DOCKER CLI GUIDE -->
+    <section id="view-docker-tool" class="spa-view hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-mono text-sky-600 dark:text-sky-400 mb-1">DEVELOPER TOOLS / DOCKER</div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Docker CLI &amp; Lifecycle Guide</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./tools/docker_cli_guide.html</code> — artifact/container lifecycle, Git mapping, and Mac mini Kafka lab.
+          </p>
+        </div>
+        <a href="./tools/docker_cli_guide.html" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:text-[#0b0f17] text-white text-xs sm:text-sm font-semibold transition-colors">
+          Open Standalone Page &rarr;
+        </a>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17]">
+        <iframe
+          id="docker-tool-iframe"
+          src="./tools/docker_cli_guide.html"
+          title="Docker CLI and Lifecycle Guide"
           class="w-full border-0"
           style="height: 82vh; min-height: 680px;"
         ></iframe>
@@ -713,6 +818,8 @@
         <button type="button" data-route="graphql-java-demo" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">GraphQL Java Demo</button>
         <button type="button" data-route="gof-patterns-demo" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">GoF Patterns</button>
         <button type="button" data-route="api-aggregator-demo" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">API Aggregator Demo</button>
+        <button type="button" data-route="git-tool" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Git Guide</button>
+        <button type="button" data-route="docker-tool" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Docker Guide</button>
       </div>
     </div>
   </footer>
@@ -997,6 +1104,28 @@
           'java 21', 'spring boot', 'webflux', 'promotion', 'microservices', 'bff'
         ]
       });
+      SEARCH_INDEX.push({
+        type: 'demo',
+        id: 'git-tool',
+        title: 'Git State Model & CLI Guide',
+        badge: 'Tool',
+        fields: [
+          'Git State Model & CLI Guide', 'tools/git_state_model.html', 'Developer Tools',
+          'git', 'staging', 'index', 'working directory', 'local repo', 'remote repo',
+          'add', 'commit', 'push', 'pull', 'fetch', 'merge', 'rebase', 'restore', 'reset', 'revert', 'github'
+        ]
+      });
+      SEARCH_INDEX.push({
+        type: 'demo',
+        id: 'docker-tool',
+        title: 'Docker CLI & Lifecycle Guide',
+        badge: 'Tool',
+        fields: [
+          'Docker CLI & Lifecycle Guide', 'tools/docker_cli_guide.html', 'Developer Tools',
+          'docker', 'dockerfile', 'image', 'container', 'registry', 'build', 'push', 'pull',
+          'run', 'ps', 'logs', 'exec', 'inspect', 'compose', 'kafka', 'kafbat', 'containerd', 'runc'
+        ]
+      });
 
       /* ------------------------------------------------------------------- */
       /* APPLICATION STATE                                                   */
@@ -1231,7 +1360,7 @@
             return;
           }
         } else {
-          var valid = ['home', 'docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo'];
+          var valid = ['home', 'docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo', 'git-tool', 'docker-tool'];
           var viewId = valid.indexOf(route) !== -1 ? route : 'home';
           state.route = viewId;
           activeSection = viewId;
@@ -1252,6 +1381,8 @@
           document.getElementById('nav-resources').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         } else if (activeSection === 'algorithms' || activeSection === 'fastapi-pr' || activeSection === 'k8s-deploy-demo' || activeSection === 'graphql-java-demo' || activeSection === 'gof-patterns-demo' || activeSection === 'api-aggregator-demo') {
           document.getElementById('nav-features').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
+        } else if (activeSection === 'git-tool' || activeSection === 'docker-tool') {
+          document.getElementById('nav-tools').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         }
 
         window.scrollTo(0, 0);
@@ -1516,7 +1647,7 @@
         // Boot initial route
         var rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
         if (rawHash.indexOf('docs/') === 0) navigateTo('doc:' + rawHash.slice(5));
-        else if (['home', 'docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo'].indexOf(rawHash) !== -1) navigateTo(rawHash);
+        else if (['home', 'docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo', 'git-tool', 'docker-tool'].indexOf(rawHash) !== -1) navigateTo(rawHash);
         else navigateTo('home');
       }
 
