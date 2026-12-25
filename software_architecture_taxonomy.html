@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v27)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v28)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v27 (+ 5 Visual Mental-Model Diagrams Across Modules 3–7)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v28 (+ Core Building Blocks in Module 1: Components, Connectors &amp; Data Elements)</span>
         </div>
       </div>
 
@@ -1201,6 +1201,7 @@
 
       <div class="toc-quick-box">
         <span class="toc-heading">Quick Jump &amp; Inspectors</span>
+        <button type="button" class="btn toc-quick-btn" id="jump-building-blocks-btn">Building Blocks (Mod 1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-mini-mono-btn">Microservice as Mini-Monolith</button>
         <button type="button" class="btn toc-quick-btn" id="jump-rest-btn">Inspect REST &amp; 6 Constraints</button>
         <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
@@ -1360,6 +1361,68 @@
         </div>
 
         <div class="inspector-deck" id="insp-overview" aria-live="polite"></div>
+
+        <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">FOUNDATIONAL ELEMENTS · BEFORE THE 4 AXES</span>
+              <h3 class="inspector-title">Components, Connectors &amp; Data Elements</h3>
+            </div>
+            <span class="inspector-badge">3 Core Building Blocks</span>
+          </div>
+
+          <p style="font-size: 13px; line-height: 1.55;">
+            Rooted in network-based software architecture theory (including Roy Fielding's REST architectural elements and earlier component-and-connector models), distributed and event-driven systems are analyzed around three foundational building blocks: <strong>components</strong>, <strong>connectors</strong>, and <strong>data elements</strong>.
+          </p>
+
+          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Components</h4>
+              <p>Processing and storage units that perform computation or maintain state—such as clients, servers, producers, consumers, stream processors, and read-model stores.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Connectors</h4>
+              <p>First-class mediators that coordinate communication, routing, buffering, caching, or translation—such as HTTP/gRPC links, proxies, brokers, topics/queues, and wire protocols.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Data Elements</h4>
+              <p>Information units carrying state and control context across connectors—such as resources, representations, events, commands, schemas, partition keys, offsets, and headers.</p>
+            </div>
+          </div>
+
+          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
+            <strong>Why This Matters for the 4 Axes &amp; Kafka:</strong> In asynchronous and event-driven systems, temporal and spatial decoupling lives inside the <strong>connector</strong> (broker/log buffering, retention, replay, and fan-out), while <strong>data elements</strong> split domain facts (<em>events</em>) from intent (<em>commands</em>) and carry essential control metadata (event IDs, partition keys, timestamps, trace IDs). See <a href="./apache_kafka_foundations.html#pre-0" style="color: var(--primary); font-weight: 600;">Apache Kafka Foundations · P0 &rarr;</a> for the deep-dive.
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Components, Connectors, and Data Elements Mapping">
+              <thead>
+                <tr>
+                  <th>Building Block</th>
+                  <th>Network-Based Systems Role</th>
+                  <th>EDA &amp; Apache Kafka Mapping</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Components</strong></td>
+                  <td>Compute and storage nodes (clients, origin servers, proxies, gateways).</td>
+                  <td>Producers, consumers, stream processors, stateful materializers, brokers hosting partition replicas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Connectors</strong></td>
+                  <td>Communication &amp; mediation mechanisms (client/server links, caches, resolvers, tunnels).</td>
+                  <td>Event channels (Kafka topics &amp; partitions), broker replication/transport links, consumer group coordination, DLQ routers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Elements</strong></td>
+                  <td>Resources, identifiers (URIs), representations, representation metadata, and control data.</td>
+                  <td>Event/command payloads, schemas, partition keys, record timestamps, offsets, correlation/idempotency headers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Separate where code runs from how it talks.</span>
@@ -5282,6 +5345,7 @@
       document.getElementById('theme-toggle')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
       document.getElementById('toc-toggle-btn')?.addEventListener('click', toggleToc);
 
+      document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => document.getElementById('building-blocks-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => document.getElementById('micro-vs-mono-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-rest-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_rest', 'rest-constraints-panel'));
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kafka Spring Boot Demo · EngHub Demos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--ff-sans); background: var(--bg-page); color: var(--on-surface); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; line-height: 1.6; background: var(--bg-page); color: var(--on-surface); overflow-x: hidden; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    code, pre, .mono { font-family: var(--ff-mono); }
+    pre { margin: 0; padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-subtle); overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: var(--on-surface); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .top-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: var(--primary-container); color: var(--primary);
+      font-family: var(--ff-mono); font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-subtitle { font-size: 12px; color: var(--on-surface-variant); display: block; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 6px 13px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--on-surface);
+      font-family: var(--ff-sans); font-size: 12.5px; font-weight: 500; cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+
+    .layout-shell {
+      max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 900px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .toc-sidebar {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    @media (max-width: 900px) { .toc-sidebar { position: static; max-height: none; } }
+    .toc-heading { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-muted); padding: 0 6px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: block; padding: 8px 10px; border-radius: var(--radius-md);
+      text-decoration: none; font-size: 13px; font-weight: 500; color: var(--on-surface-variant);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-links-group { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px; }
+
+    .content-stream { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    .hero-card, .module-card {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); padding: 26px 28px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 84px;
+    }
+    @media (max-width: 600px) { .hero-card, .module-card { padding: 18px; border-radius: var(--radius-lg); } }
+    .eyebrow { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-title { font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+    .module-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .module-title { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .badge {
+      font-family: var(--ff-mono); font-size: 11.5px; padding: 3px 10px; border-radius: var(--radius-full);
+      background: var(--surface-dim); border: 1px solid var(--border-subtle); color: var(--on-surface-variant);
+    }
+
+    .callout {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+      padding: 12px 16px; font-size: 13.5px; line-height: 1.5;
+    }
+    .callout strong { color: var(--on-primary-container); }
+
+    .diagram-stage {
+      background: var(--bg-page); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 14px; overflow-x: auto;
+    }
+    svg.arch-svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .info-box {
+      background: var(--surface-dim); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .info-box h4 { font-size: 14px; }
+    .info-box p { font-size: 13px; line-height: 1.5; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 12.8px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; line-height: 1.45; }
+    th { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--on-surface-muted); background: var(--surface-dim); }
+    tr:last-child td { border-bottom: none; }
+
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 6px;
+    }
+    .cmd-label { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; color: var(--on-surface-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .copy-btn {
+      appearance: none; font-family: var(--ff-mono); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--on-surface-variant);
+      cursor: pointer; transition: background-color 0.15s, color 0.15s;
+    }
+    .copy-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">KFK</div>
+        <div>
+          <div class="brand-title">Kafka Spring Boot Demo</div>
+          <span class="brand-subtitle">EngHub · Demos (<code>demos/kafka_spring_boot_demo.html</code>)</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a class="btn" href="../index.html">&larr; EngHub Home</a>
+        <a class="btn" href="../apache_kafka_foundations.html">Kafka Foundations</a>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu">
+      <span class="toc-heading">Sections</span>
+      <ul class="toc-list">
+        <li><a class="toc-link is-current" href="#sec-arch">1. Client-Server &amp; MEPs</a></li>
+        <li><a class="toc-link" href="#sec-setup">2. Local Docker Setup</a></li>
+        <li><a class="toc-link" href="#sec-cli">3. Kafka CLI Produce &amp; Consume</a></li>
+        <li><a class="toc-link" href="#sec-spring">4. Spring Boot Producer App</a></li>
+        <li><a class="toc-link" href="#sec-consumer">5. Consumer &amp; Print Out</a></li>
+        <li><a class="toc-link" href="#sec-test">6. Run &amp; Test Both Modes</a></li>
+      </ul>
+      <div class="toc-links-group">
+        <span class="toc-heading">Related Guides</span>
+        <a class="toc-link" href="../apache_kafka_foundations.html">Apache Kafka Foundations</a>
+        <a class="toc-link" href="../tools/docker_cli_guide.html">Docker CLI &amp; Lifecycle</a>
+        <a class="toc-link" href="../software_architecture_taxonomy.html">4-Axis Architecture</a>
+      </div>
+    </aside>
+
+    <main class="content-stream">
+      <section class="hero-card">
+        <span class="eyebrow">Demos · Apache Kafka · Java 21 / Spring Boot</span>
+        <h1 class="hero-title">End-to-End Kafka Demo: Docker, CLI &amp; Spring Boot</h1>
+        <p>A complete runnable walkthrough showing how to launch a local KRaft Kafka broker in Docker, send and read messages via CLI, and build a Spring Boot (<code>spring-kafka</code>) app with both <strong>synchronous</strong> and <strong>asynchronous</strong> producers plus a <code>@KafkaListener</code> consumer.</p>
+      </section>
+
+      <section class="module-card" id="sec-arch">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 1 · Architecture Mapping</span>
+            <h2 class="module-title">Client-Server Model &amp; Message Exchange Patterns (MEPs)</h2>
+          </div>
+          <span class="badge">Wire vs. App Layer</span>
+        </div>
+
+        <p>Both your Spring Boot <strong>producer</strong> and <strong>consumer</strong> are <strong>network clients</strong> that open persistent TCP connections (port <code>9092</code>) using Kafka's custom binary protocol (not HTTP) to the listening <strong>Kafka broker server</strong>. Even though Kafka enables Event-Driven Architecture (EDA) at the <em>application</em> layer, the <em>wire</em> interaction is strictly asymmetric <strong>Client &rarr; Server</strong>.</p>
+
+        <div class="diagram-stage">
+          <svg class="arch-svg" viewBox="0 0 720 212" role="img" aria-label="Kafka Client-Server TCP and MEP architecture diagram">
+            <defs>
+              <marker id="k-arr-p" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="k-arr-g" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--positive)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Producer Client -->
+            <rect x="20" y="54" width="176" height="104" rx="14" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.6"/>
+            <text x="108" y="84" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Producer Client</text>
+            <text x="108" y="102" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--primary)">Spring KafkaTemplate</text>
+            <text x="108" y="122" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">sync: .get(5s)</text>
+            <text x="108" y="138" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">async: .whenComplete()</text>
+
+            <!-- Kafka Broker Server -->
+            <rect x="272" y="34" width="176" height="144" rx="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="360" y="64" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="700" fill="var(--on-primary-container)">Kafka Broker Server</text>
+            <text x="360" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--on-primary-container)">TCP :9092 (binary)</text>
+            <rect x="292" y="98" width="136" height="60" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.2"/>
+            <text x="360" y="118" text-anchor="middle" font-family="var(--ff-mono)" font-size="10" font-weight="600" fill="var(--on-surface)">Topic: orders</text>
+            <text x="360" y="134" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">Partition 0 · 1 · 2</text>
+            <text x="360" y="148" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" fill="var(--on-surface-muted)">Append-only commit log</text>
+
+            <!-- Consumer Client -->
+            <rect x="524" y="54" width="176" height="104" rx="14" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.6"/>
+            <text x="612" y="84" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Consumer Client</text>
+            <text x="612" y="102" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" fill="var(--positive)">@KafkaListener</text>
+            <text x="612" y="122" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-variant)">group.id =</text>
+            <text x="612" y="138" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-variant)">orders-demo-group</text>
+
+            <!-- Producer -> Broker arrows -->
+            <line x1="196" y1="88" x2="268" y2="88" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#k-arr-p)"/>
+            <text x="234" y="78" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" font-weight="600" fill="var(--primary)">Produce</text>
+            <line x1="272" y1="122" x2="200" y2="122" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#k-arr-p)"/>
+            <text x="234" y="138" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.3" fill="var(--on-surface-muted)">ACK (1 / all)</text>
+            <text x="234" y="150" text-anchor="middle" font-family="var(--ff-mono)" font-size="8" fill="var(--on-surface-muted)">none if acks=0</text>
+
+            <!-- Consumer -> Broker arrows -->
+            <line x1="524" y1="88" x2="452" y2="88" stroke="var(--positive)" stroke-width="1.8" marker-end="url(#k-arr-g)"/>
+            <text x="486" y="78" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" font-weight="600" fill="var(--positive)">Fetch (Poll)</text>
+            <line x1="448" y1="122" x2="520" y2="122" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#k-arr-g)"/>
+            <text x="486" y="138" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.3" fill="var(--on-surface-muted)">Record batch</text>
+
+            <text x="360" y="198" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.2" fill="var(--on-surface-muted)">Wire Layer: Asymmetric Client-Server over persistent TCP · App Layer: Pub/Sub, Work Queue &amp; Log Streaming</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Layer / Flow</th><th>MEP Classification</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Producer &rarr; Broker</strong> (<code>acks=0</code>)</td><td><strong>One-Way (Fire-and-Forget)</strong></td><td>Client sends record bytes over TCP and does not wait for a broker response.</td></tr>
+              <tr><td><strong>Producer &rarr; Broker</strong> (<code>acks=1</code> / <code>acks=all</code>)</td><td><strong>Request-Response</strong></td><td>Broker returns an acknowledgment (or error). Calling <code>.get()</code> blocks the thread (sync); <code>.whenComplete(...)</code> handles the response asynchronously.</td></tr>
+              <tr><td><strong>Consumer &rarr; Broker</strong></td><td><strong>Request-Response (Pull / Poll)</strong></td><td>Consumer repeatedly sends <code>Fetch</code> requests and receives record batches.</td></tr>
+              <tr><td><strong>Logical / App Layer</strong></td><td><strong>Pub/Sub, P2P Work Queue &amp; Log Streaming</strong></td><td>Distinct <code>group.id</code>s give 1:N Pub/Sub; shared <code>group.id</code> gives competing-consumer Work Queue; retained offsets enable replayable Log Streaming.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-setup">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 2 · Local Environment</span>
+            <h2 class="module-title">Set Up Kafka Locally with Docker (KRaft Mode)</h2>
+          </div>
+          <span class="badge">Port 9092</span>
+        </div>
+        <p>If you already have the <code>kafka</code> container running on <code>Harrys-Mac-mini.local</code> (<code>apache/kafka:latest</code> on port <code>9092</code>), skip straight to Section 3. To run a fresh single-node KRaft broker locally:</p>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">docker-compose.yml</span>
+            <button type="button" class="copy-btn" data-copy-target="code-compose">Copy</button>
+          </div>
+          <pre id="code-compose">services:
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1</pre>
+        </div>
+
+        <div class="callout">
+          <strong>Connecting from MacBook Pro to Mac mini:</strong> Set <code>KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://Harrys-Mac-mini.local:9092</code> on the broker so remote clients don't get redirected to <code>localhost</code>.
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">Start &amp; Verify Broker</span>
+            <button type="button" class="copy-btn" data-copy-target="code-start">Copy</button>
+          </div>
+          <pre id="code-start">docker compose up -d
+docker logs --tail 20 kafka</pre>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-cli">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 3 · CLI Walkthrough</span>
+            <h2 class="module-title">Send &amp; Read Messages via Kafka CLI</h2>
+          </div>
+          <span class="badge">/opt/kafka/bin</span>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">Create Topic, Produce &amp; Consume</span>
+            <button type="button" class="copy-btn" data-copy-target="code-cli">Copy</button>
+          </div>
+          <pre id="code-cli"># 1. Create the topic (safe to skip if 'orders' already exists)
+docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --create --if-not-exists --topic orders \
+  --partitions 3 --replication-factor 1 \
+  --bootstrap-server localhost:9092
+
+# 2. Produce messages from CLI (type lines, press Enter, Ctrl+C to exit)
+docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh \
+  --topic orders --bootstrap-server localhost:9092
+
+# 3. Consume messages from the beginning (in another terminal)
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic orders --from-beginning --bootstrap-server localhost:9092</pre>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-spring">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 4 · Java 21 / Spring Boot 3.4</span>
+            <h2 class="module-title">Spring Boot Producer App (Sync &amp; Async Modes)</h2>
+          </div>
+          <span class="badge">spring-kafka</span>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">pom.xml</span>
+            <button type="button" class="copy-btn" data-copy-target="code-pom">Copy</button>
+          </div>
+          <pre id="code-pom">&lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;3.4.1&lt;/version&gt;
+    &lt;/parent&gt;
+
+    &lt;groupId&gt;dev.enghub&lt;/groupId&gt;
+    &lt;artifactId&gt;kafka-demo&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+
+    &lt;properties&gt;
+        &lt;java.version&gt;21&lt;/java.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.kafka&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-kafka&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/project&gt;</pre>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">src/main/resources/application.yml</span>
+            <button type="button" class="copy-btn" data-copy-target="code-yml">Copy</button>
+          </div>
+          <pre id="code-yml">server:
+  port: 8081 # Avoids conflict if Kafbat UI is running on 8080
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all # "0" = One-Way fire-and-forget; "1" or "all" = Request-Response ACKs
+    consumer:
+      group-id: orders-demo-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer</pre>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">src/main/java/dev/enghub/kafkademo/KafkaDemoApplication.java</span>
+            <button type="button" class="copy-btn" data-copy-target="code-main">Copy</button>
+          </div>
+          <pre id="code-main">package dev.enghub.kafkademo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class KafkaDemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(KafkaDemoApplication.class, args);
+    }
+}</pre>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">src/main/java/dev/enghub/kafkademo/OrderProducerController.java</span>
+            <button type="button" class="copy-btn" data-copy-target="code-prod">Copy</button>
+          </div>
+          <pre id="code-prod">package dev.enghub.kafkademo;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.SendResult;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.concurrent.TimeUnit;
+
+@RestController
+@RequestMapping("/orders")
+public class OrderProducerController {
+
+    private static final String TOPIC = "orders";
+    private final KafkaTemplate&lt;String, String&gt; kafkaTemplate;
+
+    public OrderProducerController(KafkaTemplate&lt;String, String&gt; kafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+    }
+
+    /**
+     * Synchronous send: blocks the HTTP thread until the broker acknowledges (Request-Response).
+     */
+    @PostMapping("/sync")
+    public String sendSync(@RequestParam String key, @RequestBody String payload) throws Exception {
+        SendResult&lt;String, String&gt; result = kafkaTemplate
+                .send(TOPIC, key, payload)
+                .get(5, TimeUnit.SECONDS);
+
+        var meta = result.getRecordMetadata();
+        return "SYNC OK -&gt; topic=%s partition=%d offset=%d"
+                .formatted(meta.topic(), meta.partition(), meta.offset());
+    }
+
+    /**
+     * Asynchronous send: returns immediately; handles broker ACK/error on a callback thread.
+     */
+    @PostMapping("/async")
+    public String sendAsync(@RequestParam String key, @RequestBody String payload) {
+        kafkaTemplate.send(TOPIC, key, payload)
+                .whenComplete((result, ex) -&gt; {
+                    if (ex != null) {
+                        System.err.println("ASYNC FAIL -&gt; key=" + key + " error=" + ex.getMessage());
+                    } else {
+                        var meta = result.getRecordMetadata();
+                        System.out.printf("ASYNC OK -&gt; topic=%s partition=%d offset=%d%n",
+                                meta.topic(), meta.partition(), meta.offset());
+                    }
+                });
+
+        return "ASYNC ACCEPTED -&gt; key=" + key + " (check console logs for broker ACK)";
+    }
+}</pre>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-consumer">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 5 · Consumer Listener</span>
+            <h2 class="module-title">Receive &amp; Print Messages in Spring Boot</h2>
+          </div>
+          <span class="badge">@KafkaListener</span>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">src/main/java/dev/enghub/kafkademo/OrderConsumer.java</span>
+            <button type="button" class="copy-btn" data-copy-target="code-cons">Copy</button>
+          </div>
+          <pre id="code-cons">package dev.enghub.kafkademo;
+
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class OrderConsumer {
+
+    @KafkaListener(topics = "orders", groupId = "orders-demo-group")
+    public void onMessage(ConsumerRecord&lt;String, String&gt; record) {
+        System.out.printf("RECEIVED -&gt; key=%s value=%s partition=%d offset=%d%n",
+                record.key(), record.value(), record.partition(), record.offset());
+    }
+}</pre>
+        </div>
+      </section>
+
+      <section class="module-card" id="sec-test">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Section 6 · Verification</span>
+            <h2 class="module-title">Run &amp; Test Sync vs. Async Sending</h2>
+          </div>
+          <span class="badge">curl &rarr; Console Output</span>
+        </div>
+
+        <div>
+          <div class="code-header">
+            <span class="cmd-label">Start App &amp; Send Test Orders</span>
+            <button type="button" class="copy-btn" data-copy-target="code-test">Copy</button>
+          </div>
+          <pre id="code-test"># Terminal 1: Start Spring Boot app
+mvn spring-boot:run
+
+# Terminal 2: Send a synchronous order (blocks until broker ACK)
+curl -X POST "http://localhost:8081/orders/sync?key=order-101" \
+  -H "Content-Type: text/plain" \
+  -d '{"orderId":101,"status":"CREATED"}'
+
+# Terminal 2: Send an asynchronous order (returns immediately)
+curl -X POST "http://localhost:8081/orders/async?key=order-102" \
+  -H "Content-Type: text/plain" \
+  -d '{"orderId":102,"status":"PAID"}'</pre>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-box">
+            <h4><code>/orders/sync</code> Behavior</h4>
+            <p>HTTP response waits for the broker's ACK and returns the exact <code>topic</code>, <code>partition</code>, and <code>offset</code>.</p>
+          </div>
+          <div class="info-box">
+            <h4><code>/orders/async</code> Behavior</h4>
+            <p>HTTP response returns <code>ASYNC ACCEPTED</code> immediately; broker ACK prints in the Spring Boot console via <code>whenComplete</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const tocBtn = document.getElementById('toc-toggle-btn');
+      const shell = document.getElementById('layout-shell');
+
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        if (themeBtn) themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        try { localStorage.setItem('enghub-theme', t); } catch (_) {}
+      }
+      try {
+        const saved = localStorage.getItem('enghub-theme');
+        applyTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+      } catch (_) { applyTheme('dark'); }
+
+      themeBtn?.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      let collapsed = false;
+      tocBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        shell?.classList.toggle('toc-collapsed', collapsed);
+        tocBtn.setAttribute('aria-expanded', String(!collapsed));
+        tocBtn.textContent = collapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyTarget);
+          if (!target) return;
+          const text = target.textContent;
+          const done = () => {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          };
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {});
+          }
+        });
+      });
+
+      const sections = Array.from(document.querySelectorAll('main .module-card'));
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window && sections.length) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              links.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(s => obs.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>

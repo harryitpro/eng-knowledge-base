@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0158)file:///private/var/folders/9w/s719m8y92j5968b6vj9mvbkm0000gn/T/C32B5D93-F9A9-44EB-9713-5A17AC2C11BC/Apache_Kafka_Foundations_and_Interactive_Tutorial-v3.html -->
 <html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -827,6 +826,8 @@
             <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
           </div>
         </div>
+        <a class="btn" href="./index.html">&larr; EngHub</a>
+        <a class="btn" href="./software_architecture_taxonomy.html">4-Axis Arch</a>
         <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
       </div>
     </div>
@@ -904,6 +905,9 @@
       <div class="part-banner" role="region" aria-label="Part I Prerequisites">
         <strong>Part I: Architectural Prerequisites</strong>
         <span class="mono" style="font-size: 12px;">Elements → Topology → Mode → Style → Channels &amp; Pattern → MDA Umbrella</span>
+      </div>
+      <div class="callout-banner prereq">
+        <strong>Cross-Reference with 4-Axis Architecture:</strong> P1 (Client-Server vs. P2P) and P2 (Async Mode) are already covered in depth in <a href="./software_architecture_taxonomy.html#mod-3" style="color: inherit; font-weight: 600; text-decoration: underline;">4-Axis Software Architecture Taxonomy</a>. Part I is kept here as a self-contained refresher, with P3–P5 tailored directly to Kafka's unified log model.
       </div>
 
       <section class="module-card prereq-card" id="pre-0" aria-labelledby="pre-0-title">
@@ -1131,8 +1135,8 @@
             <p>Producers do not block waiting for downstream reactions to finish.</p>
           </div>
           <div class="concept-box">
-            <h4>4. Decoupled Event Channel</h4>
-            <p>Events pass through a broker channel (a Pub/Sub topic or P2P queue) instead of direct service wiring.</p>
+            <h4>4. Decoupled Event Channel (Broker Optional)</h4>
+            <p>In distributed systems, events usually pass through a broker (Kafka, RabbitMQ, SQS) for durability, replay, and fan-out—though <strong>a broker is not strictly required</strong>. EDA/MDA can also run brokerless (in-process events, Webhooks, SSE, ZeroMQ, WebSockets, gRPC streams, or local queues).</p>
           </div>
           <div class="concept-box">
             <h4>5. Eventual Consistency</h4>
@@ -1411,6 +1415,21 @@
           </div>
         </div>
 
+        <div class="callout-banner">
+          <strong>Standalone Broker vs. Distributed Cluster &amp; Ecosystem:</strong> While Kafka can run as a single standalone broker process for local dev, in production it is built as a <strong>multi-broker cluster</strong> (coordinated via <strong>KRaft</strong>) using a <strong>custom binary protocol over persistent TCP</strong> (port <code>9092</code>, zero-copy transfers, pipelining)—not HTTP. Separate the <strong>Kafka broker core</strong> (like <strong>RabbitMQ</strong> as a dedicated message broker) from its ecosystem: <strong>Producer/Consumer clients</strong>, <strong>Kafka Connect</strong> (external system integration/CDC), and <strong>Kafka Streams</strong> (a client-side Java library, not a standalone broker).
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Local Lab on <code>Harrys-Mac-mini.local</code></h4>
+            <p>Runs via Docker (<code>apache/kafka:latest</code>, container <code>kafka</code> on port <code>9092</code> with topic <code>orders</code>) alongside <strong>Kafbat UI</strong> (<code>docker_local-kafka-ui-1</code> on port <code>8080</code>). See <a href="./tools/docker_cli_guide.html" style="color: var(--primary); font-weight: 600;">Docker CLI Guide &rarr;</a></p>
+          </div>
+          <div class="concept-box">
+            <h4>Why Add a Broker in EDA / MDA?</h4>
+            <p>EDA and MDA do not mandate a broker by definition, but Kafka adds <strong>temporal decoupling</strong>, <strong>disk durability &amp; replay</strong>, <strong>1-to-N fan-out</strong>, and <strong>retries/DLQs</strong> across networked services.</p>
+          </div>
+        </div>
+
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Kafka is a distributed, partitioned, replicated commit log.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-1" aria-pressed="false">Mark Module 1 Complete</button>
@@ -1580,16 +1599,16 @@ producer.flush()</pre>
 
         <div class="concept-grid cols-3">
           <div class="concept-box">
-            <h4><code>acks=0</code></h4>
-            <p>Does not wait for broker acknowledgment; lowest latency, lowest durability.</p>
+            <h4><code>acks=0</code> (One-Way MEP)</h4>
+            <p>Fire-and-forget—does not wait for a broker response over TCP. Lowest latency, lowest durability.</p>
           </div>
           <div class="concept-box">
-            <h4><code>acks=1</code></h4>
-            <p>Waits for leader local write; data can be lost if leader fails before replication.</p>
+            <h4><code>acks=1</code> (Request-Response MEP)</h4>
+            <p>Waits for leader local write response; data can be lost if leader fails before replication.</p>
           </div>
           <div class="concept-box">
-            <h4><code>acks=all</code></h4>
-            <p>Waits for leader and all in-sync replicas (ISR); strongest crash durability.</p>
+            <h4><code>acks=all</code> (Request-Response MEP)</h4>
+            <p>Waits for leader and all in-sync replicas (ISR) response; strongest crash durability.</p>
           </div>
         </div>
 
@@ -2289,7 +2308,7 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
           'Accepts, stores, and serves events to consumers.',
           'Avoids direct point-to-point coupling across services.',
           'Ranges from ephemeral memory to durable disk logs.',
-          'Cluster of brokers hosting leader and follower replicas.'
+          'Multi-broker KRaft cluster over persistent TCP (contrast with RabbitMQ message broker and client-side Kafka Streams library).'
         ],
         tradeoffs: { latency: 'Extra network hop', scale: 'Clustered nodes', avail: 'Decoupled uptime', cons: 'Retention & acks' }
       },
