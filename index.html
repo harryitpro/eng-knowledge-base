@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngHub — Engineering Hub</title>
+  <title>EngHub — Products &amp; Engineering Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,6 +33,7 @@
   <style>
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -83,211 +84,209 @@
           <span class="font-bold text-lg tracking-tight">Eng<span class="text-blue-600 dark:text-[#60a5fa]">Hub</span></span>
         </button>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation: Home | Products | Knowledge Base -->
         <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
           <button type="button" data-route="home" id="nav-home" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">
             Home
           </button>
 
-          <!-- Documents Dropdown -->
-          <div class="relative dropdown-group" id="dd-resources">
-            <button type="button" data-dropdown-toggle="dd-resources" id="nav-resources" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-              <span>Documents</span>
+          <!-- Products Dropdown -->
+          <div class="relative dropdown-group" id="dd-products">
+            <button type="button" data-dropdown-toggle="dd-products" id="nav-products" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+              <span>Products</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             <div class="dropdown-panel absolute left-0 mt-1.5 w-80 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
-              <button type="button" data-route="docs" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] shrink-0">
+              <button type="button" data-scroll-to="featured-products" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                <div class="p-1.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                   </svg>
                 </div>
                 <div>
-                  <div class="text-sm font-medium">All Docs &amp; Tutorials (5)</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Browse &amp; filter all guides</div>
+                  <div class="text-sm font-medium">All Products (1)</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Shipped apps &amp; live client tools</div>
                 </div>
               </button>
               <div class="my-1 border-t border-slate-200 dark:border-[#243047]"></div>
-              <button type="button" data-route="doc:software-architecture-taxonomy" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+              <!-- Replace href with your deployed Firebase Hosting URL when ready -->
+              <a href="https://github.com/harryitpro/realreply" target="_blank" rel="noopener noreferrer" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
                 <div class="p-1.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                   </svg>
                 </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-medium truncate">4-Axis Architecture Taxonomy</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Architecture · MEPs, REST, SRE</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-medium truncate">Real Reply</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Beta</span>
+                  </div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Everyday English Q&amp;A · Audio &amp; Custom Library</div>
                 </div>
-              </button>
-              <button type="button" data-route="doc:apache-kafka-foundations" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-medium truncate">Apache Kafka Foundations</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Distributed Systems · Stream Processing</div>
-                </div>
-              </button>
-              <button type="button" data-route="doc:interview-questions" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-medium truncate">Engineering Interview Playbook</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Interview Prep · SRE &amp; System Design</div>
-                </div>
-              </button>
-              <button type="button" data-route="doc:platform-infrastructure-orchestration" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-medium truncate">Platform, Infra &amp; Orchestration</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Platform &amp; Ops · CI/CD &amp; Kubernetes</div>
-                </div>
-              </button>
-              <button type="button" data-route="doc:data-storage-nosql" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-teal-500/15 text-teal-600 dark:text-teal-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-sm font-medium truncate">Data Storage &amp; NoSQL Databases</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Data &amp; Storage · K/V, Doc, S3, Search</div>
-                </div>
-              </button>
+              </a>
             </div>
           </div>
 
-          <!-- Demos Dropdown -->
-          <div class="relative dropdown-group" id="dd-features">
-            <button type="button" data-dropdown-toggle="dd-features" id="nav-features" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-              <span>Demos</span>
+          <!-- Knowledge Base Mega-Dropdown (Documents + Demos + Developer Tools) -->
+          <div class="relative dropdown-group" id="dd-kb">
+            <button type="button" data-dropdown-toggle="dd-kb" id="nav-kb" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+              <span>Knowledge Base</span>
               <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
-              <button type="button" data-route="algorithms" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-[760px] max-w-[92vw] rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-4 z-50">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- Column 1: Documents (5) -->
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between px-2.5 pb-1.5 mb-1 border-b border-slate-100 dark:border-[#243047]">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa] font-semibold">Documents (5)</span>
+                    <button type="button" data-route="docs" class="text-[11px] text-slate-500 hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">View all →</button>
+                  </div>
+                  <button type="button" data-route="doc:software-architecture-taxonomy" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">4-Axis Architecture Taxonomy</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Architecture · MEPs, REST, SRE</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="doc:apache-kafka-foundations" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Apache Kafka Foundations</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Distributed Systems · Streaming</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="doc:interview-questions" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Engineering Interview Playbook</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Interview Prep · SRE &amp; Design</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="doc:platform-infrastructure-orchestration" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Platform, Infra &amp; Orchestration</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Platform &amp; Ops · CI/CD &amp; K8s</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="doc:data-storage-nosql" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-teal-500/15 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Data Storage &amp; NoSQL Databases</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Data · K/V, Doc, S3, Search</div>
+                    </div>
+                  </button>
                 </div>
-                <div>
-                  <div class="text-sm font-medium">Algorithm Demos</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Sorting, Search, BFS/DFS</div>
-                </div>
-              </button>
-              <button type="button" data-route="fastapi-pr" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">FastAPI GitHub PR Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">UI + REST API + Architecture</div>
-                </div>
-              </button>
-              <button type="button" data-route="k8s-deploy-demo" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">K8s EngHub Deploy Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Colima, kind, 6 Pods &amp; Remote Access</div>
-                </div>
-              </button>
-              <button type="button" data-route="graphql-java-demo" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-pink-500/15 text-pink-600 dark:text-pink-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">GraphQL Java Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Spring for GraphQL, SDL &amp; Playground</div>
-                </div>
-              </button>
-              <button type="button" data-route="gof-patterns-demo" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">GoF Design Patterns Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">12 Patterns in Java &amp; Spring</div>
-                </div>
-              </button>
-              <button type="button" data-route="api-aggregator-demo" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-teal-500/15 text-teal-600 dark:text-teal-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">API Aggregator Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">Parallel Fan-Out &amp; 1s Timeout</div>
-                </div>
-              </button>
-              <button type="button" data-route="kafka-demo" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">Kafka Spring Boot Demo</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">CLI, Sync/Async &amp; Consumer</div>
-                </div>
-              </button>
-            </div>
-          </div>
 
-          <!-- Developer Tools Dropdown -->
-          <div class="relative dropdown-group" id="dd-tools">
-            <button type="button" data-dropdown-toggle="dd-tools" id="nav-tools" aria-expanded="false" class="nav-btn flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
-              <span>Developer Tools</span>
-              <svg class="dropdown-caret w-4 h-4 opacity-70 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            <div class="dropdown-panel absolute left-0 mt-1.5 w-64 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-1.5 z-50">
-              <button type="button" data-route="git-tool" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7a2 2 0 100-4 2 2 0 000 4zm0 14a2 2 0 100-4 2 2 0 000 4zm10-7a2 2 0 100-4 2 2 0 000 4zM8 7v10m0-5h8" />
-                  </svg>
+                <!-- Column 2: Demos (7) -->
+                <div class="space-y-1">
+                  <div class="px-2.5 pb-1.5 mb-1 border-b border-slate-100 dark:border-[#243047]">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">Demos &amp; PoCs (7)</span>
+                  </div>
+                  <button type="button" data-route="algorithms" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Algorithm Demos</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Sorting, Search, BFS/DFS</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="fastapi-pr" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">FastAPI GitHub PR Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">UI + REST API + Architecture</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="k8s-deploy-demo" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">K8s EngHub Deploy Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Colima, kind, 6 Pods</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="graphql-java-demo" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-pink-500/15 text-pink-600 dark:text-pink-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">GraphQL Java Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Spring for GraphQL &amp; SDL</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="gof-patterns-demo" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">GoF Design Patterns Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">12 Patterns in Java &amp; Spring</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="api-aggregator-demo" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-teal-500/15 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">API Aggregator Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Parallel Fan-Out &amp; 1s Timeout</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="kafka-demo" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Kafka Spring Boot Demo</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">CLI, Sync/Async &amp; Consumer</div>
+                    </div>
+                  </button>
                 </div>
-                <div>
-                  <div class="text-sm font-medium">Git State Model &amp; CLI</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">tools/git_state_model.html</div>
+
+                <!-- Column 3: Developer Tools (2) -->
+                <div class="space-y-1">
+                  <div class="px-2.5 pb-1.5 mb-1 border-b border-slate-100 dark:border-[#243047]">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-orange-600 dark:text-orange-400 font-semibold">Developer Tools (2)</span>
+                  </div>
+                  <button type="button" data-route="git-tool" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-orange-500/15 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7a2 2 0 100-4 2 2 0 000 4zm0 14a2 2 0 100-4 2 2 0 000 4zm10-7a2 2 0 100-4 2 2 0 000 4zM8 7v10m0-5h8" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Git State Model &amp; CLI</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Git · Staging, Branches &amp; History</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="docker-tool" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Docker CLI &amp; Lifecycle</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Docker · Images, Containers &amp; Ops</div>
+                    </div>
+                  </button>
                 </div>
-              </button>
-              <button type="button" data-route="docker-tool" class="w-full flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                <div class="p-1.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-medium">Docker CLI &amp; Lifecycle</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">tools/docker_cli_guide.html</div>
-                </div>
-              </button>
+              </div>
             </div>
           </div>
         </nav>
@@ -303,7 +302,7 @@
               id="global-search-input"
               type="text"
               autocomplete="off"
-              placeholder="Search docs, Kafka, patterns..."
+              placeholder="Search products, docs, Kafka..."
               aria-label="Global search"
               class="w-full pl-9 pr-14 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100/90 dark:bg-[#131926] text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#60a5fa] transition-all"
             />
@@ -341,7 +340,7 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] px-4 py-3 space-y-1">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] px-4 py-3 space-y-1 max-h-[80vh] overflow-y-auto">
       <div class="sm:hidden pb-2">
         <div class="relative flex items-center">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -351,21 +350,24 @@
             id="mobile-global-search-input"
             type="text"
             autocomplete="off"
-            placeholder="Search docs, Kafka, patterns..."
+            placeholder="Search products, docs, Kafka..."
             class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
           />
         </div>
         <div id="mobile-global-search-results" class="hidden mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-xl"></div>
       </div>
       <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Documents</div>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-emerald-500">Products</div>
+      <button type="button" data-scroll-to="featured-products" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Featured Products (1)</button>
+      <a href="https://github.com/harryitpro/realreply" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Real Reply (GitHub ↗)</a>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Documents</div>
       <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (5)</button>
       <button type="button" data-route="doc:software-architecture-taxonomy" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">4-Axis Architecture Taxonomy</button>
       <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
       <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Engineering Interview Playbook</button>
       <button type="button" data-route="doc:platform-infrastructure-orchestration" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Platform, Infra &amp; Orchestration</button>
       <button type="button" data-route="doc:data-storage-nosql" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Data Storage &amp; NoSQL Databases</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Demos</div>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Demos</div>
       <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
       <button type="button" data-route="fastapi-pr" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">FastAPI GitHub PR Demo</button>
       <button type="button" data-route="k8s-deploy-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">K8s EngHub Deploy Demo</button>
@@ -373,7 +375,7 @@
       <button type="button" data-route="gof-patterns-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GoF Design Patterns Demo</button>
       <button type="button" data-route="api-aggregator-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">API Aggregator Demo</button>
       <button type="button" data-route="kafka-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Kafka Spring Boot Demo</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Developer Tools</div>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Developer Tools</div>
       <button type="button" data-route="git-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Git State Model &amp; CLI</button>
       <button type="button" data-route="docker-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docker CLI &amp; Lifecycle</button>
     </div>
@@ -426,64 +428,127 @@
       <div class="text-center max-w-3xl mx-auto pt-4 sm:pt-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/10 text-blue-600 dark:text-[#60a5fa] text-xs font-mono font-medium mb-6 border border-[#60a5fa]/30">
           <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
-          Personal Engineering Knowledge Base
+          Products &amp; Engineering Knowledge Base
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
-          Build, Visualize &amp; Master
+          I Build Practical Products &amp;
           <span class="text-blue-600 dark:text-[#60a5fa]">Modern Systems</span>
         </h1>
         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-          A curated hub featuring 5 interactive HTML tutorials, 7 live demos, and 2 developer tool guides.
+          Shipped client-facing applications backed by 5 interactive HTML tutorials, 7 live demos, and 2 developer tool guides.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-route="docs" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all">
-            Docs &amp; Tutorials
+          <button type="button" data-scroll-to="featured-products" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all">
+            Explore Products
           </button>
-          <button type="button" data-route="algorithms" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
-            Algorithm Demos
-          </button>
-          <button type="button" data-route="fastapi-pr" class="px-5 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold text-sm transition-all">
-            FastAPI PR Demo
-          </button>
-          <button type="button" data-route="k8s-deploy-demo" class="px-5 py-2.5 rounded-xl border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-purple-400 font-semibold text-sm transition-all">
-            K8s Deploy Demo
+          <button type="button" data-route="docs" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-50 dark:hover:bg-[#1a2234] font-semibold text-sm transition-all">
+            Browse Knowledge Base
           </button>
         </div>
       </div>
 
-      <!-- 2-Pillar Overview Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
-        <button type="button" data-route="docs" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-[#60a5fa]/60 transition-all hover:shadow-lg">
-          <div class="w-11 h-11 rounded-xl bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      <!-- Featured Products Section (Primary Focus) -->
+      <div id="featured-products" class="max-w-5xl mx-auto scroll-mt-24 space-y-4">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">Featured Products</div>
+            <h2 class="text-2xl font-bold tracking-tight">Shipped Apps &amp; Tools</h2>
           </div>
-          <div class="text-[11px] font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
-          <h3 class="font-semibold text-lg mb-2">Docs &amp; Tutorials</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">5 interactive HTML guides covering Architecture, Platform/K8s, Data &amp; NoSQL, Apache Kafka, and Interview Prep.</p>
-          <span class="text-sm font-medium text-blue-600 dark:text-[#60a5fa] group-hover:underline">Browse tutorials →</span>
-        </button>
+          <span class="text-xs font-mono text-slate-400">Client-facing projects</span>
+        </div>
 
-        <button type="button" data-route="algorithms" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-cyan-500/50 transition-all hover:shadow-lg">
-          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        <!-- Spotlight Card: Real Reply -->
+        <article class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 shadow-sm hover:border-[#60a5fa]/60 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+                </span>
+                <h3 class="text-xl sm:text-2xl font-bold">Real Reply</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Beta</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Everyday American English Q&amp;A built for ESL learners—replacing stiff textbook replies with what native speakers actually say, complete with tone labels, 0.75×/1.0× audio playback, and a localStorage-backed custom card library.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">Static JS</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">JSON Data</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">Web Speech API</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">Firebase Hosting</span>
+              </div>
+            </div>
+            <div class="flex flex-row md:flex-col gap-2.5 shrink-0">
+              <!-- Replace href with your live Firebase Hosting URL once deployed -->
+              <a href="https://github.com/harryitpro/realreply" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm transition-colors">
+                Launch App ↗
+              </a>
+              <a href="https://github.com/harryitpro/realreply" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-[#243047] bg-slate-50 dark:bg-[#1a2234] hover:bg-slate-100 dark:hover:bg-slate-700 font-medium text-sm transition-colors">
+                Source Code
+              </a>
+            </div>
           </div>
-          <div class="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
-          <h3 class="font-semibold text-lg mb-2">Algorithm Demos</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Animated, step-by-step demos for Sorting, Binary Search, and BFS/DFS.</p>
-          <span class="text-sm font-medium text-cyan-600 dark:text-cyan-400 group-hover:underline">Launch visualizer →</span>
-        </button>
+        </article>
+      </div>
+
+      <!-- Knowledge Base & Labs (3-Column Summary Row) -->
+      <div class="max-w-5xl mx-auto space-y-4">
+        <div>
+          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] uppercase tracking-wider mb-1">Knowledge Base &amp; Labs</div>
+          <h2 class="text-2xl font-bold tracking-tight">References, Demos &amp; Tools</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" data-route="docs" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-[#60a5fa]/60 transition-all hover:shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <div class="text-[11px] font-mono text-blue-600 dark:text-[#60a5fa] mb-1">DOCUMENTS (5)</div>
+            <h3 class="font-semibold text-base mb-1.5">Docs &amp; Tutorials</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Architecture, Kafka, NoSQL, Platform/K8s, and Interview Prep.</p>
+            <span class="text-xs font-medium text-blue-600 dark:text-[#60a5fa] group-hover:underline">Browse tutorials →</span>
+          </button>
+
+          <button type="button" data-route="algorithms" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-cyan-500/50 transition-all hover:shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            </div>
+            <div class="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 mb-1">DEMOS &amp; POCS (7)</div>
+            <h3 class="font-semibold text-base mb-1.5">Live Demos &amp; PoCs</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Spring Boot, Kafka, GraphQL, FastAPI, K8s, and Algorithms.</p>
+            <span class="text-xs font-medium text-cyan-600 dark:text-cyan-400 group-hover:underline">Open demos →</span>
+          </button>
+
+          <button type="button" data-route="git-tool" class="text-left group rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 hover:border-orange-500/50 transition-all hover:shadow-lg">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7a2 2 0 100-4 2 2 0 000 4zm0 14a2 2 0 100-4 2 2 0 000 4zm10-7a2 2 0 100-4 2 2 0 000 4zM8 7v10m0-5h8" /></svg>
+            </div>
+            <div class="text-[11px] font-mono text-orange-600 dark:text-orange-400 mb-1">DEVELOPER TOOLS (2)</div>
+            <h3 class="font-semibold text-base mb-1.5">Quick-Reference Guides</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Git state model &amp; Docker image/container lifecycle CLI.</p>
+            <span class="text-xs font-medium text-orange-600 dark:text-orange-400 group-hover:underline">Open guides →</span>
+          </button>
+        </div>
       </div>
 
       <!-- Recently Added & In Progress Feed -->
-      <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8">
+      <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 max-w-5xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h2 class="text-xl font-bold">Recently Added &amp; In Progress</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">New tutorials and interactive demos are added continuously.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">New products, tutorials, and interactive demos are added continuously.</p>
           </div>
           <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#1a2234] text-xs font-mono text-slate-600 dark:text-slate-300">Clean Build · Zero Syntax Errors</span>
         </div>
         <div class="divide-y divide-slate-200 dark:divide-[#243047]">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">New Product</span>
+              <a href="https://github.com/harryitpro/realreply" target="_blank" rel="noopener noreferrer" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Real Reply — Everyday American English Q&amp;A with Audio &amp; Custom Library</a>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Products / harryitpro/realreply</span>
+          </div>
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
               <span class="px-2 py-0.5 rounded text-xs font-mono bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">New Demo</span>
@@ -576,7 +641,7 @@
     <section id="view-docs" class="spa-view hidden space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">RESOURCES / DOCS</div>
+          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">KNOWLEDGE BASE / DOCS</div>
           <h1 class="text-3xl font-bold tracking-tight">Docs &amp; Tutorials</h1>
           <p class="text-slate-600 dark:text-slate-400 mt-1">5 interactive HTML tutorials &amp; reference libraries bound inside EngHub.</p>
         </div>
@@ -622,11 +687,11 @@
       <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- 4. FEATURES > ALGORITHM DEMOS VIEW (loaded from separate algorithm_demos.html) -->
+    <!-- 4. DEMOS > ALGORITHM DEMOS VIEW -->
     <section id="view-algorithms" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">FEATURES / ALGORITHMS</div>
+          <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-1">KNOWLEDGE BASE / ALGORITHMS</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Algorithm Demos &amp; Data Structures</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/algorithm_demos.html</code> to keep <code>index.html</code> lightweight.
@@ -647,11 +712,11 @@
       </div>
     </section>
 
-    <!-- 5. FEATURES > FASTAPI GITHUB PR CREATOR DEMO (loaded from separate fastapi_github_pr_demo.html) -->
+    <!-- 5. DEMOS > FASTAPI GITHUB PR CREATOR DEMO -->
     <section id="view-fastapi-pr" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">DEMOS / FASTAPI</div>
+          <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">KNOWLEDGE BASE / FASTAPI</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">FastAPI GitHub PR Creator</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/fastapi_github_pr_demo.html</code> — interactive PR UI, 4-Axis overview, and <code>main.py</code> blueprint.
@@ -672,11 +737,11 @@
       </div>
     </section>
 
-    <!-- 6. FEATURES > KUBERNETES & ENGHUB DEPLOYMENT DEMO -->
+    <!-- 6. DEMOS > KUBERNETES & ENGHUB DEPLOYMENT DEMO -->
     <section id="view-k8s-deploy-demo" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-purple-600 dark:text-purple-400 mb-1">DEMOS / KUBERNETES</div>
+          <div class="text-xs font-mono text-purple-600 dark:text-purple-400 mb-1">KNOWLEDGE BASE / KUBERNETES</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Kubernetes &amp; EngHub Deployment Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/kubernetes_enghub_deployment_demo.html</code> — local Mac mini Colima + <code>kind</code> cluster, 6-Pod rollout, verification, and remote browser access.
@@ -697,11 +762,11 @@
       </div>
     </section>
 
-    <!-- 7. FEATURES > GRAPHQL APPLICATION DEVELOPMENT IN JAVA DEMO -->
+    <!-- 7. DEMOS > GRAPHQL APPLICATION DEVELOPMENT IN JAVA DEMO -->
     <section id="view-graphql-java-demo" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-pink-600 dark:text-pink-400 mb-1">DEMOS / GRAPHQL</div>
+          <div class="text-xs font-mono text-pink-600 dark:text-pink-400 mb-1">KNOWLEDGE BASE / GRAPHQL</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">GraphQL Application Development in Java</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/graphql_application_development_in_java.html</code> — Spring for GraphQL, SDL explorer, N+1 simulator, and mock playground.
@@ -722,11 +787,11 @@
       </div>
     </section>
 
-    <!-- 8. FEATURES > GOF DESIGN PATTERNS DEMO -->
+    <!-- 8. DEMOS > GOF DESIGN PATTERNS DEMO -->
     <section id="view-gof-patterns-demo" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">DEMOS / GOF PATTERNS</div>
+          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">KNOWLEDGE BASE / GOF PATTERNS</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">GoF Design Patterns Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/gof_design_patterns_demo.html</code> — 12 core Creational, Structural &amp; Behavioral patterns with Java / Spring usage.
@@ -747,11 +812,11 @@
       </div>
     </section>
 
-    <!-- 9. FEATURES > API COMPOSITION / AGGREGATOR DEMO -->
+    <!-- 9. DEMOS > API COMPOSITION / AGGREGATOR DEMO -->
     <section id="view-api-aggregator-demo" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-teal-600 dark:text-teal-400 mb-1">DEMOS / ARCHITECTURE</div>
+          <div class="text-xs font-mono text-teal-600 dark:text-teal-400 mb-1">KNOWLEDGE BASE / ARCHITECTURE</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">API Composition / Aggregator Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/api_composition_aggregator_demo.html</code> — parallel promotion fan-out with 1s timeout &amp; Java 21 / Spring Boot code.
@@ -776,7 +841,7 @@
     <section id="view-kafka-demo" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-1">DEMOS / KAFKA</div>
+          <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-1">KNOWLEDGE BASE / KAFKA</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Kafka Spring Boot Demo</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./demos/kafka_spring_boot_demo.html</code> — local Docker KRaft setup, CLI, sync/async producer, consumer &amp; MEPs.
@@ -801,7 +866,7 @@
     <section id="view-git-tool" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-orange-600 dark:text-orange-400 mb-1">DEVELOPER TOOLS / GIT</div>
+          <div class="text-xs font-mono text-orange-600 dark:text-orange-400 mb-1">KNOWLEDGE BASE / GIT</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Git State Model &amp; CLI Guide</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./tools/git_state_model.html</code> — 4-stage transitions, daily commands, and safe recovery.
@@ -826,7 +891,7 @@
     <section id="view-docker-tool" class="spa-view hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-sky-600 dark:text-sky-400 mb-1">DEVELOPER TOOLS / DOCKER</div>
+          <div class="text-xs font-mono text-sky-600 dark:text-sky-400 mb-1">KNOWLEDGE BASE / DOCKER</div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Docker CLI &amp; Lifecycle Guide</h1>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Hosted in standalone <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#131926]">./tools/docker_cli_guide.html</code> — artifact/container lifecycle, Git mapping, and Mac mini Kafka lab.
@@ -847,15 +912,16 @@
       </div>
     </section>
 
-    </main>
+  </main>
 
   <!-- FOOTER -->
   <footer id="site-footer" class="border-t border-slate-200 dark:border-[#243047] bg-white dark:bg-[#0b0f17] mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-sm text-slate-500 dark:text-slate-400">
-        © 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">EngHub</span> — Built for continuous software engineering learning.
+        © 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">EngHub</span> — Products &amp; continuous software engineering learning.
       </div>
       <div class="flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
+        <button type="button" data-scroll-to="featured-products" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Products</button>
         <button type="button" data-route="docs" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Docs</button>
         <button type="button" data-route="algorithms" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">Algorithm Demos</button>
         <button type="button" data-route="fastapi-pr" class="hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">FastAPI PR Demo</button>
@@ -913,9 +979,6 @@
     (function () {
       'use strict';
 
-      /* ------------------------------------------------------------------- */
-      /* SAFE STORAGE & HISTORY HELPERS                                      */
-      /* ------------------------------------------------------------------- */
       function safeGetStorage(key) {
         try { return window.localStorage.getItem(key); } catch (_) { return null; }
       }
@@ -930,9 +993,6 @@
         } catch (_) {}
       }
 
-      /* ------------------------------------------------------------------- */
-      /* DATA: 7 REAL HTML TUTORIALS                                         */
-      /* ------------------------------------------------------------------- */
       var DOCS_DATA = [
         {
           id: 'software-architecture-taxonomy',
@@ -1058,9 +1118,6 @@
         }
       ];
 
-      /* ------------------------------------------------------------------- */
-      /* UNIFIED CLIENT-SIDE SEARCH_INDEX                                    */
-      /* ------------------------------------------------------------------- */
       var ALGO_SEARCH_ITEMS = [
         { tab: 'ds', title: 'Fundamental Data Structures (Java)', category: 'Algorithm Demos', keywords: ['array', 'linked list', 'stack', 'queue', 'heap', 'min-heap', 'hash map', 'bst', 'binary search tree', 'graph', 'bfs', 'dfs'] },
         { tab: 'sort', title: 'Quick Sort & Merge Sort Visualizer (Java)', category: 'Algorithm Demos', keywords: ['sort', 'sorting', 'quick sort', 'merge sort', 'bubble sort', 'partition', 'o(n log n)'] },
@@ -1068,6 +1125,13 @@
       ];
 
       var SEARCH_INDEX = [];
+      SEARCH_INDEX.push({
+        type: 'product',
+        id: 'featured-products',
+        title: 'Real Reply — Everyday American English Q&A',
+        badge: 'Product',
+        fields: ['Real Reply', 'realreply', 'english', 'esl', 'qa', 'tts', 'web speech', 'audio', 'custom library', 'firebase hosting', 'product']
+      });
       DOCS_DATA.forEach(function (d) {
         SEARCH_INDEX.push({
           type: 'doc',
@@ -1185,20 +1249,13 @@
         ]
       });
 
-      /* ------------------------------------------------------------------- */
-      /* APPLICATION STATE                                                   */
-      /* ------------------------------------------------------------------- */
       var state = {
         route: 'home',
         currentDocId: null,
         modalDocId: null,
         docCategory: 'All',
-
       };
 
-      /* ------------------------------------------------------------------- */
-      /* UTILITY FUNCTIONS                                                   */
-      /* ------------------------------------------------------------------- */
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, function (ch) {
           if (ch === '&') return '&amp;';
@@ -1239,9 +1296,7 @@
         t.textContent = msg;
         t.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          t.classList.add('hidden');
-        }, 2400);
+        toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2400);
       }
 
       function copyText(text, okMsg) {
@@ -1252,18 +1307,11 @@
           ta.style.left = '-9999px';
           document.body.appendChild(ta);
           ta.select();
-          try {
-            document.execCommand('copy');
-            showToast(okMsg);
-          } catch (_) {
-            showToast('Copy failed');
-          }
+          try { document.execCommand('copy'); showToast(okMsg); } catch (_) { showToast('Copy failed'); }
           document.body.removeChild(ta);
         }
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(okMsg);
-          }).catch(fallback);
+          navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }).catch(fallback);
         } else {
           fallback();
         }
@@ -1305,9 +1353,6 @@
         updateThemeLabel();
       }
 
-      /* ------------------------------------------------------------------- */
-      /* GLOBAL SEARCH                                                       */
-      /* ------------------------------------------------------------------- */
       function renderGlobalSearch(rawQuery, containerEl) {
         if (!containerEl) return;
         var q = (rawQuery || '').trim();
@@ -1317,6 +1362,7 @@
           return;
         }
         var ql = q.toLowerCase();
+        var products = [];
         var docs = [];
         var algos = [];
 
@@ -1326,12 +1372,13 @@
           });
           if (matched) {
             var payload = { entry: entry, snippet: findSnippet(entry.fields, ql) };
-            if (entry.type === 'doc') docs.push(payload);
+            if (entry.type === 'product') products.push(payload);
+            else if (entry.type === 'doc') docs.push(payload);
             else algos.push(payload);
           }
         });
 
-        var total = docs.length + algos.length;
+        var total = products.length + docs.length + algos.length;
         containerEl.classList.remove('hidden');
 
         if (total === 0) {
@@ -1348,7 +1395,7 @@
           if (!list.length) return;
           parts.push('<div><div class="px-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider ' + colorClass + '">' + label + ' (' + list.length + ')</div><div class="space-y-1">');
           list.forEach(function (r) {
-            var itemPrefix = r.entry.type === 'demo' ? 'demo' : actionPrefix;
+            var itemPrefix = r.entry.type === 'demo' ? 'demo' : (r.entry.type === 'product' ? 'scroll' : actionPrefix);
             parts.push('<button type="button" data-search-action="' + itemPrefix + ':' + escapeHtml(r.entry.id) + '" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a2234] transition-colors">');
             parts.push('<div class="flex items-center justify-between gap-2"><span class="text-sm font-semibold text-slate-900 dark:text-white truncate">' + highlightText(r.entry.title, q) + '</span>');
             parts.push('<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-[#0b0f17] text-slate-600 dark:text-slate-300">' + escapeHtml(r.entry.badge) + '</span></div>');
@@ -1360,15 +1407,21 @@
           parts.push('</div></div>');
         }
 
+        renderGroup('Products', 'text-emerald-600 dark:text-emerald-400', products, 'scroll');
         renderGroup('Docs & Tutorials', 'text-blue-600 dark:text-[#60a5fa]', docs, 'doc');
-        renderGroup('Algorithm Demos', 'text-cyan-600 dark:text-cyan-400', algos, 'algo');
+        renderGroup('Demos & Tools', 'text-cyan-600 dark:text-cyan-400', algos, 'algo');
         parts.push('</div>');
         containerEl.innerHTML = parts.join('');
       }
 
-      /* ------------------------------------------------------------------- */
-      /* STATE-DRIVEN ROUTER                                                 */
-      /* ------------------------------------------------------------------- */
+      function scrollToHomeSection(sectionId) {
+        navigateTo('home');
+        setTimeout(function () {
+          var el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
+
       function navigateTo(rawRoute) {
         var route = String(rawRoute || 'home').replace(/^#\/?/, '').trim() || 'home';
 
@@ -1433,22 +1486,16 @@
         document.querySelectorAll('.nav-btn').forEach(function (b) {
           b.classList.remove('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         });
+        var kbRoutes = ['docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo', 'kafka-demo', 'git-tool', 'docker-tool'];
         if (activeSection === 'home') {
           document.getElementById('nav-home').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
-        } else if (activeSection === 'docs') {
-          document.getElementById('nav-resources').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
-        } else if (activeSection === 'algorithms' || activeSection === 'fastapi-pr' || activeSection === 'k8s-deploy-demo' || activeSection === 'graphql-java-demo' || activeSection === 'gof-patterns-demo' || activeSection === 'api-aggregator-demo' || activeSection === 'kafka-demo') {
-          document.getElementById('nav-features').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
-        } else if (activeSection === 'git-tool' || activeSection === 'docker-tool') {
-          document.getElementById('nav-tools').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
+        } else if (kbRoutes.indexOf(activeSection) !== -1) {
+          document.getElementById('nav-kb').classList.add('bg-slate-100', 'dark:bg-[#131926]', 'text-blue-600', 'dark:text-[#60a5fa]');
         }
 
         window.scrollTo(0, 0);
       }
 
-      /* ------------------------------------------------------------------- */
-      /* RENDERERS: DOCS, GITHUB, JAVA PATTERNS                              */
-      /* ------------------------------------------------------------------- */
       function renderDocFilters() {
         var cats = ['All', 'Architecture', 'Platform & Ops', 'Data & Storage', 'Distributed Systems', 'Interview Prep'];
         var el = document.getElementById('docs-filters');
@@ -1518,9 +1565,6 @@
         document.getElementById('doc-modal').classList.remove('hidden');
       }
 
-/* ------------------------------------------------------------------- */
-      /* INITIALIZATION                                                      */
-      /* ------------------------------------------------------------------- */
       function init() {
         if (safeGetStorage('enghub-theme') === 'light') {
           document.documentElement.classList.remove('dark');
@@ -1530,7 +1574,6 @@
         renderDocFilters();
         renderDocs();
 
-        // Single document-level delegated click listener
         document.addEventListener('click', function (e) {
           var ddBtn = e.target.closest('[data-dropdown-toggle]');
           if (ddBtn) {
@@ -1547,6 +1590,13 @@
             return;
           }
 
+          var scrollEl = e.target.closest('[data-scroll-to]');
+          if (scrollEl) {
+            e.preventDefault();
+            scrollToHomeSection(scrollEl.getAttribute('data-scroll-to'));
+            return;
+          }
+
           var searchAction = e.target.closest('[data-search-action]');
           if (searchAction) {
             e.preventDefault();
@@ -1556,6 +1606,8 @@
               navigateTo('doc:' + act.slice(4));
             } else if (act.indexOf('demo:') === 0) {
               navigateTo(act.slice(5));
+            } else if (act.indexOf('scroll:') === 0) {
+              scrollToHomeSection(act.slice(7));
             } else if (act.indexOf('algo:') === 0) {
               navigateTo('algorithms');
             }
@@ -1590,28 +1642,10 @@
             return;
           }
 
-          var algoTabBtn = e.target.closest('[data-algo-tab]');
-          if (algoTabBtn) {
-            return;
-          }
-
-          var wallBtn = e.target.closest('[data-wall]');
-          if (wallBtn) {
-            var parts = wallBtn.getAttribute('data-wall').split(',');
-            var r = Number(parts[0]);
-            var c = Number(parts[1]);
-            if (!((r === START[0] && c === START[1]) || (r === END[0] && c === END[1]))) {
-              var k = cellKey(r, c);
-              if (walls.has(k)) walls.delete(k); else walls.add(k);
-                  }
-            return;
-          }
-
           if (!e.target.closest('.dropdown-group')) closeAllDropdowns();
           if (!e.target.closest('#global-search-wrapper') && !e.target.closest('#mobile-menu')) closeGlobalSearch();
         });
 
-        // Global search inputs
         var gsInput = document.getElementById('global-search-input');
         var gsBtn = document.getElementById('global-search-btn');
         var gsResults = document.getElementById('global-search-results');
@@ -1661,7 +1695,6 @@
           }
         });
 
-        // Keyboard shortcuts
         document.addEventListener('keydown', function (e) {
           var tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
           var typing = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -1679,7 +1712,6 @@
           }
         });
 
-        // Direct buttons
         document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
         document.getElementById('mobile-menu-btn').addEventListener('click', function () {
           document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -1701,8 +1733,6 @@
 
         document.getElementById('docs-search').addEventListener('input', renderDocs);
 
-
-        // Boot initial route
         var rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
         if (rawHash.indexOf('docs/') === 0) navigateTo('doc:' + rawHash.slice(5));
         else if (['home', 'docs', 'algorithms', 'fastapi-pr', 'k8s-deploy-demo', 'graphql-java-demo', 'gof-patterns-demo', 'api-aggregator-demo', 'kafka-demo', 'git-tool', 'docker-tool'].indexOf(rawHash) !== -1) navigateTo(rawHash);
