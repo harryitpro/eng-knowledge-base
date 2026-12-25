@@ -714,7 +714,7 @@
         <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
         <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
         <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 8 Modules</span>
+          <span id="progress-label">0 / 9 Modules</span>
           <div class="progress-bar-mini" aria-hidden="true">
             <div class="progress-bar-fill" id="progress-fill"></div>
           </div>
@@ -728,17 +728,18 @@
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
       <div class="toc-top-row">
         <span class="toc-heading">Side Menu · Modules</span>
-        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">8 Sections</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">9 Sections</span>
       </div>
       <ul class="toc-list" id="toc-list">
         <li><a class="toc-link is-current" href="#mod-boundary" data-mod="mod-boundary"><span>1. Boundary &amp; 2 Sub-Layers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-compute" data-mod="mod-compute"><span>2. Compute &amp; Image Registries</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-cicd" data-mod="mod-cicd"><span>3. CI/CD Delivery Pipeline</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-lb" data-mod="mod-lb"><span>4. Load Balancer &amp; Reverse Proxy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-apigw" data-mod="mod-apigw"><span>5. API Gateway &amp; Edge Policies</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-k8s" data-mod="mod-k8s"><span>6. Kubernetes Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-obs" data-mod="mod-obs"><span>7. Observability &amp; Resilience Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-mapping" data-mod="mod-mapping"><span>8. Mapping &amp; Hosting Tiers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-cicd" data-mod="mod-cicd"><span>2. CI/CD Delivery Pipeline</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-lb" data-mod="mod-lb"><span>3. Load Balancer &amp; Reverse Proxy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-apigw" data-mod="mod-apigw"><span>4. API Gateway &amp; Edge Policies</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-vm" data-mod="mod-vm"><span>5. VM-Based Clustered Arch</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-compute" data-mod="mod-compute"><span>6. Containers &amp; Image Registries</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-k8s" data-mod="mod-k8s"><span>7. Kubernetes Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-obs" data-mod="mod-obs"><span>8. Observability &amp; Resilience Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-mapping" data-mod="mod-mapping"><span>9. Mapping &amp; Cloud Tiers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
       </ul>
 
       <div class="toc-quick-box">
@@ -780,7 +781,7 @@
       <section class="module-card" id="mod-boundary">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 1 of 8 · Layer Boundaries</span>
+            <span class="eyebrow">Module 1 of 9 · Layer Boundaries</span>
             <h2 class="module-title">Boundary: Application Architecture vs. Platform Substrate</h2>
           </div>
           <span class="inspector-badge">2 Platform Sub-Layers</span>
@@ -824,85 +825,16 @@
         </div>
 
         <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Container engines, OCI runtimes, and image registries.</span>
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: How CI/CD pipelines build, register, and promote artifacts.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-boundary" aria-pressed="false">Mark Module 1 Complete</button>
         </div>
       </section>
 
-      <!-- MODULE 2: COMPUTE & REGISTRIES -->
-      <section class="module-card" id="mod-compute">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow">Module 2 of 8 · Packaging &amp; Artifacts</span>
-            <h2 class="module-title">Compute, Containers &amp; Image Registries</h2>
-          </div>
-          <span class="inspector-badge">OCI Stack</span>
-        </div>
-
-        <p>
-          Modern platforms package applications as immutable <strong>OCI container images</strong> so the exact same binary and runtime dependencies run locally, in staging, and in production.
-        </p>
-
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h4>High-Level Container Engines</h4>
-            <p><strong>Docker Engine</strong>, <code>containerd</code>, <strong>CRI-O</strong>, and <strong>Podman</strong> manage image pulling, storage layers, networking, and container lifecycle APIs.</p>
-          </div>
-          <div class="concept-box">
-            <h4>Low-Level OCI Runtimes</h4>
-            <p><code>runc</code>, <code>crun</code>, <strong>gVisor</strong>, and <strong>Kata Containers</strong> talk directly to Linux kernel boundaries (namespaces, cgroups) or microVMs to execute processes safely.</p>
-          </div>
-        </div>
-
-        <div class="matrix-scroll">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>Registry</th>
-                <th>Auth / Account</th>
-                <th>Best Fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>GitHub Container Registry (<code>ghcr.io</code>)</strong></td>
-                <td>GitHub account + <code>GITHUB_TOKEN</code> or PAT (<code>write:packages</code>)</td>
-                <td>Fastest start when code &amp; Actions already live on GitHub (e.g., <code>harryitpro</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>Google Cloud Artifact Registry</strong></td>
-                <td>GCP account + <code>gcloud auth configure-docker</code> / IAM</td>
-                <td>Best when deploying to GCP services like Cloud Run or GKE</td>
-              </tr>
-              <tr>
-                <td><strong>Docker Hub (<code>hub.docker.com</code>)</strong></td>
-                <td>Public pulls often anonymous (rate-limited); pushes require login</td>
-                <td>Largest catalog of official base images (e.g., <code>nginx:alpine</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>AWS ECR / Azure ACR / Quay.io</strong></td>
-                <td>Cloud IAM or registry account token</td>
-                <td>Native integration with AWS, Azure, or Red Hat OpenShift stacks</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <pre><button class="copy-btn" type="button">Copy</button><code># When building on an M-series Mac for Linux amd64 cloud servers:
-docker build --platform linux/amd64 -t ghcr.io/harryitpro/my-app:v1 .
-docker push ghcr.io/harryitpro/my-app:v1</code></pre>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: How CI/CD pipelines build, register, and promote images.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-compute" aria-pressed="false">Mark Module 2 Complete</button>
-        </div>
-      </section>
-
-      <!-- MODULE 3: CI/CD PIPELINE -->
+      <!-- MODULE 2: CI/CD PIPELINE -->
       <section class="module-card" id="mod-cicd">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 3 of 8 · Delivery Toolchain</span>
+            <span class="eyebrow">Module 2 of 9 · Delivery Toolchain</span>
             <h2 class="module-title">CI/CD: Build, Register &amp; Release Pipeline</h2>
           </div>
           <span class="inspector-badge">GitHub · Jenkins · Actions · CD</span>
@@ -957,15 +889,15 @@ jobs:
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: L4/L7 Load Balancers &amp; Reverse Proxies at the infra edge.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-cicd" aria-pressed="false">Mark Module 3 Complete</button>
+          <button type="button" class="btn complete-btn" data-complete="mod-cicd" aria-pressed="false">Mark Module 2 Complete</button>
         </div>
       </section>
 
-      <!-- MODULE 4: LOAD BALANCER & REVERSE PROXY -->
+      <!-- MODULE 3: LOAD BALANCER & REVERSE PROXY -->
       <section class="module-card" id="mod-lb">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 4 of 8 · Infrastructure Edge (Overlap w/ 4.4)</span>
+            <span class="eyebrow">Module 3 of 9 · Infrastructure Edge (Overlap w/ 4.4)</span>
             <h2 class="module-title">Load Balancer &amp; Reverse Proxy</h2>
           </div>
           <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
@@ -1007,15 +939,15 @@ jobs:
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: API Gateway interceptor chains, policies, and protocols.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-lb" aria-pressed="false">Mark Module 4 Complete</button>
+          <button type="button" class="btn complete-btn" data-complete="mod-lb" aria-pressed="false">Mark Module 3 Complete</button>
         </div>
       </section>
 
-      <!-- MODULE 5: API GATEWAY & EDGE POLICIES -->
+      <!-- MODULE 4: API GATEWAY & EDGE POLICIES -->
       <section class="module-card" id="mod-apigw">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 5 of 8 · Edge &amp; Cross-Cutting Policies (Overlap w/ Layer 4.4)</span>
+            <span class="eyebrow">Module 4 of 9 · Edge &amp; Cross-Cutting Policies (Overlap w/ Layer 4.4)</span>
             <h2 class="module-title">API Gateway &amp; Edge Policies</h2>
           </div>
           <span class="inspector-badge">Filters · Policies · PEP</span>
@@ -1095,16 +1027,184 @@ jobs:
         </div>
 
         <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: 6-Layer Kubernetes orchestration taxonomy.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-apigw" aria-pressed="false">Mark Module 5 Complete</button>
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Classic VM-based clustered architecture baseline.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-apigw" aria-pressed="false">Mark Module 4 Complete</button>
         </div>
       </section>
 
-      <!-- MODULE 6: KUBERNETES TAXONOMY -->
+      <!-- MODULE 5: CLASSIC VM-BASED CLUSTERED ARCHITECTURE -->
+      <section class="module-card" id="mod-vm">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 5 of 9 · Classic Multi-VM Baseline</span>
+            <h2 class="module-title">Classic VM-Based Clustered Architecture</h2>
+          </div>
+          <span class="inspector-badge">VMs + Load Balancer</span>
+        </div>
+
+        <p>
+          Before container orchestration became common, the standard production pattern—and still one of the most widely used today—was installing the application directly onto multiple <strong>VMs</strong> behind a <strong>Load Balancer / Reverse Proxy</strong> (such as Nginx, Apache HTTPD, HAProxy, or AWS ALB). It solves the same availability and scaling problem as Kubernetes, just with fewer moving parts and tighter coupling to the underlying machines.
+        </p>
+
+        <div class="flow-diagram" aria-label="Classic VM-based clustered architecture flow">
+          <div class="flow-node">Clients<small>Web / Mobile / API</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">Load Balancer / Reverse Proxy<small>Nginx · HTTPD · ALB (TLS + Health Checks)</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">VM 1 · VM 2 · VM N<small>App Runtime (Java/Tomcat, Python, systemd)</small></div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Why It Is Still Commonly Used</h4>
+            <p><strong>Lower operational overhead</strong> (no K8s control plane, CNI networking, or YAML sprawl), <strong>simpler debugging</strong> (direct logs/OS/JVM tuning), and a strong fit for <strong>monoliths, modular monoliths, small service fleets, and stateful systems</strong> (databases, Kafka brokers).</p>
+          </div>
+          <div class="concept-box">
+            <h4>Do You Need Containers on a VM?</h4>
+            <p><strong>No.</strong> You can run apps directly on the VM OS with <code>systemd</code>. Or use <strong>VM + Docker / Docker Compose</strong> (without Kubernetes) to get reproducible packaging, dependency isolation, and fast tag-based rollbacks on the same host.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-heading">VM + Load Balancer vs. Kubernetes</h3>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Classic VM + Load Balancer Setup</th>
+                <th>Kubernetes Equivalent</th>
+                <th>Key Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Multiple VMs</strong> running the app directly</td>
+                <td><strong>Worker Nodes</strong> running <strong>Pods</strong> (containers)</td>
+                <td>Decouples app from host OS; multiple apps/versions share node capacity cleanly.</td>
+              </tr>
+              <tr>
+                <td><strong>App process</strong> (Tomcat, JAR, <code>systemd</code>)</td>
+                <td><strong>Container</strong> inside a <strong>Pod</strong></td>
+                <td>Packaged once as an immutable OCI image—no "works on VM 1, drifts on VM 2."</td>
+              </tr>
+              <tr>
+                <td><strong>Load balancer / reverse proxy</strong> (Nginx, HTTPD, ALB)</td>
+                <td><strong>Service</strong> (L4) + <strong>Ingress / Gateway API</strong> (L7)</td>
+                <td>Automatic backend discovery as Pods start/stop instead of static upstream IP lists.</td>
+              </tr>
+              <tr>
+                <td><strong>Health checks &amp; manual restarts</strong> (or ASGs)</td>
+                <td><code>readinessProbe</code> / <code>livenessProbe</code> + <strong>Deployment</strong></td>
+                <td>Continuously reconciles desired replica count and reschedules dead Pods automatically.</td>
+              </tr>
+              <tr>
+                <td><strong>Deploy scripts</strong> (Jenkins, Ansible)</td>
+                <td><code>kubectl apply</code> / rolling updates</td>
+                <td>Built-in zero-downtime rollout and one-command rollback (<code>kubectl rollout undo</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-banner">
+          <strong>Key Conceptual Shift:</strong> With <strong>VMs + Load Balancer</strong>, the <em>VM itself</em> is the unit you manage, patch, monitor, and point traffic at. With <strong>Kubernetes</strong>, worker nodes become an interchangeable pool of CPU/RAM, and <strong>Pods</strong> become the unit you deploy, scale, and route traffic to.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Container engines, OCI runtimes, and image registries.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-vm" aria-pressed="false">Mark Module 5 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 6: CONTAINERS & IMAGE REGISTRIES -->
+      <section class="module-card" id="mod-compute">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Module 6 of 9 · Packaging &amp; Artifacts</span>
+            <h2 class="module-title">Containers &amp; Image Registries</h2>
+          </div>
+          <span class="inspector-badge">OCI Stack</span>
+        </div>
+
+        <p>
+          Modern platforms package applications as immutable <strong>OCI container images</strong> so the exact same binary and runtime dependencies run locally, in staging, and in production.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>High-Level Container Engines</h4>
+            <p><strong>Docker Engine</strong>, <code>containerd</code>, <strong>CRI-O</strong>, and <strong>Podman</strong> manage image pulling, storage layers, networking, and container lifecycle APIs.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Low-Level OCI Runtimes</h4>
+            <p><code>runc</code>, <code>crun</code>, <strong>gVisor</strong>, and <strong>Kata Containers</strong> talk directly to Linux kernel boundaries (namespaces, cgroups) or microVMs to execute processes safely.</p>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Registry</th>
+                <th>Auth / Account</th>
+                <th>Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GitHub Container Registry (<code>ghcr.io</code>)</strong></td>
+                <td>GitHub account + <code>GITHUB_TOKEN</code> or PAT (<code>write:packages</code>)</td>
+                <td>Fastest start when code &amp; Actions already live on GitHub (e.g., <code>harryitpro</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Google Cloud Artifact Registry</strong></td>
+                <td>GCP account + <code>gcloud auth configure-docker</code> / IAM</td>
+                <td>Best when deploying to GCP services like Cloud Run or GKE</td>
+              </tr>
+              <tr>
+                <td><strong>Docker Hub (<code>hub.docker.com</code>)</strong></td>
+                <td>Public pulls often anonymous (rate-limited); pushes require login</td>
+                <td>Largest catalog of official base images (e.g., <code>nginx:alpine</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>AWS ECR / Azure ACR / Quay.io</strong></td>
+                <td>Cloud IAM or registry account token</td>
+                <td>Native integration with AWS, Azure, or Red Hat OpenShift stacks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-heading">Building OCI Images: Dockerfile Syntax &amp; Alternatives</h3>
+        <p>Because OCI standardizes the <em>output image format</em> rather than the build script, tools split into two camps:</p>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Uses <code>Dockerfile</code> / <code>Containerfile</code> Syntax</h4>
+            <p><strong>Podman &amp; Buildah</strong> (daemonless/rootless, look for <code>Containerfile</code> then <code>Dockerfile</code>), <strong>BuildKit</strong> (<code>buildctl</code>), and <strong>Kaniko</strong> (in-cluster CI builds without Docker-in-Docker).</p>
+          </div>
+          <div class="concept-box">
+            <h4>Dockerfile-less OCI Builders</h4>
+            <p><strong>Cloud Native Buildpacks</strong> (<code>pack</code> CLI or Spring Boot's <code>mvn spring-boot:build-image</code>), <strong>Jib</strong> (Java Maven/Gradle plugin), <strong>ko</strong> (Go), and <strong>Nix / Bazel</strong>.</p>
+          </div>
+        </div>
+        <div class="callout-banner">
+          <strong>Auto-Generating a Dockerfile:</strong> Run <code>docker init</code> inside a project folder to scaffold a starter <code>Dockerfile</code>, <code>.dockerignore</code>, and <code>compose.yaml</code> following best practices (non-root user, build caching). Always verify the generated base image tag, port, and <code>.dockerignore</code> before deploying to production.
+        </div>
+
+        <pre><button class="copy-btn" type="button">Copy</button><code># When building on an M-series Mac for Linux amd64 cloud servers:
+docker build --platform linux/amd64 -t ghcr.io/harryitpro/my-app:v1 .
+docker push ghcr.io/harryitpro/my-app:v1</code></pre>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: 6-Layer Kubernetes orchestration taxonomy.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-compute" aria-pressed="false">Mark Module 6 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 7: KUBERNETES TAXONOMY -->
       <section class="module-card" id="mod-k8s">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 6 of 8 · Runtime Orchestration</span>
+            <span class="eyebrow">Module 7 of 9 · Runtime Orchestration</span>
             <h2 class="module-title">Container Orchestration &amp; Kubernetes Taxonomy</h2>
           </div>
           <span class="inspector-badge">Cluster · Node · Pod · Container · Image</span>
@@ -1366,7 +1466,52 @@ jobs:
           <strong>Instant Rollback:</strong> Because Kubernetes keeps the old <code>v1</code> <code>ReplicaSet</code> scaled to <code>0</code>, rolling back a broken release requires no rebuild: <code>kubectl rollout undo deployment/web-app</code>.
         </div>
 
+        <h3 class="subsection-heading">Local Kubernetes Tooling Stack (macOS)</h3>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Role</th>
+                <th>Key Detail / Dependency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>kubectl</code></strong></td>
+                <td>Independent Kubernetes client CLI</td>
+                <td>Remote control talking to any K8s API server; having it installed does <em>not</em> mean a cluster exists. (With no context set, it falls back to <code>localhost:8080</code>.)</td>
+              </tr>
+              <tr>
+                <td><strong><code>kind</code></strong></td>
+                <td>Standalone local multi-node cluster tool</td>
+                <td>Runs cluster nodes as lightweight Docker containers (<code>kindest/node</code>). Needs an existing container engine (Docker Desktop or Colima).</td>
+              </tr>
+              <tr>
+                <td><strong><code>colima</code></strong></td>
+                <td>Lightweight Linux VM manager for macOS</td>
+                <td>CLI alternative to Docker Desktop; creates its own separate Linux VM &amp; Docker context (<code>colima</code> vs. <code>desktop-linux</code>), so containers/images aren't shared.</td>
+              </tr>
+              <tr>
+                <td><strong>Docker Desktop K8s</strong></td>
+                <td>Optional built-in cluster in Docker Desktop</td>
+                <td>Part of Docker Desktop (not core Docker Engine); toggled in <em>Settings &rarr; Kubernetes</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3 class="subsection-heading">Key Distinctions &amp; Mental Models</h3>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Is Kubernetes equivalent to a cluster?</h4>
+            <p><strong>No.</strong> <em>Kubernetes</em> is the orchestration software (the blueprint and manager); a <em>cluster</em> is a running group of connected nodes working together (you can also have a Kafka or Redis cluster). A <strong>Kubernetes cluster</strong> is one running instance managing a control plane + worker nodes.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Is a Worker Node just a VM or Pod-only?</h4>
+            <p><strong>Both.</strong> Underneath, it is a regular Linux server/VM (with <code>kubelet</code>, <code>kube-proxy</code>, and <code>containerd</code>). In practice, you dedicate it to Pods and containers because Kubernetes can't schedule, health-check, or move software installed directly on the host OS.</p>
+          </div>
+        </div>
         <div class="concept-grid">
           <div class="concept-box">
             <h4>What does "Workload" mean?</h4>
@@ -1500,7 +1645,7 @@ spec:
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Observability backends &amp; runtime resilience tooling.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-k8s" aria-pressed="false">Mark Module 6 Complete</button>
+          <button type="button" class="btn complete-btn" data-complete="mod-k8s" aria-pressed="false">Mark Module 7 Complete</button>
         </div>
       </section>
 
@@ -1508,7 +1653,7 @@ spec:
       <section class="module-card" id="mod-obs">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 7 of 8 · Operational Stack (Overlap w/ Modules 5–6)</span>
+            <span class="eyebrow">Module 8 of 9 · Operational Stack (Overlap w/ Modules 5–6)</span>
             <h2 class="module-title">Observability &amp; Resilience Tooling Stack</h2>
           </div>
           <span class="inspector-badge">Sensors · Alerting · Runtime Guards</span>
@@ -1557,7 +1702,7 @@ spec:
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Next: Mapping back to the 4-Axis Taxonomy &amp; hosting tiers.</span>
-          <button type="button" class="btn complete-btn" data-complete="mod-obs" aria-pressed="false">Mark Module 6 Complete</button>
+          <button type="button" class="btn complete-btn" data-complete="mod-obs" aria-pressed="false">Mark Module 8 Complete</button>
         </div>
       </section>
 
@@ -1565,7 +1710,7 @@ spec:
       <section class="module-card" id="mod-mapping">
         <div class="module-header">
           <div>
-            <span class="eyebrow">Module 8 of 8 · Synthesis</span>
+            <span class="eyebrow">Module 9 of 9 · Synthesis</span>
             <h2 class="module-title">Taxonomy Mapping &amp; Practical Hosting Progression</h2>
           </div>
           <span class="inspector-badge">Firebase &rarr; Cloud Run &rarr; K8s</span>
@@ -1603,21 +1748,61 @@ spec:
         <div class="pill-row">
           <div class="mini-card">
             <strong>Tier 1 · Static &amp; CDN Hosting</strong>
-            <span><strong>Firebase Hosting</strong>, Cloudflare Pages, or Cloud Storage + CDN. Built-in global edge &amp; SSL—no cluster needed.</span>
+            <span><strong>Firebase Hosting</strong>, Cloudflare Pages, or Cloud Storage + CDN. Built-in global edge &amp; SSL—no Docker image or cluster needed.</span>
           </div>
           <div class="mini-card">
-            <strong>Tier 2 · Serverless Containers</strong>
-            <span><strong>Google Cloud Run</strong> or AWS Fargate. Push an image to Artifact Registry/ECR for managed HTTPS &amp; autoscaling.</span>
+            <strong>Tier 2 · VMs or Serverless Containers</strong>
+            <span><strong>EC2 / GCE + LB</strong> (with or without Docker Compose) or <strong>Cloud Run / AWS ECS + Fargate</strong>. Great for small/medium services without K8s ops overhead.</span>
           </div>
           <div class="mini-card">
             <strong>Tier 3 · Full Orchestration</strong>
-            <span><strong>Kubernetes (GKE / EKS / AKS)</strong> or Nomad. Best for multi-team fleets needing GitOps, StatefulSets &amp; custom networking.</span>
+            <span><strong>Kubernetes (GKE / EKS / AKS)</strong> or Nomad. Best for medium-to-large microservices fleets needing bin-packing, dynamic discovery, GitOps &amp; custom networking.</span>
           </div>
+        </div>
+
+        <h3 class="subsection-heading">Cloud Mapping Example: AWS Hosting Options</h3>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Hosting Model</th>
+                <th>AWS Service</th>
+                <th>Closest Mental Model</th>
+                <th>What You Manage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Virtual Machines (VMs)</strong></td>
+                <td><strong>Amazon EC2</strong> (+ ALB / Auto Scaling Groups)</td>
+                <td>Classic VM + Load Balancer</td>
+                <td>OS patching, runtime (or Docker), scaling rules &amp; deploys</td>
+              </tr>
+              <tr>
+                <td><strong>Managed Containers</strong> (no K8s)</td>
+                <td><strong>Amazon ECS</strong> (with <strong>AWS Fargate</strong>)</td>
+                <td>Containers without a K8s control plane</td>
+                <td>Container images &amp; task definitions (Fargate hides VMs)</td>
+              </tr>
+              <tr>
+                <td><strong>Managed Kubernetes</strong></td>
+                <td><strong>Amazon EKS</strong></td>
+                <td>Kubernetes cluster (AWS-managed control plane)</td>
+                <td>Worker nodes (unless Fargate/Auto Mode), Pods, YAML &amp; Ingress</td>
+              </tr>
+              <tr>
+                <td><strong>PaaS / Serverless Web</strong></td>
+                <td><strong>Elastic Beanstalk / App Runner / Lambda</strong></td>
+                <td>Push code or container</td>
+                <td>Primarily application code &amp; basic configuration</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">See also: <a href="data_storage_and_nosql.html">Data Storage &amp; NoSQL Databases</a></span>
-          <button type="button" class="btn complete-btn" data-complete="mod-mapping" aria-pressed="false">Mark Module 7 Complete</button>
+          <button type="button" class="btn complete-btn" data-complete="mod-mapping" aria-pressed="false">Mark Module 9 Complete</button>
         </div>
       </section>
 
@@ -1638,7 +1823,7 @@ spec:
       const tocToggleBtn = document.getElementById('toc-toggle-btn');
       const layoutShell = document.getElementById('layout-shell');
       const completed = new Set();
-      const totalMods = 8;
+      const totalMods = 9;
 
       function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
