@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v28)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v31)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1164,7 +1164,7 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v28 (+ Core Building Blocks in Module 1: Components, Connectors &amp; Data Elements)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v31 (+ JS Fix, Terminology Consistency &amp; Quiz Q17)</span>
         </div>
       </div>
 
@@ -1196,7 +1196,7 @@
         <li><a class="toc-link" href="#mod-6" data-mod="mod-6"><span>6. Observability, Resilience &amp; Patterns</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-auth" data-mod="mod-auth"><span>7. AuthN, AuthZ &amp; Sessions</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
         <li><a class="toc-link" href="#mod-7" data-mod="mod-7"><span>8. Architecture Composer Lab</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
-        <li><a class="toc-link" href="#mod-8" data-mod="mod-8"><span>9. Knowledge Check Quiz (16 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-8" data-mod="mod-8"><span>9. Knowledge Check Quiz (17 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
       </ul>
 
       <div class="toc-quick-box">
@@ -1207,9 +1207,10 @@
         <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-mep-topology-btn">MEPs vs. Topologies (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-mep-diagrams-btn">Monolith MEP Diagrams (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-async-diagrams-btn">One-Way / Pub-Sub / Queue (4.1)</button>
-        <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles's Focus (4.2)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles Focus (4.2)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">Edge &amp; Load Balancer (4.4)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-ms-patterns-btn">Layer 4.4 Scope Grouping</button>
         <button type="button" class="btn toc-quick-btn" id="jump-measurability-btn">SRE Measurability Matrix</button>
@@ -1833,7 +1834,7 @@
             </div>
             <div class="layer-contrast-item">
               <strong>4.3 · Protocols &amp; Runtimes</strong>
-              <span><em>Concrete wire &amp; tools</em> — HTTP/JSON, gRPC, GraphQL (HTTP), WebSocket, SSE, Webhooks, Kafka, Temporal.</span>
+              <span><em>Concrete wire &amp; tools</em> — HTTP + JSON (REST / GraphQL), gRPC, WebSocket, SSE, Webhooks, Kafka, Temporal.</span>
             </div>
             <div class="layer-contrast-item">
               <strong>4.4 · Edge &amp; Composition</strong>
@@ -1884,7 +1885,7 @@
               <line class="svg-edge is-dimmed" data-from="style_msg" data-to="wire_ws" x1="550" y1="284" x2="554" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
               <line class="svg-edge is-dimmed" data-from="style_pipe" data-to="wire_p2p" x1="360" y1="358" x2="520" y2="494" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
 
-              <text x="20" y="24" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.1 — PATTERN SHAPES (MODE-AGNOSTIC INTERACTION CONTRACTS)</text>
+              <text x="20" y="24" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.1 — SINGLE-HOP MEPs &amp; MULTI-PARTICIPANT ROUTING TOPOLOGIES</text>
               <text x="90" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Often Sync</text>
               <text x="256" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--primary)">Often Stream</text>
               <text x="504" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Often Async Decoupled</text>
@@ -1906,17 +1907,21 @@
                 <text x="82" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.5" font-style="italic" fill="var(--on-surface-variant)">Continuous Flow</text>
               </g>
 
+              <rect x="350" y="54" width="310" height="56" rx="24" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3" pointer-events="none"></rect>
               <g class="svg-node is-dimmed" data-node-id="mep_pubsub" data-inspector="insp-comm" transform="translate(354, 58)" tabindex="0" role="button">
                 <rect class="node-box" width="154" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="77" y="29" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">Publish-Subscribe</text>
+                <text x="77" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" fill="var(--on-surface)">Publish-Subscribe</text>
+                <text x="77" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" font-style="italic" fill="var(--on-surface-variant)">Routing Topology (on MEPs)</text>
               </g>
               <g class="svg-node is-dimmed" data-node-id="mep_queue" data-inspector="insp-comm" transform="translate(514, 58)" tabindex="0" role="button">
                 <rect class="node-box" width="142" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="71" y="29" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">P2P Queue</text>
+                <text x="71" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" fill="var(--on-surface)">Point-to-Point Queue</text>
+                <text x="71" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" font-style="italic" fill="var(--on-surface-variant)">Routing Topology (on MEPs)</text>
               </g>
               <g class="svg-node is-ancestor" data-node-id="mep_fire" data-inspector="insp-comm" transform="translate(354, 114)" tabindex="0" role="button">
                 <rect class="node-box" width="302" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--primary)" stroke-width="1.6"></rect>
-                <text x="151" y="29" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">One-Way / Callback Push</text>
+                <text x="151" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">One-Way / Callback Push</text>
+                <text x="151" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="10" font-style="italic" fill="var(--on-surface-variant)">Mode-Agnostic MEP</text>
               </g>
 
               <text x="20" y="198" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.2 — SEMANTIC STYLES BY SCOPE (INTERFACE vs. COORDINATION vs. DATAFLOW)</text>
@@ -1977,7 +1982,7 @@
 
               <g class="svg-node is-dimmed" data-node-id="wire_rest" data-inspector="insp-comm" transform="translate(20, 408)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">REST API (HTTP/JSON)</text>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">HTTP + JSON (REST)</text>
               </g>
               <g class="svg-node is-dimmed" data-node-id="wire_grpc" data-inspector="insp-comm" transform="translate(20, 454)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
@@ -1989,7 +1994,7 @@
               </g>
               <g class="svg-node is-dimmed" data-node-id="wire_graphql_http" data-inspector="insp-comm" transform="translate(20, 546)" tabindex="0" role="button">
                 <rect class="node-box" width="204" height="40" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13.5" fill="var(--on-surface)">GraphQL (HTTP/JSON)</text>
+                <text x="102" y="25" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">HTTP + JSON (GraphQL)</text>
               </g>
 
               <g class="svg-node is-dimmed" data-node-id="wire_kafka" data-inspector="insp-comm" transform="translate(236, 408)" tabindex="0" role="button">
@@ -2127,7 +2132,7 @@
                 <tr>
                   <th>Pattern (Shape)</th>
                   <th>Synchronous (Blocking Call)</th>
-                  <th>Persistent Stream (Live Frames)</th>
+                  <th>Persistent Stream (Connection Held Open)</th>
                   <th>Async Decoupled (Broker / Callback)</th>
                 </tr>
               </thead>
@@ -2151,19 +2156,76 @@
                   <td>Durable bus (Kafka, SNS, EventBridge) decoupling consumers.</td>
                 </tr>
                 <tr data-pat-row="queue">
-                  <td><strong>P2P Work Queue</strong><br><span class="mono" style="font-size: 11px;">Competing consumers</span></td>
+                  <td><strong>Point-to-Point Queue</strong><br><span class="mono" style="font-size: 11px;">Competing consumers</span></td>
                   <td>Direct inline handoff to a worker.</td>
                   <td>Persistent worker stream with flow control.</td>
                   <td>Durable queue (SQS, RabbitMQ) with acks, retries &amp; DLQ.</td>
                 </tr>
                 <tr data-pat-row="streaming">
-                  <td><strong>Streaming</strong><br><span class="mono" style="font-size: 11px;">Continuous / chunked</span></td>
+                  <td><strong>Streaming</strong><br><span class="mono" style="font-size: 11px;">Multi-message flow (pattern)</span></td>
                   <td>Chunked HTTP response on one call.</td>
                   <td>Live uni/bidi stream with backpressure (gRPC, WS).</td>
                   <td>Append-only log (Kafka) with offset replay.</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- Clarification: Strict Single-Hop MEPs vs. Multi-Participant Routing Topologies -->
+        <div class="agnostic-panel" id="mep-vs-topology-panel" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.1 · KEY CLARIFICATION</span>
+              <h3 class="inspector-title">Strict Single-Hop MEPs vs. Multi-Participant Routing Topologies</h3>
+            </div>
+            <span class="inspector-badge">Hop-Level Composition</span>
+          </div>
+
+          <p style="font-size: 13px; line-height: 1.55;">
+            In high-level system design discussions, <strong>Request–Response</strong>, <strong>Pub-Sub</strong>, and <strong>Worker Queues</strong> are often grouped together under “messaging patterns.” Separating strict protocol-level terminology from broker topology terminology clears up the overlap:
+          </p>
+
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Strict MEP (Single Hop, Two Endpoints)</h4>
+              <p>Comes from specifications like WSDL, SOAP, and gRPC. It only describes the message sequence on <strong>one connection</strong> between a sender and a receiver (<em>One-Way</em>, <em>Request–Response</em>, <em>Streaming</em>)—regardless of whether a broker or ten consumers sit behind the scenes.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Routing / Delivery Topology (Multi-Participant)</h4>
+              <p>Patterns like <strong>Worker Queue</strong> (Competing Consumers) and <strong>Pub-Sub</strong> (Fan-Out) describe <em>who</em> gets the message and <em>how many</em> consumers process it across an intermediary. A Worker Queue or Pub-Sub setup is actually <strong>built out of lower-level MEPs on each hop</strong>.</p>
+            </div>
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="How Routing Topologies Stack on Top of Single-Hop MEPs">
+              <thead>
+                <tr>
+                  <th>Topology Pattern</th>
+                  <th>Producer &rarr; Broker (Hop 1)</th>
+                  <th>Broker &rarr; Consumer (Hop 2)</th>
+                  <th>What the Topology Adds</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Point-to-Point Queue</strong><br><span class="mono" style="font-size: 11px;">Worker Queue · Competing Consumers</span></td>
+                  <td><strong>One-Way</strong> (fire-and-forget) or <strong>Request–Response</strong> (wait for broker <code>ACK</code>).</td>
+                  <td><strong>Request–Response</strong> (consumer pulls and sends <code>ACK</code>) or <strong>One-Way</strong> (broker pushes).</td>
+                  <td>Each message is processed by <strong>exactly one</strong> consumer from a shared pool.</td>
+                </tr>
+                <tr>
+                  <td><strong>Publish-Subscribe (Pub/Sub)</strong><br><span class="mono" style="font-size: 11px;">1:N Fan-Out</span></td>
+                  <td><strong>One-Way</strong> or <strong>Request–Response</strong> (wait for broker <code>ACK</code>).</td>
+                  <td><strong>One-Way</strong> (push to subscribers) or <strong>Server Streaming</strong> (continuous subscription).</td>
+                  <td>Each message is copied and delivered to <strong>all</strong> interested subscribers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
+            <strong>Key Takeaway:</strong> Separating <strong>MEP</strong> (<em>single-hop flow on the wire</em>) from <strong>Routing Topology</strong> (<em>multi-consumer distribution via a broker</em>) avoids confusing wire-level exchange shapes with fan-out or load-leveling behavior. <em>(Note: <strong>Request–Reply over a queue</strong> layers Request–Response semantics on top of a queue topology using a <code>correlationId</code> and a <code>replyTo</code> queue.)</em>
           </div>
         </div>
 
@@ -2206,7 +2268,7 @@
         <div class="agnostic-panel" id="mep-async-diagrams" style="scroll-margin-top: 84px;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">LAYER 4.1 · ASYNC, FAN-OUT &amp; QUEUE MEPs</span>
+              <span class="attr-label">LAYER 4.1 · ONE-WAY MEP &amp; ROUTING TOPOLOGY DIAGRAMS</span>
               <h3 class="inspector-title">One-Way, Pub/Sub &amp; Point-to-Point Worker Queue</h3>
             </div>
             <span class="inspector-badge">3 Diagrams</span>
@@ -2783,7 +2845,7 @@
                   <td><strong>Open-Source / K8s Standard</strong></td>
                   <td>Envoy / NGINX, Resilience4j, Redis, Apache Kafka, Debezium, PostgreSQL</td>
                   <td>OpenTelemetry → Prometheus (+ Thanos/Mimir) + Grafana Loki + Tempo + Pyroscope + Grafana</td>
-                  <td>Sloth / Pyrra / OpenSLO → Alertmanager → Grafana OnCall</td>
+                  <td>Sloth / Pyrra / OpenSLO → Alertmanager → Grafana Cloud IRM</td>
                 </tr>
                 <tr>
                   <td><strong>Commercial All-in-One SaaS</strong></td>
@@ -2795,7 +2857,7 @@
                   <td><strong>AWS-Native Stack</strong></td>
                   <td>CloudFront, API Gateway, SQS, Step Functions, S3</td>
                   <td>ADOT (OTel) → CloudWatch Metrics &amp; Logs + AWS X-Ray</td>
-                  <td>CloudWatch SLOs / Alarms → SNS → PagerDuty / Opsgenie</td>
+                  <td>CloudWatch SLOs / Alarms → SNS → PagerDuty / Jira Service Management</td>
                 </tr>
               </tbody>
             </table>
@@ -3109,7 +3171,7 @@
                 </tr>
                 <tr>
                   <td><strong>REST Statelessness</strong></td>
-                  <td>Strictly <strong>violates</strong> protocol statelessness (keeps compute nodes stateless).</td>
+                  <td>Breaks REST's statelessness rule, though app servers stay stateless because sessions live in Redis.</td>
                   <td><strong>Preserves</strong> REST statelessness (request is self-contained).</td>
                   <td><strong>Severely violates</strong> statelessness and breaks elastic routing.</td>
                 </tr>
@@ -3158,7 +3220,7 @@
                   <td>No (random nonce)</td>
                   <td>No (JS-readable)</td>
                   <td>Per session</td>
-                  <td>Double-submit header check blocking forged cross-site state changes.</td>
+                  <td>Double-submit header check mitigating forged cross-site state changes.</td>
                 </tr>
                 <tr>
                   <td><strong>Device Trust</strong> (<code>__Host-DEVICE_TRUST</code>)</td>
@@ -3264,7 +3326,7 @@
           <div class="composer-col" role="radiogroup" aria-label="Axis 4: Communication and Interface">
             <span class="attr-label">Axis 4 · Communication</span>
             <div class="composer-list" id="comp-axis4">
-              <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="rest_http">REST API (HTTP/JSON)</button>
+              <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="rest_http">HTTP + JSON (REST)</button>
               <button type="button" class="btn composer-option is-active" role="radio" aria-checked="true" data-val="grpc_eda">gRPC + Kafka (Hybrid EDA)</button>
               <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="ws_msg">WebSocket Hybrid Streaming</button>
               <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="async_webhook">Event-Driven + Webhooks</button>
@@ -3313,7 +3375,7 @@
             <span class="eyebrow">Module 9 of 9 · Self-Assessment</span>
             <h2 class="module-title" id="mod-8-title">Quick Knowledge Check</h2>
           </div>
-          <span class="inspector-badge" id="quiz-score-badge">Score: 0 / 16</span>
+          <span class="inspector-badge" id="quiz-score-badge">Score: 0 / 17</span>
         </div>
 
         <p>Test your mastery across orthogonal axes, mode-agnostic communication patterns, Layer 4.2 style scopes, REST's 6 constraints, Stream-Processing &amp; GraphQL/Federated GQL principles, Client-Server and P2P deployment styles, WebSockets, Webhooks, non-functional patterns, observability, and AuthN/AuthZ.</p>
@@ -3367,7 +3429,7 @@
         ancestors: ['root'],
         labels: ['Layer 4.1: Mode-Agnostic Interaction Contracts', 'Layer 4.2: Semantic Styles (4.2A–C)', 'Layer 4.3: Concrete Wire & Callbacks', 'Pattern vs. Mode Separation', 'Interaction Contract vs. Payload Schema'],
         values: [
-          'Request-Response, One-Way, Pub/Sub, P2P Work Queue, and Streaming act as logical interaction contracts',
+          'Request-Response, One-Way, Pub/Sub, Point-to-Point Work Queue, and Streaming act as logical interaction contracts',
           '4.2A Interface/Query (REST, RPC, GraphQL), 4.2B Coordination (EDA, MDA, Orchestration), 4.2C Dataflow (Stream-Processing, Pipe-and-Filter, Blackboard)',
           'HTTP/JSON, gRPC, WebSocket (RFC 6455), Webhooks (HTTP POST), SSE, Kafka, RabbitMQ, Temporal',
           'Shifting a pattern across modes changes operational mechanics (correlation IDs, retries, flow control) rather than the pattern itself',
@@ -3625,10 +3687,10 @@
           'Distributed web architecture composed of autonomous vertical web apps',
           'Each SCS owns its own UI, business logic, and private database',
           '3–10 full-stack vertical deployment units composed at the browser/edge',
-          'Very High: zero synchronous runtime calls required between SCS slices',
+          'Very High: synchronous calls between SCS slices are avoided; async integration is preferred',
           'End-to-end vertical domain slices (UI + API + DB) integrated via links/events'
         ],
-        tradeoffs: { latency: 'Zero inter-service sync hops', scale: 'Independent vertical scaling', avail: 'Resilient UI/domain isolation', cons: 'Eventual via async events' }
+        tradeoffs: { latency: 'Few/no sync hops (async preferred)', scale: 'Independent vertical scaling', avail: 'Resilient UI/domain isolation', cons: 'Eventual via async events' }
       },
       p8_soa: {
         axis: 'PATTERN 8 · COARSE MULTI-UNIT',
@@ -3673,7 +3735,7 @@
           'Maximum: individual functions deploy and version in isolation',
           'Per-operation / per-event handler partitioning backed by managed services'
         ],
-        tradeoffs: { latency: 'Cold-start spikes (10ms–1s)', scale: 'Instantaneous 0-to-N burst', avail: 'Multi-AZ provider managed', cons: 'Eventual / external BaaS' }
+        tradeoffs: { latency: 'Cold starts vary by runtime & app size (tens of ms to several seconds)', scale: 'Instantaneous 0-to-N burst', avail: 'Multi-AZ provider managed', cons: 'Eventual / external BaaS' }
       },
       p11_space: {
         axis: 'PATTERN 11 · SPECIALIZED MULTI-UNIT',
@@ -3710,7 +3772,7 @@
         title: 'Layer 4.1: Mode-Agnostic Communication Patterns (MEPs)',
         subtitle: 'Interaction Contracts',
         ancestors: ['root', 'part_comm'],
-        labels: ['Pattern = Interaction Contract', 'Request-Response & One-Way', 'Pub/Sub & P2P Work Queue', 'Streaming / Continuous Flow', 'What Changes Across Modes'],
+        labels: ['Pattern = Interaction Contract', 'Request-Response & One-Way', 'Pub/Sub & Point-to-Point Queue', 'Streaming / Continuous Flow', 'What Changes Across Modes'],
         values: [
           'Defines logical participant roles, direction, and response expectations independent of mode',
           'Work over Sync calls, Persistent Streams, or Async brokers/callbacks',
@@ -3743,7 +3805,7 @@
         labels: ['Layer 4.3: Concrete Stack', 'Synchronous Wire Specs', 'Persistent Streaming', 'Async Brokers & Webhooks', 'P2P Protocols'],
         values: [
           'Concrete transport framing, serialization formats, callbacks, and brokers',
-          'REST API (HTTP/JSON), gRPC (HTTP/2 + Protobuf), GraphQL, SOAP, JSON-RPC',
+          'HTTP + JSON (REST / GraphQL), gRPC (HTTP/2 + Protobuf), SOAP, JSON-RPC',
           'WebSocket (RFC 6455 full-duplex frames) & Server-Sent Events (SSE)',
           'Apache Kafka, RabbitMQ / SQS, Temporal, and Webhooks (HTTP POST callbacks)',
           'WebRTC, libp2p / IPFS, Kademlia DHT, SWIM Gossip'
@@ -3781,30 +3843,30 @@
         tradeoffs: { latency: 'Sub-ms live or offset-driven', scale: 'Gateways or partitions', avail: 'Heartbeat or log replay', cons: 'Ordered stream' }
       },
       mep_pubsub: {
-        axis: 'LAYER 4.1 · MODE-AGNOSTIC MEP',
+        axis: 'LAYER 4.1 · ROUTING TOPOLOGY (ON MEPs)',
         title: 'Publish-Subscribe (Pub/Sub) Pattern',
-        subtitle: '1:N Fan-Out',
+        subtitle: '1:N Fan-Out · Built from Hop-Level MEPs',
         ancestors: ['root', 'part_comm', 'l41_mep'],
-        labels: ['Logical Shape', 'Async Broker Mode', 'Stream & Sync Modes', 'Coupling', 'Delivery'],
+        labels: ['Logical Shape', 'Built From Single-Hop MEPs', 'Async Broker Mode', 'Coupling', 'Delivery'],
         values: [
-          'Publishers emit events to multiple subscribers without hardcoding recipients',
-          'Durable brokers/event buses (Kafka, SNS, EventBridge)',
-          'Live push over SSE/WS topics or inline synchronous fan-out',
-          'Async broker mode decouples in time & space',
-          'At-least-once delivery with consumer group offsets'
+          'Multi-participant routing topology: each message is copied and delivered to all interested subscribers',
+          'Hop 1 (Producer→Broker): One-Way or Req-Res (ACK) · Hop 2 (Broker→Consumer): One-Way push or Server Streaming',
+          'Durable brokers/event buses (Kafka, SNS, EventBridge) or live SSE/WS topics',
+          'Async broker mode decouples producers & subscribers in time & space',
+          'At-least-once delivery with independent consumer group offsets'
         ],
         tradeoffs: { latency: 'Low-ms broker or push', scale: 'Independent consumer groups', avail: 'Buffered decoupling', cons: 'Eventual consistency' }
       },
       mep_queue: {
-        axis: 'LAYER 4.1 · MODE-AGNOSTIC MEP',
-        title: 'P2P Work Queue Pattern',
-        subtitle: 'Competing Consumers',
+        axis: 'LAYER 4.1 · ROUTING TOPOLOGY (ON MEPs)',
+        title: 'Point-to-Point Work Queue Pattern',
+        subtitle: 'Competing Consumers · Built from Hop-Level MEPs',
         ancestors: ['root', 'part_comm', 'l41_mep'],
-        labels: ['Logical Shape', 'Async Queue Mode', 'Stream & Sync Modes', 'Load Leveling', 'Ack Model'],
+        labels: ['Logical Shape', 'Built From Single-Hop MEPs', 'Async Queue Mode', 'Load Leveling', 'Ack Model'],
         values: [
-          'Work items dispatched to competing consumers so each item runs once',
-          'Durable queues (RabbitMQ, SQS) buffering bursts',
-          'Persistent worker streams with backpressure or direct sync handoff',
+          'Multi-participant routing topology: each message is processed by exactly one consumer from a shared pool',
+          'Hop 1 (Producer→Broker): One-Way or Req-Res (ACK) · Hop 2 (Broker→Consumer): Req-Res (pull + ACK) or One-Way push',
+          'Durable queues (RabbitMQ, SQS) buffering traffic bursts',
           'Smooths traffic spikes until workers pull/acknowledge',
           'Explicit ACK deletes task; NACK triggers retry or DLQ'
         ],
@@ -3992,7 +4054,7 @@
       },
       wire_rest: {
         axis: 'LAYER 4.3 · WIRE SPECIFICATION',
-        title: 'REST API (HTTP / JSON)',
+        title: 'HTTP + JSON (REST)',
         subtitle: 'Universal Web & Edge Standard',
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_rest'],
         labels: ['Pattern Shape', 'Style & Constraints', 'Transport & Framing', 'Interoperability', 'Best Fit'],
@@ -4037,8 +4099,8 @@
       },
       wire_graphql_http: {
         axis: 'LAYER 4.3 · WIRE SPECIFICATION',
-        title: 'GraphQL (HTTP / JSON)',
-        subtitle: 'Single-Endpoint Client-Driven Query Wire',
+        title: 'HTTP + JSON (GraphQL)',
+        subtitle: 'Query Language & Style Usually Over HTTP + JSON',
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_reqres', 'style_graphql'],
         labels: ['Pattern Shape', 'API Style (4.2A)', 'Transport & Framing', 'Contract / Schema', 'Vs. Federated GQL (4.4)'],
         values: [
@@ -4046,7 +4108,7 @@
           'GraphQL Interface & Query Style',
           'Single POST /graphql endpoint over HTTP/1.1 or HTTP/2 with JSON payloads',
           'Strongly typed GraphQL SDL schema',
-          'Plain GraphQL is a single API wire spec (4.3); Federation is multi-subgraph composition (4.4)'
+          'GraphQL is a transport-agnostic query language/style (4.2A), usually over HTTP + JSON (4.3); Federation is multi-subgraph composition (4.4)'
         ],
         tradeoffs: { latency: 'Single round-trip fetch', scale: 'Needs depth/cost guards', avail: 'Standard HTTP proxies', cons: 'Typed schema contract' }
       },
@@ -4438,7 +4500,7 @@
         labels: ['Outbox Mechanism', 'Dual-Write Fix', 'Relay', 'Saga Pattern', 'Watch-Out'],
         values: [
           'Saves entity update + outgoing event row in one local DB transaction',
-          'Prevents crash between DB commit and Kafka/webhook publish',
+          'Prevents losing the event if a crash happens between DB commit and Kafka/webhook publish',
           'CDC (Debezium) or poller relays outbox rows to broker',
           'Coordinates multi-service steps with compensating rollbacks',
           'Consumers must deduplicate via event_id'
@@ -4651,10 +4713,10 @@
         labels: ['Contents', 'Cookie Flags', 'Revocation', 'Storage', 'REST Impact'],
         values: [
           'Cryptographically random meaningless string (e.g., __Host-SESSIONID=8f3a...)',
-          'HttpOnly (blocks XSS), Secure (HTTPS), SameSite=Strict/Lax (blocks CSRF), __Host-',
+          'HttpOnly (prevents JS from reading the cookie via XSS), Secure (HTTPS), SameSite=Strict/Lax (reduces CSRF risk), __Host-',
           'Instant — delete the session record in Redis/DB',
           'Redis, distributed grid, or relational DB shared across stateless nodes',
-          'Violates pure protocol statelessness; keeps compute nodes disposable'
+          'Breaks REST\'s statelessness rule, though app servers stay stateless because sessions live in Redis'
         ],
         tradeoffs: { latency: '~1ms Redis lookup', scale: 'Shared replicated store', avail: 'Redis HA needed', cons: 'Instant global logout' }
       },
@@ -4918,6 +4980,16 @@
         ],
         correct: 0,
         explanation: 'Both sticky sessions and Redis break pure protocol statelessness, but Redis preserves horizontal elasticity and fault tolerance.'
+      },
+      {
+        q: '17. How do strict single-hop MEPs (One-Way, Request–Response, Streaming) relate to Pub/Sub and Point-to-Point Worker Queues?',
+        options: [
+          'Pub/Sub and Point-to-Point Worker Queues are multi-participant routing topologies built out of lower-level single-hop MEPs on each hop (Producer → Broker and Broker → Consumer).',
+          'Pub/Sub and Worker Queues are wire-level replacements for TCP/HTTP.',
+          'Strict MEPs only apply when a message broker is present.'
+        ],
+        correct: 0,
+        explanation: 'Separating single-hop MEPs (flow on one connection) from routing topologies (who receives the message and how many consumers process it) prevents mixing wire semantics with broker fan-out.'
       }
     ];
 
@@ -5434,6 +5506,7 @@
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
       document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => document.getElementById('agnostic-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-mep-topology-btn')?.addEventListener('click', () => document.getElementById('mep-vs-topology-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-mep-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-monolith-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-async-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-async-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => document.getElementById('styles-focus-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
