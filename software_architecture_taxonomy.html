@@ -2344,27 +2344,33 @@
               <span class="attr-label">LAYER 4.1 · MONOLITHIC ARCHITECTURE EXAMPLES</span>
               <h3 class="inspector-title">Request/Response MEP vs. Streaming MEP</h3>
             </div>
-            <span class="inspector-badge">2 Diagrams</span>
+            <span class="inspector-badge">2 Clips</span>
           </div>
 
           <div class="concept-grid">
             <figure class="diagram-stage" style="margin: 0;">
-              <img
-                src="images/monolith-request-response-mep.jpg"
-                alt="Monolithic System Architecture: Request/Response MEP Pattern aligned to the 4-Axis Taxonomy"
-                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
-              />
+              <video
+                src="videos/request_response_flow.mp4"
+                aria-label="Monolithic System Architecture: Request/Response MEP Pattern aligned to the 4-Axis Taxonomy"
+                controls
+                preload="metadata"
+                playsinline
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
+              ></video>
               <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
                 <strong>Request/Response MEP:</strong> Discrete 1:1 HTTP/REST/gRPC unary exchanges with thread-per-request workers and ACID DB transactions.
               </figcaption>
             </figure>
 
             <figure class="diagram-stage" style="margin: 0;">
-              <img
-                src="images/monolith-streaming-mep.jpg"
-                alt="Monolithic System Architecture: Streaming MEP Pattern aligned to the 4-Axis Taxonomy"
-                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
-              />
+              <video
+                src="videos/streaming_flow.mp4"
+                aria-label="Monolithic System Architecture: Streaming MEP Pattern aligned to the 4-Axis Taxonomy"
+                controls
+                preload="metadata"
+                playsinline
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
+              ></video>
               <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
                 <strong>Streaming MEP:</strong> Persistent WebSocket/SSE/gRPC streams with keep-alive, multiplexing, backpressure, and in-process event dispatching.
               </figcaption>
@@ -2379,38 +2385,47 @@
               <span class="attr-label">LAYER 4.1 · ONE-WAY MEP &amp; ROUTING TOPOLOGY DIAGRAMS</span>
               <h3 class="inspector-title">One-Way, Pub/Sub &amp; Point-to-Point Worker Queue</h3>
             </div>
-            <span class="inspector-badge">3 Diagrams</span>
+            <span class="inspector-badge">3 Clips</span>
           </div>
 
           <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
             <figure class="diagram-stage" style="margin: 0;">
-              <img
-                src="images/monolith-oneway-mep.jpg"
-                alt="One-Way / Fire-and-Forget Message Exchange Pattern aligned to the 4-Axis Taxonomy"
-                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
-              />
+              <video
+                src="videos/one_way_flow.mp4"
+                aria-label="One-Way / Fire-and-Forget Message Exchange Pattern aligned to the 4-Axis Taxonomy"
+                controls
+                preload="metadata"
+                playsinline
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
+              ></video>
               <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
                 <strong>One-Way / Fire-and-Forget:</strong> Non-blocking handoff with no business return payload (HTTP 202 ack, broker, or webhook).
               </figcaption>
             </figure>
 
             <figure class="diagram-stage" style="margin: 0;">
-              <img
-                src="images/monolith-pub-sub-mep.jpg"
-                alt="Publish-Subscribe (Pub/Sub) Message Exchange Pattern aligned to the 4-Axis Taxonomy"
-                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
-              />
+              <video
+                src="videos/pub_sub_flow.mp4"
+                aria-label="Publish-Subscribe (Pub/Sub) Message Exchange Pattern aligned to the 4-Axis Taxonomy"
+                controls
+                preload="metadata"
+                playsinline
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
+              ></video>
               <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
                 <strong>Pub/Sub (1:N Fan-Out):</strong> Topic/log broadcast decoupling publishers from independent subscribers.
               </figcaption>
             </figure>
 
             <figure class="diagram-stage" style="margin: 0;">
-              <img
-                src="images/monolith-point-to-point-woker-queue-mep.jpg"
-                alt="Point-to-Point Work Queue Pattern aligned to the 4-Axis Taxonomy"
-                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
-              />
+              <video
+                src="videos/work_queue_flow.mp4"
+                aria-label="Point-to-Point Work Queue Pattern aligned to the 4-Axis Taxonomy"
+                controls
+                preload="metadata"
+                playsinline
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
+              ></video>
               <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
                 <strong>Point-to-Point Queue:</strong> Competing workers claim tasks with ACKs, load leveling, and DLQ retries.
               </figcaption>
