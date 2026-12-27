@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v32)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v33)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -306,7 +306,7 @@
 
     .toc-sidebar {
       position: sticky;
-      top: 76px;
+      top: 20px;
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -315,7 +315,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: calc(100vh - 96px);
+      max-height: calc(100vh - 40px);
       overflow-y: auto;
     }
 
@@ -451,6 +451,42 @@
       border-radius: var(--radius-sm);
     }
 
+    .toc-settings-box {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-settings-box .progress-pill {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .toc-settings-box .btn {
+      width: 100%;
+      justify-content: center;
+      min-height: 34px;
+      font-size: 12.5px;
+    }
+
+    .floating-menu-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: none;
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .floating-menu-btn.is-visible {
+      display: inline-flex;
+    }
+
     /* ==========================================================================
        5. TUTORIAL MODULES & PEDAGOGICAL CARDS
        ========================================================================== */
@@ -540,7 +576,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 20px;
     }
 
     @media (max-width: 600px) {
@@ -623,7 +659,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 20px;
     }
 
     .matrix-scroll {
@@ -944,7 +980,7 @@
       flex-direction: column;
       gap: 12px;
       box-shadow: var(--shadow-sm);
-      scroll-margin-top: 84px;
+      scroll-margin-top: 20px;
     }
 
     .rest-constraints-grid {
@@ -1195,30 +1231,6 @@
   </style>
 </head>
 <body>
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-badge" aria-hidden="true">4D</div>
-        <div>
-          <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v32 (+ Module-by-Module View &amp; Mobile Side Menu Below)</span>
-        </div>
-      </div>
-
-      <div class="header-controls">
-        <button type="button" class="btn" id="view-mode-btn" aria-pressed="true">Single Module</button>
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
-        <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 9 Modules</span>
-          <div class="progress-bar-mini" aria-hidden="true">
-            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
-      </div>
-    </div>
-  </header>
-
   <div class="layout-shell" id="layout-shell">
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
       <div class="toc-top-row">
@@ -1254,6 +1266,19 @@
         <button type="button" class="btn toc-quick-btn" id="jump-measurability-btn">SRE Measurability Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-auth-btn">AuthN/AuthZ 4-Layer Stack</button>
         <button type="button" class="btn toc-quick-btn" id="jump-cookie-matrix-btn">Cookie &amp; Session Matrix</button>
+      </div>
+
+      <div class="toc-settings-box" aria-label="Progress and Display Settings">
+        <span class="toc-heading">Progress &amp; Settings</span>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 9 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="view-mode-btn" aria-pressed="true">Single Module</button>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
       </div>
     </aside>
 
@@ -1403,7 +1428,7 @@
 
         <div class="inspector-deck" id="insp-overview" aria-live="polite"></div>
 
-        <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">FOUNDATIONAL ELEMENTS · BEFORE THE 4 AXES</span>
@@ -1573,7 +1598,7 @@
           <strong>Axis 2 vs. Axis 3 (and vs. 4.2B Coordination Styles):</strong> <strong>Axis 2 (Deployment Granularity)</strong> counts physical runtime units (1 monolith, 3–12 coarse services, N fine services/functions, or N peers) and governs deployability, runtime isolation, and data boundaries. <strong>Axis 3 (Logical Partitioning)</strong> defines internal code boundaries or overlay routing inside those units. By contrast, <strong>4.2B System Coordination Styles (EDA, MDA, Orchestration / Saga)</strong> govern <em>component coordination along Axis 4</em>—they do not define a complete system architecture on their own and can operate inside a modular monolith or across microservices.
         </div>
 
-        <div class="agnostic-panel" id="micro-vs-mono-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="micro-vs-mono-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">MENTAL MODEL · ZOOMED IN VS. ZOOMED OUT</span>
@@ -2211,7 +2236,7 @@
         </div>
 
         <!-- Clarification: Strict Single-Hop MEPs vs. Multi-Participant Routing Topologies -->
-        <div class="agnostic-panel" id="mep-vs-topology-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="mep-vs-topology-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">LAYER 4.1 · KEY CLARIFICATION</span>
@@ -2268,7 +2293,7 @@
         </div>
 
         <!-- Side-by-Side Comparison: Monolithic Request/Response vs. Streaming MEP -->
-        <div class="agnostic-panel" id="mep-monolith-diagrams" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="mep-monolith-diagrams" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">LAYER 4.1 · MONOLITHIC ARCHITECTURE EXAMPLES</span>
@@ -2303,7 +2328,7 @@
         </div>
 
         <!-- Async & Fan-Out MEP Diagrams: One-Way, Pub/Sub & Point-to-Point Worker Queue -->
-        <div class="agnostic-panel" id="mep-async-diagrams" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="mep-async-diagrams" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">LAYER 4.1 · ONE-WAY MEP &amp; ROUTING TOPOLOGY DIAGRAMS</span>
@@ -2380,7 +2405,7 @@
         </div>
 
         <!-- STEP 5: LAYER 4.4 — EDGE & COMPOSITION (REQUEST FLOW + SCOPE) -->
-        <div id="edge-composition" class="agnostic-panel" style="scroll-margin-top: 84px;">
+        <div id="edge-composition" class="agnostic-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">LAYER 4.4 · EDGE REQUEST FLOW &amp; COMPONENTS</span>
@@ -2559,7 +2584,7 @@
         </div>
 
         <!-- Scope Grouping (General vs. Multi-Client vs. Multi-Service) -->
-        <div class="agnostic-panel" id="layer44-siblings-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="layer44-siblings-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">LAYER 4.4 · ACCURATE SCOPE GROUPING</span>
@@ -2715,7 +2740,7 @@
         <div class="inspector-deck" id="insp-nf" aria-live="polite"></div>
 
         <!-- SRE Measurability & Observation Matrix -->
-        <div class="agnostic-panel" id="sre-measurability-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="sre-measurability-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">MODULE 5 · TELEMETRY &amp; VERIFICATION</span>
@@ -2902,7 +2927,7 @@
           </div>
         </div>
 
-        <div class="agnostic-panel" id="workflow-coordination-panel" style="scroll-margin-top: 84px;">
+        <div class="agnostic-panel" id="workflow-coordination-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
               <span class="attr-label">MODULE 6 · DISTRIBUTED WORKFLOW COORDINATION</span>
@@ -3433,6 +3458,8 @@
       </nav>
     </main>
   </div>
+
+  <button type="button" class="btn floating-menu-btn" id="floating-toc-btn" aria-controls="toc-sidebar">Show Side Menu</button>
 
   <script>
     const TAXONOMY_NODES = {
@@ -5248,10 +5275,14 @@
       state.tocCollapsed = !state.tocCollapsed;
       const shell = document.getElementById('layout-shell');
       const btn = document.getElementById('toc-toggle-btn');
+      const floatBtn = document.getElementById('floating-toc-btn');
       if (shell) shell.classList.toggle('toc-collapsed', state.tocCollapsed);
       if (btn) {
         btn.setAttribute('aria-expanded', state.tocCollapsed ? 'false' : 'true');
         btn.textContent = state.tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+      }
+      if (floatBtn) {
+        floatBtn.classList.toggle('is-visible', state.tocCollapsed);
       }
     }
 
@@ -5640,6 +5671,7 @@
 
       document.getElementById('theme-toggle')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
       document.getElementById('toc-toggle-btn')?.addEventListener('click', toggleToc);
+      document.getElementById('floating-toc-btn')?.addEventListener('click', toggleToc);
 
       document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => showModule('mod-1', 'building-blocks-panel'));
       document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => showModule('mod-3', 'micro-vs-mono-panel'));
