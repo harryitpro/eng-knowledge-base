@@ -34,6 +34,26 @@
     html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .doc-embed-frame {
+      height: calc(100vh - 120px);
+      height: calc(100dvh - 116px);
+      min-height: 500px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .demo-embed-frame {
+      height: 76vh;
+      height: 76dvh;
+      min-height: 460px;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 640px) {
+      .demo-embed-frame {
+        height: 82vh;
+        height: 82dvh;
+        min-height: 680px;
+      }
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -350,33 +370,33 @@
             type="text"
             autocomplete="off"
             placeholder="Search products, docs, Kafka..."
-            class="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+            class="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-slate-100 dark:bg-[#131926] text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
           />
         </div>
         <div id="mobile-global-search-results" class="hidden mt-2 max-h-64 overflow-y-auto rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-xl"></div>
       </div>
-      <button type="button" data-route="home" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
+      <button type="button" data-route="home" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Home</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-emerald-500">Products</div>
-      <button type="button" data-scroll-to="featured-products" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Featured Products (1)</button>
-      <a href="https://realreply-999f6.web.app/" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Real Reply ↗</a>
+      <button type="button" data-scroll-to="featured-products" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">Featured Products (1)</button>
+      <a href="https://realreply-999f6.web.app/" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Real Reply ↗</a>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Documents</div>
-      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (5)</button>
-      <button type="button" data-route="doc:software-architecture-taxonomy" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">4-Axis Architecture Taxonomy</button>
-      <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
-      <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Engineering Interview Playbook</button>
-      <button type="button" data-route="doc:platform-infrastructure-orchestration" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Platform, Infra &amp; Orchestration</button>
-      <button type="button" data-route="doc:data-storage-nosql" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Data Storage &amp; NoSQL Databases</button>
+      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (5)</button>
+      <button type="button" data-route="doc:software-architecture-taxonomy" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">4-Axis Architecture Taxonomy</button>
+      <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
+      <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Engineering Interview Playbook</button>
+      <button type="button" data-route="doc:platform-infrastructure-orchestration" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Platform, Infra &amp; Orchestration</button>
+      <button type="button" data-route="doc:data-storage-nosql" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Data Storage &amp; NoSQL Databases</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Demos</div>
-      <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
-      <button type="button" data-route="fastapi-pr" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">FastAPI GitHub PR Demo</button>
-      <button type="button" data-route="k8s-deploy-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">K8s EngHub Deploy Demo</button>
-      <button type="button" data-route="graphql-java-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GraphQL Java Demo</button>
-      <button type="button" data-route="gof-patterns-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GoF Design Patterns Demo</button>
-      <button type="button" data-route="api-aggregator-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">API Aggregator Demo</button>
-      <button type="button" data-route="kafka-demo" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Kafka Spring Boot Demo</button>
+      <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
+      <button type="button" data-route="fastapi-pr" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">FastAPI GitHub PR Demo</button>
+      <button type="button" data-route="k8s-deploy-demo" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">K8s EngHub Deploy Demo</button>
+      <button type="button" data-route="graphql-java-demo" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GraphQL Java Demo</button>
+      <button type="button" data-route="gof-patterns-demo" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">GoF Design Patterns Demo</button>
+      <button type="button" data-route="api-aggregator-demo" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">API Aggregator Demo</button>
+      <button type="button" data-route="kafka-demo" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Kafka Spring Boot Demo</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Developer Tools</div>
-      <button type="button" data-route="git-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Git State Model &amp; CLI</button>
-      <button type="button" data-route="docker-tool" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docker CLI &amp; Lifecycle</button>
+      <button type="button" data-route="git-tool" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Git State Model &amp; CLI</button>
+      <button type="button" data-route="docker-tool" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Docker CLI &amp; Lifecycle</button>
     </div>
   </header>
 
@@ -412,15 +432,14 @@
       id="doc-viewer-iframe"
       src="about:blank"
       title="Embedded Tutorial Guide"
-      class="w-full border-0 bg-white dark:bg-[#0b0f17] flex-1"
-      style="height: calc(100vh - 120px); min-height: 620px;"
+      class="w-full border-0 bg-white dark:bg-[#0b0f17] flex-1 doc-embed-frame"
     ></iframe>
   </section>
 
   <!-- ===================================================================== -->
   <!-- MAIN SPA CONTENT CONTAINER                                             -->
   <!-- ===================================================================== -->
-  <main id="main-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <main id="main-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
 
     <!-- 1. HOME VIEW -->
     <section id="view-home" class="spa-view space-y-14">
@@ -479,7 +498,7 @@
                 <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-[#0b0f17] text-xs font-mono text-slate-600 dark:text-slate-300">Firebase Hosting</span>
               </div>
             </div>
-            <div class="flex flex-row md:flex-col gap-2.5 shrink-0">
+            <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
               <a href="https://realreply-999f6.web.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white font-semibold text-sm transition-colors">
                 Launch App ↗
               </a>
@@ -644,40 +663,8 @@
           <p class="text-slate-600 dark:text-slate-400 mt-1">5 interactive HTML tutorials &amp; reference libraries bound inside EngHub.</p>
         </div>
         <div class="w-full md:w-72 relative">
-          <input id="docs-search" type="text" placeholder="Filter titles, topics, keywords..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
+          <input id="docs-search" type="text" placeholder="Filter titles, topics, keywords..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#60a5fa]" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-        </div>
-      </div>
-
-      <!-- Local Folder Layout Banner -->
-      <div class="rounded-2xl border border-[#60a5fa]/30 bg-[#60a5fa]/5 dark:bg-[#131926] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="text-xs font-mono font-semibold text-blue-600 dark:text-[#60a5fa]">Local Tutorial Folder Layout</div>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Keep the 5 doc HTML files beside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">index.html</code>, the 7 demos inside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">./demos/</code>, and the 2 tool guides inside <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-[#0b0f17]">./tools/</code>.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <pre id="folder-layout-snippet" class="px-3 py-2 rounded-xl bg-[#0b0f17] text-slate-200 font-mono text-[11px] leading-snug border border-[#243047] overflow-x-auto">./index.html
-./software_architecture_taxonomy.html
-./apache_kafka_foundations.html
-./interview_questions.html
-./platform_infrastructure_orchestration.html
-./data_storage_and_nosql.html
-./demos/
-  algorithm_demos.html
-  api_composition_aggregator_demo.html
-  fastapi_github_pr_demo.html
-  gof_design_patterns_demo.html
-  graphql_application_development_in_java.html
-  kafka_spring_boot_demo.html
-  kubernetes_enghub_deployment_demo.html
-./tools/
-  docker_cli_guide.html
-  git_state_model.html</pre>
-          <button type="button" id="copy-layout-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-xs font-semibold transition-colors shrink-0">
-            Copy Layout
-          </button>
         </div>
       </div>
 
@@ -704,8 +691,7 @@
           id="algo-demos-iframe"
           src="./demos/algorithm_demos.html"
           title="Algorithm Demos & Fundamental Data Structures"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -729,8 +715,7 @@
           id="fastapi-pr-iframe"
           src="./demos/fastapi_github_pr_demo.html"
           title="FastAPI GitHub PR Creator Demo"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -754,8 +739,7 @@
           id="k8s-deploy-demo-iframe"
           src="./demos/kubernetes_enghub_deployment_demo.html"
           title="Kubernetes Cluster and EngHub Deployment Demo"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -779,8 +763,7 @@
           id="graphql-java-demo-iframe"
           src="./demos/graphql_application_development_in_java.html"
           title="GraphQL Application Development in Java"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -804,8 +787,7 @@
           id="gof-patterns-demo-iframe"
           src="./demos/gof_design_patterns_demo.html"
           title="GoF Design Patterns Demo (Java and Spring Framework)"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -829,8 +811,7 @@
           id="api-aggregator-demo-iframe"
           src="./demos/api_composition_aggregator_demo.html"
           title="API Composition / Aggregator Demo"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -854,8 +835,7 @@
           id="kafka-demo-iframe"
           src="./demos/kafka_spring_boot_demo.html"
           title="Kafka Spring Boot Demo"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -879,8 +859,7 @@
           id="git-tool-iframe"
           src="./tools/git_state_model.html"
           title="Git State Model and CLI Guide"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -904,8 +883,7 @@
           id="docker-tool-iframe"
           src="./tools/docker_cli_guide.html"
           title="Docker CLI and Lifecycle Guide"
-          class="w-full border-0"
-          style="height: 82vh; min-height: 680px;"
+          class="w-full border-0 demo-embed-frame"
         ></iframe>
       </div>
     </section>
@@ -1724,9 +1702,6 @@
         });
         document.getElementById('doc-modal-read-btn').addEventListener('click', function () {
           if (state.modalDocId) navigateTo('doc:' + state.modalDocId);
-        });
-        document.getElementById('copy-layout-btn').addEventListener('click', function () {
-          copyText(document.getElementById('folder-layout-snippet').textContent, 'Folder layout copied!');
         });
 
         document.getElementById('docs-search').addEventListener('input', renderDocs);
