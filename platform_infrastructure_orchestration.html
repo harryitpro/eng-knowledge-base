@@ -173,9 +173,12 @@
       border: 1px solid var(--border-subtle);
       background: var(--surface-dim);
       color: var(--on-surface);
-      font-size: 13px;
+      font-size: 16px;
       width: 170px;
       font-family: var(--ff-sans);
+    }
+    @media (min-width: 640px) {
+      .search-box { font-size: 13px; }
     }
     .search-box:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
@@ -271,8 +274,39 @@
     }
 
     @media (max-width: 900px) {
-      .toc-sidebar { position: static; max-height: none; }
+      .tutorial-stream { order: 1; }
+      .toc-sidebar { position: static; max-height: none; order: 2; }
     }
+
+    .is-hidden-mod { display: none !important; }
+
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
 
     .toc-top-row {
       display: flex;
@@ -712,6 +746,7 @@
 
       <div class="header-controls">
         <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
         <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
         <div class="progress-pill" aria-live="polite">
           <span id="progress-label">0 / 9 Modules</span>
@@ -1678,7 +1713,7 @@ spec:
                 <td><strong>Open-Source / K8s Standard</strong></td>
                 <td>Envoy / Istio (retries, circuit breaking, mTLS), K8s Probes, <code>PDB</code>, <code>HPA</code>, NGINX</td>
                 <td>OpenTelemetry Collector &rarr; <strong>Prometheus</strong> (+ Thanos/Mimir), <strong>Grafana Loki</strong>, <strong>Tempo</strong>, <strong>Pyroscope</strong>, <strong>Grafana</strong></td>
-                <td>Sloth / Pyrra / OpenSLO &rarr; Alertmanager &rarr; Grafana OnCall</td>
+                <td>Sloth / Pyrra / OpenSLO &rarr; Alertmanager &rarr; Grafana Cloud IRM</td>
               </tr>
               <tr>
                 <td><strong>Commercial All-in-One SaaS</strong></td>
@@ -1690,7 +1725,7 @@ spec:
                 <td><strong>AWS-Native Stack</strong></td>
                 <td>CloudFront, API Gateway, SQS, Step Functions, ALB Target Groups</td>
                 <td>ADOT (OTel) &rarr; <strong>CloudWatch</strong> Metrics &amp; Logs + <strong>AWS X-Ray</strong></td>
-                <td>CloudWatch SLOs / Alarms &rarr; SNS &rarr; PagerDuty / Opsgenie</td>
+                <td>CloudWatch SLOs / Alarms &rarr; SNS &rarr; PagerDuty / Jira Service Management</td>
               </tr>
             </tbody>
           </table>
@@ -1806,6 +1841,12 @@ spec:
         </div>
       </section>
 
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 9</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
+
       <div class="footer-note">
         Part of <strong>EngHub</strong> &middot;
         <a href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy</a> &middot;
@@ -1882,14 +1923,112 @@ spec:
         });
       });
 
-      // Scroll-spy for Side Menu
+      // Module-by-module view state
       const sections = Array.from(document.querySelectorAll('main .module-card'));
       const links = Array.from(document.querySelectorAll('.toc-link'));
+      const MODULE_ORDER = sections.map(s => s.getAttribute('id'));
+      let viewMode = 'single';
+      let activeModule = MODULE_ORDER[0] || 'mod-boundary';
+      const searchInput = document.getElementById('searchInput');
+      const searchStatus = document.getElementById('searchStatus');
+
+      function applyModuleView(doScroll = true) {
+        const isSearching = !!(searchInput && searchInput.value.trim());
+        const isSingle = viewMode === 'single' && !isSearching;
+        const hero = document.querySelector('.hero-card');
+        const pager = document.getElementById('module-pager');
+        const modeBtn = document.getElementById('view-mode-btn');
+
+        if (modeBtn) {
+          modeBtn.textContent = viewMode === 'single' ? 'Single Module' : 'All Modules';
+          modeBtn.setAttribute('aria-pressed', viewMode === 'single' ? 'true' : 'false');
+          modeBtn.classList.toggle('is-active', viewMode === 'single');
+        }
+
+        if (hero) {
+          hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== MODULE_ORDER[0]);
+        }
+
+        MODULE_ORDER.forEach(id => {
+          const sec = document.getElementById(id);
+          if (sec) sec.classList.toggle('is-hidden-mod', isSingle && id !== activeModule);
+        });
+
+        links.forEach(a => {
+          a.classList.toggle('is-current', a.getAttribute('data-mod') === activeModule);
+        });
+
+        if (pager) {
+          pager.style.display = isSingle ? 'flex' : 'none';
+          const idx = MODULE_ORDER.indexOf(activeModule);
+          const prevBtn = document.getElementById('mod-prev-btn');
+          const nextBtn = document.getElementById('mod-next-btn');
+          const info = document.getElementById('mod-pager-info');
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+          if (info) info.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+        }
+
+        if (doScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + modId);
+          }
+        } catch (_) {}
+        applyModuleView(doScroll);
+      }
+
+      // Initialize from hash if present
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) {
+        activeModule = initHash;
+      }
+      applyModuleView(false);
+
+      links.forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod');
+          if (modId && MODULE_ORDER.includes(modId)) {
+            if (viewMode === 'single' && !(searchInput && searchInput.value.trim())) {
+              e.preventDefault();
+              showModule(modId);
+            } else {
+              activeModule = modId;
+            }
+          }
+        });
+      });
+
+      document.getElementById('view-mode-btn')?.addEventListener('click', () => {
+        viewMode = viewMode === 'single' ? 'all' : 'single';
+        applyModuleView(false);
+      });
+
+      document.getElementById('mod-prev-btn')?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx > 0) showModule(MODULE_ORDER[idx - 1]);
+      });
+
+      document.getElementById('mod-next-btn')?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx >= 0 && idx < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[idx + 1]);
+      });
+
+      // Scroll-spy for Side Menu (active in All Modules mode)
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
+          if (viewMode === 'single' && !(searchInput && searchInput.value.trim())) return;
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute('id');
+              activeModule = id;
               links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-mod') === id));
             }
           });
@@ -1897,22 +2036,26 @@ spec:
         sections.forEach(s => observer.observe(s));
       }
 
-      // Client-side filter search
-      const searchInput = document.getElementById('searchInput');
-      const searchStatus = document.getElementById('searchStatus');
+      // Client-side filter search (searches across all modules, restores viewMode when cleared)
       searchInput?.addEventListener('input', () => {
         const q = searchInput.value.trim().toLowerCase();
         if (!q) {
           sections.forEach(s => s.classList.remove('hidden-by-search'));
           searchStatus.style.display = 'none';
+          applyModuleView(false);
           return;
         }
         let matches = 0;
         sections.forEach(s => {
           const hit = s.textContent.toLowerCase().includes(q);
           s.classList.toggle('hidden-by-search', !hit);
+          s.classList.remove('is-hidden-mod');
           if (hit) matches++;
         });
+        const hero = document.querySelector('.hero-card');
+        if (hero) hero.classList.add('is-hidden-mod');
+        const pager = document.getElementById('module-pager');
+        if (pager) pager.style.display = 'none';
         searchStatus.style.display = 'block';
         searchStatus.textContent = matches === 0
           ? `No modules match "${searchInput.value.trim()}".`
