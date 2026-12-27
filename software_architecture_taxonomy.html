@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v31)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v32)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -320,10 +320,47 @@
     }
 
     @media (max-width: 900px) {
+      .tutorial-stream {
+        order: 1;
+      }
       .toc-sidebar {
         position: static;
         max-height: none;
+        order: 2;
       }
+    }
+
+    .is-hidden-mod {
+      display: none !important;
+    }
+
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .module-pager .btn {
+      min-height: 40px;
+    }
+
+    .module-pager .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .module-pager-info {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      text-align: center;
     }
 
     .toc-top-row {
@@ -1164,11 +1201,12 @@
         <div class="brand-badge" aria-hidden="true">4D</div>
         <div>
           <div class="brand-title">4-Axis Software Architecture Taxonomy</div>
-          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v31 (+ JS Fix, Terminology Consistency &amp; Quiz Q17)</span>
+          <span class="brand-subtitle">Interactive Tutorial &amp; Reference Guide · v32 (+ Module-by-Module View &amp; Mobile Side Menu Below)</span>
         </div>
       </div>
 
       <div class="header-controls">
+        <button type="button" class="btn" id="view-mode-btn" aria-pressed="true">Single Module</button>
         <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
         <div class="progress-pill" aria-live="polite">
           <span id="progress-label">0 / 9 Modules</span>
@@ -3387,6 +3425,12 @@
           <button type="button" class="btn btn-primary complete-btn" data-complete="mod-8" aria-pressed="false">Complete Tutorial</button>
         </div>
       </section>
+
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 9</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
     </main>
   </div>
 
@@ -5012,9 +5056,13 @@
       wire_ws: 'var(--surface-container)', wire_webhook: 'var(--surface-container)', wire_p2p: 'var(--surface-dim)'
     };
 
+    const MODULE_ORDER = ['mod-1', 'mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'mod-auth', 'mod-7', 'mod-8'];
+
     const state = {
       theme: 'dark',
       tocCollapsed: false,
+      viewMode: 'single',
+      activeModule: 'mod-1',
       completedModules: new Set(),
       selectedByInspector: {
         'insp-overview': 'root',
@@ -5414,9 +5462,11 @@
       const links = Array.from(document.querySelectorAll('.toc-link'));
       if (!('IntersectionObserver' in window)) return;
       const observer = new IntersectionObserver(entries => {
+        if (state.viewMode === 'single') return;
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
+            state.activeModule = id;
             links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-mod') === id));
           }
         });
@@ -5424,17 +5474,73 @@
       sections.forEach(sec => observer.observe(sec));
     }
 
+    function applyModuleView(scrollTargetId = null, doScroll = true) {
+      const isSingle = state.viewMode === 'single';
+      const hero = document.querySelector('.hero-card');
+      const pager = document.getElementById('module-pager');
+      const modeBtn = document.getElementById('view-mode-btn');
+
+      if (modeBtn) {
+        modeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
+        modeBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
+        modeBtn.classList.toggle('is-active', isSingle);
+      }
+
+      if (hero) {
+        hero.classList.toggle('is-hidden-mod', isSingle && state.activeModule !== 'mod-1');
+      }
+
+      MODULE_ORDER.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec) sec.classList.toggle('is-hidden-mod', isSingle && id !== state.activeModule);
+      });
+
+      document.querySelectorAll('.toc-link').forEach(a => {
+        a.classList.toggle('is-current', a.getAttribute('data-mod') === state.activeModule);
+      });
+
+      if (pager) {
+        pager.style.display = isSingle ? 'flex' : 'none';
+        const idx = MODULE_ORDER.indexOf(state.activeModule);
+        const prevBtn = document.getElementById('mod-prev-btn');
+        const nextBtn = document.getElementById('mod-next-btn');
+        const info = document.getElementById('mod-pager-info');
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+        if (info) info.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+      }
+
+      if (doScroll) {
+        if (scrollTargetId) {
+          requestAnimationFrame(() => {
+            document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function showModule(modId, scrollTargetId = null, doScroll = true) {
+      if (!MODULE_ORDER.includes(modId)) return;
+      state.activeModule = modId;
+      try {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', '#' + modId);
+        }
+      } catch (_) {}
+      applyModuleView(scrollTargetId, doScroll);
+    }
+
     function jumpToCommNodeAndPanel(nodeId, panelId = null) {
       selectNode(nodeId, 'insp-comm', 'svg-communication');
       if (panelId) {
         const panel = document.getElementById(panelId);
-        if (panel) {
-          panel.style.display = 'flex';
-          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          return;
-        }
+        if (panel) panel.style.display = 'flex';
+        showModule('mod-4', panelId);
+        return;
       }
-      document.getElementById('insp-comm')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showModule('mod-4', 'insp-comm');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -5454,6 +5560,41 @@
       renderQuiz();
       updateProgressUI();
       setupScrollSpy();
+
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) {
+        state.activeModule = initHash;
+      }
+      applyModuleView(null, false);
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod');
+          if (modId && MODULE_ORDER.includes(modId)) {
+            if (state.viewMode === 'single') {
+              e.preventDefault();
+              showModule(modId);
+            } else {
+              state.activeModule = modId;
+            }
+          }
+        });
+      });
+
+      document.getElementById('view-mode-btn')?.addEventListener('click', () => {
+        state.viewMode = state.viewMode === 'single' ? 'all' : 'single';
+        applyModuleView(null, false);
+      });
+
+      document.getElementById('mod-prev-btn')?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(state.activeModule);
+        if (idx > 0) showModule(MODULE_ORDER[idx - 1]);
+      });
+
+      document.getElementById('mod-next-btn')?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(state.activeModule);
+        if (idx >= 0 && idx < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[idx + 1]);
+      });
 
       document.querySelectorAll('.svg-node').forEach(nodeEl => {
         const handler = () => {
@@ -5500,21 +5641,21 @@
       document.getElementById('theme-toggle')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
       document.getElementById('toc-toggle-btn')?.addEventListener('click', toggleToc);
 
-      document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => document.getElementById('building-blocks-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => document.getElementById('micro-vs-mono-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => showModule('mod-1', 'building-blocks-panel'));
+      document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => showModule('mod-3', 'micro-vs-mono-panel'));
       document.getElementById('jump-rest-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_rest', 'rest-constraints-panel'));
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
-      document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => document.getElementById('agnostic-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-mep-topology-btn')?.addEventListener('click', () => document.getElementById('mep-vs-topology-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-mep-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-monolith-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-async-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-async-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => document.getElementById('styles-focus-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-bff-btn')?.addEventListener('click', () => document.getElementById('edge-composition')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-ms-patterns-btn')?.addEventListener('click', () => document.getElementById('layer44-siblings-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-measurability-btn')?.addEventListener('click', () => document.getElementById('sre-measurability-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
-      document.getElementById('jump-auth-btn')?.addEventListener('click', () => document.getElementById('mod-auth')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-      document.getElementById('jump-cookie-matrix-btn')?.addEventListener('click', () => document.getElementById('cookie-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => showModule('mod-4', 'agnostic-matrix-panel'));
+      document.getElementById('jump-mep-topology-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-vs-topology-panel'));
+      document.getElementById('jump-mep-diagrams-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-monolith-diagrams'));
+      document.getElementById('jump-async-diagrams-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-async-diagrams'));
+      document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => showModule('mod-4', 'styles-focus-panel'));
+      document.getElementById('jump-bff-btn')?.addEventListener('click', () => showModule('mod-4', 'edge-composition'));
+      document.getElementById('jump-ms-patterns-btn')?.addEventListener('click', () => showModule('mod-4', 'layer44-siblings-panel'));
+      document.getElementById('jump-measurability-btn')?.addEventListener('click', () => showModule('mod-5', 'sre-measurability-panel'));
+      document.getElementById('jump-auth-btn')?.addEventListener('click', () => showModule('mod-auth'));
+      document.getElementById('jump-cookie-matrix-btn')?.addEventListener('click', () => showModule('mod-auth', 'cookie-matrix-panel'));
 
       ['open-rest-6-btn', 'open-stream-principles-btn', 'open-graphql-principles-btn'].forEach((btnId, i) => {
         const panelId = ['rest-constraints-panel', 'stream-principles-panel', 'graphql-principles-panel'][i];
