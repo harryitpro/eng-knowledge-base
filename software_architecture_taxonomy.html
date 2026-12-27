@@ -1228,6 +1228,39 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
     }
+
+    .mod1-video-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-dim);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .mod1-video-panel.is-open {
+      display: flex;
+    }
+
+    .mod1-video-player {
+      width: 100%;
+      max-height: 420px;
+      border-radius: var(--radius-md);
+      background: #020617;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mod1-video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--on-surface-muted);
+    }
+
   </style>
 </head>
 <body>
@@ -1325,12 +1358,24 @@
             <span class="eyebrow">Module 1 of 9 · Foundation</span>
             <h2 class="module-title" id="mod-1-title">Why 4 Orthogonal Axes?</h2>
           </div>
-          <span class="inspector-badge">Interactive Overview Map</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="inspector-badge">Interactive Overview Map</span><button type="button" class="btn" id="toggle-mod1-video-btn" aria-expanded="false" aria-controls="mod1-video-panel">&#9654; Module 1 Clip</button></div>
         </div>
 
         <p>
           In mathematics and systems design, two dimensions are <strong>orthogonal</strong> when varying one does not force a specific choice on the other. A <em>Modular Monolith</em> (1 deployment unit) can emit asynchronous events over WebSockets, Webhooks, or Kafka, and <em>Microservices</em> or <em>P2P nodes</em> can use request-response, streaming, or asynchronous messaging.
         </p>
+
+        <div class="mod1-video-panel" id="mod1-video-panel" role="region" aria-label="Module 1 Explainer Video">
+          <div class="mod1-video-meta">
+            <span class="mono"><strong>Module 1 Clip</strong> · <code>videos/Module Orthogonal Axes.mp4</code></span>
+            <button type="button" class="btn" id="close-mod1-video-btn" style="min-height:28px;padding:2px 10px;font-size:12px;">Hide</button>
+          </div>
+          <video id="mod1-video-player" class="mod1-video-player" controls preload="metadata" playsinline>
+            <source src="videos/Module%20Orthogonal%20Axes.mp4" type="video/mp4" />
+            Your browser does not support embedded MP4 playback.
+          </video>
+          <p id="mod1-video-fallback" style="display:none;font-size:12.5px;color:var(--on-surface-variant);">Could not load <code>videos/Module Orthogonal Axes.mp4</code>. Make sure the file is placed in a <code>videos/</code> folder next to <code>software_architecture_taxonomy.html</code>.</p>
+        </div>
 
         <div class="callout-banner">
           <strong>How to use the diagrams:</strong> Click (or focus and press <kbd>Enter</kbd>) on any node in the taxonomy diagrams below to highlight its ancestor lineage and inspect its 5 structural attributes alongside its 4 core quality trade-offs (<em>Latency, Horizontal Scale, Availability, Consistency</em>).
@@ -5552,9 +5597,20 @@
       }
     }
 
+    function setMod1VideoOpen(open) {
+      const panel = document.getElementById('mod1-video-panel');
+      const btn = document.getElementById('toggle-mod1-video-btn');
+      if (panel) panel.classList.toggle('is-open', open);
+      if (btn) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.classList.toggle('is-active', open);
+      }
+    }
+
     function showModule(modId, scrollTargetId = null, doScroll = true) {
       if (!MODULE_ORDER.includes(modId)) return;
       state.activeModule = modId;
+      if (modId === 'mod-1') setMod1VideoOpen(true);
       try {
         if (window.history && typeof window.history.replaceState === 'function') {
           window.history.replaceState(null, '', '#' + modId);
@@ -5708,6 +5764,23 @@
         state.quizAnswers = {};
         renderQuiz();
       });
+
+      const vidBtn = document.getElementById('toggle-mod1-video-btn');
+      const vidClose = document.getElementById('close-mod1-video-btn');
+      const vidPlayer = document.getElementById('mod1-video-player');
+      const vidFallback = document.getElementById('mod1-video-fallback');
+
+      vidBtn?.addEventListener('click', () => {
+        const panel = document.getElementById('mod1-video-panel');
+        setMod1VideoOpen(!(panel && panel.classList.contains('is-open')));
+      });
+      vidClose?.addEventListener('click', () => {
+        setMod1VideoOpen(false);
+        if (vidPlayer) vidPlayer.pause();
+      });
+      vidPlayer?.addEventListener('error', () => {
+        if (vidFallback) vidFallback.style.display = 'block';
+      }, true);
     });
   </script>
 </body>
