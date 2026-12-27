@@ -1207,6 +1207,8 @@
         <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-mep-diagrams-btn">Monolith MEP Diagrams (4.1)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-async-diagrams-btn">One-Way / Pub-Sub / Queue (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles's Focus (4.2)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">Edge &amp; Load Balancer (4.4)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-ms-patterns-btn">Layer 4.4 Scope Grouping</button>
@@ -2162,6 +2164,87 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison: Monolithic Request/Response vs. Streaming MEP -->
+        <div class="agnostic-panel" id="mep-monolith-diagrams" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.1 · MONOLITHIC ARCHITECTURE EXAMPLES</span>
+              <h3 class="inspector-title">Request/Response MEP vs. Streaming MEP</h3>
+            </div>
+            <span class="inspector-badge">2 Diagrams</span>
+          </div>
+
+          <div class="concept-grid">
+            <figure class="diagram-stage" style="margin: 0;">
+              <img
+                src="images/monolith-request-response-mep.jpg"
+                alt="Monolithic System Architecture: Request/Response MEP Pattern aligned to the 4-Axis Taxonomy"
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
+              />
+              <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
+                <strong>Request/Response MEP:</strong> Discrete 1:1 HTTP/REST/gRPC unary exchanges with thread-per-request workers and ACID DB transactions.
+              </figcaption>
+            </figure>
+
+            <figure class="diagram-stage" style="margin: 0;">
+              <img
+                src="images/monolith-streaming-mep.jpg"
+                alt="Monolithic System Architecture: Streaming MEP Pattern aligned to the 4-Axis Taxonomy"
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
+              />
+              <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
+                <strong>Streaming MEP:</strong> Persistent WebSocket/SSE/gRPC streams with keep-alive, multiplexing, backpressure, and in-process event dispatching.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Async & Fan-Out MEP Diagrams: One-Way, Pub/Sub & Point-to-Point Worker Queue -->
+        <div class="agnostic-panel" id="mep-async-diagrams" style="scroll-margin-top: 84px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">LAYER 4.1 · ASYNC, FAN-OUT &amp; QUEUE MEPs</span>
+              <h3 class="inspector-title">One-Way, Pub/Sub &amp; Point-to-Point Worker Queue</h3>
+            </div>
+            <span class="inspector-badge">3 Diagrams</span>
+          </div>
+
+          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+            <figure class="diagram-stage" style="margin: 0;">
+              <img
+                src="images/monolith-oneway-mep.jpg"
+                alt="One-Way / Fire-and-Forget Message Exchange Pattern aligned to the 4-Axis Taxonomy"
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
+              />
+              <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
+                <strong>One-Way / Fire-and-Forget:</strong> Non-blocking handoff with no business return payload (HTTP 202 ack, broker, or webhook).
+              </figcaption>
+            </figure>
+
+            <figure class="diagram-stage" style="margin: 0;">
+              <img
+                src="images/monolith-pub-sub-mep.jpg"
+                alt="Publish-Subscribe (Pub/Sub) Message Exchange Pattern aligned to the 4-Axis Taxonomy"
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
+              />
+              <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
+                <strong>Pub/Sub (1:N Fan-Out):</strong> Topic/log broadcast decoupling publishers from independent subscribers.
+              </figcaption>
+            </figure>
+
+            <figure class="diagram-stage" style="margin: 0;">
+              <img
+                src="images/monolith-point-to-point-woker-queue-mep.jpg"
+                alt="Point-to-Point Work Queue Pattern aligned to the 4-Axis Taxonomy"
+                style="width: 100%; height: auto; border-radius: var(--radius-md); display: block;"
+              />
+              <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
+                <strong>Point-to-Point Queue:</strong> Competing workers claim tasks with ACKs, load leveling, and DLQ retries.
+              </figcaption>
+            </figure>
           </div>
         </div>
 
@@ -5351,6 +5434,8 @@
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
       document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => document.getElementById('agnostic-matrix-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-mep-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-monolith-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      document.getElementById('jump-async-diagrams-btn')?.addEventListener('click', () => document.getElementById('mep-async-diagrams')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => document.getElementById('styles-focus-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-bff-btn')?.addEventListener('click', () => document.getElementById('edge-composition')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       document.getElementById('jump-ms-patterns-btn')?.addEventListener('click', () => document.getElementById('layer44-siblings-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
