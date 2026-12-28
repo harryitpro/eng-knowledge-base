@@ -838,44 +838,20 @@
       .bottom-settings-inner { justify-content: center; }
       .bottom-settings-bar .btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
     }
+
+    .layout-shell {
+      display: block !important;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 28px !important;
+    }
+    .tutorial-stream { gap: 16px !important; }
+    .module-card { padding: 16px !important; border-radius: 16px !important; scroll-margin-top: 12px !important; }
   </style>
 </head>
 <body>
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-badge" aria-hidden="true">KFK</div>
-        <div>
-          <div class="brand-title">Apache Kafka: Foundations &amp; Stream-Processing Architecture</div>
-          <span class="brand-subtitle">Architectural Prerequisites + Kafka Core + Event-Streaming Patterns</span>
-        </div>
-      </div>
-    </div>
-  </header>
 
   <div class="layout-shell">
-    <nav class="toc-sidebar" aria-label="Tutorial Modules">
-
-      <div class="toc-heading">Part II · Apache Kafka</div>
-      <ul class="toc-list">
-        <li><button type="button" class="toc-link is-current" data-mod="mod-1" data-target="mod-1"><span>1. Kafka's Append-Only Log</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link" data-mod="mod-2" data-target="mod-2"><span>2. Topics, Partitions &amp; Offsets</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link" data-mod="mod-3" data-target="mod-3"><span>3. Producers, Keys &amp; Ordering</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link" data-mod="mod-4" data-target="mod-4"><span>4. Consumers &amp; Groups</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link" data-mod="mod-5" data-target="mod-5"><span>5. Brokers, Replication &amp; acks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link" data-mod="mod-6" data-target="mod-6"><span>6. Partition &amp; Group Lab</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-      </ul>
-
-      <div class="toc-divider"></div>
-      <div class="toc-heading stream-label">Part III · Stream Processing</div>
-      <ul class="toc-list">
-        <li><button type="button" class="toc-link is-stream" data-mod="stream-1" data-target="stream-1"><span>7. Stream-Processing Foundations</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-stream" data-mod="stream-2" data-target="stream-2"><span>8. Time, Windows &amp; Watermarks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-stream" data-mod="stream-3" data-target="stream-3"><span>9. Event-Streaming Patterns</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-stream" data-mod="eda-vs-streaming" data-target="eda-vs-streaming"><span>9b. EDA vs. Streaming Stack</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-stream" data-mod="mod-7" data-target="mod-7"><span>10. Knowledge Check (23 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-      </ul>
-    </nav>
 
     <main class="tutorial-stream">
 
@@ -1770,26 +1746,6 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
     </main>
   </div>
 
-  <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
-    <div class="bottom-settings-inner">
-      <div class="bottom-settings-group">
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Side Menu</button>
-        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
-      </div>
-      <div class="bottom-settings-group">
-        <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 11 Modules</span>
-          <div class="progress-bar-mini" aria-hidden="true">
-            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        <a class="btn" href="./index.html">&larr; EngHub</a>
-        <a class="btn" href="./software_architecture_taxonomy.html">4-Axis Arch</a>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
-      </div>
-    </div>
-  </footer>
-
   <script>
     const PREREQ_TERMS = {
       ps_channel_topic: {
@@ -2593,97 +2549,50 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
   <script>
     (function () {
       const MODULE_ORDER = ['mod-1', 'mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'stream-1', 'stream-2', 'stream-3', 'eda-vs-streaming', 'mod-7'];
-      const shell = document.querySelector('.layout-shell');
-      const tocBtn = document.getElementById('toc-toggle-btn');
-      const viewModeBtn = document.getElementById('view-mode-btn');
       const pager = document.getElementById('module-pager');
       const prevBtn = document.getElementById('mod-prev-btn');
       const nextBtn = document.getElementById('mod-next-btn');
       const pagerInfo = document.getElementById('mod-pager-info');
 
-      const isMobile = () => window.innerWidth <= 880;
-      let tocOpen = !isMobile();
-      let viewMode = 'single';
       let activeModule = MODULE_ORDER[0];
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) activeModule = initHash;
 
-      function syncTocState() {
-        if (!shell || !tocBtn) return;
-        if (isMobile()) {
-          shell.classList.remove('toc-collapsed');
-          shell.classList.toggle('toc-open', tocOpen);
-          tocBtn.setAttribute('aria-expanded', String(tocOpen));
-          tocBtn.textContent = tocOpen ? 'Hide Menu' : 'Show Menu';
-        } else {
-          shell.classList.remove('toc-open');
-          shell.classList.toggle('toc-collapsed', !tocOpen);
-          tocBtn.setAttribute('aria-expanded', String(tocOpen));
-          tocBtn.textContent = tocOpen ? 'Hide Side Menu' : 'Show Side Menu';
-        }
-      }
-
-      tocBtn?.addEventListener('click', () => { tocOpen = !tocOpen; syncTocState(); });
-      window.addEventListener('resize', syncTocState);
-
-      function applyModuleView(doScroll = false) {
-        const isSingle = viewMode === 'single';
-        if (viewModeBtn) {
-          viewModeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
-          viewModeBtn.setAttribute('aria-pressed', String(isSingle));
-          viewModeBtn.classList.toggle('is-active', isSingle);
-        }
-        const hero = document.querySelector('main > .hero-card');
-        if (hero) hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== MODULE_ORDER[0]);
+      function applySingleModule(doScroll) {
         document.querySelectorAll('main > .part-banner, main > .callout-banner').forEach(b => {
-          b.classList.toggle('is-hidden-mod', isSingle);
+          b.classList.add('is-hidden-mod');
         });
         MODULE_ORDER.forEach(id => {
           const el = document.getElementById(id);
-          if (el) el.classList.toggle('is-hidden-mod', isSingle && id !== activeModule);
+          if (el) el.classList.toggle('is-hidden-mod', id !== activeModule);
         });
-        document.querySelectorAll('.toc-link').forEach(a => {
-          a.classList.toggle('is-current', a.dataset.mod === activeModule);
-        });
-        if (pager) {
-          pager.style.display = isSingle ? 'flex' : 'none';
-          const idx = MODULE_ORDER.indexOf(activeModule);
-          if (prevBtn) prevBtn.disabled = idx <= 0;
-          if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
-          if (pagerInfo) pagerInfo.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
-        }
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+        if (pagerInfo) pagerInfo.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+        if (pager) pager.style.display = 'flex';
         if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function showModule(modId, doScroll = true) {
-        if (!MODULE_ORDER.includes(modId)) return;
-        activeModule = modId;
-        try {
-          if (window.history && typeof window.history.replaceState === 'function') {
-            window.history.replaceState(null, '', '#' + modId);
-          }
-        } catch (_) {}
-        applyModuleView(doScroll);
-      }
-
-      viewModeBtn?.addEventListener('click', () => { viewMode = viewMode === 'single' ? 'all' : 'single'; applyModuleView(false); });
-      prevBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
-      nextBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
-
-      document.querySelectorAll('.toc-link').forEach(btn => {
-        btn.addEventListener('click', e => {
-          const modId = btn.dataset.mod;
-          if (!modId || !MODULE_ORDER.includes(modId)) return;
-          if (viewMode === 'single') {
-            e.preventDefault();
-            showModule(modId, true);
-            if (isMobile()) { tocOpen = false; syncTocState(); }
-          }
-        });
+      prevBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx > 0) {
+          activeModule = MODULE_ORDER[idx - 1];
+          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
+          applySingleModule(true);
+        }
       });
 
-      const initHash = (window.location.hash || '').replace(/^#/, '');
-      if (MODULE_ORDER.includes(initHash)) activeModule = initHash;
-      syncTocState();
-      applyModuleView(false);
+      nextBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx >= 0 && idx < MODULE_ORDER.length - 1) {
+          activeModule = MODULE_ORDER[idx + 1];
+          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
+          applySingleModule(true);
+        }
+      });
+
+      applySingleModule(false);
     })();
   </script>
 </body></html>
