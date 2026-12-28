@@ -851,6 +851,62 @@
     }
     .toc-sub-list a:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
     .toc-sub-list a.is-current { color: var(--primary); font-weight: 600; }
+
+    /* Mobile-friendly single-module view & bottom settings */
+    .is-hidden-mod { display: none !important; }
+
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      text-align: center;
+    }
+
+    .bottom-settings-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+    }
+    .bottom-settings-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bottom-settings-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .layout-shell {
+      padding-bottom: 84px;
+    }
+    @media (max-width: 600px) {
+      .bottom-settings-inner { justify-content: center; }
+      .bottom-settings-bar .btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -864,20 +920,11 @@
         </div>
       </div>
 
-      <div class="header-controls">
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
-        <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 10 Modules</span>
-          <div class="progress-bar-mini" aria-hidden="true">
-            <div class="progress-bar-fill" id="progress-fill"></div>
-          </div>
-        </div>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
-      </div>
+
     </div>
   </header>
 
-  <div class="layout-shell" id="layout-shell">
+  <div class="layout-shell toc-collapsed" id="layout-shell">
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
       <div class="toc-top-row">
         <span class="toc-heading">Side Menu · Modules</span>
@@ -957,9 +1004,7 @@
       <section class="hero-card">
         <span class="eyebrow">Interactive Algorithms &amp; Java Reference</span>
         <h1 class="hero-title">Fundamental Data Structures &amp; Algorithm Demos</h1>
-        <p class="hero-lead">
-          Extracted from <code>index.html</code> into its own lightweight, interactive page. Combined interactive hub featuring the <strong>8 core data structures</strong>, live <strong>Sorting, Binary Search &amp; BFS/DFS visualizers</strong>, plus all <strong>6 DSA interview patterns &amp; 20 Java solutions</strong> (merged from <code>dsa_patterns_in_java.html</code>).
-        </p>
+        
       </section>
 
       <!-- MODULE 1: FUNDAMENTAL DATA STRUCTURES -->
@@ -2443,6 +2488,12 @@ private boolean canFinish(int[] piles, int h, int speed) {
           </ol>
         </section>
 
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 11</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
+
       <div class="footer-note">
         Part of <strong>EngHub</strong> &middot;
         <a href="index.html">Home</a> &middot;
@@ -2451,6 +2502,24 @@ private boolean canFinish(int[] piles, int h, int speed) {
       </div>
     </main>
   </div>
+
+  <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
+    <div class="bottom-settings-inner">
+      <div class="bottom-settings-group">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Show Side Menu</button>
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+      </div>
+      <div class="bottom-settings-group">
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 10 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -2477,13 +2546,129 @@ private boolean canFinish(int[] piles, int h, int speed) {
         try { localStorage.setItem('enghub-theme', next); } catch (_) {}
       });
 
-      let tocCollapsed = false;
-      tocToggleBtn?.addEventListener('click', () => {
-        tocCollapsed = !tocCollapsed;
+      let tocCollapsed = true;
+      function setTocCollapsed(collapsed) {
+        tocCollapsed = collapsed;
         layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
-        tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-        tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        if (tocToggleBtn) {
+          tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+          tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        }
+      }
+      setTocCollapsed(true);
+      tocToggleBtn?.addEventListener('click', () => {
+        setTocCollapsed(!tocCollapsed);
       });
+
+      const MODULE_ORDER = [
+        'mod-ds-overview', 'mod-ds-java', 'mod-sort', 'mod-search-graph',
+        'two-pointers', 'sliding-window', 'hash-prefix', 'top-k-heap',
+        'bfs-dfs', 'binary-search', 'routine'
+      ];
+      let viewMode = 'single';
+      let activeModule = 'mod-ds-overview';
+      const viewModeBtn = document.getElementById('view-mode-btn');
+      const pager = document.getElementById('module-pager');
+      const prevBtn = document.getElementById('mod-prev-btn');
+      const nextBtn = document.getElementById('mod-next-btn');
+      const pagerInfo = document.getElementById('mod-pager-info');
+      const partBDivider = document.getElementById('part-b-patterns');
+
+      function applyModuleView(scrollTargetId = null, doScroll = false) {
+        const isSingle = viewMode === 'single';
+        if (viewModeBtn) {
+          viewModeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
+          viewModeBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
+          viewModeBtn.classList.toggle('is-active', isSingle);
+        }
+        const hero = document.querySelector('main > .hero-card');
+        if (hero) hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== 'mod-ds-overview');
+        if (partBDivider) partBDivider.classList.toggle('is-hidden-mod', isSingle);
+
+        MODULE_ORDER.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-hidden-mod', isSingle && id !== activeModule);
+        });
+
+        document.querySelectorAll('.toc-link').forEach(a => {
+          a.classList.toggle('is-current', a.getAttribute('data-mod') === activeModule);
+        });
+
+        if (pager) {
+          pager.style.display = isSingle ? 'flex' : 'none';
+          const idx = MODULE_ORDER.indexOf(activeModule);
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+          if (pagerInfo) pagerInfo.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+        }
+
+        if (doScroll) {
+          if (scrollTargetId) {
+            document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }
+
+      function showModule(modId, scrollTargetId = null, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + modId);
+          }
+        } catch (_) {}
+        applyModuleView(scrollTargetId, doScroll);
+      }
+
+      viewModeBtn?.addEventListener('click', () => {
+        viewMode = viewMode === 'single' ? 'all' : 'single';
+        applyModuleView(null, false);
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx > 0) showModule(MODULE_ORDER[idx - 1]);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx >= 0 && idx < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[idx + 1]);
+      });
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod');
+          if (!modId || !MODULE_ORDER.includes(modId)) return;
+          if (viewMode === 'single') {
+            e.preventDefault();
+            showModule(modId);
+            if (window.innerWidth <= 900) setTocCollapsed(true);
+          } else {
+            activeModule = modId;
+          }
+        });
+      });
+
+      document.querySelectorAll('.toc-sub-list a').forEach(subLink => {
+        subLink.addEventListener('click', e => {
+          const targetId = (subLink.getAttribute('href') || '').replace(/^#/, '');
+          const parentLi = subLink.closest('.toc-sub-list')?.parentElement;
+          const modId = parentLi?.querySelector('.toc-link')?.getAttribute('data-mod');
+          if (viewMode === 'single' && modId && MODULE_ORDER.includes(modId)) {
+            e.preventDefault();
+            showModule(modId, targetId, true);
+            if (window.innerWidth <= 900) setTocCollapsed(true);
+          }
+        });
+      });
+
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) {
+        activeModule = initHash;
+      }
+      applyModuleView(null, false);
 
       function updateProgress() {
         const count = completed.size;
@@ -2514,6 +2699,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
           entries.forEach(entry => {
+            if (viewMode === 'single') return;
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute('id');
               links.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-mod') === id));
