@@ -806,6 +806,38 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
     }
+
+    @media (max-width: 880px) {
+      .layout-shell { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { display: none; position: static; max-height: none; }
+      .layout-shell.toc-open .toc-sidebar { display: flex; order: 2; }
+      .layout-shell.toc-open .tutorial-stream { order: 1; }
+    }
+    @media (min-width: 881px) {
+      .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+      .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    }
+    .is-hidden-mod { display: none !important; }
+    .module-pager {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 20px; background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    }
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info { font-family: var(--ff-mono); font-size: 12px; color: var(--on-surface-muted); text-align: center; }
+    .bottom-settings-bar {
+      position: sticky; bottom: 0; z-index: 50;
+      background: var(--surface-translucent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle); padding: 10px 16px;
+    }
+    .bottom-settings-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .bottom-settings-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .layout-shell { padding-bottom: 84px; }
+    @media (max-width: 600px) {
+      .bottom-settings-inner { justify-content: center; }
+      .bottom-settings-bar .btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -818,41 +850,19 @@
           <span class="brand-subtitle">Architectural Prerequisites + Kafka Core + Event-Streaming Patterns</span>
         </div>
       </div>
-
-      <div class="header-controls">
-        <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 17 Modules</span>
-          <div class="progress-bar-mini" aria-hidden="true">
-            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        <a class="btn" href="./index.html">&larr; EngHub</a>
-        <a class="btn" href="./software_architecture_taxonomy.html">4-Axis Arch</a>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
-      </div>
     </div>
   </header>
 
   <div class="layout-shell">
     <nav class="toc-sidebar" aria-label="Tutorial Modules">
-      <div class="toc-heading prereq-label">Part I · Prerequisites</div>
-      <ul class="toc-list">
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-0" data-target="pre-0"><span>P0. Core Building Blocks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-1" data-target="pre-1"><span>P1. Client-Server vs. P2P</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-2" data-target="pre-2"><span>P2. Asynchronous Mode</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-3" data-target="pre-3"><span>P3. Event-Driven Style (6 Rules)</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-4" data-target="pre-4"><span>P4. Channels, Topics &amp; Pub/Sub</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-prereq" data-mod="pre-5" data-target="pre-5"><span>P5. Message-Driven vs. EDA</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-      </ul>
 
-      <div class="toc-divider"></div>
       <div class="toc-heading">Part II · Apache Kafka</div>
       <ul class="toc-list">
-        <li><button type="button" class="toc-link" data-mod="mod-1" data-target="mod-1"><span>1. Kafka's Append-Only Log</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-current" data-mod="mod-1" data-target="mod-1"><span>1. Kafka's Append-Only Log</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
         <li><button type="button" class="toc-link" data-mod="mod-2" data-target="mod-2"><span>2. Topics, Partitions &amp; Offsets</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
         <li><button type="button" class="toc-link" data-mod="mod-3" data-target="mod-3"><span>3. Producers, Keys &amp; Ordering</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
         <li><button type="button" class="toc-link" data-mod="mod-4" data-target="mod-4"><span>4. Consumers &amp; Groups</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
-        <li><button type="button" class="toc-link is-current" data-mod="mod-5" data-target="mod-5"><span>5. Brokers, Replication &amp; acks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-5" data-target="mod-5"><span>5. Brokers, Replication &amp; acks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
         <li><button type="button" class="toc-link" data-mod="mod-6" data-target="mod-6"><span>6. Partition &amp; Group Lab</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
       </ul>
 
@@ -868,507 +878,8 @@
     </nav>
 
     <main class="tutorial-stream">
-      <section class="hero-card" aria-labelledby="hero-heading">
-        <span class="eyebrow">Architecture-First Learning Path</span>
-        <h1 class="hero-title" id="hero-heading">From Event-Driven Foundations &amp; Apache Kafka to Stream-Processing Architecture</h1>
-        <p class="hero-lead">
-          Mastering distributed event systems becomes much clearer once you separate <strong>network topology</strong>, <strong>communication mode</strong>, <strong>architectural style</strong>, <strong>Kafka's durable partitioned log</strong>, and <strong>continuous stream-processing &amp; event-streaming patterns</strong>.
-        </p>
-        <div class="axis-pill-row">
-          <div class="axis-mini-card">
-            <strong>P0–P2 · Network &amp; Async</strong>
-            <span>Building blocks, Client-Server vs. P2P, and temporal decoupling via intermediaries.</span>
-          </div>
-          <div class="axis-mini-card">
-            <strong>P3–P5 · EDA, Channels &amp; MDA</strong>
-            <span>6 EDA rules, channels vs. topics, Pub/Sub vs. P2P queues, and the MDA umbrella.</span>
-          </div>
-          <div class="axis-mini-card">
-            <strong>M1–M6 · Apache Kafka Core</strong>
-            <span>Append-only logs, partitions, offsets, keys, consumer groups, and replication acks.</span>
-          </div>
-          <div class="axis-mini-card">
-            <strong>M7 · Stream Foundations</strong>
-            <span>Unbounded streams, stateless vs. stateful operators, Stream-Table duality &amp; RocksDB.</span>
-          </div>
-          <div class="axis-mini-card">
-            <strong>M8 · Time &amp; Watermarks</strong>
-            <span>Event time vs. processing time, tumbling/hopping/session windows, and late data.</span>
-          </div>
-          <div class="axis-mini-card">
-            <strong>M9 · Streaming Patterns</strong>
-            <span>Transactional Outbox, CDC, Event Sourcing, CQRS, Saga, Stream Enrichment &amp; DLQ.</span>
-          </div>
-        </div>
-      </section>
 
-      <div class="part-banner" role="region" aria-label="Part I Prerequisites">
-        <strong>Part I: Architectural Prerequisites</strong>
-        <span class="mono" style="font-size: 12px;">Elements → Topology → Mode → Style → Channels &amp; Pattern → MDA Umbrella</span>
-      </div>
-      <div class="callout-banner prereq">
-        <strong>Cross-Reference with 4-Axis Architecture:</strong> P1 (Client-Server vs. P2P) and P2 (Async Mode) are already covered in depth in <a href="./software_architecture_taxonomy.html#mod-3" style="color: inherit; font-weight: 600; text-decoration: underline;">4-Axis Software Architecture Taxonomy</a>. Part I is kept here as a self-contained refresher, with P3–P5 tailored directly to Kafka's unified log model.
-      </div>
 
-      <section class="module-card prereq-card" id="pre-0" aria-labelledby="pre-0-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 0 of 5 · Foundational Elements</span>
-            <h2 class="module-title" id="pre-0-title">Components, Connectors &amp; Data Elements in Network &amp; EDA Systems</h2>
-          </div>
-          <span class="inspector-badge">3 Core Building Blocks</span>
-        </div>
-
-        <p>
-          Rooted in network-based software architecture theory (including Roy Fielding's REST architectural elements and earlier component-and-connector models), network and event-driven systems are analyzed around three foundational building blocks: <strong>components</strong>, <strong>connectors</strong>, and <strong>data elements</strong>.
-        </p>
-
-        <div class="concept-grid cols-3">
-          <div class="concept-box">
-            <h4>Components</h4>
-            <p>
-              Processing and storage units that perform computation or maintain state—such as producers, consumers, stream processors, read-model stores, and user agents.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Connectors</h4>
-            <p>
-              First-class mediators that coordinate communication, routing, buffering, caching, or translation—such as brokers, event channels (topics/queues), consumer-group coordinators, and wire protocols.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Data Elements</h4>
-            <p>
-              Information units carrying state and control context across connectors—such as events, commands, envelopes, schemas, partition keys, offsets, and headers.
-            </p>
-          </div>
-        </div>
-
-        <div class="callout-banner prereq">
-          <strong>Why This Matters for EDA &amp; Kafka:</strong> In asynchronous and event-driven systems, temporal and spatial decoupling lives inside the <strong>connector</strong> (broker/log buffering, retention, replay, and fan-out), while <strong>data elements</strong> split domain facts (<em>events</em>) from intent (<em>commands</em>) and carry essential control metadata (event IDs, partition keys, timestamps, trace IDs). Architectural constraints and operational guarantees (like delivery semantics and eventual consistency) govern how these elements behave at runtime.
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Building Block</th>
-                <th>Network-Based Systems Role</th>
-                <th>EDA &amp; Apache Kafka Mapping</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Components</strong></td>
-                <td>Compute and storage nodes (clients, origin servers, proxies, gateways).</td>
-                <td>Producers, consumers, stream processors, stateful materializers, brokers hosting partition replicas.</td>
-              </tr>
-              <tr>
-                <td><strong>Connectors</strong></td>
-                <td>Communication &amp; mediation mechanisms (client/server links, caches, resolvers, tunnels).</td>
-                <td>Event channels (Kafka topics &amp; partitions), broker replication/transport links, consumer group coordination, DLQ routers.</td>
-              </tr>
-              <tr>
-                <td><strong>Data Elements</strong></td>
-                <td>Resources, identifiers (URIs), representations, representation metadata, and control data.</td>
-                <td>Event/command payloads, schemas, partition keys, record timestamps, offsets, correlation/idempotency headers.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Treating connectors and data elements as first-class makes coupling, ordering, and buffering explicit.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-0" aria-pressed="false">Mark Prerequisite 0 Complete</button>
-        </div>
-      </section>
-
-      <section class="module-card prereq-card" id="pre-1" aria-labelledby="pre-1-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 1 of 5 · Network Topology &amp; Roles</span>
-            <h2 class="module-title" id="pre-1-title">Client-Server vs. Peer-to-Peer (P2P) Models</h2>
-          </div>
-          <span class="inspector-badge">Asymmetric vs. Symmetric</span>
-        </div>
-
-        <p>
-          Before looking at message patterns, separate <strong>who initiates connections and owns services</strong> (topology) from <strong>how messages are paired</strong>:
-        </p>
-
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h4>Client-Server Model (Asymmetric)</h4>
-            <p>
-              <strong>Clients</strong> perform <strong>one-way connection initiation</strong> (client → listening server) to request services; <strong>servers</strong> listen passively on known endpoints, provide services, and typically manage shared state or authority. Once connected, a server can stream data or send application updates.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Peer-to-Peer (P2P) Model (Symmetric)</h4>
-            <p>
-              Participating nodes (<strong>peers</strong>) act as equals—each peer can initiate connections/requests to other peers and serve requests from other peers without relying on a single central server.
-            </p>
-          </div>
-        </div>
-
-        <div class="callout-banner prereq">
-          <strong>Client-Server vs. Request-Response (and Network P2P vs. Messaging P2P):</strong>
-          <strong>Client-Server</strong> is about asymmetric connection initiation and service roles, whereas <strong>Request-Response</strong> is about message pairing (request + reply). Also distinguish <em>network P2P</em> (peer-to-peer nodes) from <em>messaging P2P</em> (point-to-point 1-to-1 queue delivery). In Kafka, both Producers and Consumers are <strong>network clients</strong> initiating connections to listening <strong>Kafka Broker servers</strong>.
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Dimension</th>
-                <th>Client-Server Model</th>
-                <th>Peer-to-Peer (P2P) Model</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Connection Initiation</strong></td>
-                <td>One-way connection initiation: clients open connections to listening servers.</td>
-                <td>Multi-way connection initiation: any peer can initiate connections to any other peer.</td>
-              </tr>
-              <tr>
-                <td><strong>State &amp; Authority</strong></td>
-                <td>Often centralized on servers.</td>
-                <td>Distributed across peers.</td>
-              </tr>
-              <tr>
-                <td><strong>Reachability</strong></td>
-                <td>Servers need stable addresses/ports; clients often sit behind NAT/firewalls.</td>
-                <td>Peers often need peer discovery, relays, or NAT traversal.</td>
-              </tr>
-              <tr>
-                <td><strong>Fault Tolerance</strong></td>
-                <td>Central server outage can impact service unless clustered/replicated.</td>
-                <td>Resilient to individual peer churn; no single central point of failure.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Roles apply per connection, and Kafka clients connect to Broker servers.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-1" aria-pressed="false">Mark Prerequisite 1 Complete</button>
-        </div>
-      </section>
-
-      <section class="module-card prereq-card" id="pre-2" aria-labelledby="pre-2-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 2 of 5 · Communication Mode</span>
-            <h2 class="module-title" id="pre-2-title">What Is Asynchronous Communication Mode?</h2>
-          </div>
-          <span class="inspector-badge">Temporal Decoupling</span>
-        </div>
-
-        <p>
-          In <strong>asynchronous communication mode</strong>, a sender publishes a message or event to an intermediary and continues working <strong>without waiting</strong> for downstream receivers to process it over that same call. Sender and receiver do not need to be active at the same instant.
-        </p>
-
-        <div class="callout-banner prereq">
-          <strong>Code-Level <code>async/await</code> vs. Architectural Async:</strong> Non-blocking I/O in code frees a thread while waiting on a remote call; architectural async decouples workflows in time through a broker or log.
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Dimension</th>
-                <th>Synchronous Mode</th>
-                <th>Asynchronous Mode (e.g., Kafka)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Timing</strong></td>
-                <td>Caller waits for downstream response before proceeding.</td>
-                <td>Sender writes to intermediary and moves on; consumers read later.</td>
-              </tr>
-              <tr>
-                <td><strong>Spike Handling</strong></td>
-                <td>Bursts hit downstream services directly.</td>
-                <td>Broker buffers traffic spikes and smooths consumption.</td>
-              </tr>
-              <tr>
-                <td><strong>Trade-Off</strong></td>
-                <td>Immediate response, tighter coupling.</td>
-                <td>Eventual consistency and idempotent consumers needed.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: Async mode decouples components in time and availability.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-2" aria-pressed="false">Mark Prerequisite 2 Complete</button>
-        </div>
-      </section>
-
-      <section class="module-card prereq-card" id="pre-3" aria-labelledby="pre-3-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 3 of 5 · Architectural Style</span>
-            <h2 class="module-title" id="pre-3-title">Event-Driven Architecture (EDA): 6 Core Principles</h2>
-          </div>
-          <span class="inspector-badge">6 Defining Invariants</span>
-        </div>
-
-        <p>
-          <strong>Event-Driven Architecture (EDA)</strong> structures systems around producing, detecting, and reacting to <strong>events</strong>—immutable facts representing state changes that already occurred (such as <code>OrderPlaced</code>). EDA defines the <em>semantics</em> of interaction and can run over both <strong>Pub/Sub</strong> (1-to-many fan-out) and <strong>Point-to-Point (P2P) queues</strong> (1-to-1 or competing consumers).
-        </p>
-
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h4>1. Immutable Past-Tense Events</h4>
-            <p>Events record facts that happened (<code>PaymentSettled</code>), not commands directed at a specific service.</p>
-          </div>
-          <div class="concept-box">
-            <h4>2. Producer Ignorance</h4>
-            <p>Producers emit events without knowing which consumers exist or how they react.</p>
-          </div>
-          <div class="concept-box">
-            <h4>3. Asynchronous Propagation</h4>
-            <p>Producers do not block waiting for downstream reactions to finish.</p>
-          </div>
-          <div class="concept-box">
-            <h4>4. Decoupled Event Channel (Broker Optional)</h4>
-            <p>In distributed systems, events usually pass through a broker (Kafka, RabbitMQ, SQS) for durability, replay, and fan-out—though <strong>a broker is not strictly required</strong>. EDA/MDA can also run brokerless (in-process events, Webhooks, SSE, ZeroMQ, WebSockets, gRPC streams, or local queues).</p>
-          </div>
-          <div class="concept-box">
-            <h4>5. Eventual Consistency</h4>
-            <p>Independent services update their local state asynchronously and converge over time.</p>
-          </div>
-          <div class="concept-box">
-            <h4>6. Idempotent Consumption</h4>
-            <p>Consumers handle duplicate deliveries safely so reprocessing an event produces the same result.</p>
-          </div>
-        </div>
-
-        <div class="callout-banner prereq">
-          <strong>Pub/Sub + P2P Queues in Production EDA:</strong> Production EDA frequently combines both topologies—a producer publishes <code>OrderPlaced</code> once to a <strong>Pub/Sub topic</strong> (cross-service fan-out), which routes into per-service <strong>P2P queues</strong> or distinct Kafka consumer groups so worker instances inside each service load-balance work without duplicate processing.
-        </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Sanity check: Naming a target receiver or waiting for a return value is RPC/Command, not EDA.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-3" aria-pressed="false">Mark Prerequisite 3 Complete</button>
-        </div>
-      </section>
-
-      <section class="module-card prereq-card" id="pre-4" aria-labelledby="pre-4-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 4 of 5 · Channels &amp; Messaging Pattern</span>
-            <h2 class="module-title" id="pre-4-title">Event Channels, Topics &amp; Publish–Subscribe (Pub/Sub)</h2>
-          </div>
-          <span class="inspector-badge">Concept vs. Implementation</span>
-        </div>
-
-        <p>
-          In everyday conversation, people often use <strong>event channel</strong> and <strong>topic</strong> interchangeably—but architecturally, <strong>event channel</strong> is the abstract conduit connecting producers and consumers, whereas <strong>topic</strong> is a concrete pub/sub or log-stream implementation (borrowed from general pub/sub messaging, not exclusive to EDA).
-        </p>
-
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h4>One Logical Topic, Many Subscribers</h4>
-            <p>
-              Multiple subscribers on a topic do <strong>not</strong> require separate topics. In log brokers (Kafka), one topic holds the events while each consumer group tracks its own <code>offset</code>. In queue-backed pub/sub (SNS + SQS), one topic fans out to independent per-subscriber queues.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Does P2P Use a “Topic”?</h4>
-            <p>
-              <strong>Traditional brokers</strong> (RabbitMQ, SQS, JMS) use a <strong>queue</strong> for P2P (1-to-1) and a <strong>topic</strong> for Pub/Sub (1-to-many). <strong>Unified log brokers</strong> (Kafka) call everything a <strong>topic</strong>: sharing one <code>group.id</code> gives P2P competing consumers; distinct <code>group.id</code>s give Pub/Sub fan-out.
-            </p>
-          </div>
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Event Channel Implementation</th>
-                <th>Delivery Style</th>
-                <th>Typical Use Case</th>
-                <th>Key Trade-Off</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Topic</strong> (Kafka, SNS, Pub/Sub)</td>
-                <td>Publish/subscribe fan-out; independent readers</td>
-                <td>Shared domain events across multiple services (<code>order.created</code>)</td>
-                <td>Ordering is scoped (e.g., per partition); requires idempotent consumers</td>
-              </tr>
-              <tr>
-                <td><strong>Queue</strong> (SQS, RabbitMQ queue)</td>
-                <td>Point-to-point (P2P) competing consumers</td>
-                <td>Work items or single-consumer events processed once</td>
-                <td>Not built for multi-subscriber fan-out without extra bindings/topics</td>
-              </tr>
-              <tr>
-                <td><strong>Event Bus</strong> (EventBridge, in-process)</td>
-                <td>Rule/attribute-based routing to targets</td>
-                <td>Decoupled conditional routing based on event metadata or payload</td>
-                <td>Routing rules add indirection and can make end-to-end flow harder to trace</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tier-summary-grid">
-          <div class="tier-card">
-            <h4>Pub/Sub &amp; Channel Vocabulary Explorer</h4>
-            <p style="font-size: 12.5px;">Select a term to inspect its role and behavior.</p>
-            <div class="tier-pattern-list">
-              <button type="button" class="btn pattern-chip-btn is-active" data-select-prereq="ps_channel_topic">Event Channel vs. Topic</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_publisher">Publisher (Producer)</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_subscriber">Subscriber (Consumer)</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_broker">Broker / Event Backbone</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_fanout">Fan-Out vs. Point-to-Point Queue</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-prereq="ps_delivery">Delivery Semantics</button>
-            </div>
-          </div>
-
-          <div class="tier-card">
-            <h4>When to Create Multiple Topics</h4>
-            <p style="font-size: 12.5px;">Keep one topic per logical event stream; split into separate topics only when events differ in:</p>
-            <div class="concept-box" style="padding: 10px 12px;">
-              <p style="font-size: 12.5px; color: var(--on-surface);">
-                • <strong>Meaning or schema:</strong> <code>order.created</code> vs. <code>payment.settled</code><br>
-                • <strong>Isolation boundaries:</strong> Separate environments or tenants<br>
-                • <strong>Failure handling:</strong> Dedicated retry or dead-letter topics (DLQ)
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="inspector-deck" id="insp-prereq" aria-live="polite">
-        <div class="inspector-header">
-          <div>
-            <span class="attr-label">CONCEPT VS. IMPLEMENTATION</span>
-            <h3 class="inspector-title">Event Channel vs. Topic</h3>
-          </div>
-          <span class="inspector-badge">Abstract Conduit vs. Concrete Broker Construct</span>
-        </div>
-        <div class="inspector-grid">
-          <div class="attr-cell"><span class="attr-label">Event Channel</span><span class="attr-value">Conceptual named path through which producers emit events and consumers receive them.</span></div>
-          <div class="attr-cell"><span class="attr-label">Topic</span><span class="attr-value">Concrete pub/sub or log-stream implementation grouping messages by subject/name.</span></div>
-          <div class="attr-cell"><span class="attr-label">Origin of "Topic"</span><span class="attr-value">A general pub/sub messaging term (JMS, MQTT, SNS, Kafka) borrowed by EDA—not exclusive to EDA.</span></div>
-          <div class="attr-cell"><span class="attr-label">Multiple Subscribers</span><span class="attr-value">One logical topic serves many subscribers via independent offsets or per-subscriber queues.</span></div>
-          <div class="attr-cell full-span"><span class="attr-label">In Kafka</span><span class="attr-value">A Kafka topic is a partitioned log channel that supports both Pub/Sub and P2P via consumer groups.</span></div>
-        </div>
-        <div class="tradeoff-strip">
-          <div class="tradeoff-pill"><span>Latency</span><span>Broker dependent</span></div>
-          <div class="tradeoff-pill"><span>Scale</span><span>Partition / queue fan-out</span></div>
-          <div class="tradeoff-pill"><span>Availability</span><span>Decoupled endpoints</span></div>
-          <div class="tradeoff-pill"><span>Consistency</span><span>Contract vs. wiring</span></div>
-        </div>
-      </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Bridge: Event channel is the architectural contract; Kafka topics implement both Pub/Sub and P2P via consumer groups.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-4" aria-pressed="false">Mark Prerequisite 4 Complete</button>
-        </div>
-      </section>
-
-      <section class="module-card prereq-card" id="pre-5" aria-labelledby="pre-5-title">
-        <div class="module-header">
-          <div>
-            <span class="eyebrow prereq">Prerequisite 5 of 5 · Messaging Architecture Umbrella</span>
-            <h2 class="module-title" id="pre-5-title">Message-Driven Architecture (MDA) Umbrella &amp; EDA</h2>
-          </div>
-          <span class="inspector-badge">MDA Umbrella + EDA</span>
-        </div>
-
-        <p>
-          <strong>Message-Driven Architecture (MDA)</strong> is the broader architectural umbrella where components communicate asynchronously by sending discrete <strong>messages</strong> over addressable channels instead of synchronous call stacks. <strong>EDA is a specialized style under MDA</strong>—not a "commands-only" opposite: every EDA system is message-driven under the hood, while MDA also encompasses command queues, the Actor Model, CQRS, stream processing, and orchestrated sagas.
-        </p>
-
-        <div class="concept-grid cols-3">
-          <div class="concept-box">
-            <h4>Message (Transport Envelope)</h4>
-            <p>
-              The general wire unit sent over a channel—headers, metadata, and payload. Every event, command, or document travels inside a message.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Event (Past Fact · EDA Core)</h4>
-            <p>
-              An immutable record of a state change that already happened (<code>OrderPlaced</code>, <code>VideoChunkUploaded</code>). Can travel over Pub/Sub <em>or</em> a P2P queue if its payload states a fact rather than a directive.
-            </p>
-          </div>
-          <div class="concept-box">
-            <h4>Command (Directive / Intent)</h4>
-            <p>
-              An instruction telling a receiver or worker pool to perform an action (<code>ProcessPayment</code>, <code>ResizeVideo</code>). Calling a queued task directive an "event" blurs intent.
-            </p>
-          </div>
-        </div>
-
-        <div class="callout-banner prereq">
-          <strong>P2P Messages vs. Events &amp; Kafka's Hybrid Role:</strong> A P2P queue message <em>can</em> be called an event if it announces a past fact (for example, when only one service currently subscribes to <code>UserRegistered</code> or a worker pool load-balances event handling). Kafka's durable partitioned log supports the full MDA spectrum: <strong>EDA</strong> via domain event topics + independent consumer groups, and <strong>Command/Workflow MDA</strong> via worker-group topics, correlation/reply headers, and DLQs.
-        </div>
-
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Architectural Style Under MDA</th>
-                <th>Core Payload / Intent</th>
-                <th>Control &amp; Coupling Model</th>
-                <th>Typical Use Case &amp; Kafka Fit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Event-Driven Architecture (EDA)</strong></td>
-                <td><strong>Events</strong> (immutable past facts: <code>OrderPlaced</code>)</td>
-                <td>Producers broadcast facts; zero knowledge of downstream consumers.</td>
-                <td>Cross-service choreography, notifications, analytics (topics + separate <code>group.id</code>s).</td>
-              </tr>
-              <tr>
-                <td><strong>Command-Driven / Task Queue</strong></td>
-                <td><strong>Commands</strong> (imperatives: <code>ResizeVideo</code>, <code>SendEmail</code>)</td>
-                <td>Producer directs work to a specific worker pool via a channel/queue.</td>
-                <td>Background jobs, workload leveling (command topic + shared <code>group.id</code> workers).</td>
-              </tr>
-              <tr>
-                <td><strong>Actor Model</strong></td>
-                <td><strong>Private messages</strong> to an addressable actor's mailbox</td>
-                <td>Location-transparent concurrent actors encapsulate state &amp; behavior (no shared memory).</td>
-                <td>High-concurrency stateful entities (Akka, Erlang/Elixir, Orleans; keyed routing parallels).</td>
-              </tr>
-              <tr>
-                <td><strong>CQRS</strong></td>
-                <td><strong>Commands</strong> (write side) + <strong>Events</strong> (syncing read models)</td>
-                <td>Separates state mutation paths from optimized read projections via async messaging.</td>
-                <td>High read/write asymmetry; Kafka event log feeds materialized query views.</td>
-              </tr>
-              <tr>
-                <td><strong>Dataflow / Stream Processing</strong></td>
-                <td><strong>Continuous records / stream tuples</strong></td>
-                <td>DAG of operators transforming, windowing, and joining unbounded streams.</td>
-                <td>Real-time ETL, fraud detection, telemetry pipelines (Kafka Streams, Apache Flink).</td>
-              </tr>
-              <tr>
-                <td><strong>Orchestrated Saga / Process Manager</strong></td>
-                <td><strong>Commands + Reply/Event messages</strong></td>
-                <td>Central orchestrator sends commands to participants and listens for replies/events.</td>
-                <td>Multi-step distributed transactions across services using correlation headers &amp; topics.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="module-footer">
-          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Takeaway: MDA is the async channel foundation; EDA, Command Queues, Actors, CQRS, Streams &amp; Sagas sit under it.</span>
-          <button type="button" class="btn complete-btn" data-complete="pre-5" aria-pressed="false">Mark Prerequisite 5 Complete</button>
-        </div>
-      </section>
 
       <div class="part-banner kafka-part" role="region" aria-label="Part II Apache Kafka">
         <strong>Part II: Apache Kafka Mechanics</strong>
@@ -2251,8 +1762,33 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
           <button type="button" class="btn btn-primary complete-btn" data-complete="mod-7" aria-pressed="false">Complete Tutorial</button>
         </div>
       </section>
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 11</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
     </main>
   </div>
+
+  <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
+    <div class="bottom-settings-inner">
+      <div class="bottom-settings-group">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Side Menu</button>
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+      </div>
+      <div class="bottom-settings-group">
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 11 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <a class="btn" href="./index.html">&larr; EngHub</a>
+        <a class="btn" href="./software_architecture_taxonomy.html">4-Axis Arch</a>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const PREREQ_TERMS = {
@@ -2922,7 +2458,7 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
     };
 
     function updateProgressUI() {
-      const total = 17;
+      const total = 11;
       const count = state.completed.size;
       const pct = Math.round((count / total) * 100);
       document.getElementById('progress-label').textContent = `${count} / ${total} Modules`;
@@ -3052,5 +2588,102 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
     renderSimulator();
     renderQuiz();
     updateProgressUI();
+  </script>
+
+  <script>
+    (function () {
+      const MODULE_ORDER = ['mod-1', 'mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'stream-1', 'stream-2', 'stream-3', 'eda-vs-streaming', 'mod-7'];
+      const shell = document.querySelector('.layout-shell');
+      const tocBtn = document.getElementById('toc-toggle-btn');
+      const viewModeBtn = document.getElementById('view-mode-btn');
+      const pager = document.getElementById('module-pager');
+      const prevBtn = document.getElementById('mod-prev-btn');
+      const nextBtn = document.getElementById('mod-next-btn');
+      const pagerInfo = document.getElementById('mod-pager-info');
+
+      const isMobile = () => window.innerWidth <= 880;
+      let tocOpen = !isMobile();
+      let viewMode = 'single';
+      let activeModule = MODULE_ORDER[0];
+
+      function syncTocState() {
+        if (!shell || !tocBtn) return;
+        if (isMobile()) {
+          shell.classList.remove('toc-collapsed');
+          shell.classList.toggle('toc-open', tocOpen);
+          tocBtn.setAttribute('aria-expanded', String(tocOpen));
+          tocBtn.textContent = tocOpen ? 'Hide Menu' : 'Show Menu';
+        } else {
+          shell.classList.remove('toc-open');
+          shell.classList.toggle('toc-collapsed', !tocOpen);
+          tocBtn.setAttribute('aria-expanded', String(tocOpen));
+          tocBtn.textContent = tocOpen ? 'Hide Side Menu' : 'Show Side Menu';
+        }
+      }
+
+      tocBtn?.addEventListener('click', () => { tocOpen = !tocOpen; syncTocState(); });
+      window.addEventListener('resize', syncTocState);
+
+      function applyModuleView(doScroll = false) {
+        const isSingle = viewMode === 'single';
+        if (viewModeBtn) {
+          viewModeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
+          viewModeBtn.setAttribute('aria-pressed', String(isSingle));
+          viewModeBtn.classList.toggle('is-active', isSingle);
+        }
+        const hero = document.querySelector('main > .hero-card');
+        if (hero) hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== MODULE_ORDER[0]);
+        document.querySelectorAll('main > .part-banner, main > .callout-banner').forEach(b => {
+          b.classList.toggle('is-hidden-mod', isSingle);
+        });
+        MODULE_ORDER.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-hidden-mod', isSingle && id !== activeModule);
+        });
+        document.querySelectorAll('.toc-link').forEach(a => {
+          a.classList.toggle('is-current', a.dataset.mod === activeModule);
+        });
+        if (pager) {
+          pager.style.display = isSingle ? 'flex' : 'none';
+          const idx = MODULE_ORDER.indexOf(activeModule);
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+          if (pagerInfo) pagerInfo.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+        }
+        if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + modId);
+          }
+        } catch (_) {}
+        applyModuleView(doScroll);
+      }
+
+      viewModeBtn?.addEventListener('click', () => { viewMode = viewMode === 'single' ? 'all' : 'single'; applyModuleView(false); });
+      prevBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
+      nextBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
+
+      document.querySelectorAll('.toc-link').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const modId = btn.dataset.mod;
+          if (!modId || !MODULE_ORDER.includes(modId)) return;
+          if (viewMode === 'single') {
+            e.preventDefault();
+            showModule(modId, true);
+            if (isMobile()) { tocOpen = false; syncTocState(); }
+          }
+        });
+      });
+
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) activeModule = initHash;
+      syncTocState();
+      applyModuleView(false);
+    })();
   </script>
 </body></html>
