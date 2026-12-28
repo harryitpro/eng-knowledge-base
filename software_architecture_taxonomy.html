@@ -1546,32 +1546,148 @@
         <div class="module-header">
           <div>
             <span class="eyebrow">Module 2 of 9 · Axis 1</span>
-            <h2 class="module-title" id="mod-2-title">Execution &amp; Role Topology (Patterns 1 &amp; 13 vs. 2–12)</h2>
+            <h2 class="module-title" id="mod-2-title">Execution &amp; Role Topology (2-Step Decision Tree)</h2>
           </div>
-          <span class="inspector-badge">Process &amp; Network Boundaries</span>
+          <span class="inspector-badge">Step 1 → Step 2</span>
         </div>
 
         <p>
-          <strong>Axis 1</strong> asks two foundational runtime questions: <em>(a) Does the system run inside a single OS process or across networked nodes?</em> and <em>(b) If networked, are the nodes symmetric peers or asymmetric clients and servers?</em>
+          <strong>Axis 1</strong> is a <strong>two-step hierarchy</strong>, not four equal choices. Ask Step 1 first; Step 2 only applies if you choose the <em>Distributed</em> branch.
         </p>
 
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h4>1. True Single-Process Baseline (Pattern 1)</h4>
-            <p>Everything—UI/CLI, domain logic, and embedded storage (like SQLite)—executes inside <strong>1 OS process</strong> on 1 host. Function calls run in nanoseconds in shared memory with strict local ACID transactions and zero network fallacies.</p>
+        <div class="diagram-stage">
+          <div class="diagram-viewport">
+            <svg class="arch-svg" viewBox="0 0 700 264" role="img" aria-label="Axis 1 Two-Step Decision Tree: Single-Process vs Distributed, then Symmetric P2P vs Asymmetric Client-Server">
+              <defs>
+                <marker id="arr-m2" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="arr-m2-m" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 2 1.5 L 7.5 5 L 2 8.5" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Step 1 band -->
+              <rect x="12" y="10" width="676" height="106" rx="14" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+              <text x="26" y="28" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--on-surface-muted)">STEP 1 · EXECUTION BOUNDARY — 1 OS PROCESS OR NETWORKED?</text>
+
+              <!-- Step 1 Root -->
+              <rect x="24" y="42" width="164" height="58" rx="12" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="106" y="67" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-surface)">Axis 1 Root</text>
+              <text x="106" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-variant)">Process Boundary?</text>
+
+              <!-- Step 1A: Single-Process -->
+              <rect x="234" y="42" width="204" height="58" rx="12" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <text x="336" y="65" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-surface)">Single-Process (Pattern 1)</text>
+              <text x="336" y="83" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">1 host · local ACID · no network</text>
+
+              <!-- Step 1B: Distributed -->
+              <rect x="470" y="42" width="204" height="58" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="572" y="65" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-primary-container)">Distributed (Networked)</text>
+              <text x="572" y="83" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-primary-container)">multi-node · fallacies apply</text>
+
+              <!-- Arrows from Root -->
+              <line x1="188" y1="71" x2="230" y2="71" stroke="var(--on-surface-variant)" stroke-width="1.5" marker-end="url(#arr-m2-m)"/>
+              <path d="M 106 100 L 106 108 L 572 108 L 572 103" fill="none" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="3 3"/>
+              <line x1="438" y1="71" x2="466" y2="71" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+
+              <!-- Connector Step 1 -> Step 2 (only from Distributed) -->
+              <line x1="572" y1="100" x2="572" y2="142" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-m2)"/>
+              <text x="562" y="131" text-anchor="end" font-family="var(--ff-mono)" font-size="9" font-weight="600" fill="var(--primary)">only if networked</text>
+
+              <!-- Step 2 band -->
+              <rect x="210" y="146" width="478" height="106" rx="14" fill="none" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 3" opacity="0.75"/>
+              <text x="224" y="164" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">STEP 2 · ROLE TOPOLOGY — EQUAL PEERS OR SPECIALIZED ROLES?</text>
+
+              <!-- Step 2A: Symmetric P2P -->
+              <rect x="228" y="178" width="208" height="58" rx="12" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+              <text x="332" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="700" fill="var(--on-surface)">Symmetric P2P (Pattern 13)</text>
+              <text x="332" y="219" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-variant)">every node = client &amp; server</text>
+
+              <!-- Step 2B: Asymmetric Client-Server -->
+              <rect x="466" y="178" width="208" height="58" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+              <text x="570" y="201" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.8" font-weight="700" fill="var(--on-primary-container)">Client-Server (Patterns 2–12)</text>
+              <text x="570" y="219" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-primary-container)">clients initiate · servers host</text>
+
+              <!-- Branch arrow from Distributed down to P2P -->
+              <path d="M 572 146 L 572 138 Q 572 132 564 132 L 340 132 Q 332 132 332 140 L 332 174" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arr-m2)"/>
+              <text x="110" y="205" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">Single-Process stops</text>
+              <text x="110" y="219" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" fill="var(--on-surface-muted)">at Step 1 (no roles)</text>
+            </svg>
           </div>
-          <div class="concept-box">
-            <h4>Distributed Paradigm (Networked Nodes)</h4>
-            <p>Once processes split across a network boundary, you encounter the <strong>Fallacies of Distributed Computing</strong>: partial failures, variable latency, serialization overhead, and clock skew—requiring timeouts, retries, and idempotency.</p>
+        </div>
+
+        <div class="agnostic-panel">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">STEP 1 · EXECUTION BOUNDARY</span>
+              <h3 class="inspector-title">Single-Process vs. Distributed</h3>
+            </div>
+            <span class="inspector-badge">Question (a)</span>
           </div>
-          <div class="concept-box">
-            <h4>13. Symmetric Peer-to-Peer (Pattern 13)</h4>
-            <p>Every participating node runs an identical binary and acts simultaneously as both <strong>client and server</strong>. Peers discover each other and replicate state/chunks via DHTs (Kademlia), Gossip (SWIM), trackers, or superpeers—eliminating origin bottlenecks in multi-node artifact distribution.</p>
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Single-Process Baseline (Pattern 1)</h4>
+              <p>UI/CLI, domain logic, and embedded storage (e.g., SQLite) run inside <strong>1 OS process</strong> on 1 host. In-memory calls run in nanoseconds with strict local ACID transactions and zero network fallacies.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Distributed / Networked Paradigm</h4>
+              <p>Processes split across a network boundary, introducing the <strong>Fallacies of Distributed Computing</strong>: partial failures, variable latency, serialization overhead, and clock skew—requiring timeouts, retries, and idempotency.</p>
+            </div>
           </div>
-          <div class="concept-box">
-            <h4>Asymmetric Client-Server (Patterns 2–12)</h4>
-            <p>Roles are specialized: <strong>clients</strong> (browsers, mobile apps, upstream callers) initiate requests, while <strong>servers</strong> host domain logic and durable state. Enterprise and cloud web architectures (Patterns 2–12) refine this branch.</p>
+        </div>
+
+        <div class="agnostic-panel">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">STEP 2 · ROLE TOPOLOGY (ONLY IF DISTRIBUTED)</span>
+              <h3 class="inspector-title">Symmetric P2P vs. Asymmetric Client-Server</h3>
+            </div>
+            <span class="inspector-badge">Question (b)</span>
           </div>
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Symmetric Peer-to-Peer (Pattern 13)</h4>
+              <p>Every participating node runs the same binary and acts as both <strong>client and server</strong>, discovering peers and replicating state/chunks via DHTs (Kademlia), Gossip (SWIM), trackers, or superpeers.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Asymmetric Client-Server (Patterns 2–12)</h4>
+              <p>Roles are specialized: <strong>clients</strong> (browsers, mobile apps, callers) initiate requests, while <strong>servers</strong> host domain logic and durable state. Module 3 breaks this branch down further.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table" aria-label="Axis 1 Implications and Trade-offs">
+            <thead>
+              <tr>
+                <th>Branch</th>
+                <th>Key Implication</th>
+                <th>Consistency / Failures</th>
+                <th>Typical Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pattern 1 · Single-Process</strong></td>
+                <td>No network hop between tiers; stops at Step 1.</td>
+                <td>Local ACID; single-process crash domain.</td>
+                <td>CLI tools, desktop apps, embedded SQLite apps.</td>
+              </tr>
+              <tr>
+                <td><strong>Pattern 13 · Symmetric P2P</strong></td>
+                <td>Removes origin bottlenecks for multi-node distribution.</td>
+                <td>High churn tolerance; eventual/content-addressed state.</td>
+                <td>BitTorrent, IPFS/libp2p, Dragonfly P2P swarms.</td>
+              </tr>
+              <tr>
+                <td><strong>Patterns 2–12 · Client-Server</strong></td>
+                <td>Clear scaling &amp; security boundary between client and server.</td>
+                <td>Needs timeouts, retries, idempotency; ACID or eventual.</td>
+                <td>Web apps, REST/gRPC APIs, SaaS &amp; cloud backends.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="module-footer">
