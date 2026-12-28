@@ -496,6 +496,62 @@
       font-size: 12.5px;
       padding: 8px 0 16px;
     }
+  
+    /* Mobile-friendly single-module view & bottom settings */
+    .is-hidden-mod { display: none !important; }
+
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      text-align: center;
+    }
+
+    .bottom-settings-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      background: var(--surface-translucent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+    }
+    .bottom-settings-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bottom-settings-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .layout-shell {
+      padding-bottom: 84px;
+    }
+    @media (max-width: 600px) {
+      .bottom-settings-inner { justify-content: center; }
+      .bottom-settings-bar .btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+    }
   </style>
 </head>
 <body>
@@ -508,15 +564,10 @@
           <span class="brand-subtitle">EngHub Demo · Parallel Promotion Fan-Out · 1s Timeout · Partial-Failure Tolerance</span>
         </div>
       </div>
-
-      <div class="header-controls">
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
-      </div>
     </div>
   </header>
 
-  <div class="layout-shell" id="layout-shell">
+  <div class="layout-shell toc-collapsed" id="layout-shell">
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
       <div class="toc-top-row">
         <span class="toc-heading">Side Menu · Sections</span>
@@ -731,8 +782,23 @@ public class PromotionAggregatorService {
         <a href="gof_design_patterns_demo.html">GoF Design Patterns Demo</a> &middot;
         <a href="#sec-scenario">Back to top &uarr;</a>
       </div>
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 5</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
     </main>
   </div>
+
+  <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
+    <div class="bottom-settings-inner">
+      <div class="bottom-settings-group">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Show Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -927,6 +993,134 @@ public class PromotionAggregatorService {
       });
 
       renderSimRows();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const layoutShell = document.getElementById('layout-shell');
+      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const viewModeBtn = document.getElementById('view-mode-btn');
+      const pager = document.getElementById('module-pager');
+      const prevBtn = document.getElementById('mod-prev-btn');
+      const nextBtn = document.getElementById('mod-next-btn');
+      const pagerInfo = document.getElementById('mod-pager-info');
+
+      const MODULE_ORDER = ['sec-scenario', 'sec-sim', 'sec-java', 'sec-webflux', 'sec-prod'];
+      let tocCollapsed = true;
+      let viewMode = 'single';
+      let activeModule = MODULE_ORDER[0];
+
+      function setTocCollapsed(collapsed) {
+        tocCollapsed = collapsed;
+        layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+        if (tocToggleBtn) {
+          tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+          tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        }
+      }
+      setTocCollapsed(true);
+
+      // Replace existing toc-toggle-btn listener cleanly by cloning
+      if (tocToggleBtn) {
+        const freshTocBtn = tocToggleBtn.cloneNode(true);
+        tocToggleBtn.parentNode.replaceChild(freshTocBtn, tocToggleBtn);
+        freshTocBtn.addEventListener('click', () => {
+          tocCollapsed = !tocCollapsed;
+          layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
+          freshTocBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
+          freshTocBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        });
+      }
+
+      function applyModuleView(doScroll = false) {
+        const isSingle = viewMode === 'single';
+        if (viewModeBtn) {
+          viewModeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
+          viewModeBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
+          viewModeBtn.classList.toggle('is-active', isSingle);
+        }
+
+        const hero = document.querySelector('main > .hero-card');
+        if (hero && !MODULE_ORDER.includes(hero.id)) {
+          hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== MODULE_ORDER[0]);
+        }
+
+        MODULE_ORDER.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-hidden-mod', isSingle && id !== activeModule);
+        });
+
+        document.querySelectorAll('.toc-link').forEach(a => {
+          a.classList.toggle('is-current', a.getAttribute('data-sec') === activeModule);
+        });
+
+        if (pager) {
+          pager.style.display = isSingle ? 'flex' : 'none';
+          const idx = MODULE_ORDER.indexOf(activeModule);
+          if (prevBtn) prevBtn.disabled = idx <= 0;
+          if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+          if (pagerInfo) pagerInfo.textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+        }
+
+        if (doScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + modId);
+          }
+        } catch (_) {}
+        applyModuleView(doScroll);
+      }
+
+      viewModeBtn?.addEventListener('click', () => {
+        viewMode = viewMode === 'single' ? 'all' : 'single';
+        applyModuleView(false);
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx > 0) showModule(MODULE_ORDER[idx - 1], true);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (idx >= 0 && idx < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[idx + 1], true);
+      });
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-sec');
+          if (!modId || !MODULE_ORDER.includes(modId)) return;
+          if (viewMode === 'single') {
+            e.preventDefault();
+            showModule(modId, true);
+            if (window.innerWidth <= 900) {
+              layoutShell?.classList.add('toc-collapsed');
+              const btn = document.getElementById('toc-toggle-btn');
+              if (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+                btn.textContent = 'Show Side Menu';
+              }
+              tocCollapsed = true;
+            }
+          } else {
+            activeModule = modId;
+          }
+        });
+      });
+
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) {
+        activeModule = initHash;
+      }
+      applyModuleView(false);
     })();
   </script>
 </body>
