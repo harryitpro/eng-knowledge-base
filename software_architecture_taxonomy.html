@@ -2120,9 +2120,9 @@
               <line class="svg-edge is-dimmed" data-from="style_pipe" data-to="wire_p2p" x1="360" y1="358" x2="520" y2="494" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
 
               <text x="20" y="24" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.1 — SINGLE-HOP MEPs &amp; MULTI-PARTICIPANT ROUTING TOPOLOGIES</text>
-              <text x="90" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Often Sync</text>
-              <text x="256" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--primary)">Often Stream</text>
-              <text x="504" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Often Async Decoupled</text>
+              <text x="90" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--on-surface-variant)">Timing: Sync / Async</text>
+              <text x="256" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--primary)">Exchange: Stream</text>
+              <text x="504" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--on-surface-variant)">Exchange: Discrete / Routing</text>
 
               <line x1="166" y1="36" x2="166" y2="164" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 3" pointer-events="none"></line>
               <line x1="346" y1="36" x2="346" y2="164" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 3" pointer-events="none"></line>
@@ -2344,21 +2344,21 @@
         <div class="agnostic-panel" id="timing-exchange-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">AXIS 4 · TWO-AXIS CLARIFICATION</span>
-              <h3 class="inspector-title">Timing vs. Exchange (Why “Persistent Stream” Is a Shortcut)</h3>
+              <span class="attr-label">AXIS 4 · ORTHOGONAL SEPARATION</span>
+              <h3 class="inspector-title">Sync vs. Async (Timing) &amp; Discrete vs. Stream (Exchange)</h3>
             </div>
-            <span class="inspector-badge">Architecture-Level Model</span>
+            <span class="inspector-badge">2 Orthogonal Pairs</span>
           </div>
           <p style="font-size: 13px; line-height: 1.55;">
-            Treating <strong>Synchronous</strong>, <strong>Asynchronous</strong>, and <strong>Persistent Stream</strong> as three equal modes is a practical shorthand, but it conflates two separate questions: <strong>Timing</strong> (does the caller wait?) and <strong>Exchange</strong> (discrete message/reply vs. continuous stream). Connection persistence alone does not imply streaming (e.g., HTTP keep-alive or JDBC pools).
+            Do <strong>not</strong> group <code>sync</code>, <code>async</code>, and <code>stream</code> into a single three-way mode bucket. They answer two separate questions: <strong>Timing</strong> (<code>Sync</code> or <code>Async</code> — does the caller wait?) and <strong>Exchange</strong> (<code>Discrete</code> or <code>Stream</code> — one bounded message/reply or a continuous sequence). Connection persistence (e.g., HTTP keep-alive, JDBC pools) is a transport/lifetime detail, not a third mode.
           </p>
           <div class="matrix-scroll">
             <table class="matrix-table" aria-label="Timing vs Exchange Matrix">
               <thead>
                 <tr>
                   <th>Exchange \ Timing</th>
-                  <th>Caller Waits (Synchronous)</th>
-                  <th>Caller Does Not Wait (Asynchronous)</th>
+                  <th>Sync (Caller Waits)</th>
+                  <th>Async (Caller Does Not Wait)</th>
                 </tr>
               </thead>
               <tbody>
@@ -2377,12 +2377,12 @@
           </div>
           <div class="concept-grid">
             <div class="concept-box" style="background: var(--surface);">
-              <h4>Timing Axis (Sync vs. Async)</h4>
-              <p>Whether the initiator waits inline for completion or decouples through a broker, job ID, or callback.</p>
+              <h4>Timing: Sync or Async</h4>
+              <p>Whether the caller blocks inline for the result or decouples via a broker, job ID, or callback. Non-blocking code I/O (<code>async def</code>, virtual threads) can still implement a Sync architecture call.</p>
             </div>
             <div class="concept-box" style="background: var(--surface);">
-              <h4>Exchange Axis (Discrete vs. Streaming)</h4>
-              <p>Whether the interaction is a bounded message/reply or a continuous sequence—refined by your Layer 4.1 MEPs.</p>
+              <h4>Exchange: Discrete or Stream</h4>
+              <p>Whether the shape is a bounded message/reply or a continuous stream (refined by Layer 4.1 MEPs). Kafka bridges Async timing with ordered log streaming.</p>
             </div>
           </div>
         </div>
@@ -2421,45 +2421,77 @@
             <button type="button" class="btn" data-matrix-pat="streaming" aria-pressed="false">Streaming</button>
           </div>
           <div class="matrix-scroll">
-            <table class="matrix-table" aria-label="Communication Pattern by Communication Mode Matrix">
+            <table class="matrix-table" aria-label="Pattern Timing Separation: Sync vs Async">
               <thead>
                 <tr>
                   <th>Pattern (Shape)</th>
-                  <th>Synchronous (Blocking Call)</th>
-                  <th>Persistent Stream (Connection Held Open)</th>
-                  <th>Async Decoupled (Broker / Callback)</th>
+                  <th>Timing: Sync (Caller Waits)</th>
+                  <th>Timing: Async (Caller Does Not Wait)</th>
                 </tr>
               </thead>
               <tbody id="pattern-mode-tbody">
                 <tr data-pat-row="reqres" class="is-pattern-selected">
                   <td><strong>Request-Response</strong><br><span class="mono" style="font-size: 11px;">1:1 query/cmd + reply</span></td>
                   <td>Blocks until reply (REST, unary gRPC).</td>
-                  <td>Multiplexed correlated frames (HTTP/2, gRPC Bidi, WS).</td>
-                  <td><code>correlationId</code> + <code>replyTo</code> queue/webhook callback.</td>
+                  <td><code>correlationId</code> + <code>replyTo</code> queue or webhook callback.</td>
                 </tr>
                 <tr data-pat-row="oneway">
                   <td><strong>One-Way</strong><br><span class="mono" style="font-size: 11px;">No payload reply</span></td>
-                  <td>Blocks only for <code>200</code>/<code>202</code> receipt ack.</td>
-                  <td>Unpaired frames pushed over open stream (SSE, WS).</td>
-                  <td>Handed off to broker, UDP/gossip, or webhook worker.</td>
+                  <td>Waits only for <code>200</code>/<code>202</code> receipt ack.</td>
+                  <td>Handoff to broker, UDP/gossip, or outbound webhook worker.</td>
                 </tr>
                 <tr data-pat-row="pubsub">
                   <td><strong>Publish-Subscribe</strong><br><span class="mono" style="font-size: 11px;">1:N fan-out</span></td>
                   <td>Inline call chain (tight failure coupling).</td>
-                  <td>Live topic stream (SSE, WS subscriptions).</td>
                   <td>Durable bus (Kafka, SNS, EventBridge) decoupling consumers.</td>
                 </tr>
                 <tr data-pat-row="queue">
                   <td><strong>Point-to-Point Queue</strong><br><span class="mono" style="font-size: 11px;">Competing consumers</span></td>
                   <td>Direct inline handoff to a worker.</td>
-                  <td>Persistent worker stream with flow control.</td>
                   <td>Durable queue (SQS, RabbitMQ) with acks, retries &amp; DLQ.</td>
                 </tr>
                 <tr data-pat-row="streaming">
-                  <td><strong>Streaming</strong><br><span class="mono" style="font-size: 11px;">Multi-message flow (pattern)</span></td>
-                  <td>Chunked HTTP response on one call.</td>
-                  <td>Live uni/bidi stream with backpressure (gRPC, WS).</td>
-                  <td>Append-only log (Kafka) with offset replay.</td>
+                  <td><strong>Streaming</strong><br><span class="mono" style="font-size: 11px;">Multi-message flow</span></td>
+                  <td>Blocking loop reading frames/chunks (e.g., gRPC stream).</td>
+                  <td>Callback/event-driven frames or log tailing (SSE, WS, Kafka).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Pattern Exchange Separation: Discrete vs Stream">
+              <thead>
+                <tr>
+                  <th>Pattern (Shape)</th>
+                  <th>Exchange: Discrete</th>
+                  <th>Exchange: Stream</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Request-Response</strong></td>
+                  <td>Single request + single reply (REST, unary gRPC).</td>
+                  <td>Client-stream or bidi-stream correlated exchanges.</td>
+                </tr>
+                <tr>
+                  <td><strong>One-Way</strong></td>
+                  <td>Single event/command envelope or webhook POST.</td>
+                  <td>Unpaired frames over an open channel (SSE, WS).</td>
+                </tr>
+                <tr>
+                  <td><strong>Publish-Subscribe</strong></td>
+                  <td>Discrete event notifications per topic publish.</td>
+                  <td>Continuous topic log tailing &amp; replay (Kafka).</td>
+                </tr>
+                <tr>
+                  <td><strong>Point-to-Point Queue</strong></td>
+                  <td>Discrete task lease/ACK per job (SQS, RabbitMQ).</td>
+                  <td>Continuous worker pull/frame flow with backpressure.</td>
+                </tr>
+                <tr>
+                  <td><strong>Streaming</strong></td>
+                  <td>N/A (chunked/batched boundary).</td>
+                  <td>Primary exchange shape (gRPC Bidi, WS, SSE, Kafka log).</td>
                 </tr>
               </tbody>
             </table>
@@ -4193,10 +4225,10 @@
         labels: ['Pattern = Interaction Contract', 'Request-Response & One-Way', 'Pub/Sub & Point-to-Point Queue', 'Streaming / Continuous Flow', 'What Changes Across Modes'],
         values: [
           'Defines logical participant roles, direction, and response expectations independent of mode',
-          'Work over Sync calls, Persistent Streams, or Async brokers/callbacks',
+          'Work across Sync/Async timing and Discrete/Stream exchange shapes',
           'Commonly Async via brokers, but can also run over Persistent Streams or inline calls',
-          'Spans live Persistent Streams (WS/gRPC) and durable Async logs (Kafka)',
-          'Switching modes alters correlation IDs, timeouts/retries, backpressure, and durability'
+          'Discrete vs. Stream exchange: live WS/gRPC/SSE frames or durable Kafka logs',
+          'Changing timing or exchange alters correlation IDs, timeouts/retries, backpressure, and durability'
         ],
         tradeoffs: { latency: 'Immediate vs. queue lag', scale: 'Stateless vs. consumer groups', avail: 'Live vs. buffered', cons: 'Immediate vs. eventual' }
       },
@@ -4447,7 +4479,7 @@
         ancestors: ['root', 'part_comm', 'l41_mep', 'mep_stream', 'style_msg'],
         labels: ['Pattern Fit', 'Payload Styles', 'Wire Mechanics', 'Session Coupling', 'Best Fit'],
         values: [
-          'Persistent Streaming (unpaired frames or correlated RPC)',
+          'Stream exchange (Sync loop or Async callbacks; unpaired or correlated)',
           'Carries commands or events based on app protocol',
           'Upgrades HTTP/1.1 to full-duplex TCP framing',
           'Stateful gateway session without per-frame HTTP handshakes',
@@ -5242,7 +5274,7 @@
       {
         q: '1. Why are communication patterns (like Request-Response, One-Way, Pub/Sub, Work Queue, and Streaming) described as communication-mode agnostic?',
         options: [
-          'Because a pattern defines logical participant shape, direction, and response expectations (an interaction contract)—it does not "belong to" a single mode, and shifting across Sync, Stream, or Async modes changes operational mechanics.',
+          'Because a pattern defines logical participant shape, direction, and response expectations (an interaction contract)—it does not "belong to" a single mode, and separating Timing (Sync/Async) from Exchange (Discrete/Stream) clarifies operational mechanics.',
           'Because every communication pattern only works over a single blocking HTTP call.',
           'Because communication modes forbid using correlation IDs, retries, or brokers.'
         ],
@@ -5272,7 +5304,7 @@
       {
         q: '4. How does Persistent Streaming (WebSocket, gRPC Bidi, SSE) differ from classic Synchronous Request-Response?',
         options: [
-          'It keeps a persistent connection open while transmitting continuous, unpaired frames without requiring a 1:1 blocking reply per message.',
+          'Stream describes the exchange shape (continuous frames), which pairs with either Sync timing (blocking loop) or Async timing (callbacks/events).',
           'It only works over offline disk-backed message brokers.',
           'It forces every frame to open a brand-new TCP + HTTP handshake.'
         ],
