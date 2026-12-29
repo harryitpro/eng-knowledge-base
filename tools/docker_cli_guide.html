@@ -187,7 +187,62 @@
 
     .cmd-label { font-family: var(--ff-mono); font-size: 11px; font-weight: 600; color: var(--on-surface-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
 
-  </style>
+  
+    /* === Unified EngHub Responsive Style Override === */
+    @media (max-width: 900px) {
+      .toc-sidebar { display: none !important; }
+      .layout-shell, .layout-shell.toc-collapsed {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 12px 14px 32px !important;
+      }
+      .module-card, .hero-card {
+        padding: 16px !important;
+        border-radius: 16px !important;
+      }
+    }
+    @media (min-width: 901px) {
+      .layout-shell {
+        display: grid !important;
+        grid-template-columns: 256px minmax(0, 1fr) !important;
+        gap: 28px !important;
+      }
+      .layout-shell.toc-collapsed {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .toc-sidebar {
+        display: flex !important;
+      }
+    }
+    .is-hidden-mod { display: none !important; }
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--on-surface-muted);
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    :root[data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-primary:hover { background: var(--primary-hover); }
+</style>
 </head>
 <body>
   <header class="top-header">
@@ -407,6 +462,12 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh   --topic orders 
           </div>
         </div>
       </section>
+    
+      <nav class="module-pager" id="module-pager" aria-label="Section Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Section 1 of 5</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
     </main>
   </div>
   <script>
@@ -452,6 +513,60 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh   --topic orders 
         }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
         sections.forEach(s => obs.observe(s));
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const MODULE_ORDER = ['sec-model', 'sec-git-compare', 'sec-cli', 'sec-lab', 'sec-prod'];
+      const pager = document.getElementById('module-pager');
+      const prevBtn = document.getElementById('mod-prev-btn');
+      const nextBtn = document.getElementById('mod-next-btn');
+      const pagerInfo = document.getElementById('mod-pager-info');
+      const hero = document.querySelector('main > .hero-card');
+      let activeModule = MODULE_ORDER[0];
+      const initHash = (window.location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(initHash)) activeModule = initHash;
+
+      function applySingleModule(doScroll) {
+        if (hero) hero.classList.toggle('is-hidden-mod', activeModule !== MODULE_ORDER[0]);
+        MODULE_ORDER.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-hidden-mod', id !== activeModule);
+        });
+        document.querySelectorAll('.toc-link').forEach(a => {
+          const hrefId = (a.getAttribute('href') || '').replace(/^#/, '');
+          a.classList.toggle('is-current', hrefId === activeModule);
+        });
+        const idx = MODULE_ORDER.indexOf(activeModule);
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
+        if (pagerInfo) pagerInfo.textContent = `Section ${idx + 1} of ${MODULE_ORDER.length}`;
+        if (pager) pager.style.display = 'flex';
+        if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showModule(modId, doScroll) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try { history.replaceState(null, '', '#' + modId); } catch (_) {}
+        applySingleModule(doScroll);
+      }
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        const hrefId = (link.getAttribute('href') || '').replace(/^#/, '');
+        if (MODULE_ORDER.includes(hrefId)) {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            showModule(hrefId, true);
+          });
+        }
+      });
+
+      prevBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
+      nextBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
+
+      applySingleModule(false);
     })();
   </script>
 </body>
