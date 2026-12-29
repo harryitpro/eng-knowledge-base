@@ -2341,6 +2341,52 @@
           </div>
         </div>
 
+        <div class="agnostic-panel" id="timing-exchange-panel" style="scroll-margin-top: 20px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">AXIS 4 · TWO-AXIS CLARIFICATION</span>
+              <h3 class="inspector-title">Timing vs. Exchange (Why “Persistent Stream” Is a Shortcut)</h3>
+            </div>
+            <span class="inspector-badge">Architecture-Level Model</span>
+          </div>
+          <p style="font-size: 13px; line-height: 1.55;">
+            Treating <strong>Synchronous</strong>, <strong>Asynchronous</strong>, and <strong>Persistent Stream</strong> as three equal modes is a practical shorthand, but it conflates two separate questions: <strong>Timing</strong> (does the caller wait?) and <strong>Exchange</strong> (discrete message/reply vs. continuous stream). Connection persistence alone does not imply streaming (e.g., HTTP keep-alive or JDBC pools).
+          </p>
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Timing vs Exchange Matrix">
+              <thead>
+                <tr>
+                  <th>Exchange \ Timing</th>
+                  <th>Caller Waits (Synchronous)</th>
+                  <th>Caller Does Not Wait (Asynchronous)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Discrete</strong></td>
+                  <td>Blocking REST call</td>
+                  <td><code>202 Accepted</code> + job ID, Kafka event</td>
+                </tr>
+                <tr>
+                  <td><strong>Stream</strong></td>
+                  <td>Blocking loop reading gRPC results</td>
+                  <td>SSE events handled by callbacks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="concept-grid">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Timing Axis (Sync vs. Async)</h4>
+              <p>Whether the initiator waits inline for completion or decouples through a broker, job ID, or callback.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Exchange Axis (Discrete vs. Streaming)</h4>
+              <p>Whether the interaction is a bounded message/reply or a continuous sequence—refined by your Layer 4.1 MEPs.</p>
+            </div>
+          </div>
+        </div>
+
         <!-- STEP 3: LAYER 4.1 — PATTERN × MODE MATRIX -->
         <div class="agnostic-panel" id="agnostic-matrix-panel">
           <div class="inspector-header">
