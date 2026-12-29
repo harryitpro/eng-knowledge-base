@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v33)</title>
+  <title>4-Axis Software Architecture Taxonomy: Interactive Tutorial (v35)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1251,6 +1251,76 @@
       border: 1px solid var(--border-subtle);
     }
 
+
+    .integration-layers-box {
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 20px;
+    }
+    .integration-layers-box .il-lead {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+    .il-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .il-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .il-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .il-tag {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .il-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .il-card p {
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .il-examples {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .il-note {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
     .mod1-video-meta {
       display: flex;
       align-items: center;
@@ -1305,6 +1375,7 @@
         <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
         <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
         <button type="button" class="btn toc-quick-btn" id="jump-mep-topology-btn">MEPs vs. Topologies (4.1)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-eip-layers-btn">3 Integration Layers (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-mep-diagrams-btn">Monolith MEP Diagrams (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-async-diagrams-btn">One-Way / Pub-Sub / Queue (4.1)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles Focus (4.2)</button>
@@ -2554,6 +2625,104 @@
             <strong>Key Takeaway:</strong> Separating <strong>MEP</strong> (<em>single-hop flow on the wire</em>) from <strong>Routing Topology</strong> (<em>multi-consumer distribution via a broker</em>) avoids confusing wire-level exchange shapes with fan-out or load-leveling behavior. <em>(Note: <strong>Request–Reply over a queue</strong> layers Request–Response semantics on top of a queue topology using a <code>correlationId</code> and a <code>replyTo</code> queue.)</em>
           </div>
         </div>
+
+
+        <!-- 3 Layers to Classify Any Integration (EIP Styles, Channel/Routing, MEP) -->
+        <section class="integration-layers-box" id="eip-integration-layers" aria-label="Three Layers of Service Integration">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">COMPANION SCOPE · ENTERPRISE INTEGRATION PATTERNS</span>
+              <h3 class="inspector-title">3 Layers to Classify Any Integration</h3>
+            </div>
+            <span class="inspector-badge">Style · Channel · MEP</span>
+          </div>
+          <p class="il-lead">Separate how systems couple, who receives each message, and what reply is expected—keeping the 4-Axis Taxonomy orthogonal to full EIP catalogs.</p>
+
+          <div class="il-grid">
+            <div class="il-card">
+              <span class="il-tag">Layer 1 · Macro Coupling</span>
+              <h4>Integration Style (EIP)</h4>
+              <p>How two systems connect and share state or behavior overall.</p>
+              <ul class="il-examples">
+                <li><strong>File Transfer</strong> (batch CSV/JSON)</li>
+                <li><strong>Shared Database</strong> (SQL DB, Redis state)</li>
+                <li><strong>RPC / Direct Call</strong> (REST, gRPC, SOAP)</li>
+                <li><strong>Messaging</strong> (Kafka, RabbitMQ, SQS)</li>
+              </ul>
+            </div>
+
+            <div class="il-card">
+              <span class="il-tag">Layer 2 · Topology</span>
+              <h4>Channel / Routing</h4>
+              <p>How many consumers receive a copy of each message and how responsibilities split.</p>
+              <ul class="il-examples">
+                <li><strong>Point-to-Point Queue:</strong> Competing workers with <em>identical responsibilities</em> claim each job once (job-sharing &amp; horizontal scaling).</li>
+                <li><strong>Pub/Sub Topic:</strong> Fan-out; independent subscribers with <em>distinct responsibilities</em> (e.g., Inventory, Billing, Email) each get their own copy.</li>
+              </ul>
+            </div>
+
+            <div class="il-card">
+              <span class="il-tag">Layer 3 · Contract</span>
+              <h4>Message Exchange Pattern</h4>
+              <p>The conversation rule and reply expectation per interaction.</p>
+              <ul class="il-examples">
+                <li><strong>Fire-and-Forget:</strong> One-way, no reply.</li>
+                <li><strong>Request–Reply:</strong> Correlated response.</li>
+                <li><strong>Streaming:</strong> Many messages over one flow.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="matrix-scroll" style="margin-top: 4px;">
+            <table class="matrix-table" aria-label="Trade-offs of the 4 Classic EIP Integration Styles">
+              <thead>
+                <tr>
+                  <th>Classic EIP Style</th>
+                  <th>How It Works</th>
+                  <th>Latency</th>
+                  <th>Coupling</th>
+                  <th>Consistency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. File Transfer</strong></td>
+                  <td>Producer writes a batch file (CSV/JSON/XML); consumer reads it later.</td>
+                  <td>High (batch)</td>
+                  <td>Low (shared format/path)</td>
+                  <td>Eventual (per batch run)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Shared Database</strong></td>
+                  <td>Multiple apps read/write the same DB (e.g., SQL DB or Redis shared state).</td>
+                  <td>Low (direct read/write)</td>
+                  <td>High (shared schema/keys)</td>
+                  <td>Strong (SQL) / Ephemeral (Redis)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. RPC / Direct Call</strong></td>
+                  <td>Direct synchronous network call (REST, gRPC, SOAP).</td>
+                  <td>Low (real-time RTT)</td>
+                  <td>High temporal (callee must be up)</td>
+                  <td>Immediate per call</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Messaging</strong></td>
+                  <td>Async messages exchanged through a broker/log (Kafka, RabbitMQ, SQS).</td>
+                  <td>Low–moderate (queued)</td>
+                  <td>Low (time &amp; space decoupled)</td>
+                  <td>Eventual (with ACKs &amp; retries)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="il-note">
+            <strong>Quick distinctions:</strong><br />
+            • <strong>Dual meaning of "Point-to-Point":</strong> At the macro <em>architecture/integration style</em> level, it means direct service-to-service wiring (A → B) without a broker. At the <em>messaging channel</em> level, a <strong>Point-to-Point Queue</strong> means 1-to-1 delivery through a broker where one competing worker (sharing identical responsibilities) claims each message.<br />
+            • <strong>REST &amp; Redis:</strong> At the EIP style level, <em>REST</em> sits inside the RPC bucket (direct synchronous network call), even though REST and RPC differ at the API design level. Likewise, <em>Redis</em> acts as a Shared Database for session/cache state, and as a Messaging Channel when used with Pub/Sub, Lists, or Streams.
+          </p>
+        </section>
 
         <!-- Side-by-Side Comparison: Monolithic Request/Response vs. Streaming MEP -->
         <div class="agnostic-panel" id="mep-monolith-diagrams" style="scroll-margin-top: 20px;">
@@ -6070,6 +6239,7 @@
       document.getElementById('jump-graphql-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_graphql', 'graphql-principles-panel'));
       document.getElementById('jump-agnostic-btn')?.addEventListener('click', () => showModule('mod-4', 'agnostic-matrix-panel'));
       document.getElementById('jump-mep-topology-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-vs-topology-panel'));
+      document.getElementById('jump-eip-layers-btn')?.addEventListener('click', () => showModule('mod-4', 'eip-integration-layers'));
       document.getElementById('jump-mep-diagrams-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-monolith-diagrams'));
       document.getElementById('jump-async-diagrams-btn')?.addEventListener('click', () => showModule('mod-4', 'mep-async-diagrams'));
       document.getElementById('jump-styles-focus-btn')?.addEventListener('click', () => showModule('mod-4', 'styles-focus-panel'));
