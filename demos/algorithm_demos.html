@@ -941,7 +941,47 @@
         min-width: 0 !important;
       }
     }
-</style>
+
+        /* Clean single-module + side-menu visibility */
+    .is-hidden-mod { display: none !important; }
+    @media (min-width: 901px) {
+      .layout-shell {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 28px !important;
+      }
+      .layout-shell.toc-collapsed {
+        display: block !important;
+      }
+      .layout-shell.toc-collapsed .toc-sidebar {
+        display: none !important;
+      }
+      .toc-sidebar {
+        display: flex !important;
+        flex: 0 0 260px !important;
+        width: 260px !important;
+      }
+      .tutorial-stream {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+      }
+    }
+    @media (max-width: 900px) {
+      .layout-shell.toc-collapsed .toc-sidebar { display: none !important; }
+      .layout-shell:not(.toc-collapsed) .toc-sidebar {
+        display: flex !important;
+        position: static !important;
+        max-height: none !important;
+        margin-bottom: 14px;
+      }
+      .layout-shell, .layout-shell.toc-collapsed {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 12px 14px 84px !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="top-header">
@@ -950,11 +990,12 @@
         <div class="brand-badge" aria-hidden="true">ALG</div>
         <div>
           <div class="brand-title">Algorithm Demos &amp; Data Structures</div>
-          
         </div>
       </div>
-
-
+      <div class="header-controls">
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true">Hide Side Menu</button>
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+      </div>
     </div>
   </header>
 
@@ -2522,10 +2563,12 @@ private boolean canFinish(int[] piles, int h, int speed) {
           </ol>
         </section>
 
-      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
-        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+      
+
+      <nav class="module-pager" id="module-pager" aria-label="Module navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous Module</button>
         <span class="module-pager-info" id="mod-pager-info">Module 1 of 11</span>
-        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+        <button type="button" class="btn" id="mod-next-btn">Next Module &rarr;</button>
       </nav>
 
       <div class="footer-note">
@@ -2540,8 +2583,6 @@ private boolean canFinish(int[] piles, int h, int speed) {
   <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
     <div class="bottom-settings-inner">
       <div class="bottom-settings-group">
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Show Side Menu</button>
-        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
       </div>
       <div class="bottom-settings-group">
         <div class="progress-pill" aria-live="polite">
@@ -2580,19 +2621,27 @@ private boolean canFinish(int[] piles, int h, int speed) {
         try { localStorage.setItem('enghub-theme', next); } catch (_) {}
       });
 
-      let tocCollapsed = (window.innerWidth <= 900);
+      const isMobileBrowser = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (window.innerWidth <= 768 && !window.matchMedia('(pointer: fine)').matches);
+      let tocCollapsed = isMobileBrowser;
+      function syncTocButtons() {
+        const expanded = !tocCollapsed;
+        if (tocToggleBtn) {
+          tocToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          tocToggleBtn.textContent = expanded ? 'Hide Side Menu' : 'Show Side Menu';
+        }
+      }
       function setTocCollapsed(collapsed) {
         tocCollapsed = collapsed;
         layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
-        if (tocToggleBtn) {
-          tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-          tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        const sidebar = document.getElementById('toc-sidebar');
+        if (sidebar) {
+          if (tocCollapsed) sidebar.style.setProperty('display', 'none', 'important');
+          else sidebar.style.setProperty('display', 'flex', 'important');
         }
+        syncTocButtons();
       }
-      setTocCollapsed(tocCollapsed);
-      tocToggleBtn?.addEventListener('click', () => {
-        setTocCollapsed(!tocCollapsed);
-      });
+      setTocCollapsed(isMobileBrowser);
+      tocToggleBtn?.addEventListener('click', () => setTocCollapsed(!tocCollapsed));
 
       const MODULE_ORDER = [
         'mod-ds-overview', 'mod-ds-java', 'mod-sort', 'mod-search-graph',
@@ -2656,10 +2705,12 @@ private boolean canFinish(int[] piles, int h, int speed) {
         applyModuleView(scrollTargetId, doScroll);
       }
 
-      viewModeBtn?.addEventListener('click', () => {
+      function toggleViewMode() {
         viewMode = viewMode === 'single' ? 'all' : 'single';
         applyModuleView(null, false);
-      });
+      }
+      viewModeBtn?.addEventListener('click', toggleViewMode);
+      
 
       prevBtn?.addEventListener('click', () => {
         const idx = MODULE_ORDER.indexOf(activeModule);
@@ -2678,7 +2729,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
           if (viewMode === 'single') {
             e.preventDefault();
             showModule(modId);
-            if (window.innerWidth <= 900) setTocCollapsed(tocCollapsed);
+            if (window.innerWidth <= 900) setTocCollapsed(true);
           } else {
             activeModule = modId;
           }
@@ -2693,7 +2744,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
           if (viewMode === 'single' && modId && MODULE_ORDER.includes(modId)) {
             e.preventDefault();
             showModule(modId, targetId, true);
-            if (window.innerWidth <= 900) setTocCollapsed(tocCollapsed);
+            if (window.innerWidth <= 900) setTocCollapsed(true);
           }
         });
       });
@@ -3055,9 +3106,18 @@ private boolean canFinish(int[] piles, int h, int speed) {
     var h = document.querySelector('header.top-header') || document.querySelector('header');
     if (h) { h.style.setProperty('display', 'none', 'important'); }
     var shell = document.getElementById('layout-shell');
-    if (shell && window.innerWidth > 900) { shell.classList.remove('toc-collapsed'); }
+    var isMob = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (window.innerWidth <= 768 && !(window.matchMedia && window.matchMedia('(pointer: fine)').matches));
+    if (shell) {
+      if (!isMob) { shell.classList.remove('toc-collapsed'); }
+      else { shell.classList.add('toc-collapsed'); }
+    }
     var sb = document.querySelector('.toc-sidebar') || document.querySelector('aside');
-    if (sb) { sb.style.top = '12px'; sb.style.maxHeight = 'calc(100vh - 24px)'; if (window.innerWidth > 900) sb.style.setProperty('display', 'flex', 'important'); }
+    if (sb) {
+      sb.style.top = '12px';
+      sb.style.maxHeight = 'calc(100vh - 24px)';
+      if (!isMob) sb.style.setProperty('display', 'flex', 'important');
+      else sb.style.setProperty('display', 'none', 'important');
+    }
     var sync = function () {
       var lbl = document.getElementById('progress-label');
       var fill = document.getElementById('progress-fill');
@@ -3077,10 +3137,25 @@ private boolean canFinish(int[] piles, int h, int speed) {
       } catch (_) {}
     };
     window.addEventListener('message', function (ev) {
-      if (ev && ev.data && ev.data.type === 'enghub-parent-action' && ev.data.action === 'toggle-theme') {
-        var btn = document.getElementById('theme-toggle');
-        if (btn) btn.click();
-        sync();
+      if (ev && ev.data && ev.data.type === 'enghub-parent-action') {
+        if (ev.data.action === 'toggle-theme') {
+          var btn = document.getElementById('theme-toggle');
+          if (btn) btn.click();
+          sync();
+        } else if (ev.data.action === 'toggle-toc') {
+          var tbtn = document.getElementById('toc-toggle-btn');
+          if (tbtn) tbtn.click();
+        } else if (ev.data.action === 'show-toc') {
+          var sh = document.getElementById('layout-shell');
+          var sb2 = document.getElementById('toc-sidebar');
+          if (sh) sh.classList.remove('toc-collapsed');
+          if (sb2) sb2.style.setProperty('display', 'flex', 'important');
+        } else if (ev.data.action === 'hide-toc') {
+          var sh2 = document.getElementById('layout-shell');
+          var sb3 = document.getElementById('toc-sidebar');
+          if (sh2) sh2.classList.add('toc-collapsed');
+          if (sb3) sb3.style.setProperty('display', 'none', 'important');
+        }
       }
     });
     setTimeout(sync, 80);

@@ -554,8 +554,15 @@
     }
   
     /* === Unified EngHub Responsive Style Override === */
+    .is-hidden-mod { display: none !important; }
     @media (max-width: 900px) {
-      .toc-sidebar { display: none !important; }
+      .layout-shell.toc-collapsed .toc-sidebar { display: none !important; }
+      .layout-shell:not(.toc-collapsed) .toc-sidebar {
+        display: flex !important;
+        position: static !important;
+        max-height: none !important;
+        margin-bottom: 14px;
+      }
       .layout-shell, .layout-shell.toc-collapsed {
         display: block !important;
         max-width: 100% !important;
@@ -574,6 +581,9 @@
       }
       .layout-shell.toc-collapsed {
         grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .layout-shell.toc-collapsed .toc-sidebar {
+        display: none !important;
       }
       .toc-sidebar {
         display: flex !important;
@@ -820,7 +830,6 @@ public class PromotionAggregatorService {
   <footer class="bottom-settings-bar" aria-label="Display and Navigation Settings">
     <div class="bottom-settings-inner">
       <div class="bottom-settings-group">
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="false" aria-controls="toc-sidebar">Show Side Menu</button>
         <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
         <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
       </div>
@@ -1026,7 +1035,7 @@ public class PromotionAggregatorService {
   <script>
     (function () {
       const layoutShell = document.getElementById('layout-shell');
-      const tocToggleBtn = document.getElementById('toc-toggle-btn');
+      const sidebar = document.getElementById('toc-sidebar');
       const viewModeBtn = document.getElementById('view-mode-btn');
       const pager = document.getElementById('module-pager');
       const prevBtn = document.getElementById('mod-prev-btn');
@@ -1034,31 +1043,20 @@ public class PromotionAggregatorService {
       const pagerInfo = document.getElementById('mod-pager-info');
 
       const MODULE_ORDER = ['sec-scenario', 'sec-sim', 'sec-java', 'sec-webflux', 'sec-prod'];
-      let tocCollapsed = true;
+      const isMobileBrowser = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (window.innerWidth <= 768 && !(window.matchMedia && window.matchMedia('(pointer: fine)').matches));
+      let tocCollapsed = isMobileBrowser;
       let viewMode = 'single';
       let activeModule = MODULE_ORDER[0];
 
       function setTocCollapsed(collapsed) {
         tocCollapsed = collapsed;
         layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
-        if (tocToggleBtn) {
-          tocToggleBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-          tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        if (sidebar) {
+          if (tocCollapsed) sidebar.style.setProperty('display', 'none', 'important');
+          else sidebar.style.setProperty('display', 'flex', 'important');
         }
       }
-      setTocCollapsed(true);
-
-      // Replace existing toc-toggle-btn listener cleanly by cloning
-      if (tocToggleBtn) {
-        const freshTocBtn = tocToggleBtn.cloneNode(true);
-        tocToggleBtn.parentNode.replaceChild(freshTocBtn, tocToggleBtn);
-        freshTocBtn.addEventListener('click', () => {
-          tocCollapsed = !tocCollapsed;
-          layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
-          freshTocBtn.setAttribute('aria-expanded', tocCollapsed ? 'false' : 'true');
-          freshTocBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
-        });
-      }
+      setTocCollapsed(isMobileBrowser);
 
       function applyModuleView(doScroll = false) {
         const isSingle = viewMode === 'single';
@@ -1066,11 +1064,6 @@ public class PromotionAggregatorService {
           viewModeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
           viewModeBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
           viewModeBtn.classList.toggle('is-active', isSingle);
-        }
-
-        const hero = document.querySelector('main > .hero-card');
-        if (hero && !MODULE_ORDER.includes(hero.id)) {
-          hero.classList.toggle('is-hidden-mod', isSingle && activeModule !== MODULE_ORDER[0]);
         }
 
         MODULE_ORDER.forEach(id => {
@@ -1128,15 +1121,7 @@ public class PromotionAggregatorService {
           if (viewMode === 'single') {
             e.preventDefault();
             showModule(modId, true);
-            if (window.innerWidth <= 900) {
-              layoutShell?.classList.add('toc-collapsed');
-              const btn = document.getElementById('toc-toggle-btn');
-              if (btn) {
-                btn.setAttribute('aria-expanded', 'false');
-                btn.textContent = 'Show Side Menu';
-              }
-              tocCollapsed = true;
-            }
+            if (isMobileBrowser) setTocCollapsed(true);
           } else {
             activeModule = modId;
           }
