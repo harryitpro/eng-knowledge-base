@@ -732,20 +732,73 @@
       padding: 8px 0 16px;
     }
   
-    .layout-shell {
-      display: block !important;
-      max-width: 960px !important;
-      margin: 0 auto !important;
-      padding: 14px 14px 28px !important;
+    @media (max-width: 900px) {
+      .toc-sidebar, .bottom-settings-bar { display: none !important; }
+      .layout-shell, .layout-shell.toc-collapsed {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 12px 14px 28px !important;
+      }
+      .module-card { padding: 16px !important; border-radius: 16px !important; }
     }
-    .tutorial-stream { gap: 16px !important; }
-    .module-card { padding: 16px !important; border-radius: 16px !important; scroll-margin-top: 12px !important; }
+    @media (min-width: 901px) {
+      .toc-sidebar { display: flex !important; }
+    }
     .hero-card { display: none !important; }
 </style>
 </head>
 <body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">OPS</div>
+        <div>
+          <div class="brand-title">Platform, Infrastructure &amp; Orchestration</div>
+          <span class="brand-subtitle">EngHub Companion Guide · CI/CD, Load Balancing, API Gateway, Kubernetes &amp; Observability Stack</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 9 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
 
   <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · Modules</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">9 Sections</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#mod-boundary" data-mod="mod-boundary"><span>1. Boundary &amp; 2 Sub-Layers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-cicd" data-mod="mod-cicd"><span>2. CI/CD Delivery Pipeline</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-lb" data-mod="mod-lb"><span>3. Load Balancer &amp; Reverse Proxy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-apigw" data-mod="mod-apigw"><span>4. API Gateway &amp; Edge Policies</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-vm" data-mod="mod-vm"><span>5. VM-Based Clustered Arch</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-compute" data-mod="mod-compute"><span>6. Containers &amp; Image Registries</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-k8s" data-mod="mod-k8s"><span>7. Kubernetes Taxonomy</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-obs" data-mod="mod-obs"><span>8. Observability &amp; Resilience Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-mapping" data-mod="mod-mapping"><span>9. Mapping &amp; Cloud Tiers</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Companion Guides</span>
+        <a class="toc-quick-link" href="software_architecture_taxonomy.html">4-Axis Architecture Taxonomy &rarr;</a>
+        <a class="toc-quick-link" href="data_storage_and_nosql.html">Data Storage &amp; NoSQL &rarr;</a>
+        <a class="toc-quick-link" href="load_balancing_with_nginx_httpd.html">Load Balancing (nginx/httpd) &rarr;</a>
+        <a class="toc-quick-link" href="index.html">EngHub Home &rarr;</a>
+      </div>
+    </aside>
 
     <main class="tutorial-stream">
       <!-- HERO -->
@@ -2148,6 +2201,10 @@ spec:
           const el = document.getElementById(id);
           if (el) el.classList.toggle('is-hidden-mod', id !== activeModule);
         });
+        document.querySelectorAll('.toc-link').forEach(a => {
+          const mod = a.getAttribute('data-mod') || a.dataset.mod;
+          a.classList.toggle('is-current', mod === activeModule);
+        });
         const idx = MODULE_ORDER.indexOf(activeModule);
         if (prevBtn) prevBtn.disabled = idx <= 0;
         if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
@@ -2156,23 +2213,25 @@ spec:
         if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      prevBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx > 0) {
-          activeModule = MODULE_ORDER[idx - 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try { history.replaceState(null, '', '#' + modId); } catch (_) {}
+        applySingleModule(doScroll);
+      }
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod') || link.dataset.mod;
+          if (modId && MODULE_ORDER.includes(modId)) {
+            e.preventDefault();
+            showModule(modId, true);
+          }
+        });
       });
 
-      nextBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx >= 0 && idx < MODULE_ORDER.length - 1) {
-          activeModule = MODULE_ORDER[idx + 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
-      });
+      prevBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
+      nextBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
 
       applySingleModule(false);
     })();

@@ -27,42 +27,42 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
-  
-    .layout-shell {
-      display: block !important;
-      max-width: 960px !important;
-      margin: 0 auto !important;
-      padding: 14px 14px 28px !important;
-    }
-    .tutorial-stream { gap: 16px !important; }
-    .module-card { padding: 16px !important; border-radius: 16px !important; scroll-margin-top: 12px !important; }
-    .hero-card { display: none !important; }
-</style>
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen">
 
   <!-- Sticky Sub-Header -->
-
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-
-    <!-- Hero -->
-    <section class="space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/10 text-blue-600 dark:text-[#60a5fa] text-xs font-mono border border-[#60a5fa]/30">
-        Companion Guide · Storage &amp; Persistence Layer
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] shrink-0">Data &amp; Storage</span>
+        <span class="font-semibold text-sm sm:text-base truncate">Data Storage &amp; NoSQL Databases</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-        Data Storage &amp; <span class="text-blue-600 dark:text-[#60a5fa]">NoSQL Databases</span>
-      </h1>
-      <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
-        A practical guide to the storage and persistence layer underneath your application architecture—clearly separating
-        <strong>NoSQL databases</strong> (Key-Value &amp; Document), <strong>Object Storage</strong> (cloud blobs),
-        <strong>Search Engines</strong> (OpenSearch / Elasticsearch), and commonly confused look-alike terms.
-      </p>
-      <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-4 text-sm text-slate-700 dark:text-slate-300">
-        <strong class="text-amber-700 dark:text-amber-400">Key taxonomy note:</strong>
-        <strong>Object Storage (AWS S3, GCS)</strong> is <em>not</em> a NoSQL database—it is cloud blob storage. It lives in this guide because engineers constantly compare and pair it with Document and Key-Value databases.
+      <div class="flex items-center gap-2 shrink-0">
+        
+        <button type="button" id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-xs font-medium transition-colors">
+          Light
+        </button>
       </div>
-    </section>
+    </div>
+  </header>
+
+  
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 lg:flex lg:items-start lg:gap-7">
+          
+        <aside class="hidden lg:block w-64 shrink-0 sticky top-20 self-start rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1 text-sm">
+          <div class="px-2.5 pb-2 mb-1 border-b border-slate-200 dark:border-[#243047] text-[11px] font-mono uppercase tracking-wider text-slate-400">Sections</div>
+          <a href="#s1" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">01. Landscape &amp; Terms</a>
+          <a href="#s2" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">02. Data Shapes</a>
+          <a href="#s3" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">03. Key-Value (K/V)</a>
+          <a href="#s4" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">04. Document Stores</a>
+          <a href="#s5" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">05. Object Storage</a>
+          <a href="#s6" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">06. Search Engines</a>
+          <a href="#s7" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">07. Other NoSQL</a>
+        </aside>
+        
+          <main class="flex-1 min-w-0 space-y-10">
+            
 
     <!-- Section 1: Storage Landscape & Look-Alike Terms -->
     <section id="s1" class="space-y-5 scroll-mt-20">
@@ -336,7 +336,17 @@
       </div>
     </section>
 
-  </main>
+  
+          
+      <nav id="module-pager" aria-label="Section Navigation" class="flex items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-[#243047]">
+        <button type="button" id="mod-prev-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium disabled:opacity-40">&larr; Previous</button>
+        <span id="mod-pager-info" class="text-xs font-mono text-slate-500 dark:text-slate-400">Section 1 of 7</span>
+        <button type="button" id="mod-next-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-sm font-semibold disabled:opacity-40">Next &rarr;</button>
+      </nav>
+
+          </main>
+        </div>
+        
 
   <script>
     (function () {
@@ -357,5 +367,76 @@
       });
     })();
   </script>
+
+  <script>
+    (function () {
+      var SECTION_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+      var activeId = SECTION_IDS[0];
+      var hash = (window.location.hash || '').replace(/^#/, '');
+      if (SECTION_IDS.indexOf(hash) !== -1) activeId = hash;
+
+      var prevBtn = document.getElementById('mod-prev-btn');
+      var nextBtn = document.getElementById('mod-next-btn');
+      var infoEl = document.getElementById('mod-pager-info');
+      var asideLinks = Array.prototype.slice.call(document.querySelectorAll('aside a[href^="#"]'));
+
+      function applySection(doScroll) {
+        SECTION_IDS.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.style.display = (id === activeId) ? '' : 'none';
+        });
+        asideLinks.forEach(function (a) {
+          var target = (a.getAttribute('href') || '').replace(/^#/, '');
+          var isActive = (target === activeId);
+          a.classList.toggle('bg-slate-100', isActive);
+          a.classList.toggle('dark:bg-[#1a2234]', isActive);
+          a.classList.toggle('text-blue-600', isActive);
+          a.classList.toggle('dark:text-[#60a5fa]', isActive);
+        });
+        var idx = SECTION_IDS.indexOf(activeId);
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx === -1 || idx >= SECTION_IDS.length - 1;
+        if (infoEl) infoEl.textContent = 'Section ' + (idx + 1) + ' of ' + SECTION_IDS.length;
+        if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showSection(id, doScroll) {
+        if (SECTION_IDS.indexOf(id) === -1) return;
+        activeId = id;
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#' + id);
+          }
+        } catch (_) {}
+        applySection(doScroll);
+      }
+
+      asideLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var target = (a.getAttribute('href') || '').replace(/^#/, '');
+          if (SECTION_IDS.indexOf(target) !== -1) {
+            e.preventDefault();
+            showSection(target, true);
+          }
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          var idx = SECTION_IDS.indexOf(activeId);
+          if (idx > 0) showSection(SECTION_IDS[idx - 1], true);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          var idx = SECTION_IDS.indexOf(activeId);
+          if (idx >= 0 && idx < SECTION_IDS.length - 1) showSection(SECTION_IDS[idx + 1], true);
+        });
+      }
+
+      applySection(false);
+    })();
+  </script>
+
 </body>
 </html>

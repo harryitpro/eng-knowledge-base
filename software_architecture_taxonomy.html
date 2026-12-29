@@ -1262,19 +1262,72 @@
     }
 
   
-    .layout-shell {
-      display: block !important;
-      max-width: 960px !important;
-      margin: 0 auto !important;
-      padding: 14px 14px 28px !important;
+    @media (max-width: 900px) {
+      .toc-sidebar, .bottom-settings-bar { display: none !important; }
+      .layout-shell, .layout-shell.toc-collapsed {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 12px 14px 28px !important;
+      }
+      .module-card { padding: 16px !important; border-radius: 16px !important; }
     }
-    .tutorial-stream { gap: 16px !important; }
-    .module-card { padding: 16px !important; border-radius: 16px !important; scroll-margin-top: 12px !important; }
+    @media (min-width: 901px) {
+      .toc-sidebar { display: flex !important; }
+    }
     .hero-card { display: none !important; }
 </style>
 </head>
 <body>
   <div class="layout-shell" id="layout-shell">
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading">Side Menu · Modules</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">9 Sections</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-current" href="#mod-1" data-mod="mod-1"><span>1. Why 4 Orthogonal Axes?</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-2" data-mod="mod-2"><span>2. Axis 1: Execution &amp; Role</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-3" data-mod="mod-3"><span>3. Axes 2–3: Client-Server &amp; P2P</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-4" data-mod="mod-4"><span>4. Axis 4: Communication Stack</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-5" data-mod="mod-5"><span>5. SRE &amp; System Characteristics</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-6" data-mod="mod-6"><span>6. Observability, Resilience &amp; Patterns</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-auth" data-mod="mod-auth"><span>7. AuthN, AuthZ &amp; Sessions</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-7" data-mod="mod-7"><span>8. Architecture Composer Lab</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-8" data-mod="mod-8"><span>9. Knowledge Check Quiz (17 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-quick-box">
+        <span class="toc-heading">Quick Jump &amp; Inspectors</span>
+        <button type="button" class="btn toc-quick-btn" id="jump-building-blocks-btn">Building Blocks (Mod 4)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-mini-mono-btn">Microservice as Mini-Monolith</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-rest-btn">Inspect REST &amp; 6 Constraints</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-graphql-btn">GraphQL &amp; Fed GQL Principles</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-agnostic-btn">Pattern × Mode Matrix</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-mep-topology-btn">MEPs vs. Topologies (4.1)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-mep-diagrams-btn">Monolith MEP Diagrams (4.1)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-async-diagrams-btn">One-Way / Pub-Sub / Queue (4.1)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-styles-focus-btn">Communication Styles Focus (4.2)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-bff-btn">Edge &amp; Load Balancer (4.4)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-ms-patterns-btn">Layer 4.4 Scope Grouping</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-measurability-btn">SRE Measurability Matrix</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-auth-btn">AuthN/AuthZ 4-Layer Stack</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-cookie-matrix-btn">Cookie &amp; Session Matrix</button>
+      </div>
+
+      <div class="toc-settings-box" aria-label="Progress and Display Settings">
+        <span class="toc-heading">Progress &amp; Settings</span>
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 9 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="view-mode-btn" aria-pressed="true">Single Module</button>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </aside>
 
     <main class="tutorial-stream">
       <!-- HERO CARD -->
@@ -6006,6 +6059,10 @@
           const el = document.getElementById(id);
           if (el) el.classList.toggle('is-hidden-mod', id !== activeModule);
         });
+        document.querySelectorAll('.toc-link').forEach(a => {
+          const mod = a.getAttribute('data-mod') || a.dataset.mod;
+          a.classList.toggle('is-current', mod === activeModule);
+        });
         const idx = MODULE_ORDER.indexOf(activeModule);
         if (prevBtn) prevBtn.disabled = idx <= 0;
         if (nextBtn) nextBtn.disabled = idx === -1 || idx >= MODULE_ORDER.length - 1;
@@ -6014,23 +6071,25 @@
         if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      prevBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx > 0) {
-          activeModule = MODULE_ORDER[idx - 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try { history.replaceState(null, '', '#' + modId); } catch (_) {}
+        applySingleModule(doScroll);
+      }
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod') || link.dataset.mod;
+          if (modId && MODULE_ORDER.includes(modId)) {
+            e.preventDefault();
+            showModule(modId, true);
+          }
+        });
       });
 
-      nextBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx >= 0 && idx < MODULE_ORDER.length - 1) {
-          activeModule = MODULE_ORDER[idx + 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
-      });
+      prevBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
+      nextBtn?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(activeModule); if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
 
       applySingleModule(false);
     })();

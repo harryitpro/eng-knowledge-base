@@ -806,55 +806,97 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
     }
-
-    @media (max-width: 880px) {
-      .layout-shell { grid-template-columns: minmax(0, 1fr); }
-      .toc-sidebar { display: none; position: static; max-height: none; }
-      .layout-shell.toc-open .toc-sidebar { display: flex; order: 2; }
-      .layout-shell.toc-open .tutorial-stream { order: 1; }
+  
+    @media (max-width: 900px) {
+      .toc-sidebar, .bottom-settings-bar { display: none !important; }
+      .layout-shell, .layout-shell.toc-collapsed {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 12px 14px 28px !important;
+      }
+      .module-card { padding: 16px !important; border-radius: 16px !important; }
     }
-    @media (min-width: 881px) {
-      .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
-      .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (min-width: 901px) {
+      .toc-sidebar { display: flex !important; }
     }
-    .is-hidden-mod { display: none !important; }
-    .module-pager {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 14px 20px; background: var(--surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
-    }
-    .module-pager .btn { min-height: 40px; }
-    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .module-pager-info { font-family: var(--ff-mono); font-size: 12px; color: var(--on-surface-muted); text-align: center; }
-    .bottom-settings-bar {
-      position: sticky; bottom: 0; z-index: 50;
-      background: var(--surface-translucent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle); padding: 10px 16px;
-    }
-    .bottom-settings-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .bottom-settings-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .layout-shell { padding-bottom: 84px; }
-    @media (max-width: 600px) {
-      .bottom-settings-inner { justify-content: center; }
-      .bottom-settings-bar .btn { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
-    }
-
-    .layout-shell {
-      display: block !important;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 14px 14px 28px !important;
-    }
-    .tutorial-stream { gap: 16px !important; }
-    .module-card { padding: 16px !important; border-radius: 16px !important; scroll-margin-top: 12px !important; }
-  </style>
+    .hero-card { display: none !important; }
+</style>
 </head>
 <body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">KFK</div>
+        <div>
+          <div class="brand-title">Apache Kafka: Foundations &amp; Stream-Processing Architecture</div>
+          <span class="brand-subtitle">Architectural Prerequisites + Kafka Core + Event-Streaming Patterns</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 11 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <a class="btn" href="./index.html">&larr; EngHub</a>
+        <a class="btn" href="./software_architecture_taxonomy.html">4-Axis Arch</a>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
 
   <div class="layout-shell">
+    <nav class="toc-sidebar" aria-label="Tutorial Modules">
+
+      <div class="toc-heading">Part II · Apache Kafka</div>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link is-current" data-mod="mod-1" data-target="mod-1"><span>1. Kafka's Append-Only Log</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-2" data-target="mod-2"><span>2. Topics, Partitions &amp; Offsets</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-3" data-target="mod-3"><span>3. Producers, Keys &amp; Ordering</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-4" data-target="mod-4"><span>4. Consumers &amp; Groups</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-5" data-target="mod-5"><span>5. Brokers, Replication &amp; acks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link" data-mod="mod-6" data-target="mod-6"><span>6. Partition &amp; Group Lab</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading stream-label">Part III · Stream Processing</div>
+      <ul class="toc-list">
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-1" data-target="stream-1"><span>7. Stream-Processing Foundations</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-2" data-target="stream-2"><span>8. Time, Windows &amp; Watermarks</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="stream-3" data-target="stream-3"><span>9. Event-Streaming Patterns</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="eda-vs-streaming" data-target="eda-vs-streaming"><span>9b. EDA vs. Streaming Stack</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+        <li><button type="button" class="toc-link is-stream" data-mod="mod-7" data-target="mod-7"><span>10. Knowledge Check (23 Qs)</span><span class="toc-check" aria-hidden="true">✓</span></button></li>
+      </ul>
+    </nav>
 
     <main class="tutorial-stream">
-
+      <section class="hero-card" aria-labelledby="hero-heading">
+        <span class="eyebrow">Architecture-First Learning Path</span>
+        <h1 class="hero-title" id="hero-heading">From Event-Driven Foundations &amp; Apache Kafka to Stream-Processing Architecture</h1>
+        <p class="hero-lead">
+          Mastering distributed event systems becomes much clearer once you separate <strong>network topology</strong>, <strong>communication mode</strong>, <strong>architectural style</strong>, <strong>Kafka's durable partitioned log</strong>, and <strong>continuous stream-processing &amp; event-streaming patterns</strong>.
+        </p>
+        <div class="axis-pill-row">
+          <div class="axis-mini-card">
+            <strong>M1–M6 · Apache Kafka Core</strong>
+            <span>Append-only logs, partitions, offsets, keys, consumer groups, and replication acks.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M7 · Stream Foundations</strong>
+            <span>Unbounded streams, stateless vs. stateful operators, Stream-Table duality &amp; RocksDB.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M8 · Time &amp; Watermarks</strong>
+            <span>Event time vs. processing time, tumbling/hopping/session windows, and late data.</span>
+          </div>
+          <div class="axis-mini-card">
+            <strong>M9 · Streaming Patterns</strong>
+            <span>Transactional Outbox, CDC, Event Sourcing, CQRS, Saga, Stream Enrichment &amp; DLQ.</span>
+          </div>
+        </div>
+      </section>
 
 
       <div class="part-banner kafka-part" role="region" aria-label="Part II Apache Kafka">
@@ -1738,7 +1780,8 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
           <button type="button" class="btn btn-primary complete-btn" data-complete="mod-7" aria-pressed="false">Complete Tutorial</button>
         </div>
       </section>
-      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+    
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;">
         <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
         <span class="module-pager-info" id="mod-pager-info">Module 1 of 11</span>
         <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
@@ -2553,18 +2596,23 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
       const prevBtn = document.getElementById('mod-prev-btn');
       const nextBtn = document.getElementById('mod-next-btn');
       const pagerInfo = document.getElementById('mod-pager-info');
-
       let activeModule = MODULE_ORDER[0];
       const initHash = (window.location.hash || '').replace(/^#/, '');
       if (MODULE_ORDER.includes(initHash)) activeModule = initHash;
 
       function applySingleModule(doScroll) {
-        document.querySelectorAll('main > .part-banner, main > .callout-banner').forEach(b => {
-          b.classList.add('is-hidden-mod');
+        document.querySelectorAll('main > .part-banner, main > .callout-banner, main > .hero-card, #searchStatus').forEach(el => {
+          el.style.display = 'none';
         });
         MODULE_ORDER.forEach(id => {
           const el = document.getElementById(id);
-          if (el) el.classList.toggle('is-hidden-mod', id !== activeModule);
+          if (el) {
+            el.style.display = (id === activeModule) ? '' : 'none';
+          }
+        });
+        document.querySelectorAll('.toc-link').forEach(a => {
+          const mod = a.getAttribute('data-mod') || (a.dataset && a.dataset.mod);
+          a.classList.toggle('is-current', mod === activeModule);
         });
         const idx = MODULE_ORDER.indexOf(activeModule);
         if (prevBtn) prevBtn.disabled = idx <= 0;
@@ -2574,22 +2622,30 @@ clicksPerUser.toStream().to("user.click.totals");        // Emit table updates b
         if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      prevBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx > 0) {
-          activeModule = MODULE_ORDER[idx - 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
+      function showModule(modId, doScroll = true) {
+        if (!MODULE_ORDER.includes(modId)) return;
+        activeModule = modId;
+        try { history.replaceState(null, '', '#' + modId); } catch (_) {}
+        applySingleModule(doScroll);
+      }
+
+      document.querySelectorAll('.toc-link').forEach(link => {
+        link.addEventListener('click', e => {
+          const modId = link.getAttribute('data-mod') || (link.dataset && link.dataset.mod);
+          if (modId && MODULE_ORDER.includes(modId)) {
+            e.preventDefault();
+            showModule(modId, true);
+          }
+        });
       });
 
+      prevBtn?.addEventListener('click', () => {
+        const i = MODULE_ORDER.indexOf(activeModule);
+        if (i > 0) showModule(MODULE_ORDER[i - 1], true);
+      });
       nextBtn?.addEventListener('click', () => {
-        const idx = MODULE_ORDER.indexOf(activeModule);
-        if (idx >= 0 && idx < MODULE_ORDER.length - 1) {
-          activeModule = MODULE_ORDER[idx + 1];
-          try { history.replaceState(null, '', '#' + activeModule); } catch (_) {}
-          applySingleModule(true);
-        }
+        const i = MODULE_ORDER.indexOf(activeModule);
+        if (i >= 0 && i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true);
       });
 
       applySingleModule(false);
