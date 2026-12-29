@@ -745,27 +745,53 @@
       .toc-sidebar { display: flex !important; }
     }
     .hero-card { display: none !important; }
+
+    .top-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 50 !important;
+      height: 52px !important;
+      display: flex !important;
+      align-items: center !important;
+      padding: 0 18px !important;
+    }
+    .header-inner {
+      width: 100% !important;
+      max-width: 1200px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      flex-wrap: nowrap !important;
+      height: 52px !important;
+    }
+    .brand-group { display: flex !important; align-items: center !important; gap: 10px !important; min-width: 0 !important; }
+    .brand-badge { width: 30px !important; height: 30px !important; font-size: 11px !important; border-radius: 9px !important; }
+    .brand-title { font-size: 14.5px !important; font-weight: 700 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    .brand-subtitle { display: none !important; }
+    .header-controls { display: flex !important; align-items: center !important; gap: 8px !important; flex-wrap: nowrap !important; }
+    .header-controls .btn, .header-controls .progress-pill { min-height: 30px !important; padding: 4px 11px !important; font-size: 12px !important; white-space: nowrap !important; }
+    .header-controls .search-box { display: none !important; }
+    @media (min-width: 1024px) {
+      .header-controls .search-box { display: inline-flex !important; height: 30px !important; min-height: 30px !important; width: 150px !important; font-size: 12px !important; }
+    }
 </style>
 </head>
 <body>
-  <header class="top-header">
+    <header class="top-header border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
     <div class="header-inner">
       <div class="brand-group">
         <div class="brand-badge" aria-hidden="true">OPS</div>
-        <div>
-          <div class="brand-title">Platform, Infrastructure &amp; Orchestration</div>
-          <span class="brand-subtitle">EngHub Companion Guide · CI/CD, Load Balancing, API Gateway, Kubernetes &amp; Observability Stack</span>
-        </div>
+        <div class="brand-title">Platform, Infrastructure &amp; Orchestration</div>
       </div>
-
       <div class="header-controls">
-        <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
-        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
-        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <input id="searchInput" class="search-box" type="search" placeholder="Filter..." aria-label="Filter modules" />
         <div class="progress-pill" aria-live="polite">
-          <span id="progress-label">0 / 9 Modules</span>
+          <span id="progress-label">0 / Modules</span>
           <div class="progress-bar-mini" aria-hidden="true">
-            <div class="progress-bar-fill" id="progress-fill"></div>
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
           </div>
         </div>
         <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
@@ -2236,5 +2262,44 @@ spec:
       applySingleModule(false);
     })();
   </script>
+
+<script>
+(function () {
+  var framed = false;
+  try { framed = (window.self !== window.top); } catch (_) { framed = true; }
+  if (framed) {
+    var h = document.querySelector('header.top-header');
+    if (h) { h.style.setProperty('display', 'none', 'important'); }
+    var sb = document.querySelector('.toc-sidebar');
+    if (sb) { sb.style.top = '12px'; sb.style.maxHeight = 'calc(100vh - 24px)'; }
+    var sync = function () {
+      var lbl = document.getElementById('progress-label');
+      var fill = document.getElementById('progress-fill');
+      var progressText = lbl ? lbl.textContent : '';
+      var progressWidth = fill ? fill.style.width : '0%';
+      var tbtn = document.getElementById('theme-toggle');
+      try {
+        window.parent.postMessage({
+          type: 'enghub-doc-header-sync',
+          progressText: progressText,
+          progressWidth: progressWidth,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : (document.documentElement.getAttribute('data-theme') || 'dark'),
+          themeLabel: tbtn ? tbtn.textContent : 'Light Mode'
+        }, '*');
+      } catch (_) {}
+    };
+    window.addEventListener('message', function (ev) {
+      if (ev && ev.data && ev.data.type === 'enghub-parent-action' && ev.data.action === 'toggle-theme') {
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.click();
+        sync();
+      }
+    });
+    setTimeout(sync, 80);
+    document.addEventListener('click', function () { setTimeout(sync, 40); });
+  }
+})();
+</script>
+
 </body>
 </html>

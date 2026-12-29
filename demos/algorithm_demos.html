@@ -923,15 +923,22 @@
     }
     @media (min-width: 901px) {
       .layout-shell {
-        display: grid !important;
-        grid-template-columns: 260px minmax(0, 1fr) !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
         gap: 28px !important;
       }
-      .layout-shell.toc-collapsed {
-        grid-template-columns: minmax(0, 1fr) !important;
+      .layout-shell.toc-collapsed .toc-sidebar {
+        display: none !important;
       }
       .toc-sidebar {
         display: flex !important;
+        flex: 0 0 260px !important;
+        width: 260px !important;
+      }
+      .tutorial-stream {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
       }
     }
 </style>
@@ -943,7 +950,7 @@
         <div class="brand-badge" aria-hidden="true">ALG</div>
         <div>
           <div class="brand-title">Algorithm Demos &amp; Data Structures</div>
-          <span class="brand-subtitle">EngHub Interactive Lab · Data Structures, Visualizers, 6 DSA Patterns &amp; 20 Java Solutions</span>
+          
         </div>
       </div>
 
@@ -2573,7 +2580,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
         try { localStorage.setItem('enghub-theme', next); } catch (_) {}
       });
 
-      let tocCollapsed = true;
+      let tocCollapsed = (window.innerWidth <= 900);
       function setTocCollapsed(collapsed) {
         tocCollapsed = collapsed;
         layoutShell?.classList.toggle('toc-collapsed', tocCollapsed);
@@ -2582,7 +2589,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
           tocToggleBtn.textContent = tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
         }
       }
-      setTocCollapsed(true);
+      setTocCollapsed(tocCollapsed);
       tocToggleBtn?.addEventListener('click', () => {
         setTocCollapsed(!tocCollapsed);
       });
@@ -2671,7 +2678,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
           if (viewMode === 'single') {
             e.preventDefault();
             showModule(modId);
-            if (window.innerWidth <= 900) setTocCollapsed(true);
+            if (window.innerWidth <= 900) setTocCollapsed(tocCollapsed);
           } else {
             activeModule = modId;
           }
@@ -2686,7 +2693,7 @@ private boolean canFinish(int[] piles, int h, int speed) {
           if (viewMode === 'single' && modId && MODULE_ORDER.includes(modId)) {
             e.preventDefault();
             showModule(modId, targetId, true);
-            if (window.innerWidth <= 900) setTocCollapsed(true);
+            if (window.innerWidth <= 900) setTocCollapsed(tocCollapsed);
           }
         });
       });
@@ -3039,5 +3046,69 @@ private boolean canFinish(int[] piles, int h, int speed) {
       updateProgress();
     })();
   </script>
+
+<script>
+(function () {
+  var framed = false;
+  try { framed = (window.self !== window.top); } catch (_) { framed = true; }
+  if (framed) {
+    var h = document.querySelector('header.top-header') || document.querySelector('header');
+    if (h) { h.style.setProperty('display', 'none', 'important'); }
+    var shell = document.getElementById('layout-shell');
+    if (shell && window.innerWidth > 900) { shell.classList.remove('toc-collapsed'); }
+    var sb = document.querySelector('.toc-sidebar') || document.querySelector('aside');
+    if (sb) { sb.style.top = '12px'; sb.style.maxHeight = 'calc(100vh - 24px)'; if (window.innerWidth > 900) sb.style.setProperty('display', 'flex', 'important'); }
+    var sync = function () {
+      var lbl = document.getElementById('progress-label');
+      var fill = document.getElementById('progress-fill');
+      var progressText = lbl ? lbl.textContent : '';
+      var progressWidth = fill ? fill.style.width : '0%';
+      var tbtn = document.getElementById('theme-toggle');
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark' || document.documentElement.classList.contains('dark');
+      var themeLabel = tbtn ? tbtn.textContent : (isDark ? 'Light Mode' : 'Dark Mode');
+      try {
+        window.parent.postMessage({
+          type: 'enghub-doc-header-sync',
+          progressText: progressText,
+          progressWidth: progressWidth,
+          theme: isDark ? 'dark' : 'light',
+          themeLabel: themeLabel
+        }, '*');
+      } catch (_) {}
+    };
+    window.addEventListener('message', function (ev) {
+      if (ev && ev.data && ev.data.type === 'enghub-parent-action' && ev.data.action === 'toggle-theme') {
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.click();
+        sync();
+      }
+    });
+    setTimeout(sync, 80);
+    document.addEventListener('click', function () { setTimeout(sync, 40); });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  var framed = false;
+  try { framed = (window.self !== window.top); } catch (_) { framed = true; }
+  if (framed) {
+    // Hide any in-doc hero/banner elements that could duplicate parent doc headers
+    var hero = document.querySelector('main > .hero-card');
+    if (hero) { hero.style.setProperty('display', 'none', 'important'); }
+    // Notify parent viewer to keep only the "KNOWLEDGE BASE / ALGORITHMS" eyebrow
+    try {
+      window.parent.postMessage({
+        type: 'enghub-doc-banner-config',
+        eyebrowOnly: true,
+        eyebrow: 'KNOWLEDGE BASE / ALGORITHMS'
+      }, '*');
+    } catch (_) {}
+  }
+})();
+</script>
+
 </body>
 </html>
