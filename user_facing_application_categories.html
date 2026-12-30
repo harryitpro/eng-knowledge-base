@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User-Facing Application Categories — EngHub</title>
+  <title>Application Categories: User-Facing &amp; Backend/Data/Infra — EngHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,244 +33,463 @@
   <style>
     html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
     .complexity-bar { transition: width 0.3s ease; }
+    .side-nav-link.is-active {
+      background-color: rgba(96, 165, 250, 0.14);
+      color: #60a5fa;
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    html:not(.dark) .side-nav-link.is-active {
+      background-color: rgba(37, 99, 235, 0.08);
+      color: #2563eb;
+      border-color: rgba(37, 99, 235, 0.3);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased min-h-screen">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
 
-    <!-- Header -->
-    <header class="border-b border-slate-200 dark:border-[#243047] pb-8 space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] text-xs font-mono font-medium border border-[#60a5fa]/30">
-        <span>Architecture · Reference Guide</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-        User-Facing Application Categories
-      </h1>
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-        An ordered reference ladder from <strong>simple to complex</strong>—classifying edge-exposed workloads across four distinct axes: <strong>MEP &amp; Async Profile</strong>, <strong>Data Shape</strong>, <strong>Dominant Qualities</strong>, and <strong>Primary Observability Signals</strong>.
-      </p>
-      <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
-        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">1. Stateless Pull</span>
-        <span class="text-slate-400 self-center">→</span>
-        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">2. Single-Request Sync</span>
-        <span class="text-slate-400 self-center">→</span>
-        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">3. Multi-Request Async</span>
-        <span class="text-slate-400 self-center">→</span>
-        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">4. Persistent Push / Stream</span>
-        <span class="text-slate-400 self-center">→</span>
-        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">5. Real-Time Duplex</span>
-      </div>
-    </header>
-
-    <!-- Overview Video -->
-    <section class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 sm:p-6 space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-lg font-bold tracking-tight">Architecture Overview Video</h2>
-        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">videos/user_facing_application_categories.mp4</span>
-      </div>
-      <video
-        controls
-        preload="metadata"
-        class="w-full rounded-xl border border-slate-200 dark:border-[#243047] bg-black"
-      >
-        <source src="videos/user_facing_application_categories.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-    </section>
-
-    <!-- The 4 Axes -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">Axis 1 · Coordination</div>
-        <h3 class="font-semibold text-sm">Sync vs. Async</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish caller-blocking request-response from deferred/decoupled completion (and from runtime async I/O).</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Axis 2 · Payload</div>
-        <h3 class="font-semibold text-sm">Discrete vs. Continuous</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish bounded records/commands from unbounded event flows, media frames, or chunked byte streams.</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Axis 3 · Trade-offs</div>
-        <h3 class="font-semibold text-sm">Dominant Qualities</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Prioritize across latency, jitter, ordering, consistency, idempotency, durability, and resumability.</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-        <div class="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400">Axis 4 · Telemetry</div>
-        <h3 class="font-semibold text-sm">Observability Signals</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pair RED/trace SLIs for sync flows with lag, staleness, retry/orphan rates, or rebuffer ratios for async/streaming.</p>
-      </div>
-    </section>
-
-    <!-- Ordered Ladder Table -->
-    <section class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-2xl font-bold tracking-tight">8 User-Facing Categories (Simple → Complex)</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Ordered by lifecycle statefulness, transport complexity, and failure-handling surface.</p>
+      <!-- STICKY SIDE MENU -->
+      <aside class="w-full lg:w-64 lg:sticky lg:top-6 shrink-0 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-5">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-[#243047]">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">On This Page</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0b0f17] text-slate-500 dark:text-slate-400">2 Ladders</span>
         </div>
-      </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <th class="py-3 px-4">#</th>
-              <th class="py-3 px-4">Category</th>
-              <th class="py-3 px-4">What Adds Complexity</th>
-              <th class="py-3 px-4">Typical Edge Protocol</th>
-              <th class="py-3 px-4">Dominant Qualities</th>
-              <th class="py-3 px-4">Primary Observability</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">1</td>
-              <td class="py-3.5 px-4 font-semibold">Static / Edge Content Delivery<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Assets, docs, SPAs</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Baseline: stateless, immutable, cacheable at the edge; no write coordination.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">Sync HTTP GET (CDN)</td>
-              <td class="py-3.5 px-4 text-xs">Global low latency, cacheability, availability</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Cache hit ratio, TTFB, Core Web Vitals (LCP, INP, CLS)</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">2</td>
-              <td class="py-3.5 px-4 font-semibold">Transactional / OLTP Apps<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Checkout, bookings, settings</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds mutable state, auth, idempotency, and ACID/locking within one request.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS (+ outbox)</td>
-              <td class="py-3.5 px-4 text-xs">Strong consistency, idempotency, low p95/p99</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RED metrics, DB lock/replication lag, trace IDs</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-cyan-600 dark:text-cyan-400">3</td>
-              <td class="py-3.5 px-4 font-semibold">Search, Discovery &amp; Browse<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Catalogs, feeds, typeahead</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds scatter-gather fan-out under tight deadlines and partial failure handling.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS w/ deadlines</td>
-              <td class="py-3.5 px-4 text-xs">Tail-latency budget, cancellation, relevance</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">p95/p99, timeout/hedge ratio, zero-result rate</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">4</td>
-              <td class="py-3.5 px-4 font-semibold">Async Job Submission &amp; UI<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Exports, AI jobs, transcode</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Breaks single-request lifecycle: durable job state &amp; separate completion tracking.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">202 + poll / SSE / webhook</td>
-              <td class="py-3.5 px-4 text-xs">Progress clarity, idempotent submit, retries</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Queue wait, time-to-complete, poll load, abandon rate</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">5</td>
-              <td class="py-3.5 px-4 font-semibold">Large Binary Upload / Intake<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Video/file uploads, backups</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Splits one logical action into ordered parts with retries, hashes &amp; orphan cleanup.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">Session API + multipart</td>
-              <td class="py-3.5 px-4 text-xs">Resumability, throughput, ETag integrity</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Part retry rate, byte throughput, orphan UploadId</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-orange-600 dark:text-orange-400">6</td>
-              <td class="py-3.5 px-4 font-semibold">Push / Live Feed &amp; Alerts<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Live scores, tracking, alerts</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Long-lived server-to-client connections, fan-out scale &amp; reconnect storms.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">SSE / WebSocket / Push</td>
-              <td class="py-3.5 px-4 text-xs">Freshness, ordering, reconnect resilience</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Connected clients, delivery lag, reconnect rate</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">7</td>
-              <td class="py-3.5 px-4 font-semibold">Media Playback &amp; Streaming<div class="text-xs font-normal text-slate-500 dark:text-slate-400">VOD, live broadcasts, audio</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Continuous perceptual flow needing buffering, pacing &amp; adaptive bitrate control.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">HLS / DASH / stream</td>
-              <td class="py-3.5 px-4 text-xs">Fast startup, smooth ABR, availability</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">TTFF, rebuffer ratio, CDN hit rate, ABR switches</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-              <td class="py-3.5 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">8</td>
-              <td class="py-3.5 px-4 font-semibold">Interactive &amp; Duplex Media<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Calls, live chat, co-editing</div></td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Highest: persistent bidirectional flow, tight jitter budgets &amp; NAT traversal.</td>
-              <td class="py-3.5 px-4 font-mono text-xs">WebRTC / WebSocket</td>
-              <td class="py-3.5 px-4 text-xs">Ultra-low jitter, pacing, graceful loss</td>
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RTT, packet/frame loss, join time, underrun</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <nav class="space-y-4 text-xs" aria-label="Document Sections">
+          <div class="space-y-1">
+            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">Overview</div>
+            <a href="#overview" data-section="overview" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              Header &amp; Overview Video
+            </a>
+            <a href="#four-axes" data-section="four-axes" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              The 4 Classification Axes
+            </a>
+          </div>
 
-    <!-- Hybrid Example -->
-    <section class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 space-y-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-xl font-bold">Real-World Hybrid Example: Video Upload Screen</h2>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]">Combines #1 + #2 + #5 + #4</span>
-      </div>
-      <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-        A single UI screen frequently mixes multiple categories. Separating <strong>edge protocol framing</strong> (multipart chunks) from <strong>application completion semantics</strong> (sync metadata vs. async transcode) keeps architecture diagrams clean:
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 1 · Category #1</div>
-          <div class="font-semibold text-sm">Static UI Load</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CDN delivers SPA shell, upload widget &amp; assets via cacheable HTTP GET.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-          <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 2 · Category #2</div>
-          <div class="font-semibold text-sm">Session &amp; Metadata</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sync OLTP API creates upload record &amp; issues presigned multipart URLs.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">Step 3 · Category #5</div>
-          <div class="font-semibold text-sm">Multipart Upload</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ordered byte blocks uploaded directly to object storage with ETag retries.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-          <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Step 4 · Category #4</div>
-          <div class="font-semibold text-sm">Async Transcode UI</div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">202 Accepted; client tracks transcoding &amp; thumbnail status via polling or SSE.</p>
-        </div>
-      </div>
-    </section>
+          <div class="space-y-1">
+            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">1 · User-Facing (Edge)</div>
+            <a href="#user-facing" data-section="user-facing" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              8 Categories (Simple → Complex)
+            </a>
+            <a href="#hybrid-example" data-section="hybrid-example" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              Hybrid Video Upload Example
+            </a>
+          </div>
 
-    <!-- Exposure Boundary -->
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold tracking-tight">Exposure Boundary: Public vs. Internal</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
-        User-facing vs. internal is a <strong>deployment boundary</strong> rather than a category itself. For example, an edge-facing OLTP API often fronts an internal OLTP ledger or an internal async workflow.
-      </p>
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <th class="py-3 px-4">Constraint</th>
-              <th class="py-3 px-4">Public / User-Facing Edge</th>
-              <th class="py-3 px-4">Internal / Backend-Only</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
-            <tr>
-              <td class="py-3 px-4 font-semibold">Security &amp; Trust</td>
-              <td class="py-3 px-4 text-xs">AuthN/AuthZ, rate limiting, DDoS/bot defense, strict input validation</td>
-              <td class="py-3 px-4 text-xs">mTLS / service identity, internal quotas, coarse trust zones</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold">Latency Budget</td>
-              <td class="py-3 px-4 text-xs">Human perception (p95/p99, jitter, rebuffer ratio)</td>
-              <td class="py-3 px-4 text-xs">Throughput, SLA deadlines, downstream saturation</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold">Protocol Choices</td>
-              <td class="py-3 px-4 text-xs font-mono">HTTPS, HTTP/2–3, WebSocket, WebRTC, SSE</td>
-              <td class="py-3 px-4 text-xs font-mono">gRPC, Kafka, AMQP, raw TCP</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold">Error &amp; Fallback</td>
-              <td class="py-3 px-4 text-xs">Graceful degradation, backoff retries, user-visible states</td>
-              <td class="py-3 px-4 text-xs">DLQs, circuit breakers, automated compensation/replay</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+          <div class="space-y-1">
+            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2 · Non-User-Facing</div>
+            <a href="#non-user-facing" data-section="non-user-facing" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              7 Categories + Sub-Categories
+            </a>
+            <a href="#ladder-alignment" data-section="ladder-alignment" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              How Both Ladders Mirror
+            </a>
+          </div>
 
-    <footer class="pt-6 border-t border-slate-200 dark:border-[#243047] text-xs font-mono text-slate-400 flex flex-wrap justify-between gap-2">
-      <span>EngHub · Knowledge Base Document</span>
-      <span>user_facing_application_categories.html</span>
-    </footer>
+          <div class="space-y-1">
+            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400">Boundaries</div>
+            <a href="#exposure-boundary" data-section="exposure-boundary" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
+              Public vs. Internal Constraints
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 min-w-0 space-y-10">
+
+        <!-- Header -->
+        <header id="overview" class="scroll-mt-6 border-b border-slate-200 dark:border-[#243047] pb-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] text-xs font-mono font-medium border border-[#60a5fa]/30">
+            <span>Architecture · Reference Guide</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Application Categories: User-Facing &amp; Non-User-Facing
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+            Ordered reference ladders from <strong>simple to complex</strong>—classifying both <strong>edge-exposed (user-facing)</strong> and <strong>backend, data &amp; infrastructure (non-user-facing)</strong> workloads across four distinct axes: <strong>MEP &amp; Async Profile</strong>, <strong>Data Shape</strong>, <strong>Dominant Qualities</strong>, and <strong>Primary Observability Signals</strong>.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">1. Stateless Pull / OLTP</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">2. Fan-Out / RPC</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">3. Batch &amp; Async Jobs</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">4. Events, Sagas &amp; Streams</span>
+            <span class="text-slate-400 self-center">→</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">5. Duplex &amp; Control Planes</span>
+          </div>
+        </header>
+
+        <!-- Overview Video -->
+        <section class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-lg font-bold tracking-tight">Architecture Overview Video</h2>
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">videos/user_facing_application_categories.mp4</span>
+          </div>
+          <video
+            controls
+            preload="metadata"
+            class="w-full rounded-xl border border-slate-200 dark:border-[#243047] bg-black"
+          >
+            <source src="videos/user_facing_application_categories.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </section>
+
+        <!-- The 4 Axes -->
+        <section id="four-axes" class="scroll-mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">Axis 1 · Coordination</div>
+            <h3 class="font-semibold text-sm">Sync vs. Async</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish caller-blocking request-response from deferred/decoupled completion (and from runtime async I/O).</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Axis 2 · Payload</div>
+            <h3 class="font-semibold text-sm">Discrete vs. Continuous</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish bounded records/commands from unbounded event flows, media frames, or chunked byte streams.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Axis 3 · Trade-offs</div>
+            <h3 class="font-semibold text-sm">Dominant Qualities</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Prioritize across latency, jitter, ordering, consistency, idempotency, durability, and resumability.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400">Axis 4 · Telemetry</div>
+            <h3 class="font-semibold text-sm">Observability Signals</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pair RED/trace SLIs for sync flows with lag, staleness, retry/orphan rates, or rebuffer ratios for async/streaming.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 1: USER-FACING CATEGORIES -->
+        <section id="user-facing" class="scroll-mt-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Part 1 · User-Facing (Edge-Exposed)</div>
+              <h2 class="text-2xl font-bold tracking-tight">8 User-Facing Categories (Simple → Complex)</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Ordered by lifecycle statefulness, transport complexity, and failure-handling surface.</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">What Adds Complexity</th>
+                  <th class="py-3 px-4">Typical Edge Protocol</th>
+                  <th class="py-3 px-4">Dominant Qualities</th>
+                  <th class="py-3 px-4">Primary Observability</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">1</td>
+                  <td class="py-3.5 px-4 font-semibold">Static / Edge Content Delivery<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Assets, docs, SPAs</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Baseline: stateless, immutable, cacheable at the edge; no write coordination.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTP GET (CDN)</td>
+                  <td class="py-3.5 px-4 text-xs">Global low latency, cacheability, availability</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Cache hit ratio, TTFB, Core Web Vitals (LCP, INP, CLS)</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">2</td>
+                  <td class="py-3.5 px-4 font-semibold">Transactional / OLTP Apps<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Checkout, bookings, settings</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds mutable state, auth, idempotency, and ACID/locking within one request.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS (+ outbox)</td>
+                  <td class="py-3.5 px-4 text-xs">Strong consistency, idempotency, low p95/p99</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RED metrics, DB lock/replication lag, trace IDs</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-cyan-600 dark:text-cyan-400">3</td>
+                  <td class="py-3.5 px-4 font-semibold">Search, Discovery &amp; Browse<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Catalogs, feeds, typeahead</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds scatter-gather fan-out under tight deadlines and partial failure handling.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS w/ deadlines</td>
+                  <td class="py-3.5 px-4 text-xs">Tail-latency budget, cancellation, relevance</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">p95/p99, timeout/hedge ratio, zero-result rate</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">4</td>
+                  <td class="py-3.5 px-4 font-semibold">Async Job Submission &amp; UI<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Exports, AI jobs, transcode</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Breaks single-request lifecycle: durable job state &amp; separate completion tracking.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">202 + poll / SSE / webhook</td>
+                  <td class="py-3.5 px-4 text-xs">Progress clarity, idempotent submit, retries</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Queue wait, time-to-complete, poll load, abandon rate</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">5</td>
+                  <td class="py-3.5 px-4 font-semibold">Large Binary Upload / Intake<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Video/file uploads, backups</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Splits one logical action into ordered parts with retries, hashes &amp; orphan cleanup.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">Session API + multipart</td>
+                  <td class="py-3.5 px-4 text-xs">Resumability, throughput, ETag integrity</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Part retry rate, byte throughput, orphan UploadId</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-orange-600 dark:text-orange-400">6</td>
+                  <td class="py-3.5 px-4 font-semibold">Push / Live Feed &amp; Alerts<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Live scores, tracking, alerts</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Long-lived server-to-client connections, fan-out scale &amp; reconnect storms.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">SSE / WebSocket / Push</td>
+                  <td class="py-3.5 px-4 text-xs">Freshness, ordering, reconnect resilience</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Connected clients, delivery lag, reconnect rate</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">7</td>
+                  <td class="py-3.5 px-4 font-semibold">Media Playback &amp; Streaming<div class="text-xs font-normal text-slate-500 dark:text-slate-400">VOD, live broadcasts, audio</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Continuous perceptual flow needing buffering, pacing &amp; adaptive bitrate control.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">HLS / DASH / stream</td>
+                  <td class="py-3.5 px-4 text-xs">Fast startup, smooth ABR, availability</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">TTFF, rebuffer ratio, CDN hit rate, ABR switches</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">8</td>
+                  <td class="py-3.5 px-4 font-semibold">Interactive &amp; Duplex Media<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Calls, live chat, co-editing</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Highest: persistent bidirectional flow, tight jitter budgets &amp; NAT traversal.</td>
+                  <td class="py-3.5 px-4 font-mono text-xs">WebRTC / WebSocket</td>
+                  <td class="py-3.5 px-4 text-xs">Ultra-low jitter, pacing, graceful loss</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RTT, packet/frame loss, join time, underrun</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Hybrid Example -->
+        <section id="hybrid-example" class="scroll-mt-6 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-xl font-bold">Real-World Hybrid Example: Video Upload Screen</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]">Combines #1 + #2 + #5 + #4</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            A single UI screen frequently mixes multiple categories. Separating <strong>edge protocol framing</strong> (multipart chunks) from <strong>application completion semantics</strong> (sync metadata vs. async transcode) keeps architecture diagrams clean:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
+              <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 1 · Category #1</div>
+              <div class="font-semibold text-sm">Static UI Load</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CDN delivers SPA shell, upload widget &amp; assets via cacheable HTTP GET.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
+              <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 2 · Category #2</div>
+              <div class="font-semibold text-sm">Session &amp; Metadata</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sync OLTP API creates upload record &amp; issues presigned multipart URLs.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
+              <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">Step 3 · Category #5</div>
+              <div class="font-semibold text-sm">Multipart Upload</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ordered byte blocks uploaded directly to object storage with ETag retries.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
+              <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Step 4 · Category #4</div>
+              <div class="font-semibold text-sm">Async Transcode UI</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">202 Accepted; client tracks transcoding &amp; thumbnail status via polling or SSE.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: NON-USER-FACING CATEGORIES (WITH SUB-CATEGORIES) -->
+        <section id="non-user-facing" class="scroll-mt-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">Part 2 · Non-User-Facing (Backend, Data &amp; Infrastructure)</div>
+              <h2 class="text-2xl font-bold tracking-tight">7 Non-User-Facing Categories &amp; Sub-Categories (Simple → Complex)</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Sorted from single-boundary discrete state through multi-hop RPC, batch/ETL, async events, sagas, continuous streams, and distributed control planes.</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Parent Category</th>
+                  <th class="py-3 px-4">Sub-Categories (Simple → Complex)</th>
+                  <th class="py-3 px-4">Why It Sits Here (What Adds Complexity)</th>
+                  <th class="py-3 px-4">Primary Observability</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">1</td>
+                  <td class="py-3.5 px-4 font-semibold">Internal OLTP / Ledger Tier<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Sync mutations + outbox</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Idempotency &amp; Dedupe Stores</em></div>
+                    <div>2. <em>Reservation &amp; Lock Managers</em></div>
+                    <div>3. <em>Double-Entry / Balance Ledgers</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Single-boundary discrete mutations; complexity grows from TTL replay guards to contention/locking to strict append-only serializability.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Lock/deadlock waits, serialization aborts, replication lag</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-cyan-600 dark:text-cyan-400">2</td>
+                  <td class="py-3.5 px-4 font-semibold">Internal RPC / Scatter-Gather Mesh<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Sync fan-out w/ deadlines</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Point-to-Point Service RPC</em></div>
+                    <div>2. <em>Parallel Fan-Out Aggregators</em></div>
+                    <div>3. <em>Hedged / Fallback Routers</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds network hops, partial-failure handling, deadline propagation, and tail-latency mitigation across multiple internal services.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Hedged-call ratio, per-hop error budgets, cancellations</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">3</td>
+                  <td class="py-3.5 px-4 font-semibold">Batch / ETL &amp; Lakehouse<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Scheduled / triggered jobs</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Landing &amp; File Ingest</em></div>
+                    <div>2. <em>Warehouse ELT SQL Models</em></div>
+                    <div>3. <em>Compaction &amp; Backfill Jobs</em></div>
+                    <div>4. <em>Distributed Shuffle / ML Prep</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Moves out of real-time request lifecycles into large discrete partitions, schema evolution, skew handling, and dataset-level atomicity.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Job duration, bytes/records scanned, skew, lineage/reconciliation</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">4</td>
+                  <td class="py-3.5 px-4 font-semibold">Event-Driven / CQRS &amp; CDC<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Async pub/sub &amp; log deltas</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Domain Event Pub/Sub</em></div>
+                    <div>2. <em>CQRS Read Projections / Event Sourcing</em></div>
+                    <div>3. <em>Transactional Outbox &amp; CDC Relay</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Decouples producers and consumers asynchronously; introduces eventual consistency, partition ordering, DLQs, and dual-write safety.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Consumer group lag, DLQ depth, projection staleness</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-orange-600 dark:text-orange-400">5</td>
+                  <td class="py-3.5 px-4 font-semibold">Long-Running Workflow / Saga<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Durable async execution</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Scheduled / Timer Runners</em></div>
+                    <div>2. <em>Orchestrated State Machines</em></div>
+                    <div>3. <em>Choreographed Sagas</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Coordinates multi-step, long-lived state across failures and timeouts, requiring idempotent retries and compensating actions.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">State timelines, retry/timeout counts, stuck-activity SLA alerts</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">6</td>
+                  <td class="py-3.5 px-4 font-semibold">Stream Processing &amp; Analytics<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Continuous event pipelines</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Stateless Enrichment &amp; Routing</em></div>
+                    <div>2. <em>Real-Time Rollups &amp; Materialized Views</em></div>
+                    <div>3. <em>Windowed / Stateful CEP</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Shifts from discrete records to unbounded continuous streams, adding event-time watermarks, late-data rules, backpressure, and state checkpoints.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Watermark lag, late-event drops, backpressure, checkpoint time</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
+                  <td class="py-3.5 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">7</td>
+                  <td class="py-3.5 px-4 font-semibold">Control Plane &amp; Device Telemetry<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Config reads + fleet acks</div></td>
+                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                    <div>1. <em>Fleet Heartbeats &amp; Health</em></div>
+                    <div>2. <em>Config &amp; Policy Distribution</em></div>
+                    <div>3. <em>Command / OTA &amp; Edge Sync</em></div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Combines high-volume bursty telemetry with strongly versioned convergence, offline/partitioned nodes, and safe rollback semantics.</td>
+                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Heartbeat gaps, config convergence time, ack/retry rates</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- How Both Ladders Mirror Each Other -->
+        <section id="ladder-alignment" class="scroll-mt-6 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 space-y-4">
+          <h2 class="text-xl font-bold">How Both Ladders Mirror Each Other</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Both edge-facing and internal/backend categories progress along the same complexity gradient:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
+              <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">Low Complexity</div>
+              <div class="font-semibold text-sm">Stateless &amp; Single-Boundary</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Static/CDN, OLTP<br><strong>Backend:</strong> Internal OLTP, Point-to-Point RPC</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
+              <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Mid Complexity</div>
+              <div class="font-semibold text-sm">Fan-Out &amp; Bounded Async</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Search, Async Jobs, Multipart Upload<br><strong>Backend:</strong> Fan-Out, Batch/ETL, Event-Driven, Sagas</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
+              <div class="text-xs font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400">High Complexity</div>
+              <div class="font-semibold text-sm">Unbounded &amp; Distributed</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Push/SSE, Media Streaming, WebRTC Duplex<br><strong>Backend:</strong> Stateful Stream Processing, Control Plane / Fleet Sync</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exposure Boundary -->
+        <section id="exposure-boundary" class="scroll-mt-6 space-y-4">
+          <h2 class="text-2xl font-bold tracking-tight">Exposure Boundary: Public vs. Internal</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
+            User-facing vs. internal is a <strong>deployment boundary</strong> rather than a category itself. For example, an edge-facing OLTP API often fronts an internal OLTP ledger or an internal async workflow.
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-4">Constraint</th>
+                  <th class="py-3 px-4">Public / User-Facing Edge</th>
+                  <th class="py-3 px-4">Internal / Backend-Only</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Security &amp; Trust</td>
+                  <td class="py-3 px-4 text-xs">AuthN/AuthZ, rate limiting, DDoS/bot defense, strict input validation</td>
+                  <td class="py-3 px-4 text-xs">mTLS / service identity, internal quotas, coarse trust zones</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Latency Budget</td>
+                  <td class="py-3 px-4 text-xs">Human perception (p95/p99, jitter, rebuffer ratio)</td>
+                  <td class="py-3 px-4 text-xs">Throughput, SLA deadlines, downstream saturation</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Protocol Choices</td>
+                  <td class="py-3 px-4 text-xs font-mono">HTTPS, HTTP/2–3, WebSocket, WebRTC, SSE</td>
+                  <td class="py-3 px-4 text-xs font-mono">gRPC, Kafka, AMQP, raw TCP</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Error &amp; Fallback</td>
+                  <td class="py-3 px-4 text-xs">Graceful degradation, backoff retries, user-visible states</td>
+                  <td class="py-3 px-4 text-xs">DLQs, circuit breakers, automated compensation/replay</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="pt-6 border-t border-slate-200 dark:border-[#243047] text-xs font-mono text-slate-400 flex flex-wrap justify-between gap-2">
+          <span>EngHub · Knowledge Base Document</span>
+          <span>user_facing_application_categories.html</span>
+        </footer>
+      </main>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav-link'));
+      var sections = links
+        .map(function (l) { return document.getElementById(l.getAttribute('data-section')); })
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach(function (l) {
+          l.classList.toggle('is-active', l.getAttribute('data-section') === id);
+        });
+      }
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) setActive(e.target.id);
+          });
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+        sections.forEach(function (s) { obs.observe(s); });
+      }
+      setActive('overview');
+    })();
+  </script>
 </body>
 </html>
