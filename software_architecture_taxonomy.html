@@ -1649,7 +1649,7 @@
           <div class="concept-grid">
             <div class="concept-box" style="background: var(--surface);">
               <h4>Symmetric Peer-to-Peer (Pattern 13)</h4>
-              <p>Every participating node runs the same binary and acts as both <strong>client and server</strong>, discovering peers and replicating state/chunks via DHTs (Kademlia), Gossip (SWIM), trackers, or superpeers.</p>
+              <p>Every participating node speaks the same protocol and acts as both <strong>client and server</strong>, discovering peers and replicating state/chunks via DHTs (Kademlia), Gossip (SWIM), trackers, or superpeers.</p>
             </div>
             <div class="concept-box" style="background: var(--surface);">
               <h4>Asymmetric Client-Server (Patterns 2–12)</h4>
@@ -1735,7 +1735,7 @@
 
           <div class="tier-card">
             <h4>Client-Server · Tier 2: Coarse Multi-Unit</h4>
-            <p style="font-size: 12.5px;">3–12 macro-services. Independent team releases without microservice sprawl.</p>
+            <p style="font-size: 12.5px;">4–12 macro-services. Independent team releases without microservice sprawl.</p>
             <div class="tier-pattern-list">
               <button type="button" class="btn pattern-chip-btn" data-select-struct="p6_sba" aria-pressed="false">6. Service-Based (SBA)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-struct="p7_scs" aria-pressed="false">7. Self-Contained (SCS)</button>
@@ -2052,7 +2052,7 @@
         </div>
 
         <p>
-          While <strong>Axis 2 (Deployment Granularity)</strong> counts how many physical runtime units you deploy (1 monolith, 3–12 coarse services, <em>N</em> fine services/functions, or <em>N</em> peers), <strong>Axis 3 (Logical Partitioning)</strong> defines <em>how code, responsibilities, and data are divided inside those units</em>—or across peer overlays.
+          While <strong>Axis 2 (Deployment Granularity)</strong> counts how many physical runtime units you deploy (1 monolith, 4–12 coarse services, <em>N</em> fine services/functions, or <em>N</em> peers), <strong>Axis 3 (Logical Partitioning)</strong> defines <em>how code, responsibilities, and data are divided inside those units</em>—or across peer overlays.
         </p>
 
         <div class="concept-grid">
@@ -2110,7 +2110,7 @@
                   <td>5. Microkernel (Plug-in)</td>
                 </tr>
                 <tr>
-                  <td><strong>3–12 Coarse Units</strong></td>
+                  <td><strong>4–12 Coarse Units</strong></td>
                   <td>Shared enterprise layers (legacy SOA)</td>
                   <td>6. Service-Based (SBA)<br>7. Self-Contained (SCS)<br>8. Service-Oriented (SOA)</td>
                   <td>Extensible host + plugin services</td>
@@ -2150,7 +2150,7 @@
 
         <div class="mod1-video-panel is-open" role="region" aria-label="Module 4 Explainer Video">
           <div class="mod1-video-meta">
-            <span class="mono"><strong>Module 4 Clip</strong> · <code>videos/software_architecture_taxonomy_module4.mp4</code></span>
+            <span class="mono"><strong>Module 5 Clip</strong> · <code>videos/software_architecture_taxonomy_module4.mp4</code></span>
           </div>
           <video class="mod1-video-player" controls preload="metadata" playsinline>
             <source src="videos/software_architecture_taxonomy_module4.mp4" type="video/mp4" />
@@ -2163,8 +2163,8 @@
           <strong>Start Here — One-Glance 4-Layer Mental Model:</strong> Every communication choice fits into one of four distinct layers.
           <div class="layer-contrast-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
             <div class="layer-contrast-item">
-              <strong>4.1 · Patterns (MEPs)</strong>
-              <span><em>Shape of the exchange</em> — mode-agnostic interaction contracts (Req-Res, One-Way, Pub/Sub, Queue, Streaming).</span>
+              <strong>4.1 · Patterns (MEPs &amp; Channels)</strong>
+              <span><em>Shape &amp; routing</em> — single-hop MEPs (Req-Res, One-Way, Streaming) plus EIP channels/routing (Pub/Sub, Queue).</span>
             </div>
             <div class="layer-contrast-item">
               <strong>4.2 · Styles</strong>
@@ -2232,7 +2232,7 @@
 
               <!-- Grouped Single-Hop MEPs container -->
               <rect x="14" y="34" width="428" height="136" rx="22" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.7" pointer-events="none"></rect>
-              <text x="228" y="51" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">SINGLE-HOP MEPs (MODE-AGNOSTIC CONTRACTS)</text>
+              <text x="228" y="51" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">SINGLE-HOP MEPs (INDEPENDENT OF TIMING &amp; EXCHANGE)</text>
 
               <!-- EIP Channels / Routing container -->
               <rect x="454" y="34" width="208" height="136" rx="22" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3" pointer-events="none"></rect>
@@ -2488,7 +2488,7 @@
                 <tr>
                   <td><strong>Stream</strong></td>
                   <td>Blocking loop reading gRPC results</td>
-                  <td>SSE events handled by callbacks</td>
+                  <td>Decoupled event stream / Kafka consumer group tailing</td>
                 </tr>
               </tbody>
             </table>
@@ -2528,7 +2528,7 @@
               style="width: 100%; height: auto; border-radius: var(--radius-md); display: block; background: #020617;"
             ></video>
             <figcaption class="mono" style="font-size: 12px; color: var(--on-surface-variant); margin-top: 6px;">
-              <strong>Communication Modes:</strong> How Request-Response, One-Way, Pub/Sub, Work Queue, and Streaming behave across Sync, Persistent Stream, and Async Decoupled modes.
+              <strong>Communication Modes:</strong> How Request-Response, One-Way, Pub/Sub, Work Queue, and Streaming behave across Timing (Sync / Async) and Exchange (Discrete / Stream).
             </figcaption>
           </figure>
           <div class="pattern-pill-bar" role="group" aria-label="Highlight communication pattern across modes">
@@ -2656,12 +2656,12 @@
                   <td><strong>Point-to-Point Queue</strong><br><span class="mono" style="font-size: 11px;">Worker Queue · Competing Consumers</span></td>
                   <td><strong>One-Way</strong> (fire-and-forget) or <strong>Request–Response</strong> (wait for broker <code>ACK</code>).</td>
                   <td><strong>Request–Response</strong> (consumer pulls and sends <code>ACK</code>) or <strong>One-Way</strong> (broker pushes).</td>
-                  <td>Each message is processed by <strong>exactly one</strong> consumer from a shared pool.</td>
+                  <td>Each message is delivered to <strong>one consumer at a time</strong> from a shared pool; redelivery is possible on timeout/retry (at-least-once).</td>
                 </tr>
                 <tr>
                   <td><strong>Publish-Subscribe (Pub/Sub)</strong><br><span class="mono" style="font-size: 11px;">1:N Fan-Out</span></td>
                   <td><strong>One-Way</strong> or <strong>Request–Response</strong> (wait for broker <code>ACK</code>).</td>
-                  <td><strong>One-Way</strong> (push to subscribers) or <strong>Server Streaming</strong> (continuous subscription).</td>
+                  <td><strong>One-Way</strong> (push), <strong>Server Streaming</strong> (continuous subscription), or <strong>consumer pull</strong> (e.g., Kafka polling).</td>
                   <td>Each message is copied and delivered to <strong>all</strong> interested subscribers.</td>
                 </tr>
               </tbody>
@@ -2802,7 +2802,7 @@
         </div>
 
         <div class="callout-banner" style="background: var(--surface-dim); color: var(--on-surface); border-left-color: var(--primary);">
-          <strong>Next · Integration, Edge &amp; Composition:</strong> For the 3-layer Enterprise Integration Patterns (EIP) classification, Load Balancer / Reverse Proxy / API Gateway request flow, BFF vs. Aggregator vs. Federated GraphQL comparison, and microservice scope grouping, continue to <strong>Module 5: Integration, Edge &amp; Composition (Layer 4.4)</strong>.
+          <strong>Next · Integration, Edge &amp; Composition:</strong> For the 3-layer Enterprise Integration Patterns (EIP) classification, Load Balancer / Reverse Proxy / API Gateway request flow, BFF vs. Aggregator vs. Federated GraphQL comparison, and microservice scope grouping, continue to <strong>Module 6: Integration, Edge &amp; Composition (Layer 4.4)</strong>.
         </div>
 
         <div class="module-footer">
@@ -2822,7 +2822,7 @@
         </div>
 
         <p>
-          This module separates <strong>macro integration coupling</strong> (Enterprise Integration Patterns) and <strong>edge / composition patterns</strong> (Load Balancer, Reverse Proxy, API Gateway, Aggregator, BFF, and Federated GraphQL) from Module 4's core wire and messaging mechanics.
+          This module separates <strong>macro integration coupling</strong> (Enterprise Integration Patterns) and <strong>edge / composition patterns</strong> (Load Balancer, Reverse Proxy, API Gateway, Aggregator, BFF, and Federated GraphQL) from Module 5's core wire and messaging mechanics.
         </p>
 
         <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 20px;">
@@ -2957,7 +2957,7 @@
                   <td>Multiple apps read/write the same DB (e.g., SQL DB or Redis shared state).</td>
                   <td>Low (direct read/write)</td>
                   <td>High (shared schema/keys)</td>
-                  <td>Strong (SQL) / Ephemeral (Redis)</td>
+                  <td>Strong (SQL) / Single-node strong, replica eventual (Redis)</td>
                 </tr>
                 <tr>
                   <td><strong>3. RPC / Direct Call</strong></td>
@@ -3101,7 +3101,7 @@
                   <td><strong>Gateway Aggregation</strong></td>
                   <td>Pattern (1-to-N)</td>
                   <td>Parallel read fan-out to multiple services merged into one response.</td>
-                  <td>For branching, retries, or writes, use an <strong>Orchestrator</strong> (Module 6).</td>
+                  <td>For branching, retries, or writes, use an <strong>Orchestrator</strong> (Module 8).</td>
                 </tr>
                 <tr>
                   <td><strong>Gateway Offloading</strong></td>
@@ -3222,7 +3222,7 @@
 
         <div class="mod1-video-panel is-open" role="region" aria-label="Module 5 Explainer Video">
           <div class="mod1-video-meta">
-            <span class="mono"><strong>Module 5 Clip</strong> · <code>videos/software_architecture_taxonomy_module5.mp4</code></span>
+            <span class="mono"><strong>Module 7 Clip</strong> · <code>videos/software_architecture_taxonomy_module5.mp4</code></span>
           </div>
           <video class="mod1-video-player" controls preload="metadata" playsinline>
             <source src="videos/software_architecture_taxonomy_module5.mp4" type="video/mp4" />
@@ -3239,7 +3239,7 @@
           <div class="layer-contrast-grid">
             <div class="layer-contrast-item">
               <strong>1. Goal (Achieve) · Key Characteristics</strong>
-              <span>User-visible qualities you design &amp; build (Availability, Latency, Durability, Throughput, Consistency, Freshness, Correctness, Recoverability).</span>
+              <span>User-visible qualities you design &amp; build (Availability, Latency, Capacity, Freshness, Consistency, Correctness, Durability, Scalability, Resilience).</span>
             </div>
             <div class="layer-contrast-item">
               <strong>2. Sensors (See) · Monitoring &amp; Observability</strong>
@@ -3309,7 +3309,8 @@
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_consistency" aria-pressed="false">Consistency (Data State Agreement)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_freshness" aria-pressed="false">Freshness (Data Staleness)</button>
               <button type="button" class="btn pattern-chip-btn" data-select-nf="char_correctness" aria-pressed="false">Correctness &amp; Security / Privacy</button>
-              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_recoverability" aria-pressed="false">Recoverability (RTO / RPO)</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_capacity" aria-pressed="false">Capacity &amp; Saturation</button>
+              <button type="button" class="btn pattern-chip-btn" data-select-nf="char_resilience" aria-pressed="false">Resilience &amp; Recovery (RTO / RPO)</button>
             </div>
           </div>
 
@@ -3333,7 +3334,7 @@
         <div class="agnostic-panel" id="sre-measurability-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">MODULE 5 · TELEMETRY &amp; VERIFICATION</span>
+              <span class="attr-label">MODULE 7 · TELEMETRY &amp; VERIFICATION</span>
               <h3 class="inspector-title">Measurability &amp; Observation of Key System Characteristics</h3>
             </div>
             <span class="inspector-badge">Live · Probes · Drills</span>
@@ -3404,10 +3405,10 @@
                   <td>Controlled load/stress tests across cluster sizes</td>
                 </tr>
                 <tr>
-                  <td><strong>Resilience</strong></td>
+                  <td><strong>Resilience &amp; Recoverability</strong></td>
                   <td>Failure Drills</td>
-                  <td>MTTR, RTO, blast radius, retry/circuit-breaker trips</td>
-                  <td>Chaos engineering, failover drills, incident timelines</td>
+                  <td>MTTR, RTO, RPO, blast radius, circuit-breaker trips</td>
+                  <td>Chaos engineering, failover/restore drills, incident timelines</td>
                 </tr>
               </tbody>
             </table>
@@ -3437,7 +3438,7 @@
 
         <div class="mod1-video-panel is-open" role="region" aria-label="Module 6 Explainer Video">
           <div class="mod1-video-meta">
-            <span class="mono"><strong>Module 6 Clip</strong> · <code>videos/software_architecture_taxonomy_module6.mp4</code></span>
+            <span class="mono"><strong>Module 8 Clip</strong> · <code>videos/software_architecture_taxonomy_module6.mp4</code></span>
           </div>
           <video class="mod1-video-player" controls preload="metadata" playsinline>
             <source src="videos/software_architecture_taxonomy_module6.mp4" type="video/mp4" />
@@ -3530,7 +3531,7 @@
         <div class="agnostic-panel" id="workflow-coordination-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">MODULE 6 · DISTRIBUTED WORKFLOW COORDINATION</span>
+              <span class="attr-label">MODULE 8 · DISTRIBUTED WORKFLOW COORDINATION</span>
               <h3 class="inspector-title">Orchestration (Orchestrator) vs. Choreography</h3>
             </div>
             <span class="inspector-badge">Write Workflows vs. API Composition</span>
@@ -3942,7 +3943,7 @@
         <section id="sec-s5-frontend-security" class="agnostic-panel" style="scroll-margin-top: 20px;">
           <div class="inspector-header">
             <div>
-              <span class="attr-label">MODULE 7 · LAYER S.5</span>
+              <span class="attr-label">MODULE 9 · LAYER S.5</span>
               <h3 class="inspector-title">Front-End Security, UI Gating &amp; Static Delivery Boundary</h3>
             </div>
             <span class="inspector-badge">Never Trust the Client</span>
@@ -4066,6 +4067,7 @@
               <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="sba">Service-Based (SBA Coarse)</button>
               <button type="button" class="btn composer-option is-active" role="radio" aria-checked="true" data-val="microservices">Microservices (Fine Units)</button>
               <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="serverless">Serverless / FaaS</button>
+              <button type="button" class="btn composer-option" role="radio" aria-checked="false" data-val="p2p_overlay">P2P Overlay / Swarm</button>
             </div>
           </div>
 
@@ -4331,9 +4333,9 @@
         ancestors: ['root', 'part_struct', 'dist_paradigm', 'client_server'],
         labels: ['System Execution (Axis 1)', 'App-Tier Execution', 'Deployment Units (Axis 2)', 'Deployment Independence', 'Logical Partitioning (Axis 3)'],
         values: [
-          'Distributed client-server runtime across 3–12 macro-services',
+          'Distributed client-server runtime across 4–12 macro-services',
           'Coarse service processes, often sharing a database (SBA) or ESB (SOA)',
-          '3–12 coarse-grained deployment units aligned to major subdomains',
+          '4–12 coarse-grained deployment units aligned to major subdomains',
           'Moderate: teams deploy macro-services on independent schedules',
           'Coarse domain slices (SBA), vertical UI+backend slices (SCS), or enterprise SOA'
         ],
@@ -4584,7 +4586,7 @@
         title: 'Streaming / Continuous Flow Pattern',
         subtitle: 'Persistent Live Streams & Durable Logs',
         ancestors: ['root', 'part_comm', 'l41_mep'],
-        labels: ['Logical Shape', 'Persistent Stream Mode', 'Async Log Mode', 'Directionality', 'Use Cases'],
+        labels: ['Logical Shape', 'Stream exchange', 'Async log', 'Directionality', 'Use Cases'],
         values: [
           'Continuous or chunked flow of items/frames',
           'Long-lived connection carrying frames (WebSocket, gRPC Bidi, SSE)',
@@ -4602,7 +4604,7 @@
         labels: ['Logical Shape', 'Built From Single-Hop MEPs', 'Async Broker Mode', 'Coupling', 'Delivery'],
         values: [
           'Multi-participant routing topology: each message is copied and delivered to all interested subscribers',
-          'Hop 1 (Producer→Broker): One-Way or Req-Res (ACK) · Hop 2 (Broker→Consumer): One-Way push or Server Streaming',
+          'Hop 1 (Producer→Broker): One-Way or Req-Res (ACK) · Hop 2 (Broker→Consumer): One-Way push, Server Streaming, or consumer pull (Kafka)',
           'Durable brokers/event buses (Kafka, SNS, EventBridge) or live SSE/WS topics',
           'Async broker mode decouples producers & subscribers in time & space',
           'At-least-once delivery with independent consumer group offsets'
@@ -4616,7 +4618,7 @@
         ancestors: ['root', 'part_comm', 'l41_mep'],
         labels: ['Logical Shape', 'Built From Single-Hop MEPs', 'Async Queue Mode', 'Load Leveling', 'Ack Model'],
         values: [
-          'Multi-participant routing topology: each message is processed by exactly one consumer from a shared pool',
+          'Multi-participant routing topology: each message is delivered to one consumer at a time from a shared pool; redelivery is possible (at-least-once)',
           'Hop 1 (Producer→Broker): One-Way or Req-Res (ACK) · Hop 2 (Broker→Consumer): Req-Res (pull + ACK) or One-Way push',
           'Durable queues (RabbitMQ, SQS) buffering traffic bursts',
           'Smooths traffic spikes until workers pull/acknowledge',
@@ -4787,7 +4789,7 @@
           'Stateful gateway session without per-frame HTTP handshakes',
           'Live chat, collab canvases, trading feeds'
         ],
-        tradeoffs: { latency: 'Sub-ms frames', scale: 'Stateful gateway tier', avail: 'Heartbeat + reconnect', cons: 'Sequence IDs / acks' }
+        tradeoffs: { latency: 'Low-overhead persistent frames', scale: 'Stateful gateway tier', avail: 'Heartbeat + reconnect', cons: 'Sequence IDs / acks' }
       },
       wire_webhook: {
         axis: 'LAYER 4.3 · EVENT CALLBACK SPEC',
@@ -5087,6 +5089,34 @@
           'Backups, WAL archiving, active-passive failover, restore drills'
         ],
         tradeoffs: { latency: 'Sync DR raises write RTT', scale: 'Standby cost', avail: 'Bounds outage length', cons: 'Defines data-loss gap' }
+      },
+      char_capacity: {
+        axis: 'SYSTEM CHARACTERISTIC · CAPACITY',
+        title: 'Capacity &amp; Saturation',
+        subtitle: 'Headroom Before Queueing Degrades p99',
+        labels: ['What It Measures', 'Key Signals', 'Scaling Lever', 'Watch-Out', 'Related Patterns'],
+        values: [
+          'Maximum sustainable load before resource contention spikes tail latency',
+          'CPU, memory, I/O, connection pools, queue depth, max RPS',
+          'Horizontal replicas, partitions, or async load leveling',
+          'Utilization alone hides saturation when queues back up',
+          'Backpressure, rate limiting, bulkheads, load testing'
+        ],
+        tradeoffs: { latency: 'Protects p99', scale: 'Drives autoscaling', avail: 'Prevents OOM', cons: 'Bounded queues' }
+      },
+      char_resilience: {
+        axis: 'SYSTEM CHARACTERISTIC · RESILIENCE',
+        title: 'Resilience &amp; Recovery (RTO / RPO)',
+        subtitle: 'Absorbing Faults &amp; Bounding Outages',
+        labels: ['Resilience', 'RTO / RPO', 'Verification', 'Trade-Off', 'Related Patterns'],
+        values: [
+          'Ability to degrade gracefully and recover from partial failures',
+          'RTO = max downtime; RPO = max data-loss window',
+          'Chaos engineering, failover drills, restore testing',
+          'Redundancy raises cost and operational complexity',
+          'Circuit breakers, retries + jitter, outbox, backups'
+        ],
+        tradeoffs: { latency: 'Fail-fast paths', scale: 'Isolated blast radius', avail: 'Faster MTTR', cons: 'Tested recovery' }
       },
       sre_sli_slo: {
         axis: 'SRE SCORECARD · TARGETS',
@@ -5576,12 +5606,12 @@
       {
         q: '1. Why are communication patterns (like Request-Response, One-Way, Pub/Sub, Work Queue, and Streaming) described as communication-mode agnostic?',
         options: [
-          'Because a pattern defines logical participant shape, direction, and response expectations (an interaction contract)—it does not "belong to" a single mode, and separating Timing (Sync/Async) from Exchange (Discrete/Stream) clarifies operational mechanics.',
+          'Because communication patterns (MEPs and EIP channels/routing) define exchange shape and delivery semantics—independent of Timing (Sync/Async) and Exchange (Discrete/Stream).',
           'Because every communication pattern only works over a single blocking HTTP call.',
           'Because communication modes forbid using correlation IDs, retries, or brokers.'
         ],
         correct: 0,
-        explanation: 'Communication patterns are orthogonal to communication modes: each can be realized across Sync, Persistent Stream, or Async modes.'
+        explanation: 'Communication patterns are orthogonal to Timing (Sync / Async) and Exchange (Discrete / Stream): each can be realized across those combinations.'
       },
       {
         q: '2. Which of the following is NOT one of REST\'s 6 architectural constraints?',
@@ -5716,12 +5746,12 @@
       {
         q: '15. Why do banking web apps and modern BFFs prefer an opaque HttpOnly session cookie backed by Redis over storing a JWT in localStorage?',
         options: [
-          'It prevents JavaScript/XSS from stealing raw OAuth tokens, enables instant server-side revocation, and lets the BFF attach Bearer JWTs internally.',
+          'It prevents JavaScript from reading raw OAuth tokens, enables instant server-side revocation, and lets the BFF attach Bearer JWTs internally.',
           'Because localStorage automatically encrypts tokens with hardware TPM keys.',
           'Because opaque cookies allow frontend JS to freely read passwords and balances.'
         ],
         correct: 0,
-        explanation: 'Opaque HttpOnly cookies contain only a random lookup ID, blocking XSS theft and enabling instant logout via Redis.'
+        explanation: 'Opaque HttpOnly cookies contain only a random lookup ID—preventing JS from reading the cookie value (though injected scripts can still send authenticated requests) and enabling instant logout via Redis.'
       },
       {
         q: '16. Does maintaining a server-side session (in Redis or via sticky sessions) violate REST\'s Stateless constraint?',
@@ -6032,7 +6062,7 @@
         badge: 'Valid Composition · Live Bidirectional Topology',
         desc: 'Combines fine-grained backend services with persistent full-duplex WebSocket connections (RFC 6455) for real-time frames.',
         example: 'Real-World Examples: Collaborative canvases, multiplayer apps, live trading & chat.',
-        lat: 'Sub-ms persistent frames', scale: 'Connection gateways + workers', avail: 'Reconnect + heartbeat', cons: 'App-level ordering / acks'
+        lat: 'Low-overhead persistent frames', scale: 'Connection gateways + workers', avail: 'Reconnect + heartbeat', cons: 'App-level ordering / acks'
       },
       'client_server|microservices|async_webhook': {
         title: 'Event-Driven Microservices + Outbound Webhook Callbacks',
@@ -6041,7 +6071,7 @@
         example: 'Real-World Examples: Stripe webhooks, GitHub events, payment & CRM platforms.',
         lat: 'Async event + HTTP POST', scale: 'Queued webhook workers', avail: 'Retry + backoff + DLQ', cons: 'Idempotent consumer handling'
       },
-      'p2p|microservices|p2p_mesh': {
+      'p2p|p2p_overlay|p2p_mesh': {
         title: 'Hybrid / Swarm Peer-to-Peer Overlay (WebRTC / libp2p)',
         badge: 'Valid Composition · Symmetric Peer Topology',
         desc: 'Nodes operate symmetrically as peers over WebRTC or libp2p overlays without relying on a central origin server for bulk transfer.',
@@ -6082,7 +6112,7 @@
       }
 
       const a1Label = { single: 'Single-Process', client_server: 'Client-Server', p2p: 'Symmetric P2P' }[a1];
-      const a23Label = { modular_mono: 'Modular Monolith', sba: 'Service-Based (SBA)', microservices: 'Microservices', serverless: 'Serverless / FaaS' }[a23];
+      const a23Label = { modular_mono: 'Modular Monolith', sba: 'Service-Based (SBA)', microservices: 'Microservices', serverless: 'Serverless / FaaS', p2p_overlay: 'P2P Overlay / Swarm' }[a23];
       const a4Label = { rest_http: 'REST (HTTP/JSON)', grpc_eda: 'gRPC + Kafka EDA', ws_msg: 'WebSocket Streaming', async_webhook: 'EDA + Webhooks', p2p_mesh: 'WebRTC / libp2p' }[a4];
       const isTension = (a1 === 'single' && (a23 !== 'modular_mono' || a4 === 'p2p_mesh')) || (a1 === 'p2p' && a4 !== 'p2p_mesh') || (a1 === 'client_server' && a4 === 'p2p_mesh');
 
@@ -6093,7 +6123,7 @@
         ? `This combination mixes ${a1Label} (Axis 1), ${a23Label} (Axes 2–3), and ${a4Label} (Axis 4). Verify whether the deployment and failure boundaries match your requirements.`
         : `Combines ${a1Label} execution with ${a23Label} deployment structure and ${a4Label} communication.`;
       exEl.textContent = `Composed Coordinates: Axis 1 = ${a1Label} · Axes 2–3 = ${a23Label} · Axis 4 = ${a4Label}.`;
-      document.getElementById('comp-lat').textContent = a1 === 'single' ? 'In-process / local' : (a4 === 'ws_msg' ? 'Sub-ms stream frames' : 'Network hop + serialization');
+      document.getElementById('comp-lat').textContent = a1 === 'single' ? 'In-process / local' : (a4 === 'ws_msg' ? 'Low-overhead persistent frames' : 'Network hop + serialization');
       document.getElementById('comp-scale').textContent = a23 === 'serverless' ? '0-to-N elastic functions' : (a23 === 'modular_mono' ? 'Whole-unit replicas' : 'Independent unit scaling');
       document.getElementById('comp-avail').textContent = a4 === 'async_webhook' ? 'Retries + DLQ on 5xx' : (a1 === 'single' ? 'Single process' : 'Multi-instance failover');
       document.getElementById('comp-cons').textContent = a23 === 'modular_mono' ? 'Local ACID + events' : 'Eventual / idempotent';
@@ -6104,7 +6134,7 @@
         startup: { a1: 'client_server', a23: 'modular_mono', a4: 'rest_http' },
         realtime_ws: { a1: 'client_server', a23: 'microservices', a4: 'ws_msg' },
         saas_webhook: { a1: 'client_server', a23: 'microservices', a4: 'async_webhook' },
-        p2p_mesh: { a1: 'p2p', a23: 'microservices', a4: 'p2p_mesh' }
+        p2p_mesh: { a1: 'p2p', a23: 'p2p_overlay', a4: 'p2p_mesh' }
       };
       const p = presets[presetName];
       if (!p) return;
