@@ -174,14 +174,23 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div class="dropdown-panel absolute left-0 mt-1.5 w-[760px] max-w-[92vw] rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-4 z-50">
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="dropdown-panel absolute left-0 mt-1.5 w-[960px] max-w-[95vw] rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] shadow-2xl p-4 z-50">
+              <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
                 <!-- Column 1: Documents (5) -->
                 <div class="space-y-1">
                   <div class="flex items-center justify-between px-2.5 pb-1.5 mb-1 border-b border-slate-100 dark:border-[#243047]">
-                    <span class="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa] font-semibold">Documents (5)</span>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa] font-semibold">Architecture (5)</span>
                     <button type="button" data-route="docs" class="text-[11px] text-slate-500 hover:text-blue-600 dark:hover:text-[#60a5fa] transition-colors">View all →</button>
                   </div>
+                  <button type="button" data-route="doc:user-facing-application-categories" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">User-Facing App Categories</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Architecture · Simple → Complex</div>
+                    </div>
+                  </button>
                   <button type="button" data-route="doc:software-architecture-taxonomy" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
                     <div class="p-1 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5">
                       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -189,24 +198,6 @@
                     <div class="min-w-0">
                       <div class="text-xs font-medium truncate">4-Axis Architecture Taxonomy</div>
                       <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Architecture · MEPs, REST, SRE</div>
-                    </div>
-                  </button>
-                  <button type="button" data-route="doc:apache-kafka-foundations" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                    <div class="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="text-xs font-medium truncate">Apache Kafka Foundations</div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Distributed Systems · Streaming</div>
-                    </div>
-                  </button>
-                  <button type="button" data-route="doc:interview-questions" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
-                    <div class="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="text-xs font-medium truncate">Engineering Interview Playbook</div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Interview Prep · SRE &amp; Design</div>
                     </div>
                   </button>
                   <button type="button" data-route="doc:platform-infrastructure-orchestration" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
@@ -225,6 +216,31 @@
                     <div class="min-w-0">
                       <div class="text-xs font-medium truncate">Data Storage &amp; NoSQL Databases</div>
                       <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Data · K/V, Doc, S3, Search</div>
+                    </div>
+                  </button>
+                  <button type="button" data-route="doc:interview-questions" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Playbook</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Interview Prep · SRE &amp; Design</div>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Column 2: Tech Foundations (1) -->
+                <div class="space-y-1">
+                  <div class="px-2.5 pb-1.5 mb-1 border-b border-slate-100 dark:border-[#243047]">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Tech Foundations (1)</span>
+                  </div>
+                  <button type="button" data-route="doc:apache-kafka-foundations" class="w-full flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] text-left transition-colors">
+                    <div class="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-medium truncate">Apache Kafka Foundations</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Distributed Systems · Streaming</div>
                     </div>
                   </button>
                 </div>
@@ -326,6 +342,7 @@
               </div>
             </div>
           </div>
+
         </nav>
 
         <!-- Right Controls: Persistent Global Search + Theme Toggle + Mobile Menu -->
@@ -398,13 +415,15 @@
       <button type="button" data-scroll-to="featured-products" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Products (5)</button>
       <a href="https://realreply-999f6.web.app/" target="_blank" rel="noopener noreferrer" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Real Reply ↗</a>
       <button type="button" data-scroll-to="upcoming-products" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Upcoming: AODA Quiz, ReceiptLog, Cook Time, DashCam</button>
-      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Documents</div>
-      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (5)</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Architecture</div>
+      <button type="button" data-route="docs" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-[#131926]">All Docs &amp; Tutorials (6)</button>
+      <button type="button" data-route="doc:user-facing-application-categories" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">User-Facing App Categories</button>
       <button type="button" data-route="doc:software-architecture-taxonomy" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">4-Axis Architecture Taxonomy</button>
-      <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
-      <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Engineering Interview Playbook</button>
       <button type="button" data-route="doc:platform-infrastructure-orchestration" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Platform, Infra &amp; Orchestration</button>
       <button type="button" data-route="doc:data-storage-nosql" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Data Storage &amp; NoSQL Databases</button>
+      <button type="button" data-route="doc:interview-questions" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Playbook</button>
+      <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-emerald-500">Knowledge Base · Tech Foundations</div>
+      <button type="button" data-route="doc:apache-kafka-foundations" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Apache Kafka Foundations</button>
       <div class="pt-2 pb-1 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">Knowledge Base · Demos</div>
       <button type="button" data-route="algorithms" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">Algorithm Demos</button>
       <button type="button" data-route="fastapi-pr" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-slate-100 dark:hover:bg-[#131926]">FastAPI GitHub PR Demo</button>
@@ -788,7 +807,7 @@
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-3">
               <span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Published</span>
-              <button type="button" data-route="doc:interview-questions" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">System &amp; Engineering Interview Playbook</button>
+              <button type="button" data-route="doc:interview-questions" class="font-medium text-sm hover:text-blue-600 dark:hover:text-[#60a5fa] text-left">Playbook</button>
             </div>
             <span class="text-xs font-mono text-slate-400">Resources / Docs</span>
           </div>
@@ -1028,6 +1047,27 @@
 
       var DOCS_DATA = [
         {
+          id: 'user-facing-application-categories',
+          filename: 'user_facing_application_categories.html',
+          title: 'User-Facing Application Categories',
+          category: 'Architecture',
+          meta: 'Reference Guide · 8 Categories · Simple → Complex',
+          tags: ['Architecture', 'OLTP', 'Streaming', 'WebRTC', 'SSE', 'Upload'],
+          keywords: [
+            'user-facing', 'edge', 'static', 'cdn', 'oltp', 'search', 'scatter-gather',
+            'async job', '202 accepted', 'polling', 'webhook', 'multipart upload',
+            'presigned', 'sse', 'push', 'websocket', 'hls', 'dash', 'webrtc',
+            'duplex', 'sync', 'async', 'discrete', 'continuous', 'observability'
+          ],
+          desc: 'Ordered ladder of 8 user-facing application categories from simple (static CDN pulls) to complex (real-time duplex media), mapped across MEP/async profile, data shape, dominant qualities, and observability signals.',
+          bullets: [
+            '1. The 4 Classification Axes',
+            '2. 8 User-Facing Categories (Simple → Complex)',
+            '3. Hybrid Example: Video Upload Workflow (#1 + #2 + #5 + #4)',
+            '4. Exposure Boundary: Public vs. Internal'
+          ]
+        },
+        {
           id: 'software-architecture-taxonomy',
           filename: 'software_architecture_taxonomy.html',
           title: '4-Axis Software Architecture Taxonomy',
@@ -1082,7 +1122,7 @@
         {
           id: 'interview-questions',
           filename: 'interview_questions.html',
-          title: 'System & Engineering Interview Playbook',
+          title: 'Playbook',
           category: 'Interview Prep',
           meta: 'Playbook · 3-Part Breakdown · Extensible Q&A',
           tags: ['Interview', 'SRE', 'System Design', 'CDN', 'Observability'],
