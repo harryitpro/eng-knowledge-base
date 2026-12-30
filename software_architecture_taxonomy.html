@@ -1370,7 +1370,7 @@
 
       <div class="toc-quick-box">
         <span class="toc-heading">Quick Jump &amp; Inspectors</span>
-        <button type="button" class="btn toc-quick-btn" id="jump-building-blocks-btn">Building Blocks (Mod 4)</button>
+        <button type="button" class="btn toc-quick-btn" id="jump-building-blocks-btn">Building Blocks (Mod 6)</button>
         <button type="button" class="btn toc-quick-btn" id="jump-mini-mono-btn">Microservice as Mini-Monolith</button>
         <button type="button" class="btn toc-quick-btn" id="jump-rest-btn">Inspect REST &amp; 6 Constraints</button>
         <button type="button" class="btn toc-quick-btn" id="jump-stream-btn">Stream-Processing Principles</button>
@@ -2181,71 +2181,9 @@
           </div>
         </div>
 
-        <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 20px;">
-          <div class="inspector-header">
-            <div>
-              <span class="attr-label">AXIS 4 · COMMUNICATION BUILDING BLOCKS</span>
-              <h3 class="inspector-title">Components, Connectors &amp; Data Elements</h3>
-            </div>
-            <span class="inspector-badge">3 Core Building Blocks</span>
-          </div>
-
-          <p style="font-size: 13px; line-height: 1.55;">
-            Rooted in network-based software architecture theory (including Roy Fielding's REST architectural elements and earlier component-and-connector models), distributed and event-driven systems are analyzed around three foundational building blocks: <strong>components</strong>, <strong>connectors</strong>, and <strong>data elements</strong>.
-          </p>
-
-          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Components</h4>
-              <p>Processing and storage units that perform computation or maintain state—such as clients, servers, producers, consumers, stream processors, and read-model stores.</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Connectors</h4>
-              <p>First-class mediators that coordinate communication, routing, buffering, caching, or translation—such as HTTP/gRPC links, proxies, brokers, topics/queues, and wire protocols.</p>
-            </div>
-            <div class="concept-box" style="background: var(--surface);">
-              <h4>Data Elements</h4>
-              <p>Information units carrying state and control context across connectors—such as resources, representations, events, commands, schemas, partition keys, offsets, and headers.</p>
-            </div>
-          </div>
-
-          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
-            <strong>Why This Matters for the 4 Axes &amp; Kafka:</strong> In asynchronous and event-driven systems, temporal and spatial decoupling lives inside the <strong>connector</strong> (broker/log buffering, retention, replay, and fan-out), while <strong>data elements</strong> split domain facts (<em>events</em>) from intent (<em>commands</em>) and carry essential control metadata (event IDs, partition keys, timestamps, trace IDs). See <a href="./apache_kafka_foundations.html#pre-0" style="color: var(--primary); font-weight: 600;">Apache Kafka Foundations · P0 &rarr;</a> for the deep-dive.
-          </div>
-
-          <div class="matrix-scroll">
-            <table class="matrix-table" aria-label="Components, Connectors, and Data Elements Mapping">
-              <thead>
-                <tr>
-                  <th>Building Block</th>
-                  <th>Network-Based Systems Role</th>
-                  <th>EDA &amp; Apache Kafka Mapping</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Components</strong></td>
-                  <td>Compute and storage nodes (clients, origin servers, proxies, gateways).</td>
-                  <td>Producers, consumers, stream processors, stateful materializers, brokers hosting partition replicas.</td>
-                </tr>
-                <tr>
-                  <td><strong>Connectors</strong></td>
-                  <td>Communication &amp; mediation mechanisms (client/server links, caches, resolvers, tunnels).</td>
-                  <td>Event channels (Kafka topics &amp; partitions), broker replication/transport links, consumer group coordination, DLQ routers.</td>
-                </tr>
-                <tr>
-                  <td><strong>Data Elements</strong></td>
-                  <td>Resources, identifiers (URIs), representations, representation metadata, and control data.</td>
-                  <td>Event/command payloads, schemas, partition keys, record timestamps, offsets, correlation/idempotency headers.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         <!-- STEP 2: INTERACTIVE STACK DIAGRAM & INSPECTOR -->
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
-          <span style="font-size: 13px; color: var(--on-surface-variant);">Click any node in the stack to highlight its lineage and inspect its rules.</span>
+          <span style="font-size: 13px; color: var(--on-surface-variant);">Click any node to inspect lineage. <strong>Timing</strong> (Sync/Async) and <strong>Exchange</strong> (Discrete/Stream) apply orthogonally across MEPs.</span>
           <div style="display: flex; flex-wrap: wrap; gap: 6px;">
             <button type="button" class="btn" style="min-height: 30px; padding: 4px 10px; font-size: 12px;" id="open-rest-6-btn">REST 6 Constraints</button>
             <button type="button" class="btn" style="min-height: 30px; padding: 4px 10px; font-size: 12px;" id="open-stream-principles-btn">Stream-Processing Rules</button>
@@ -2262,66 +2200,80 @@
                 </marker>
               </defs>
 
-              <line class="svg-edge is-dimmed" data-from="mep_reqres" data-to="style_rest" x1="88" y1="164" x2="88" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_rpc" x1="256" y1="164" x2="256" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_msg" x1="330" y1="164" x2="540" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_pubsub" data-to="style_eda" x1="426" y1="104" x2="416" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_queue" data-to="style_msg" x1="582" y1="104" x2="578" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_queue" data-to="style_orch" x1="582" y1="104" x2="625" y2="224" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-highlighted" data-from="mep_fire" data-to="style_eda" x1="440" y1="164" x2="416" y2="224" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <path class="svg-edge is-dimmed" data-from="mep_stream" data-to="wire_sse" d="M 224 162 L 224 364 Q 224 372 232 372 L 330 372 Q 338 372 338 380 L 338 496" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
-              <path class="svg-edge is-dimmed" data-from="mep_stream" data-to="wire_ws" d="M 288 162 L 288 356 Q 288 364 296 364 L 546 364 Q 554 364 554 372 L 554 402" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
-              <line class="svg-edge is-dimmed" data-from="style_rest" data-to="wire_rest" x1="96" y1="284" x2="96" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_rpc" data-to="wire_grpc" x1="256" y1="284" x2="150" y2="446" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <path class="svg-edge is-dimmed" data-from="style_graphql" data-to="wire_graphql_http" d="M 310 284 L 310 382 Q 310 392 300 392 L 238 392 Q 228 392 228 402 L 228 558 Q 228 566 224 566" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
-              <path class="svg-edge is-dimmed" data-from="wire_graphql_http" data-to="wire_graphql_fed" d="M 122 586 L 122 624" fill="none" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></path>
-              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_stream" x1="210" y1="162" x2="112" y2="298" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="mep_pubsub" data-to="style_stream" x1="382" y1="104" x2="146" y2="298" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_eda" data-to="wire_kafka" x1="400" y1="284" x2="340" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_msg" data-to="wire_kafka" x1="536" y1="284" x2="400" y2="404" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_orch" data-to="wire_temporal" x1="620" y1="284" x2="380" y2="454" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_stream" data-to="wire_kafka" x1="156" y1="358" x2="290" y2="404" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <!-- Edges from Layer 4.1 to Layer 4.2 -->
+              <line class="svg-edge is-dimmed" data-from="mep_reqres" data-to="style_rest" x1="88" y1="164" x2="88" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_rpc" x1="210" y1="164" x2="210" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_msg" x1="250" y1="164" x2="536" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-highlighted" data-from="mep_fire" data-to="style_eda" x1="395" y1="164" x2="436" y2="224" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_pubsub" data-to="style_eda" x1="510" y1="106" x2="454" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_queue" data-to="style_msg" x1="605" y1="106" x2="556" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_queue" data-to="style_orch" x1="620" y1="106" x2="620" y2="224" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+
+              <!-- Edges from Layer 4.1 Streaming to Wire -->
+              <path class="svg-edge is-dimmed" data-from="mep_stream" data-to="wire_sse" d="M 224 164 L 224 364 Q 224 372 232 372 L 330 372 Q 338 372 338 380 L 338 496" fill="none" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></path>
+              <path class="svg-edge is-dimmed" data-from="mep_stream" data-to="wire_ws" d="M 288 164 L 288 356 Q 288 364 296 364 L 546 364 Q 554 364 554 372 L 554 402" fill="none" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></path>
+
+              <!-- Edges from Layer 4.2 to Layer 4.3/4.4 -->
+              <line class="svg-edge is-dimmed" data-from="style_rest" data-to="wire_rest" x1="96" y1="284" x2="96" y2="400" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_rpc" data-to="wire_grpc" x1="256" y1="284" x2="150" y2="446" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <path class="svg-edge is-dimmed" data-from="style_graphql" data-to="wire_graphql_http" d="M 310 284 L 310 382 Q 310 392 300 392 L 238 392 Q 228 392 228 402 L 228 558 Q 228 566 224 566" fill="none" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></path>
+              <path class="svg-edge is-dimmed" data-from="wire_graphql_http" data-to="wire_graphql_fed" d="M 122 586 L 122 624" fill="none" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></path>
+              <line class="svg-edge is-dimmed" data-from="mep_stream" data-to="style_stream" x1="190" y1="164" x2="112" y2="298" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="mep_pubsub" data-to="style_stream" x1="470" y1="106" x2="146" y2="298" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_eda" data-to="wire_kafka" x1="400" y1="284" x2="340" y2="400" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_msg" data-to="wire_kafka" x1="536" y1="284" x2="400" y2="404" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_orch" data-to="wire_temporal" x1="620" y1="284" x2="380" y2="454" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_stream" data-to="wire_kafka" x1="156" y1="358" x2="290" y2="404" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
               <line class="svg-edge is-highlighted" data-from="style_eda" data-to="wire_webhook" x1="436" y1="284" x2="520" y2="446" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_msg" data-to="wire_ws" x1="550" y1="284" x2="554" y2="400" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
-              <line class="svg-edge is-dimmed" data-from="style_pipe" data-to="wire_p2p" x1="360" y1="358" x2="520" y2="494" stroke="var(--on-surface)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 4" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_msg" data-to="wire_ws" x1="550" y1="284" x2="554" y2="400" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
+              <line class="svg-edge is-dimmed" data-from="style_pipe" data-to="wire_p2p" x1="360" y1="358" x2="520" y2="494" stroke="var(--on-surface)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 4" opacity="0.16" marker-end="url(#caret-comm)" pointer-events="none"></line>
 
-              <text x="20" y="24" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.1 — SINGLE-HOP MEPs &amp; MULTI-PARTICIPANT ROUTING TOPOLOGIES</text>
-              <text x="90" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--on-surface-variant)">Timing: Sync / Async</text>
-              <text x="256" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--primary)">Exchange: Stream</text>
-              <text x="504" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.2" font-weight="600" fill="var(--on-surface-variant)">Exchange: Discrete / Routing</text>
+              <text x="20" y="24" font-family="var(--ff-mono)" font-size="11.5" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.1 — SINGLE-HOP MEPs GROUPED TOGETHER &amp; EIP CHANNELS / ROUTING</text>
 
-              <line x1="166" y1="36" x2="166" y2="164" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 3" pointer-events="none"></line>
-              <line x1="346" y1="36" x2="346" y2="164" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3 3" pointer-events="none"></line>
+              <!-- Grouped Single-Hop MEPs container -->
+              <rect x="14" y="34" width="428" height="136" rx="22" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.7" pointer-events="none"></rect>
+              <text x="228" y="51" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--primary)">SINGLE-HOP MEPs (MODE-AGNOSTIC CONTRACTS)</text>
 
-              <g class="svg-node is-dimmed" data-node-id="mep_reqres" data-inspector="insp-comm" transform="translate(20, 58)" tabindex="0" role="button">
-                <rect class="node-box" width="140" height="104" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="70" y="46" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="500" fill="var(--on-surface)">Request-</text>
-                <text x="70" y="64" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="500" fill="var(--on-surface)">Response</text>
-                <text x="70" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.5" font-style="italic" fill="var(--on-surface-variant)">Mode-Agnostic MEP</text>
+              <!-- EIP Channels / Routing container -->
+              <rect x="454" y="34" width="208" height="136" rx="22" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3" pointer-events="none"></rect>
+              <text x="558" y="51" text-anchor="middle" font-family="var(--ff-mono)" font-size="9.5" font-weight="600" fill="var(--on-surface-muted)">EIP CHANNELS / ROUTING</text>
+
+              <!-- 1. Request-Response -->
+              <g class="svg-node is-dimmed" data-node-id="mep_reqres" data-inspector="insp-comm" transform="translate(22, 60)" tabindex="0" role="button">
+                <rect class="node-box" width="134" height="102" rx="20" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="67" y="42" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Request-</text>
+                <text x="67" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Response</text>
+                <text x="67" y="81" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" font-style="italic" fill="var(--on-surface-variant)">1:1 Reply</text>
               </g>
 
-              <g class="svg-node is-dimmed" data-node-id="mep_stream" data-inspector="insp-comm" transform="translate(174, 58)" tabindex="0" role="button">
-                <rect class="node-box" width="164" height="104" rx="22" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="82" y="44" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" font-weight="600" fill="var(--on-surface)">Streaming</text>
-                <text x="82" y="62" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" fill="var(--on-surface)">(Bidi / Server / Log)</text>
-                <text x="82" y="84" text-anchor="middle" font-family="var(--ff-mono)" font-size="10.5" font-style="italic" fill="var(--on-surface-variant)">Continuous Flow</text>
+              <!-- 2. One-Way / Callback Push -->
+              <g class="svg-node is-ancestor" data-node-id="mep_fire" data-inspector="insp-comm" transform="translate(162, 60)" tabindex="0" role="button">
+                <rect class="node-box" width="134" height="102" rx="20" fill="var(--surface-dim)" stroke="var(--primary)" stroke-width="1.6"></rect>
+                <text x="67" y="42" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">One-Way /</text>
+                <text x="67" y="59" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Callback Push</text>
+                <text x="67" y="81" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" font-style="italic" fill="var(--on-surface-variant)">No Business Reply</text>
               </g>
 
-              <rect x="350" y="54" width="310" height="56" rx="24" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3" pointer-events="none"></rect>
-              <g class="svg-node is-dimmed" data-node-id="mep_pubsub" data-inspector="insp-comm" transform="translate(354, 58)" tabindex="0" role="button">
-                <rect class="node-box" width="154" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="77" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" fill="var(--on-surface)">Publish-Subscribe</text>
-                <text x="77" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.8" font-style="italic" fill="var(--on-surface-variant)">Routing Topology (on MEPs)</text>
+              <!-- 3. Streaming -->
+              <g class="svg-node is-dimmed" data-node-id="mep_stream" data-inspector="insp-comm" transform="translate(302, 60)" tabindex="0" role="button">
+                <rect class="node-box" width="132" height="102" rx="20" fill="var(--surface-container)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="66" y="40" text-anchor="middle" font-family="var(--ff-sans)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Streaming</text>
+                <text x="66" y="58" text-anchor="middle" font-family="var(--ff-sans)" font-size="10.8" fill="var(--on-surface)">(Bidi/Srv/Log)</text>
+                <text x="66" y="81" text-anchor="middle" font-family="var(--ff-mono)" font-size="9" font-style="italic" fill="var(--on-surface-variant)">Continuous Flow</text>
               </g>
-              <g class="svg-node is-dimmed" data-node-id="mep_queue" data-inspector="insp-comm" transform="translate(514, 58)" tabindex="0" role="button">
-                <rect class="node-box" width="142" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-                <text x="71" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="11.5" fill="var(--on-surface)">Point-to-Point Queue</text>
-                <text x="71" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.5" font-style="italic" fill="var(--on-surface-variant)">Routing Topology (on MEPs)</text>
+
+              <!-- EIP Channel 1: Publish-Subscribe -->
+              <g class="svg-node is-dimmed" data-node-id="mep_pubsub" data-inspector="insp-comm" transform="translate(462, 60)" tabindex="0" role="button">
+                <rect class="node-box" width="192" height="46" rx="18" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="96" y="21" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="500" fill="var(--on-surface)">Publish-Subscribe</text>
+                <text x="96" y="36" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" font-style="italic" fill="var(--on-surface-variant)">1:N Fan-Out (on MEPs)</text>
               </g>
-              <g class="svg-node is-ancestor" data-node-id="mep_fire" data-inspector="insp-comm" transform="translate(354, 114)" tabindex="0" role="button">
-                <rect class="node-box" width="302" height="48" rx="22" fill="var(--surface-dim)" stroke="var(--primary)" stroke-width="1.6"></rect>
-                <text x="151" y="22" text-anchor="middle" font-family="var(--ff-sans)" font-size="13" fill="var(--on-surface)">One-Way / Callback Push</text>
-                <text x="151" y="38" text-anchor="middle" font-family="var(--ff-mono)" font-size="10" font-style="italic" fill="var(--on-surface-variant)">Mode-Agnostic MEP</text>
+
+              <!-- EIP Channel 2: Point-to-Point Queue -->
+              <g class="svg-node is-dimmed" data-node-id="mep_queue" data-inspector="insp-comm" transform="translate(462, 116)" tabindex="0" role="button">
+                <rect class="node-box" width="192" height="46" rx="18" fill="var(--surface-dim)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
+                <text x="96" y="21" text-anchor="middle" font-family="var(--ff-sans)" font-size="12" font-weight="500" fill="var(--on-surface)">Point-to-Point Queue</text>
+                <text x="96" y="36" text-anchor="middle" font-family="var(--ff-mono)" font-size="8.6" font-style="italic" fill="var(--on-surface-variant)">Competing (on MEPs)</text>
               </g>
 
               <text x="20" y="198" font-family="var(--ff-mono)" font-size="12" font-style="italic" fill="var(--on-surface-variant)">LAYER 4.2 — SEMANTIC STYLES BY SCOPE (INTERFACE vs. COORDINATION vs. DATAFLOW)</text>
@@ -2872,6 +2824,68 @@
         <p>
           This module separates <strong>macro integration coupling</strong> (Enterprise Integration Patterns) and <strong>edge / composition patterns</strong> (Load Balancer, Reverse Proxy, API Gateway, Aggregator, BFF, and Federated GraphQL) from Module 4's core wire and messaging mechanics.
         </p>
+
+        <div class="agnostic-panel" id="building-blocks-panel" style="scroll-margin-top: 20px;">
+          <div class="inspector-header">
+            <div>
+              <span class="attr-label">AXIS 4 · COMMUNICATION BUILDING BLOCKS</span>
+              <h3 class="inspector-title">Components, Connectors &amp; Data Elements</h3>
+            </div>
+            <span class="inspector-badge">3 Core Building Blocks</span>
+          </div>
+
+          <p style="font-size: 13px; line-height: 1.55;">
+            Rooted in network-based software architecture theory (including Roy Fielding's REST architectural elements and earlier component-and-connector models), distributed and event-driven systems are analyzed around three foundational building blocks: <strong>components</strong>, <strong>connectors</strong>, and <strong>data elements</strong>.
+          </p>
+
+          <div class="concept-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Components</h4>
+              <p>Processing and storage units that perform computation or maintain state—such as clients, servers, producers, consumers, stream processors, and read-model stores.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Connectors</h4>
+              <p>First-class mediators that coordinate communication, routing, buffering, caching, or translation—such as HTTP/gRPC links, proxies, brokers, topics/queues, and wire protocols.</p>
+            </div>
+            <div class="concept-box" style="background: var(--surface);">
+              <h4>Data Elements</h4>
+              <p>Information units carrying state and control context across connectors—such as resources, representations, events, commands, schemas, partition keys, offsets, and headers.</p>
+            </div>
+          </div>
+
+          <div class="callout-banner" style="background: var(--surface); color: var(--on-surface); border-left-color: var(--primary);">
+            <strong>Why This Matters for the 4 Axes &amp; Kafka:</strong> In asynchronous and event-driven systems, temporal and spatial decoupling lives inside the <strong>connector</strong> (broker/log buffering, retention, replay, and fan-out), while <strong>data elements</strong> split domain facts (<em>events</em>) from intent (<em>commands</em>) and carry essential control metadata (event IDs, partition keys, timestamps, trace IDs). See <a href="./apache_kafka_foundations.html#pre-0" style="color: var(--primary); font-weight: 600;">Apache Kafka Foundations · P0 &rarr;</a> for the deep-dive.
+          </div>
+
+          <div class="matrix-scroll">
+            <table class="matrix-table" aria-label="Components, Connectors, and Data Elements Mapping">
+              <thead>
+                <tr>
+                  <th>Building Block</th>
+                  <th>Network-Based Systems Role</th>
+                  <th>EDA &amp; Apache Kafka Mapping</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Components</strong></td>
+                  <td>Compute and storage nodes (clients, origin servers, proxies, gateways).</td>
+                  <td>Producers, consumers, stream processors, stateful materializers, brokers hosting partition replicas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Connectors</strong></td>
+                  <td>Communication &amp; mediation mechanisms (client/server links, caches, resolvers, tunnels).</td>
+                  <td>Event channels (Kafka topics &amp; partitions), broker replication/transport links, consumer group coordination, DLQ routers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Elements</strong></td>
+                  <td>Resources, identifiers (URIs), representations, representation metadata, and control data.</td>
+                  <td>Event/command payloads, schemas, partition keys, record timestamps, offsets, correlation/idempotency headers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- 3 Layers to Classify Any Integration (EIP Styles, Channel/Routing, MEP) -->
         <section class="integration-layers-box" id="eip-integration-layers" aria-label="Three Layers of Service Integration">
@@ -6351,7 +6365,7 @@
       document.getElementById('toc-toggle-btn')?.addEventListener('click', toggleToc);
       document.getElementById('floating-toc-btn')?.addEventListener('click', toggleToc);
 
-      document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => showModule('mod-4', 'building-blocks-panel'));
+      document.getElementById('jump-building-blocks-btn')?.addEventListener('click', () => showModule('mod-edge', 'building-blocks-panel'));
       document.getElementById('jump-mini-mono-btn')?.addEventListener('click', () => showModule('mod-3', 'micro-vs-mono-panel'));
       document.getElementById('jump-rest-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_rest', 'rest-constraints-panel'));
       document.getElementById('jump-stream-btn')?.addEventListener('click', () => jumpToCommNodeAndPanel('style_stream', 'stream-principles-panel'));
