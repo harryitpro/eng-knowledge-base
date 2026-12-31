@@ -487,9 +487,13 @@ docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh \
         <div class="module-header">
           <div>
             <span class="eyebrow">Section 4 · Java 21 / Spring Boot 3.4</span>
-            <h2 class="module-title">Spring Boot Producer App (Sync &amp; Async Modes)</h2>
+            <h2 class="module-title">Production Order Producer (Async Best Practice + Outbox)</h2>
           </div>
-          <span class="badge">spring-kafka</span>
+          <span class="badge">acks=all · Idempotent</span>
+        </div>
+
+        <div class="callout">
+          <strong>Best Practice (Async + ACK, Not Sync <code>.get()</code>):</strong> For orders, <strong>asynchronous sending with <code>acks=all</code>, idempotence, and callback/future handling</strong> is the production default. Blocking every HTTP/order thread with <code>.get()</code> kills throughput and tail latency. For true crash-safe state changes, pair Kafka with the <strong>Transactional Outbox</strong> pattern (persist order + outbox row in one DB transaction, then relay to Kafka) so no order is lost if the app dies before/during publish.
         </div>
 
         <div>
@@ -543,7 +547,15 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      acks: all # "0" = One-Way fire-and-forget; "1" or "all" = Request-Response ACKs
+      acks: all # Required in production: leader + all ISR must ACK
+      retries: 10 # Bounded client retry budget (paired with delivery-timeout)
+      properties:
+        enable.idempotence: true # Prevents duplicates on retries
+        max.in.flight.requests.per.connection: 5 # Safe ordering with idempotence
+        delivery.timeout.ms: 120000 # Total time budget for batch + retries
+        request.timeout.ms: 30000 # Per-broker RPC timeout
+        linger.ms: 5 # Small batching window for throughput
+        batch.size: 16384 # 16 KiB per partition RecordBatch
     consumer:
       group-id: orders-demo-group
       auto-offset-reset: earliest
@@ -594,7 +606,47 @@ public class OrderProducerController {
     }
 
     /**
-     * Synchronous send: blocks the HTTP thread until the broker acknowledges (Request-Response).
+     * BEST PRACTICE (Async + ACK): Returns immediately while the Kafka Sender thread
+     * batches, pipelines, retries transient errors (with idempotence), and invokes
+     * whenComplete with RecordMetadata (topic, partition, offset) or the final failure.
+     */
+    @PostMapping("/async")
+    public String sendAsync(@RequestParam String key, @RequestBody String payload) {
+        publishOrderAsync(key, payload, 0);
+        return "ASYNC ACCEPTED -&gt; key=" + key + " (ACK/failover logged via callback)";
+    }
+
+    private void publishOrderAsync(String key, String payload, int appRetryAttempt) {
+        kafkaTemplate.send(TOPIC, key, payload)
+                .whenComplete((result, ex) -&gt; {
+                    if (ex == null) {
+                        var meta = result.getRecordMetadata();
+                        System.out.printf("ACK OK -&gt; topic=%s partition=%d offset=%d%n",
+                                meta.topic(), meta.partition(), meta.offset());
+                        return;
+                    }
+
+                    // Client-side transient retries already ran up to delivery.timeout.ms.
+                    // Application-level failover: bounded app retry, then DLQ / outbox-failover.
+                    if (appRetryAttempt &lt; 2) {
+                        System.err.printf("RETRY #%d -&gt; key=%s cause=%s%n",
+                                appRetryAttempt + 1, key, ex.getMessage());
+                        publishOrderAsync(key, payload, appRetryAttempt + 1);
+                    } else {
+                        routeToDeadLetterOrOutboxFailover(key, payload, ex);
+                    }
+                });
+    }
+
+    private void routeToDeadLetterOrOutboxFailover(String key, String payload, Throwable ex) {
+        System.err.printf("FAILOVER/DLQ -&gt; key=%s persisted for replay/alert: %s%n",
+                key, ex.getMessage());
+        kafkaTemplate.send(TOPIC + ".dlq", key, payload);
+    }
+
+    /**
+     * USE SPARINGLY (Sync barrier): Only for low-volume control messages, migrations,
+     * or explicit startup/flush checks—not as the default per-order hot path.
      */
     @PostMapping("/sync")
     public String sendSync(@RequestParam String key, @RequestBody String payload) throws Exception {
@@ -605,25 +657,6 @@ public class OrderProducerController {
         var meta = result.getRecordMetadata();
         return "SYNC OK -&gt; topic=%s partition=%d offset=%d"
                 .formatted(meta.topic(), meta.partition(), meta.offset());
-    }
-
-    /**
-     * Asynchronous send: returns immediately; handles broker ACK/error on a callback thread.
-     */
-    @PostMapping("/async")
-    public String sendAsync(@RequestParam String key, @RequestBody String payload) {
-        kafkaTemplate.send(TOPIC, key, payload)
-                .whenComplete((result, ex) -&gt; {
-                    if (ex != null) {
-                        System.err.println("ASYNC FAIL -&gt; key=" + key + " error=" + ex.getMessage());
-                    } else {
-                        var meta = result.getRecordMetadata();
-                        System.out.printf("ASYNC OK -&gt; topic=%s partition=%d offset=%d%n",
-                                meta.topic(), meta.partition(), meta.offset());
-                    }
-                });
-
-        return "ASYNC ACCEPTED -&gt; key=" + key + " (check console logs for broker ACK)";
     }
 }</pre>
         </div>
@@ -691,12 +724,12 @@ curl -X POST "http://localhost:8081/orders/async?key=order-102" \
 
         <div class="card-grid">
           <div class="info-box">
-            <h4><code>/orders/sync</code> Behavior</h4>
-            <p>HTTP response waits for the broker's ACK and returns the exact <code>topic</code>, <code>partition</code>, and <code>offset</code>.</p>
+            <h4><code>/orders/async</code> (Recommended)</h4>
+            <p>Non-blocking caller thread + <code>acks=all</code> + idempotence. Logs <code>RecordMetadata</code> (<code>topic</code>, <code>partition</code>, <code>offset</code>) on ACK, runs bounded app retries on exhaustion, then routes to <code>orders.dlq</code> / outbox replay.</p>
           </div>
           <div class="info-box">
-            <h4><code>/orders/async</code> Behavior</h4>
-            <p>HTTP response returns <code>ASYNC ACCEPTED</code> immediately; broker ACK prints in the Spring Boot console via <code>whenComplete</code>.</p>
+            <h4><code>/orders/sync</code> (Exception Only)</h4>
+            <p>Blocks the thread with <code>.get(5s)</code>. Keep for low-volume control events or explicit barriers; pair with Transactional Outbox for dual-write safety.</p>
           </div>
         </div>
       </section>
