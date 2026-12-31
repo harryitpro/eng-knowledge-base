@@ -1,495 +1,855 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Application Categories: User-Facing &amp; Backend/Data/Infra — EngHub</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            enghub: {
-              bg: '#0b0f17',
-              surface: '#131926',
-              elevated: '#1a2234',
-              border: '#243047',
-              primary: '#60a5fa',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>Application Categories &amp; Backend Architecture — EngHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
-    .complexity-bar { transition: width 0.3s ease; }
-    .side-nav-link.is-active {
-      background-color: rgba(96, 165, 250, 0.14);
-      color: #60a5fa;
-      border-color: rgba(96, 165, 250, 0.35);
+    :root {
+      --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: #f6f7f9;
+      --surface: #ffffff;
+      --surface-dim: #f0f2f5;
+      --surface-container: #e8ecf2;
+      --surface-container-high: #dde3ec;
+      --surface-translucent: rgba(255, 255, 255, 0.92);
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-container: #dbeafe;
+      --on-primary-container: #1e3a8a;
+
+      --accent-stream: #0d9488;
+      --accent-stream-bg: #ccfbf1;
+      --on-accent-stream: #115e59;
+
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #ede9fe;
+      --on-accent-purple: #4c1d95;
+
+      --positive: #059669;
+      --positive-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
     }
-    html:not(.dark) .side-nav-link.is-active {
-      background-color: rgba(37, 99, 235, 0.08);
-      color: #2563eb;
-      border-color: rgba(37, 99, 235, 0.3);
+
+    :root[data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --surface: #131926;
+      --surface-dim: #192132;
+      --surface-container: #202a3f;
+      --surface-container-high: #2a3752;
+      --surface-translucent: rgba(19, 25, 38, 0.92);
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+      --on-surface-muted: #64748b;
+      --border-subtle: rgba(241, 245, 249, 0.1);
+      --border-strong: rgba(241, 245, 249, 0.24);
+
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-container: #1e3a8a;
+      --on-primary-container: #dbeafe;
+
+      --accent-stream: #2dd4bf;
+      --accent-stream-bg: rgba(20, 184, 166, 0.18);
+      --on-accent-stream: #ccfbf1;
+
+      --accent-purple: #a78bfa;
+      --accent-purple-bg: rgba(139, 92, 246, 0.2);
+      --on-accent-purple: #ede9fe;
+
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.18);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: var(--ff-sans); background-color: var(--bg-page); color: var(--on-surface); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; line-height: 1.6; background-color: var(--bg-page); color: var(--on-surface); overflow-x: hidden; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; color: var(--on-surface); }
+    p { margin: 0; color: var(--on-surface-variant); }
+    code, .mono { font-family: var(--ff-mono); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .layout-shell {
+      max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 276px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .layout-shell.toc-collapsed .toc-sidebar { display: none; }
+    @media (max-width: 920px) {
+      .layout-shell, .layout-shell.toc-collapsed { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; order: 2; }
+      .tutorial-stream { order: 1; }
+    }
+
+    /* Refined Sidebar TOC */
+    .toc-sidebar {
+      position: sticky; top: 20px; background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 40px); overflow-y: auto;
+    }
+    .toc-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 6px; border-bottom: 1px solid var(--border-subtle); }
+    .toc-heading { font-family: var(--ff-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-muted); padding: 8px 8px 2px; }
+    .toc-heading.edge-label { color: var(--primary); }
+    .toc-heading.backend-label { color: var(--accent-stream); }
+    .toc-heading.ops-label { color: var(--accent-purple); }
+    .toc-divider { height: 1px; background: var(--border-subtle); margin: 4px 0; }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    .toc-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: var(--radius-md); text-decoration: none;
+      font-size: 12.5px; font-weight: 500; color: var(--on-surface-variant); transition: background-color 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-dim); color: var(--on-surface); text-decoration: none; }
+    .toc-link.is-current { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+    .toc-link.is-backend.is-current { background: var(--accent-stream-bg); color: var(--on-accent-stream); }
+    .toc-link.is-ops.is-current { background: var(--accent-purple-bg); color: var(--on-accent-purple); }
+    .toc-check {
+      width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; color: transparent;
+    }
+    .toc-link.is-done .toc-check { background: var(--positive); border-color: var(--positive); color: #ffffff; }
+
+    .toc-settings-box { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+    .progress-pill {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 12px; border-radius: var(--radius-full); background: var(--surface-dim);
+      border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 500; color: var(--on-surface-variant); width: 100%;
+    }
+    .progress-bar-mini { width: 64px; height: 6px; border-radius: var(--radius-full); background: var(--surface-container-high); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 6px 14px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle); background: var(--surface); color: var(--on-surface);
+      font-family: var(--ff-sans); font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-dim); border-color: var(--border-strong); text-decoration: none; }
+    .btn.is-active, .btn[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: transparent; }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    .toc-settings-box .btn { width: 100%; min-height: 34px; font-size: 12.5px; }
+
+    .tutorial-stream { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+    .eyebrow { font-family: var(--ff-mono); font-size: 11.5px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .eyebrow.backend { color: var(--accent-stream); }
+    .eyebrow.ops { color: var(--accent-purple); }
+
+    .module-card {
+      background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+      padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 20px;
+    }
+    .module-card.backend-card { border-top: 3px solid var(--accent-stream); }
+    .module-card.ops-card { border-top: 3px solid var(--accent-purple); }
+    @media (max-width: 600px) { .module-card { padding: 18px; border-radius: var(--radius-lg); } }
+    .module-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+    .module-title { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .inspector-badge { font-family: var(--ff-mono); font-size: 11.5px; padding: 3px 10px; border-radius: var(--radius-full); background: var(--surface-dim); border: 1px solid var(--border-subtle); color: var(--on-surface-variant); }
+
+    .hero-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--ff-mono); font-size: 12px; }
+    .hero-pill { padding: 5px 10px; border-radius: var(--radius-sm); background: var(--surface-dim); border: 1px solid var(--border-subtle); color: var(--on-surface); }
+
+    .concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .concept-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .concept-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .concept-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .concept-grid, .concept-grid.cols-3, .concept-grid.cols-4 { grid-template-columns: minmax(0, 1fr); } }
+    .concept-box { background: var(--surface-dim); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .concept-box h4 { font-size: 14px; font-weight: 600; }
+    .concept-box p { font-size: 13px; line-height: 1.5; }
+    .concept-box ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: 4px; }
+
+    .callout-banner {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md); padding: 14px 16px; font-size: 13.5px; line-height: 1.55;
+    }
+    .callout-banner.backend { background: var(--accent-stream-bg); color: var(--on-accent-stream); border-left-color: var(--accent-stream); }
+    .callout-banner.ops { background: var(--accent-purple-bg); color: var(--on-accent-purple); border-left-color: var(--accent-purple); }
+    .callout-banner strong { color: inherit; }
+
+    .matrix-scroll { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface); }
+    table.matrix-table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 12.5px; text-align: left; }
+    table.matrix-table th, table.matrix-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; line-height: 1.45; }
+    table.matrix-table th { font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--on-surface-muted); background: var(--surface-dim); }
+    table.matrix-table tr:last-child td { border-bottom: none; }
+    table.matrix-table tbody tr:hover { background: var(--surface-dim); }
+
+    video.overview-video { width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #000; display: block; }
+
+    .is-hidden-mod { display: none !important; }
+    .module-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+    .module-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+    .module-pager .btn { min-height: 40px; }
+    .module-pager .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .module-pager-info { font-family: var(--ff-mono); font-size: 12px; color: var(--on-surface-muted); text-align: center; }
+
+    .doc-footer { font-family: var(--ff-mono); font-size: 11.5px; color: var(--on-surface-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased min-h-screen">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+<body>
+  <div class="layout-shell" id="layout-shell">
+    <!-- REFINED STICKY SIDE MENU -->
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Side Menu Navigation">
+      <div class="toc-top-row">
+        <span class="toc-heading" style="padding:0;color:var(--primary);">EngHub · Categories</span>
+        <span class="mono" style="font-size: 11px; color: var(--on-surface-muted);">11 Modules</span>
+      </div>
 
-      <!-- STICKY SIDE MENU -->
-      <aside class="w-full lg:w-64 lg:sticky lg:top-6 shrink-0 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-5">
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-[#243047]">
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">On This Page</span>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0b0f17] text-slate-500 dark:text-slate-400">2 Ladders</span>
+      <div class="toc-heading">Overview</div>
+      <ul class="toc-list">
+        <li><a class="toc-link is-current" href="#mod-1" data-mod="mod-1"><span>1. Overview &amp; 4 Axes</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-2" data-mod="mod-2"><span>2. Exposure Boundary</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading edge-label">Part I · User-Facing (Edge)</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#mod-3" data-mod="mod-3"><span>3. 8 User-Facing Categories</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link" href="#mod-4" data-mod="mod-4"><span>4. Hybrid Video Upload Flow</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading backend-label">Part II · Non-User-Facing</div>
+      <ul class="toc-list">
+        <li><a class="toc-link is-backend" href="#mod-5" data-mod="mod-5"><span>5. 7 Backend Categories Ladder</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link is-backend" href="#mod-6" data-mod="mod-6"><span>6. Internal RPC &amp; Service Mesh</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link is-backend" href="#mod-7" data-mod="mod-7"><span>7. Kafka vs. Work Queues</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link is-backend" href="#mod-8" data-mod="mod-8"><span>8. Stream, Batch &amp; CDC / ETL</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-divider"></div>
+      <div class="toc-heading ops-label">Part III · Reliability &amp; Ref</div>
+      <ul class="toc-list">
+        <li><a class="toc-link is-ops" href="#mod-9" data-mod="mod-9"><span>9. Outbox, Sagas &amp; DLQs</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link is-ops" href="#mod-10" data-mod="mod-10"><span>10. Internal Security &amp; Ops</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+        <li><a class="toc-link is-ops" href="#mod-11" data-mod="mod-11"><span>11. Mirroring &amp; Stack Matrix</span><span class="toc-check" aria-hidden="true">✓</span></a></li>
+      </ul>
+
+      <div class="toc-settings-box" aria-label="Progress and Display Settings">
+        <div class="progress-pill" aria-live="polite">
+          <span id="progress-label">0 / 11 Modules</span>
+          <div class="progress-bar-mini" aria-hidden="true"><div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div></div>
+        </div>
+        <button type="button" class="btn is-active" id="view-mode-btn" aria-pressed="true">Single Module</button>
+        <button type="button" class="btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-sidebar">Hide Side Menu</button>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="tutorial-stream">
+
+      <!-- MODULE 1: OVERVIEW & 4 AXES -->
+      <section class="module-card" id="mod-1" aria-labelledby="mod-1-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Overview · Module 1 of 11</span>
+            <h1 class="module-title" id="mod-1-title">Application Categories: User-Facing &amp; Non-User-Facing</h1>
+          </div>
+          <span class="inspector-badge">2 Ladders · 4 Axes</span>
         </div>
 
-        <nav class="space-y-4 text-xs" aria-label="Document Sections">
-          <div class="space-y-1">
-            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">Overview</div>
-            <a href="#overview" data-section="overview" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              Header &amp; Overview Video
-            </a>
-            <a href="#four-axes" data-section="four-axes" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              The 4 Classification Axes
-            </a>
-          </div>
+        <p>Ordered reference ladders from <strong>simple to complex</strong>—classifying both <strong>edge-exposed (user-facing)</strong> and <strong>backend, data &amp; infrastructure (non-user-facing)</strong> workloads across four distinct axes: <strong>MEP &amp; Async Profile</strong>, <strong>Data Shape</strong>, <strong>Dominant Qualities</strong>, and <strong>Primary Observability Signals</strong>.</p>
 
-          <div class="space-y-1">
-            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">1 · User-Facing (Edge)</div>
-            <a href="#user-facing" data-section="user-facing" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              8 Categories (Simple → Complex)
-            </a>
-            <a href="#hybrid-example" data-section="hybrid-example" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              Hybrid Video Upload Example
-            </a>
-          </div>
+        <div class="hero-flow">
+          <span class="hero-pill">1. Stateless Pull / OLTP</span><span>&rarr;</span>
+          <span class="hero-pill">2. Fan-Out / RPC</span><span>&rarr;</span>
+          <span class="hero-pill">3. Batch &amp; Async Jobs</span><span>&rarr;</span>
+          <span class="hero-pill">4. Events, Sagas &amp; Streams</span><span>&rarr;</span>
+          <span class="hero-pill">5. Duplex &amp; Control Planes</span>
+        </div>
 
-          <div class="space-y-1">
-            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2 · Non-User-Facing</div>
-            <a href="#non-user-facing" data-section="non-user-facing" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              7 Categories + Sub-Categories
-            </a>
-            <a href="#ladder-alignment" data-section="ladder-alignment" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              How Both Ladders Mirror
-            </a>
+        <div class="concept-grid cols-4">
+          <div class="concept-box">
+            <span class="eyebrow">Axis 1 · Coordination</span>
+            <h4>Sync vs. Async</h4>
+            <p>Distinguish caller-blocking request-response from deferred/decoupled completion (and from runtime async I/O).</p>
           </div>
+          <div class="concept-box">
+            <span class="eyebrow backend">Axis 2 · Payload</span>
+            <h4>Discrete vs. Continuous</h4>
+            <p>Distinguish bounded records/commands from unbounded event flows, media frames, or chunked byte streams.</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow" style="color:var(--warning);">Axis 3 · Trade-offs</span>
+            <h4>Dominant Qualities</h4>
+            <p>Prioritize across latency, jitter, ordering, consistency, idempotency, durability, and resumability.</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow ops">Axis 4 · Telemetry</span>
+            <h4>Observability Signals</h4>
+            <p>Pair RED/trace SLIs for sync flows with lag, staleness, retry/orphan rates, or rebuffer ratios for async/streaming.</p>
+          </div>
+        </div>
 
-          <div class="space-y-1">
-            <div class="px-2.5 text-[10px] font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400">Boundaries</div>
-            <a href="#exposure-boundary" data-section="exposure-boundary" class="side-nav-link block px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium transition-colors">
-              Public vs. Internal Constraints
-            </a>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:13.5px;">Architecture Overview Video</strong>
+            <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">videos/user_facing_application_categories.mp4</span>
           </div>
-        </nav>
-      </aside>
-
-      <!-- MAIN CONTENT -->
-      <main class="flex-1 min-w-0 space-y-10">
-
-        <!-- Header -->
-        <header id="overview" class="scroll-mt-6 border-b border-slate-200 dark:border-[#243047] pb-8 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa] text-xs font-mono font-medium border border-[#60a5fa]/30">
-            <span>Architecture · Reference Guide</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Application Categories: User-Facing &amp; Non-User-Facing
-          </h1>
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-            Ordered reference ladders from <strong>simple to complex</strong>—classifying both <strong>edge-exposed (user-facing)</strong> and <strong>backend, data &amp; infrastructure (non-user-facing)</strong> workloads across four distinct axes: <strong>MEP &amp; Async Profile</strong>, <strong>Data Shape</strong>, <strong>Dominant Qualities</strong>, and <strong>Primary Observability Signals</strong>.
-          </p>
-          <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono">
-            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">1. Stateless Pull / OLTP</span>
-            <span class="text-slate-400 self-center">→</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">2. Fan-Out / RPC</span>
-            <span class="text-slate-400 self-center">→</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">3. Batch &amp; Async Jobs</span>
-            <span class="text-slate-400 self-center">→</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">4. Events, Sagas &amp; Streams</span>
-            <span class="text-slate-400 self-center">→</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#131926] border border-slate-200 dark:border-[#243047]">5. Duplex &amp; Control Planes</span>
-          </div>
-        </header>
-
-        <!-- Overview Video -->
-        <section class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 sm:p-6 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h2 class="text-lg font-bold tracking-tight">Architecture Overview Video</h2>
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">videos/user_facing_application_categories.mp4</span>
-          </div>
-          <video
-            controls
-            preload="metadata"
-            class="w-full rounded-xl border border-slate-200 dark:border-[#243047] bg-black"
-          >
+          <video controls preload="metadata" class="overview-video">
             <source src="videos/user_facing_application_categories.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-        </section>
+        </div>
 
-        <!-- The 4 Axes -->
-        <section id="four-axes" class="scroll-mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">Axis 1 · Coordination</div>
-            <h3 class="font-semibold text-sm">Sync vs. Async</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish caller-blocking request-response from deferred/decoupled completion (and from runtime async I/O).</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Axis 2 · Payload</div>
-            <h3 class="font-semibold text-sm">Discrete vs. Continuous</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Distinguish bounded records/commands from unbounded event flows, media frames, or chunked byte streams.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Axis 3 · Trade-offs</div>
-            <h3 class="font-semibold text-sm">Dominant Qualities</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Prioritize across latency, jitter, ordering, consistency, idempotency, durability, and resumability.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400">Axis 4 · Telemetry</div>
-            <h3 class="font-semibold text-sm">Observability Signals</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pair RED/trace SLIs for sync flows with lag, staleness, retry/orphan rates, or rebuffer ratios for async/streaming.</p>
-          </div>
-        </section>
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Both ladders follow the same complexity gradient.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-1" aria-pressed="false">Mark Module 1 Complete</button>
+        </div>
+      </section>
 
-        <!-- SECTION 1: USER-FACING CATEGORIES -->
-        <section id="user-facing" class="scroll-mt-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Part 1 · User-Facing (Edge-Exposed)</div>
-              <h2 class="text-2xl font-bold tracking-tight">8 User-Facing Categories (Simple → Complex)</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Ordered by lifecycle statefulness, transport complexity, and failure-handling surface.</p>
-            </div>
+      <!-- MODULE 2: EXPOSURE BOUNDARY (DEDUPLICATED) -->
+      <section class="module-card" id="mod-2" aria-labelledby="mod-2-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Overview · Module 2 of 11 · Perimeter</span>
+            <h2 class="module-title" id="mod-2-title">Exposure Boundary: Public Edge vs. Internal Backend</h2>
           </div>
+          <span class="inspector-badge">Trust &amp; Protocol Perimeter</span>
+        </div>
 
-          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <th class="py-3 px-4">#</th>
-                  <th class="py-3 px-4">Category</th>
-                  <th class="py-3 px-4">What Adds Complexity</th>
-                  <th class="py-3 px-4">Typical Edge Protocol</th>
-                  <th class="py-3 px-4">Dominant Qualities</th>
-                  <th class="py-3 px-4">Primary Observability</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">1</td>
-                  <td class="py-3.5 px-4 font-semibold">Static / Edge Content Delivery<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Assets, docs, SPAs</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Baseline: stateless, immutable, cacheable at the edge; no write coordination.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTP GET (CDN)</td>
-                  <td class="py-3.5 px-4 text-xs">Global low latency, cacheability, availability</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Cache hit ratio, TTFB, Core Web Vitals (LCP, INP, CLS)</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">2</td>
-                  <td class="py-3.5 px-4 font-semibold">Transactional / OLTP Apps<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Checkout, bookings, settings</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds mutable state, auth, idempotency, and ACID/locking within one request.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS (+ outbox)</td>
-                  <td class="py-3.5 px-4 text-xs">Strong consistency, idempotency, low p95/p99</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RED metrics, DB lock/replication lag, trace IDs</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-cyan-600 dark:text-cyan-400">3</td>
-                  <td class="py-3.5 px-4 font-semibold">Search, Discovery &amp; Browse<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Catalogs, feeds, typeahead</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds scatter-gather fan-out under tight deadlines and partial failure handling.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">Sync HTTPS w/ deadlines</td>
-                  <td class="py-3.5 px-4 text-xs">Tail-latency budget, cancellation, relevance</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">p95/p99, timeout/hedge ratio, zero-result rate</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">4</td>
-                  <td class="py-3.5 px-4 font-semibold">Async Job Submission &amp; UI<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Exports, AI jobs, transcode</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Breaks single-request lifecycle: durable job state &amp; separate completion tracking.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">202 + poll / SSE / webhook</td>
-                  <td class="py-3.5 px-4 text-xs">Progress clarity, idempotent submit, retries</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Queue wait, time-to-complete, poll load, abandon rate</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">5</td>
-                  <td class="py-3.5 px-4 font-semibold">Large Binary Upload / Intake<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Video/file uploads, backups</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Splits one logical action into ordered parts with retries, hashes &amp; orphan cleanup.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">Session API + multipart</td>
-                  <td class="py-3.5 px-4 text-xs">Resumability, throughput, ETag integrity</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Part retry rate, byte throughput, orphan UploadId</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-orange-600 dark:text-orange-400">6</td>
-                  <td class="py-3.5 px-4 font-semibold">Push / Live Feed &amp; Alerts<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Live scores, tracking, alerts</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Long-lived server-to-client connections, fan-out scale &amp; reconnect storms.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">SSE / WebSocket / Push</td>
-                  <td class="py-3.5 px-4 text-xs">Freshness, ordering, reconnect resilience</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Connected clients, delivery lag, reconnect rate</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">7</td>
-                  <td class="py-3.5 px-4 font-semibold">Media Playback &amp; Streaming<div class="text-xs font-normal text-slate-500 dark:text-slate-400">VOD, live broadcasts, audio</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Continuous perceptual flow needing buffering, pacing &amp; adaptive bitrate control.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">HLS / DASH / stream</td>
-                  <td class="py-3.5 px-4 text-xs">Fast startup, smooth ABR, availability</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">TTFF, rebuffer ratio, CDN hit rate, ABR switches</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">8</td>
-                  <td class="py-3.5 px-4 font-semibold">Interactive &amp; Duplex Media<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Calls, live chat, co-editing</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Highest: persistent bidirectional flow, tight jitter budgets &amp; NAT traversal.</td>
-                  <td class="py-3.5 px-4 font-mono text-xs">WebRTC / WebSocket</td>
-                  <td class="py-3.5 px-4 text-xs">Ultra-low jitter, pacing, graceful loss</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">RTT, packet/frame loss, join time, underrun</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <p>User-facing vs. non-user-facing is a <strong>deployment and trust boundary</strong> rather than a category itself. End-user browsers and mobile apps stay outside on the public internet; backend services, Kafka brokers, queues, and databases live strictly behind the perimeter.</p>
 
-        <!-- Hybrid Example -->
-        <section id="hybrid-example" class="scroll-mt-6 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h2 class="text-xl font-bold">Real-World Hybrid Example: Video Upload Screen</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#60a5fa]/15 text-blue-600 dark:text-[#60a5fa]">Combines #1 + #2 + #5 + #4</span>
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Trust &amp; Network Boundary</h4>
+            <p>Public internet clients vs. private VPC / internal LAN hosting brokers, queues, workers, and datastores.</p>
           </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            A single UI screen frequently mixes multiple categories. Separating <strong>edge protocol framing</strong> (multipart chunks) from <strong>application completion semantics</strong> (sync metadata vs. async transcode) keeps architecture diagrams clean:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 1 · Category #1</div>
-              <div class="font-semibold text-sm">Static UI Load</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">CDN delivers SPA shell, upload widget &amp; assets via cacheable HTTP GET.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-xs font-mono text-blue-600 dark:text-[#60a5fa] mb-1">Step 2 · Category #2</div>
-              <div class="font-semibold text-sm">Session &amp; Metadata</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sync OLTP API creates upload record &amp; issues presigned multipart URLs.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-xs font-mono text-amber-600 dark:text-amber-400 mb-1">Step 3 · Category #5</div>
-              <div class="font-semibold text-sm">Multipart Upload</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ordered byte blocks uploaded directly to object storage with ETag retries.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047]">
-              <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">Step 4 · Category #4</div>
-              <div class="font-semibold text-sm">Async Transcode UI</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">202 Accepted; client tracks transcoding &amp; thumbnail status via polling or SSE.</p>
-            </div>
+          <div class="concept-box">
+            <h4>Protocol &amp; Policy Boundary</h4>
+            <p>Edge enforces HTTP/HTTPS, cookies, CORS, rate limits, WAF, and JWTs; backend uses binary TCP, gRPC, AMQP, SASL, and mTLS.</p>
           </div>
-        </section>
+          <div class="concept-box">
+            <h4>Blast-Radius Boundary</h4>
+            <p>Rejecting bad or flooding requests at the edge protects internal logs, queues, and databases from lag spikes and DLQ floods.</p>
+          </div>
+        </div>
 
-        <!-- SECTION 2: NON-USER-FACING CATEGORIES (WITH SUB-CATEGORIES) -->
-        <section id="non-user-facing" class="scroll-mt-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">Part 2 · Non-User-Facing (Backend, Data &amp; Infrastructure)</div>
-              <h2 class="text-2xl font-bold tracking-tight">7 Non-User-Facing Categories &amp; Sub-Categories (Simple → Complex)</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Sorted from single-boundary discrete state through multi-hop RPC, batch/ETL, async events, sagas, continuous streams, and distributed control planes.</p>
-            </div>
-          </div>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr><th>Constraint</th><th>Public / User-Facing Edge</th><th>Internal / Backend-Only</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Security &amp; Trust</strong></td><td>AuthN/AuthZ, rate limiting, DDoS/bot defense, strict input validation</td><td>mTLS / SPIFFE service identity, SASL/ACLs, internal quotas, coarse trust zones</td></tr>
+              <tr><td><strong>Latency Budget</strong></td><td>Human perception (p95/p99, jitter, rebuffer ratio)</td><td>Throughput, SLA deadlines, downstream saturation</td></tr>
+              <tr><td><strong>Protocol Choices</strong></td><td><code>HTTPS</code>, <code>HTTP/2–3</code>, <code>WebSocket</code>, <code>WebRTC</code>, <code>SSE</code></td><td><code>gRPC</code>, <code>Kafka (TCP 9092)</code>, <code>AMQP</code>, raw TCP</td></tr>
+              <tr><td><strong>Error &amp; Fallback</strong></td><td>Graceful degradation, backoff retries, user-visible states</td><td>DLQs, circuit breakers, automated compensation/replay</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <th class="py-3 px-4">#</th>
-                  <th class="py-3 px-4">Parent Category</th>
-                  <th class="py-3 px-4">Sub-Categories (Simple → Complex)</th>
-                  <th class="py-3 px-4">Why It Sits Here (What Adds Complexity)</th>
-                  <th class="py-3 px-4">Primary Observability</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-blue-600 dark:text-[#60a5fa]">1</td>
-                  <td class="py-3.5 px-4 font-semibold">Internal OLTP / Ledger Tier<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Sync mutations + outbox</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Idempotency &amp; Dedupe Stores</em></div>
-                    <div>2. <em>Reservation &amp; Lock Managers</em></div>
-                    <div>3. <em>Double-Entry / Balance Ledgers</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Single-boundary discrete mutations; complexity grows from TTL replay guards to contention/locking to strict append-only serializability.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Lock/deadlock waits, serialization aborts, replication lag</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-cyan-600 dark:text-cyan-400">2</td>
-                  <td class="py-3.5 px-4 font-semibold">Internal RPC / Scatter-Gather Mesh<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Sync fan-out w/ deadlines</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Point-to-Point Service RPC</em></div>
-                    <div>2. <em>Parallel Fan-Out Aggregators</em></div>
-                    <div>3. <em>Hedged / Fallback Routers</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Adds network hops, partial-failure handling, deadline propagation, and tail-latency mitigation across multiple internal services.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Hedged-call ratio, per-hop error budgets, cancellations</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">3</td>
-                  <td class="py-3.5 px-4 font-semibold">Batch / ETL &amp; Lakehouse<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Scheduled / triggered jobs</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Landing &amp; File Ingest</em></div>
-                    <div>2. <em>Warehouse ELT SQL Models</em></div>
-                    <div>3. <em>Compaction &amp; Backfill Jobs</em></div>
-                    <div>4. <em>Distributed Shuffle / ML Prep</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Moves out of real-time request lifecycles into large discrete partitions, schema evolution, skew handling, and dataset-level atomicity.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Job duration, bytes/records scanned, skew, lineage/reconciliation</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">4</td>
-                  <td class="py-3.5 px-4 font-semibold">Event-Driven / CQRS &amp; CDC<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Async pub/sub &amp; log deltas</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Domain Event Pub/Sub</em></div>
-                    <div>2. <em>CQRS Read Projections / Event Sourcing</em></div>
-                    <div>3. <em>Transactional Outbox &amp; CDC Relay</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Decouples producers and consumers asynchronously; introduces eventual consistency, partition ordering, DLQs, and dual-write safety.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Consumer group lag, DLQ depth, projection staleness</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-orange-600 dark:text-orange-400">5</td>
-                  <td class="py-3.5 px-4 font-semibold">Long-Running Workflow / Saga<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Durable async execution</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Scheduled / Timer Runners</em></div>
-                    <div>2. <em>Orchestrated State Machines</em></div>
-                    <div>3. <em>Choreographed Sagas</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Coordinates multi-step, long-lived state across failures and timeouts, requiring idempotent retries and compensating actions.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">State timelines, retry/timeout counts, stuck-activity SLA alerts</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">6</td>
-                  <td class="py-3.5 px-4 font-semibold">Stream Processing &amp; Analytics<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Continuous event pipelines</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Stateless Enrichment &amp; Routing</em></div>
-                    <div>2. <em>Real-Time Rollups &amp; Materialized Views</em></div>
-                    <div>3. <em>Windowed / Stateful CEP</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Shifts from discrete records to unbounded continuous streams, adding event-time watermarks, late-data rules, backpressure, and state checkpoints.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Watermark lag, late-event drops, backpressure, checkpoint time</td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-[#1a2234]/60 transition-colors">
-                  <td class="py-3.5 px-4 font-mono font-bold text-rose-600 dark:text-rose-400">7</td>
-                  <td class="py-3.5 px-4 font-semibold">Control Plane &amp; Device Telemetry<div class="text-xs font-normal text-slate-500 dark:text-slate-400">Config reads + fleet acks</div></td>
-                  <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-                    <div>1. <em>Fleet Heartbeats &amp; Health</em></div>
-                    <div>2. <em>Config &amp; Policy Distribution</em></div>
-                    <div>3. <em>Command / OTA &amp; Edge Sync</em></div>
-                  </td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">Combines high-volume bursty telemetry with strongly versioned convergence, offline/partitioned nodes, and safe rollback semantics.</td>
-                  <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">Heartbeat gaps, config convergence time, ack/retry rates</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <div class="callout-banner">
+          <strong>Clean Handoff Example:</strong> A user-facing API (e.g., <code>POST /orders/async</code>) validates the request, persists state/outbox, and hands off—returning <code>202 Accepted</code> (or streaming updates back via SSE/WebSocket). Everything downstream lives in Part II.
+        </div>
 
-        <!-- How Both Ladders Mirror Each Other -->
-        <section id="ladder-alignment" class="scroll-mt-6 rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-6 sm:p-8 space-y-4">
-          <h2 class="text-xl font-bold">How Both Ladders Mirror Each Other</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Both edge-facing and internal/backend categories progress along the same complexity gradient:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
-              <div class="text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-[#60a5fa]">Low Complexity</div>
-              <div class="font-semibold text-sm">Stateless &amp; Single-Boundary</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Static/CDN, OLTP<br><strong>Backend:</strong> Internal OLTP, Point-to-Point RPC</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
-              <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Mid Complexity</div>
-              <div class="font-semibold text-sm">Fan-Out &amp; Bounded Async</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Search, Async Jobs, Multipart Upload<br><strong>Backend:</strong> Fan-Out, Batch/ETL, Event-Driven, Sagas</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f17] border border-slate-200 dark:border-[#243047] space-y-1.5">
-              <div class="text-xs font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400">High Complexity</div>
-              <div class="font-semibold text-sm">Unbounded &amp; Distributed</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400"><strong>User-Facing:</strong> Push/SSE, Media Streaming, WebRTC Duplex<br><strong>Backend:</strong> Stateful Stream Processing, Control Plane / Fleet Sync</p>
-            </div>
-          </div>
-        </section>
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Separate edge policy &amp; UX from internal durability &amp; throughput.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-2" aria-pressed="false">Mark Module 2 Complete</button>
+        </div>
+      </section>
 
-        <!-- Exposure Boundary -->
-        <section id="exposure-boundary" class="scroll-mt-6 space-y-4">
-          <h2 class="text-2xl font-bold tracking-tight">Exposure Boundary: Public vs. Internal</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
-            User-facing vs. internal is a <strong>deployment boundary</strong> rather than a category itself. For example, an edge-facing OLTP API often fronts an internal OLTP ledger or an internal async workflow.
-          </p>
-          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-[#243047] bg-slate-50 dark:bg-[#0b0f17]/70 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <th class="py-3 px-4">Constraint</th>
-                  <th class="py-3 px-4">Public / User-Facing Edge</th>
-                  <th class="py-3 px-4">Internal / Backend-Only</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
-                <tr>
-                  <td class="py-3 px-4 font-semibold">Security &amp; Trust</td>
-                  <td class="py-3 px-4 text-xs">AuthN/AuthZ, rate limiting, DDoS/bot defense, strict input validation</td>
-                  <td class="py-3 px-4 text-xs">mTLS / service identity, internal quotas, coarse trust zones</td>
-                </tr>
-                <tr>
-                  <td class="py-3 px-4 font-semibold">Latency Budget</td>
-                  <td class="py-3 px-4 text-xs">Human perception (p95/p99, jitter, rebuffer ratio)</td>
-                  <td class="py-3 px-4 text-xs">Throughput, SLA deadlines, downstream saturation</td>
-                </tr>
-                <tr>
-                  <td class="py-3 px-4 font-semibold">Protocol Choices</td>
-                  <td class="py-3 px-4 text-xs font-mono">HTTPS, HTTP/2–3, WebSocket, WebRTC, SSE</td>
-                  <td class="py-3 px-4 text-xs font-mono">gRPC, Kafka, AMQP, raw TCP</td>
-                </tr>
-                <tr>
-                  <td class="py-3 px-4 font-semibold">Error &amp; Fallback</td>
-                  <td class="py-3 px-4 text-xs">Graceful degradation, backoff retries, user-visible states</td>
-                  <td class="py-3 px-4 text-xs">DLQs, circuit breakers, automated compensation/replay</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- MODULE 3: 8 USER-FACING CATEGORIES -->
+      <section class="module-card" id="mod-3" aria-labelledby="mod-3-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Part I · Module 3 of 11 · User-Facing (Edge)</span>
+            <h2 class="module-title" id="mod-3-title">8 User-Facing Categories (Simple &rarr; Complex)</h2>
           </div>
-        </section>
+          <span class="inspector-badge">Edge-Exposed</span>
+        </div>
 
-        <footer class="pt-6 border-t border-slate-200 dark:border-[#243047] text-xs font-mono text-slate-400 flex flex-wrap justify-between gap-2">
-          <span>EngHub · Knowledge Base Document</span>
-          <span>user_facing_application_categories.html</span>
-        </footer>
-      </main>
-    </div>
+        <p>Ordered by lifecycle statefulness, transport complexity, and failure-handling surface.</p>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr><th>#</th><th>Category</th><th>What Adds Complexity</th><th>Typical Edge Protocol</th><th>Dominant Qualities</th><th>Primary Observability</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>1</strong></td><td><strong>Static / Edge Content Delivery</strong><br><span style="color:var(--on-surface-muted);">Assets, docs, SPAs</span></td><td>Baseline: stateless, immutable, cacheable at the edge; no write coordination.</td><td><code>Sync HTTP GET (CDN)</code></td><td>Global low latency, cacheability, availability</td><td>Cache hit ratio, TTFB, Core Web Vitals (LCP, INP, CLS)</td></tr>
+              <tr><td class="mono"><strong>2</strong></td><td><strong>Transactional / OLTP Apps</strong><br><span style="color:var(--on-surface-muted);">Checkout, bookings, settings</span></td><td>Adds mutable state, auth, idempotency, and ACID/locking within one request.</td><td><code>Sync HTTPS (+ outbox)</code></td><td>Strong consistency, idempotency, low p95/p99</td><td>RED metrics, DB lock/replication lag, trace IDs</td></tr>
+              <tr><td class="mono"><strong>3</strong></td><td><strong>Search, Discovery &amp; Browse</strong><br><span style="color:var(--on-surface-muted);">Catalogs, feeds, typeahead</span></td><td>Adds scatter-gather fan-out under tight deadlines and partial failure handling.</td><td><code>Sync HTTPS w/ deadlines</code></td><td>Tail-latency budget, cancellation, relevance</td><td>p95/p99, timeout/hedge ratio, zero-result rate</td></tr>
+              <tr><td class="mono"><strong>4</strong></td><td><strong>Async Job Submission &amp; UI</strong><br><span style="color:var(--on-surface-muted);">Exports, AI jobs, transcode</span></td><td>Breaks single-request lifecycle: durable job state &amp; separate completion tracking.</td><td><code>202 + poll / SSE / webhook</code></td><td>Progress clarity, idempotent submit, retries</td><td>Queue wait, time-to-complete, poll load, abandon rate</td></tr>
+              <tr><td class="mono"><strong>5</strong></td><td><strong>Large Binary Upload / Intake</strong><br><span style="color:var(--on-surface-muted);">Video/file uploads, backups</span></td><td>Splits one logical action into ordered parts with retries, hashes &amp; orphan cleanup.</td><td><code>Session API + multipart</code></td><td>Resumability, throughput, ETag integrity</td><td>Part retry rate, byte throughput, orphan UploadId</td></tr>
+              <tr><td class="mono"><strong>6</strong></td><td><strong>Push / Live Feed &amp; Alerts</strong><br><span style="color:var(--on-surface-muted);">Live scores, tracking, alerts</span></td><td>Long-lived server-to-client connections, fan-out scale &amp; reconnect storms.</td><td><code>SSE / WebSocket / Push</code></td><td>Freshness, ordering, reconnect resilience</td><td>Connected clients, delivery lag, reconnect rate</td></tr>
+              <tr><td class="mono"><strong>7</strong></td><td><strong>Media Playback &amp; Streaming</strong><br><span style="color:var(--on-surface-muted);">VOD, live broadcasts, audio</span></td><td>Continuous perceptual flow needing buffering, pacing &amp; adaptive bitrate control.</td><td><code>HLS / DASH / stream</code></td><td>Fast startup, smooth ABR, availability</td><td>TTFF, rebuffer ratio, CDN hit rate, ABR switches</td></tr>
+              <tr><td class="mono"><strong>8</strong></td><td><strong>Interactive &amp; Duplex Media</strong><br><span style="color:var(--on-surface-muted);">Calls, live chat, co-editing</span></td><td>Highest: persistent bidirectional flow, tight jitter budgets &amp; NAT traversal.</td><td><code>WebRTC / WebSocket</code></td><td>Ultra-low jitter, pacing, graceful loss</td><td>RTT, packet/frame loss, join time, underrun</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Edge complexity rises from stateless GET to bidirectional WebRTC.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-3" aria-pressed="false">Mark Module 3 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 4: HYBRID VIDEO UPLOAD EXAMPLE -->
+      <section class="module-card" id="mod-4" aria-labelledby="mod-4-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow">Part I · Module 4 of 11 · Hybrid Example</span>
+            <h2 class="module-title" id="mod-4-title">Real-World Hybrid Example: Video Upload Screen</h2>
+          </div>
+          <span class="inspector-badge">Combines #1 + #2 + #5 + #4</span>
+        </div>
+
+        <p>A single UI screen frequently mixes multiple categories. Separating <strong>edge protocol framing</strong> (multipart chunks) from <strong>application completion semantics</strong> (sync metadata vs. async transcode) keeps architecture diagrams clean.</p>
+
+        <div class="concept-grid cols-4">
+          <div class="concept-box">
+            <span class="eyebrow">Step 1 · Category #1</span>
+            <h4>Static UI Load</h4>
+            <p>CDN delivers SPA shell, upload widget &amp; assets via cacheable HTTP GET.</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow">Step 2 · Category #2</span>
+            <h4>Session &amp; Metadata</h4>
+            <p>Sync OLTP API creates upload record &amp; issues presigned multipart URLs.</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow" style="color:var(--warning);">Step 3 · Category #5</span>
+            <h4>Multipart Upload</h4>
+            <p>Ordered byte blocks uploaded directly to object storage with ETag retries.</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow backend">Step 4 · Category #4</span>
+            <h4>Async Transcode UI</h4>
+            <p><code>202 Accepted</code>; client tracks transcoding &amp; thumbnail status via polling or SSE.</p>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Real screens compose multiple categories across one user journey.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-4" aria-pressed="false">Mark Module 4 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 5: 7 NON-USER-FACING CATEGORIES LADDER -->
+      <section class="module-card backend-card" id="mod-5" aria-labelledby="mod-5-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow backend">Part II · Module 5 of 11 · Non-User-Facing Ladder</span>
+            <h2 class="module-title" id="mod-5-title">7 Non-User-Facing Categories &amp; Sub-Categories (Simple &rarr; Complex)</h2>
+          </div>
+          <span class="inspector-badge">Backend, Data &amp; Infra</span>
+        </div>
+
+        <p>Sorted from single-boundary discrete state through multi-hop RPC, batch/ETL, async events, sagas, continuous streams, and distributed control planes.</p>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr><th>#</th><th>Parent Category</th><th>Sub-Categories (Simple &rarr; Complex)</th><th>What Adds Complexity</th><th>Primary Observability</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>1</strong></td><td><strong>Internal OLTP / Ledger Tier</strong><br><span style="color:var(--on-surface-muted);">Sync mutations + outbox</span></td><td>1. Idempotency &amp; Dedupe Stores<br>2. Reservation &amp; Lock Managers<br>3. Double-Entry / Balance Ledgers</td><td>Single-boundary discrete mutations; grows from TTL guards to locking to strict append-only serializability.</td><td>Lock/deadlock waits, serialization aborts, replication lag</td></tr>
+              <tr><td class="mono"><strong>2</strong></td><td><strong>Internal RPC / Scatter-Gather Mesh</strong><br><span style="color:var(--on-surface-muted);">Sync fan-out w/ deadlines</span></td><td>1. Point-to-Point Service RPC<br>2. Parallel Fan-Out Aggregators<br>3. Hedged / Fallback Routers</td><td>Adds network hops, partial-failure handling, deadline propagation, and tail-latency mitigation.</td><td>Hedged-call ratio, per-hop error budgets, cancellations</td></tr>
+              <tr><td class="mono"><strong>3</strong></td><td><strong>Batch / ETL &amp; Lakehouse</strong><br><span style="color:var(--on-surface-muted);">Scheduled / triggered jobs</span></td><td>1. Landing &amp; File Ingest<br>2. Warehouse ELT SQL Models<br>3. Compaction &amp; Backfill Jobs<br>4. Distributed Shuffle / ML Prep</td><td>Moves out of real-time request lifecycles into large discrete partitions, schema evolution, skew, and dataset atomicity.</td><td>Job duration, bytes/records scanned, skew, lineage</td></tr>
+              <tr><td class="mono"><strong>4</strong></td><td><strong>Event-Driven / CQRS &amp; CDC</strong><br><span style="color:var(--on-surface-muted);">Async pub/sub &amp; log deltas</span></td><td>1. Domain Event Pub/Sub<br>2. CQRS Read Projections / Event Sourcing<br>3. Transactional Outbox &amp; CDC Relay</td><td>Decouples producers and consumers asynchronously; adds eventual consistency, ordering, DLQs, and dual-write safety.</td><td>Consumer group lag, DLQ depth, projection staleness</td></tr>
+              <tr><td class="mono"><strong>5</strong></td><td><strong>Long-Running Workflow / Saga</strong><br><span style="color:var(--on-surface-muted);">Durable async execution</span></td><td>1. Scheduled / Timer Runners<br>2. Orchestrated State Machines<br>3. Choreographed Sagas</td><td>Coordinates multi-step long-lived state across failures and timeouts with idempotent retries and compensations.</td><td>State timelines, retry/timeout counts, stuck-activity SLA</td></tr>
+              <tr><td class="mono"><strong>6</strong></td><td><strong>Stream Processing &amp; Analytics</strong><br><span style="color:var(--on-surface-muted);">Continuous event pipelines</span></td><td>1. Stateless Enrichment &amp; Routing<br>2. Real-Time Rollups &amp; Materialized Views<br>3. Windowed / Stateful CEP</td><td>Shifts from discrete records to unbounded streams with event-time watermarks, late data, backpressure, and checkpoints.</td><td>Watermark lag, late-event drops, backpressure, checkpoint time</td></tr>
+              <tr><td class="mono"><strong>7</strong></td><td><strong>Control Plane &amp; Device Telemetry</strong><br><span style="color:var(--on-surface-muted);">Config reads + fleet acks</span></td><td>1. Fleet Heartbeats &amp; Health<br>2. Config &amp; Policy Distribution<br>3. Command / OTA &amp; Edge Sync</td><td>Combines bursty telemetry with strongly versioned convergence, offline/partitioned nodes, and safe rollback semantics.</td><td>Heartbeat gaps, config convergence time, ack/retry rates</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Modules 6–10 deep-dive into the core backend stacks above.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-5" aria-pressed="false">Mark Module 5 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 6: INTERNAL RPC & SERVICE MESH -->
+      <section class="module-card backend-card" id="mod-6" aria-labelledby="mod-6-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow backend">Part II · Module 6 of 11 · Category #2 Deep Dive</span>
+            <h2 class="module-title" id="mod-6-title">Service-to-Service Sync RPC &amp; Service Mesh</h2>
+          </div>
+          <span class="inspector-badge">Internal RPC &amp; REST</span>
+        </div>
+
+        <p>When one backend service needs an immediate answer from another internal service (e.g., Checkout checking Inventory before accepting an order), it uses direct service-to-service calls inside the private network.</p>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr><th>Style / Protocol</th><th>Wire Format</th><th>MEP Shape</th><th>Best Internal Fit</th></tr></thead>
+            <tbody>
+              <tr><td><strong>gRPC</strong></td><td>HTTP/2 + Protobuf (binary)</td><td>Unary, Server/Client/Bidi Streaming</td><td>Low-latency, strongly typed microservice-to-microservice calls.</td></tr>
+              <tr><td><strong>Internal REST / HTTP</strong></td><td>HTTP/1.1 or HTTP/2 + JSON</td><td>Discrete Request-Response</td><td>Simpler debugging, polyglot teams, moderate throughput.</td></tr>
+              <tr><td><strong>Service Mesh (Sidecar)</strong></td><td>Envoy mTLS proxy</td><td>Transparent L7 routing &amp; retries</td><td>Zero-trust mTLS, traffic shifting, timeouts, and observability.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-banner backend">
+          <strong>Watch-Out (Cascading Failures):</strong> Every synchronous hop adds tail latency and temporal coupling. Always pair internal RPCs with <strong>timeouts</strong>, <strong>bounded retries with jitter</strong>, and <strong>circuit breakers</strong>.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Prefer async decoupling when callers do not need an immediate reply.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-6" aria-pressed="false">Mark Module 6 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 7: KAFKA VS WORK QUEUES -->
+      <section class="module-card backend-card" id="mod-7" aria-labelledby="mod-7-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow backend">Part II · Module 7 of 11 · Category #4 Deep Dive</span>
+            <h2 class="module-title" id="mod-7-title">Producer &rarr; Kafka &rarr; Consumer vs. Work Queues</h2>
+          </div>
+          <span class="inspector-badge">Log Backbone vs. Queues</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Production Producer Defaults (Orders)</h4>
+            <ul>
+              <li><strong><code>acks=all</code> + <code>enable.idempotence=true</code>:</strong> Leader + all ISR must acknowledge; retries never duplicate records.</li>
+              <li><strong>Async + Callback (Best Practice):</strong> Avoid per-record <code>.get()</code> blocking. The background <code>Sender</code> thread batches records into per-partition <code>RecordBatch</code>es (<code>batch.size</code> / <code>linger.ms</code>) and invokes <code>whenComplete(...)</code> with <code>RecordMetadata</code> or failure.</li>
+              <li><strong>Discrete on Wire:</strong> Each <code>ProducerRecord</code> is a discrete unit packed inside a bounded <code>PRODUCE</code> request.</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>Consumer Groups &amp; Offset Strategy</h4>
+            <ul>
+              <li><strong>Client-Driven Pull (<code>FETCH</code>):</strong> Consumers long-poll batches of discrete <code>ConsumerRecord</code>s; broker never pushes unprompted.</li>
+              <li><strong>Dual Routing:</strong> Same <code>group.id</code> = competing consumers (P2P). Distinct <code>group.id</code>s = independent fan-out (Pub/Sub).</li>
+              <li><strong>At-Least-Once + Idempotency:</strong> Commit offsets only after processing succeeds; deduplicate by event ID across rebalances.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr><th>Dimension</th><th>Work Queue (RabbitMQ / SQS)</th><th>Log Backbone (Apache Kafka)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Retention</strong></td><td>Delete-on-read after consumer ACK.</td><td>Retained on disk by TTL or key compaction; replayable.</td></tr>
+              <tr><td><strong>Delivery Model</strong></td><td>Broker push (RabbitMQ) or lease/pull (SQS).</td><td>Consumer-driven pull via offsets.</td></tr>
+              <tr><td><strong>Ordering</strong></td><td>Best-effort (or FIFO queues with throughput caps).</td><td>Strict ordering guaranteed per partition.</td></tr>
+              <tr><td><strong>Typical Workload</strong></td><td>Emails, PDF generation, image resizing, async jobs.</td><td>Event sourcing, multi-consumer fan-out, stream processing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Deep dive: see apache_kafka_unified_guide.html for interactive lab &amp; wire payloads.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-7" aria-pressed="false">Mark Module 7 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 8: STREAM, BATCH & CDC / ETL -->
+      <section class="module-card backend-card" id="mod-8" aria-labelledby="mod-8-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow backend">Part II · Module 8 of 11 · Categories #3 &amp; #6 Deep Dive</span>
+            <h2 class="module-title" id="mod-8-title">Stream Processing, Batch Compute &amp; CDC / ETL</h2>
+          </div>
+          <span class="inspector-badge">Data Compute &amp; Pipelines</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Continuous Stream Processing</h4>
+            <p><strong>Tools:</strong> Kafka Streams (embedded Java library), Apache Flink, Spark Structured Streaming.</p>
+            <ul>
+              <li>Processes unbounded event streams record-by-record in milliseconds.</li>
+              <li>Stateless (<code>filter</code>, <code>map</code>) &amp; stateful ops (<code>count</code>, <code>join</code>) via RocksDB + changelog topics.</li>
+              <li>Uses <strong>Event Time</strong>, tumbling/hopping/session windows, and watermarks for late data.</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>Batch &amp; Scheduled Jobs (Cron)</h4>
+            <p><strong>Tools:</strong> Spring Batch, Apache Spark, Kubernetes CronJobs, Airflow.</p>
+            <ul>
+              <li>Runs on finite/bounded datasets on a schedule (hourly, nightly, monthly).</li>
+              <li>Ideal for billing reconciliation, payroll, ML feature snapshots, and bulk backfills.</li>
+              <li>Trades higher latency for simpler retry-from-snapshot recovery.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Change Data Capture (CDC)</h4>
+            <p><strong>Debezium</strong> + Kafka Connect tail database write-ahead logs (Postgres WAL, MySQL binlog) to stream row changes without modifying legacy apps.</p>
+          </div>
+          <div class="concept-box">
+            <h4>CQRS Read Models</h4>
+            <p>Consumers subscribe to domain events and materialize query-optimized views into <strong>Elasticsearch</strong> (search), <strong>Redis</strong> (hot cache), or read-only SQL replicas.</p>
+          </div>
+          <div class="concept-box">
+            <h4>ETL / ELT Warehousing</h4>
+            <p>Sink connectors and batch pipelines land raw or transformed data into analytical stores (Snowflake, BigQuery, S3 data lakes) for BI and reporting.</p>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Stream for real-time reactions; batch for periodic bulk reconciliation.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-8" aria-pressed="false">Mark Module 8 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 9: OUTBOX, SAGAS & DLQs -->
+      <section class="module-card ops-card" id="mod-9" aria-labelledby="mod-9-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow ops">Part III · Module 9 of 11 · Category #5 Deep Dive</span>
+            <h2 class="module-title" id="mod-9-title">Workflow Orchestration, Sagas &amp; Transactional Outbox</h2>
+          </div>
+          <span class="inspector-badge">No 2PC Required</span>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Transactional Outbox (Dual-Write Fix)</h4>
+            <p>Never update a SQL database and publish to Kafka in two uncoordinated calls. Write both the business row and an <code>outbox</code> row inside <strong>one local ACID DB transaction</strong>, then let Debezium or a polling relay publish to Kafka.</p>
+          </div>
+          <div class="concept-box">
+            <h4>Saga: Choreography vs. Orchestration</h4>
+            <p><strong>Choreography:</strong> Services react to domain events (<code>OrderPlaced &rarr; PaymentCharged</code>). <strong>Orchestration:</strong> A durable engine (<strong>Temporal</strong>, AWS Step Functions) drives step order, timers, retries, and compensating rollbacks.</p>
+          </div>
+        </div>
+
+        <div class="callout-banner ops">
+          <strong>Non-Blocking Retry Topics &amp; DLQ:</strong> Never block a Kafka partition retrying a bad record in-place. Route transient errors to delayed retry topics (<code>orders.retry-1m</code>) and unrecoverable poison pills to <code>orders.dlq</code> for inspection and replay.
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Atomic local writes + compensations replace fragile 2PC locks.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-9" aria-pressed="false">Mark Module 9 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 10: INTERNAL SECURITY & OPS -->
+      <section class="module-card ops-card" id="mod-10" aria-labelledby="mod-10-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow ops">Part III · Module 10 of 11 · Operations</span>
+            <h2 class="module-title" id="mod-10-title">Internal Security, Observability &amp; Reliability Ops</h2>
+          </div>
+          <span class="inspector-badge">Zero-Trust Internal</span>
+        </div>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <h4>Internal AuthN / AuthZ</h4>
+            <ul>
+              <li><strong>mTLS</strong> / SPIFFE for service-to-service identity.</li>
+              <li><strong>SASL/SCRAM or OAuthBEARER + ACLs</strong> for Kafka broker access.</li>
+              <li>HMAC signatures for outbound partner webhooks.</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>Async Observability Signals</h4>
+            <ul>
+              <li><strong>Consumer Lag</strong> &amp; queue depth (primary backlog signal).</li>
+              <li><strong>DLQ count &amp; retry rate</strong> (silent failure detection).</li>
+              <li>Propagate W3C <code>traceparent</code> inside message headers.</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>Platform &amp; Control Plane</h4>
+            <ul>
+              <li>Kubernetes orchestrators, CronJobs, and HPA/KEDA autoscaling by lag.</li>
+              <li>Backup/WAL archiving and chaos/failover drills for RTO/RPO.</li>
+              <li>Automated CI/CD and schema registry compatibility checks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Zero-trust internal auth + lag/DLQ alerting keep backends safe.</span>
+          <button type="button" class="btn complete-btn" data-complete="mod-10" aria-pressed="false">Mark Module 10 Complete</button>
+        </div>
+      </section>
+
+      <!-- MODULE 11: MIRRORING & SUMMARY MATRIX -->
+      <section class="module-card ops-card" id="mod-11" aria-labelledby="mod-11-title">
+        <div class="module-header">
+          <div>
+            <span class="eyebrow ops">Part III · Module 11 of 11 · Reference</span>
+            <h2 class="module-title" id="mod-11-title">How Both Ladders Mirror &amp; Backend Stack Catalog</h2>
+          </div>
+          <span class="inspector-badge">Quick Lookup</span>
+        </div>
+
+        <div class="concept-grid cols-3">
+          <div class="concept-box">
+            <span class="eyebrow">Low Complexity</span>
+            <h4>Stateless &amp; Single-Boundary</h4>
+            <p><strong>User-Facing:</strong> Static/CDN, OLTP<br><strong>Backend:</strong> Internal OLTP, Point-to-Point RPC</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow" style="color:var(--warning);">Mid Complexity</span>
+            <h4>Fan-Out &amp; Bounded Async</h4>
+            <p><strong>User-Facing:</strong> Search, Async Jobs, Multipart Upload<br><strong>Backend:</strong> Fan-Out, Batch/ETL, Event-Driven, Sagas</p>
+          </div>
+          <div class="concept-box">
+            <span class="eyebrow" style="color:var(--danger);">High Complexity</span>
+            <h4>Unbounded &amp; Distributed</h4>
+            <p><strong>User-Facing:</strong> Push/SSE, Media Streaming, WebRTC Duplex<br><strong>Backend:</strong> Stateful Stream Processing, Control Plane / Fleet Sync</p>
+          </div>
+        </div>
+
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr><th>Backend Category</th><th>Primary Pattern / Stack</th><th>Core Responsibility</th><th>Typical Protocol / Tool</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Internal RPC</strong></td><td>Service-to-Service Sync</td><td>Immediate internal queries &amp; checks</td><td>gRPC (HTTP/2+Protobuf), REST, Envoy mTLS</td></tr>
+              <tr><td><strong>Event Backbone</strong></td><td>Producer &rarr; Kafka &rarr; Consumer</td><td>Durable async event log, fan-out, replay</td><td>Kafka binary TCP (9092), KRaft, ISR</td></tr>
+              <tr><td><strong>Work Queues</strong></td><td>Competing Background Workers</td><td>Disposable async jobs &amp; task delegation</td><td>RabbitMQ (AMQP), Amazon SQS</td></tr>
+              <tr><td><strong>Stream Compute</strong></td><td>Continuous Stateful Processing</td><td>Real-time windowing, joins, aggregations</td><td>Kafka Streams, Apache Flink</td></tr>
+              <tr><td><strong>Batch Compute</strong></td><td>Scheduled / Cron Processing</td><td>Bulk reconciliation, billing, backfills</td><td>Spring Batch, Spark, K8s CronJob, Airflow</td></tr>
+              <tr><td><strong>Data Pipelines</strong></td><td>CDC, CQRS &amp; ETL/ELT</td><td>Sync OLTP DBs to search, cache &amp; warehouse</td><td>Debezium, Kafka Connect, Redis, Elasticsearch</td></tr>
+              <tr><td><strong>Workflows</strong></td><td>Saga &amp; Transactional Outbox</td><td>Multi-service consistency without 2PC</td><td>Temporal, Step Functions, Outbox + DLQ</td></tr>
+              <tr><td><strong>Ops &amp; Security</strong></td><td>Zero-Trust &amp; Async Telemetry</td><td>Service auth, lag scaling, tracing</td><td>mTLS, SASL, OpenTelemetry, Prometheus, KEDA</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer">
+          <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Consolidated from user_facing_application_categories.html &amp; non_user_facing_architecture.html.</span>
+          <button type="button" class="btn btn-primary complete-btn" data-complete="mod-11" aria-pressed="false">Complete Guide</button>
+        </div>
+      </section>
+
+      <nav class="module-pager" id="module-pager" aria-label="Module Navigation">
+        <button type="button" class="btn" id="mod-prev-btn">&larr; Previous</button>
+        <span class="module-pager-info" id="mod-pager-info">Module 1 of 11</span>
+        <button type="button" class="btn btn-primary" id="mod-next-btn">Next &rarr;</button>
+      </nav>
+
+      <footer class="doc-footer">
+        <span>EngHub · Knowledge Base Document</span>
+        <span>application_categories_unified.html</span>
+      </footer>
+    </main>
   </div>
 
   <script>
-    (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav-link'));
-      var sections = links
-        .map(function (l) { return document.getElementById(l.getAttribute('data-section')); })
-        .filter(Boolean);
+    const MODULE_ORDER = ['mod-1','mod-2','mod-3','mod-4','mod-5','mod-6','mod-7','mod-8','mod-9','mod-10','mod-11'];
+    const state = { theme: 'dark', tocCollapsed: false, viewMode: 'single', activeModule: 'mod-1', completed: new Set() };
 
-      function setActive(id) {
-        links.forEach(function (l) {
-          l.classList.toggle('is-active', l.getAttribute('data-section') === id);
-        });
-      }
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      try { localStorage.setItem('enghub-theme', theme); } catch (_) {}
+    }
 
-      if ('IntersectionObserver' in window && sections.length) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) setActive(e.target.id);
-          });
-        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-        sections.forEach(function (s) { obs.observe(s); });
+    function updateProgressUI() {
+      const total = MODULE_ORDER.length;
+      const count = state.completed.size;
+      document.getElementById('progress-label').textContent = `${count} / ${total} Modules`;
+      document.getElementById('progress-fill').style.width = `${Math.round((count / total) * 100)}%`;
+      document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('is-done', state.completed.has(l.dataset.mod)));
+      document.querySelectorAll('.complete-btn').forEach(b => {
+        const mod = b.dataset.complete;
+        const done = state.completed.has(mod);
+        b.classList.toggle('is-active', done);
+        b.setAttribute('aria-pressed', done ? 'true' : 'false');
+        const num = MODULE_ORDER.indexOf(mod) + 1;
+        b.textContent = mod === 'mod-11' ? (done ? 'Guide Completed ✓' : 'Complete Guide') : (done ? 'Completed ✓' : `Mark Module ${num} Complete`);
+      });
+    }
+
+    function applyModuleView(doScroll = true) {
+      const isSingle = state.viewMode === 'single';
+      const modeBtn = document.getElementById('view-mode-btn');
+      if (modeBtn) {
+        modeBtn.textContent = isSingle ? 'Single Module' : 'All Modules';
+        modeBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
+        modeBtn.classList.toggle('is-active', isSingle);
       }
-      setActive('overview');
-    })();
+      MODULE_ORDER.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-hidden-mod', isSingle && id !== state.activeModule);
+      });
+      document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('is-current', l.dataset.mod === state.activeModule));
+      const pager = document.getElementById('module-pager');
+      if (pager) {
+        pager.style.display = isSingle ? 'flex' : 'none';
+        const idx = MODULE_ORDER.indexOf(state.activeModule);
+        document.getElementById('mod-prev-btn').disabled = idx <= 0;
+        document.getElementById('mod-next-btn').disabled = idx >= MODULE_ORDER.length - 1;
+        document.getElementById('mod-pager-info').textContent = `Module ${idx + 1} of ${MODULE_ORDER.length}`;
+      }
+      if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showModule(modId, doScroll = true) {
+      if (!MODULE_ORDER.includes(modId)) return;
+      state.activeModule = modId;
+      try { history.replaceState(null, '', '#' + modId); } catch (_) {}
+      applyModuleView(doScroll);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try { const s = localStorage.getItem('enghub-theme'); if (s === 'light' || s === 'dark') state.theme = s; } catch (_) {}
+      applyTheme(state.theme);
+      const h = (location.hash || '').replace(/^#/, '');
+      if (MODULE_ORDER.includes(h)) state.activeModule = h;
+      applyModuleView(false);
+      updateProgressUI();
+
+      document.querySelectorAll('.toc-link').forEach(l => l.addEventListener('click', e => {
+        const mod = l.dataset.mod;
+        if (state.viewMode === 'single') { e.preventDefault(); showModule(mod, true); } else { state.activeModule = mod; }
+      }));
+      document.querySelectorAll('.complete-btn').forEach(b => b.addEventListener('click', () => {
+        const m = b.dataset.complete;
+        if (state.completed.has(m)) state.completed.delete(m); else state.completed.add(m);
+        updateProgressUI();
+      }));
+      document.getElementById('view-mode-btn')?.addEventListener('click', () => { state.viewMode = state.viewMode === 'single' ? 'all' : 'single'; applyModuleView(false); });
+      document.getElementById('toc-toggle-btn')?.addEventListener('click', () => {
+        state.tocCollapsed = !state.tocCollapsed;
+        document.getElementById('layout-shell').classList.toggle('toc-collapsed', state.tocCollapsed);
+        const btn = document.getElementById('toc-toggle-btn');
+        btn.textContent = state.tocCollapsed ? 'Show Side Menu' : 'Hide Side Menu';
+        btn.setAttribute('aria-expanded', state.tocCollapsed ? 'false' : 'true');
+      });
+      document.getElementById('theme-toggle')?.addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+      document.getElementById('mod-prev-btn')?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(state.activeModule); if (i > 0) showModule(MODULE_ORDER[i - 1], true); });
+      document.getElementById('mod-next-btn')?.addEventListener('click', () => { const i = MODULE_ORDER.indexOf(state.activeModule); if (i < MODULE_ORDER.length - 1) showModule(MODULE_ORDER[i + 1], true); });
+    });
   </script>
 </body>
 </html>
