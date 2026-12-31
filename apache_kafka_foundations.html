@@ -917,6 +917,68 @@ producer.flush()</pre>
           </table>
         </div>
 
+        <h3 style="font-size:15.5px;">Under the Hood: Wire Exchange, Batching &amp; Discrete vs. Stream Shape</h3>
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h4>Producer &rarr; Broker (<code>PRODUCE</code>)</h4>
+            <ul>
+              <li><strong>Persistent TCP &ne; MEP:</strong> Reusing one TCP socket is the <em>connection lifetime</em>, not the exchange pattern.</li>
+              <li><strong>Pattern:</strong> <strong>One-Way</strong> (<code>acks=0</code>) or <strong>Request-Response</strong> (<code>acks=1</code> / <code>acks=all</code>) with pipelined in-flight requests tracked by correlation ID.</li>
+              <li><strong>Batching (<code>RecordBatch</code>):</strong> Records targeting the same partition are buffered in memory until <code>batch.size</code> (default 16 KiB) or <code>linger.ms</code> triggers a flush.</li>
+              <li><strong>Discrete on the Wire:</strong> Each <code>ProducerRecord</code> is a discrete payload (<code>key</code>, <code>value</code>, <code>timestamp</code>, <code>headers</code>) packed inside a bounded <code>PRODUCE</code> request.</li>
+            </ul>
+          </div>
+          <div class="concept-box">
+            <h4>Broker &rarr; Consumer (<code>FETCH</code>)</h4>
+            <ul>
+              <li><strong>Pattern:</strong> Always <strong>Request-Response (Client Pull)</strong> via long-polling <code>FETCH</code> RPCs&mdash;the broker never pushes unprompted.</li>
+              <li><strong>Batching on Read:</strong> The broker returns a <strong>batch of discrete records</strong> (bounded by <code>fetch.min.bytes</code>, <code>fetch.max.bytes</code>, and <code>max.poll.records</code>) in one response.</li>
+              <li><strong>Discrete vs. Stream:</strong> Each fetched item is a discrete <code>ConsumerRecord</code> (with its assigned <code>offset</code>); polling consecutive batches creates a continuous stream over time.</li>
+              <li><strong>Offset Commit:</strong> Sent as a separate <code>OffsetCommit</code> Request-Response RPC to <code>__consumer_offsets</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <pre class="code-block">// Example 1: Producer grouping 3 discrete calls into per-partition RecordBatches
+// (assuming order-1042 -> P0, order-2001 -> P1; batch.size=16384, linger.ms=5)
+producer.send(new ProducerRecord&lt;&gt;("orders", "order-1042", "{"event":"OrderPlaced","total":49.99}"));
+producer.send(new ProducerRecord&lt;&gt;("orders", "order-2001", "{"event":"OrderPlaced","total":19.00}"));
+producer.send(new ProducerRecord&lt;&gt;("orders", "order-1042", "{"event":"PaymentAuthorized","total":49.99}"));
+
+// In-memory RecordBatches flushed in ONE PRODUCE request (correlation_id=7, acks=all):
+{
+  "request": "PRODUCE",
+  "correlation_id": 7,
+  "acks": "all",
+  "topics": [{
+    "name": "orders",
+    "partitions": [
+      { "index": 0, "record_batch": [
+          { "key": "order-1042", "value": "{"event":"OrderPlaced","total":49.99}" },
+          { "key": "order-1042", "value": "{"event":"PaymentAuthorized","total":49.99}" }
+      ]},
+      { "index": 1, "record_batch": [
+          { "key": "order-2001", "value": "{"event":"OrderPlaced","total":19.00}" }
+      ]}
+    ]
+  }]
+}
+
+// Example 2: Consumer long-polling FETCH response (one batch of discrete records)
+{
+  "response": "FETCH",
+  "correlation_id": 42,
+  "topics": [{
+    "name": "orders",
+    "partitions": [
+      { "index": 0, "high_watermark": 2, "records": [
+          { "offset": 0, "key": "order-1042", "value": "{"event":"OrderPlaced","total":49.99}" },
+          { "offset": 1, "key": "order-1042", "value": "{"event":"PaymentAuthorized","total":49.99}" }
+      ]}
+    ]
+  }]
+}</pre>
+
         <div class="module-footer">
           <span class="mono" style="font-size: 12px; color: var(--on-surface-muted);">Key Takeaway: Custom binary TCP (9092) + zero-copy underpins Kafka's communication stack.</span>
           <button type="button" class="btn complete-btn" data-complete="mod-6" aria-pressed="false">Mark Module 6 Complete</button>
