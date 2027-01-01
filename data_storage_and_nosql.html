@@ -81,22 +81,118 @@
           
         <aside class="hidden lg:block w-64 shrink-0 sticky top-20 self-start rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-4 space-y-1 text-sm">
           <div class="px-2.5 pb-2 mb-1 border-b border-slate-200 dark:border-[#243047] text-[11px] font-mono uppercase tracking-wider text-slate-400">Sections</div>
-          <a href="#s1" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">01. Landscape &amp; Terms</a>
-          <a href="#s2" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">02. Data Shapes</a>
-          <a href="#s3" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">03. Key-Value (K/V)</a>
-          <a href="#s4" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">04. Document Stores</a>
-          <a href="#s5" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">05. Object Storage</a>
-          <a href="#s6" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">06. Search Engines</a>
-          <a href="#s7" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">07. Other NoSQL</a>
+          <a href="#s1" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">01. Persistence &amp; State Patterns</a>
+          <a href="#s2" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">02. Landscape &amp; Terms</a>
+          <a href="#s3" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">03. Data Shapes</a>
+          <a href="#s4" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">04. Key-Value (K/V)</a>
+          <a href="#s5" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">05. Document Stores</a>
+          <a href="#s6" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">06. Object Storage</a>
+          <a href="#s7" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">07. Search Engines</a>
+          <a href="#s8" class="block px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-[#1a2234] font-medium">08. Other NoSQL</a>
         </aside>
         
           <main class="flex-1 min-w-0 space-y-10">
             
 
-    <!-- Section 1: Storage Landscape & Look-Alike Terms -->
-    <section id="s1" class="space-y-5 scroll-mt-20">
+    <!-- Section 1: Persistence & State Management Patterns -->
+    <section id="s1" class="space-y-6 scroll-mt-20 pb-8">
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+          <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">01</span>
+          Persistence &amp; State Management Patterns
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          While storage engines define <em>where and how bytes are saved</em>, persistence patterns define <em>how your application models, mutates, reads, and publishes state over time</em>. They are distinct from communication patterns (MEPs), which govern how services exchange messages across a boundary.
+        </p>
+      </div>
+
+      <!-- Comparison Table: CRUD vs. Event Sourcing -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926]">
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs font-mono uppercase bg-slate-100 dark:bg-[#1a2234] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-[#243047]">
+            <tr>
+              <th class="px-4 py-3">Dimension</th>
+              <th class="px-4 py-3">CRUD / State-in-Place</th>
+              <th class="px-4 py-3">Event Sourcing (Append-Only Log)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-[#243047]">
+            <tr>
+              <td class="px-4 py-3 font-semibold">Source of Truth</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Current snapshot row/document overwritten in place</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Ordered sequence of immutable domain facts</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">History / Audit Trail</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Lost unless you maintain a separate audit table</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Built in natively; full temporal replay ("state as of T")</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Write Path</td>
+              <td class="px-4 py-3 font-mono text-xs">UPDATE accounts SET balance = 80 WHERE id = 1;</td>
+              <td class="px-4 py-3 font-mono text-xs">APPEND AccountOpened(100), MoneyWithdrawn(20)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Read Path</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Direct lookup (fast, simple)</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Replay events or query a projected read model (CQRS)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">Schema Evolution</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Standard migrations (<code>ALTER TABLE</code>)</td>
+              <td class="px-4 py-3 text-slate-600 dark:text-slate-300">Harder: historical events are immutable (requires upcasters/versioning)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4 Core Patterns Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400">Append-Only Persistence</div>
+          <h3 class="font-semibold text-base">Event Sourcing</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Records every state change as an immutable event in an append-only log instead of overwriting current state. Best for ledgers, order lifecycles, and regulated audit domains where <em>how</em> state changed matters as much as the current value.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-blue-600 dark:text-[#60a5fa]">Replay Optimization</div>
+          <h3 class="font-semibold text-base">Snapshots</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            For long-lived entities with thousands of events, periodically persist a materialized state snapshot at offset <em>N</em>. Recovery loads the latest snapshot and replays only events after <em>N</em>—keeping reconstruction time bounded.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-purple-600 dark:text-purple-400">Read / Write Separation</div>
+          <h3 class="font-semibold text-base">CQRS (Command Query Responsibility Segregation)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Separates the write model (optimized for invariants and transactions) from one or more read-optimized projections (SQL views, Redis caches, or OpenSearch indexes) updated asynchronously—typically introducing eventual consistency on reads.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] p-5 space-y-2">
+          <div class="text-xs font-mono uppercase text-amber-600 dark:text-amber-400">Persistence ↔ Messaging Bridge</div>
+          <h3 class="font-semibold text-base">Transactional Outbox &amp; CDC</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Solves the <em>dual-write problem</em> when using a CRUD database with a broker (e.g., Kafka): commit business state and an outbox event row in <strong>one local DB transaction</strong>, then relay or stream changes via CDC (e.g., Debezium) to downstream consumers and search indexes.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#60a5fa]/30 bg-[#60a5fa]/5 dark:bg-[#131926] p-5 space-y-2">
+        <div class="text-xs font-mono uppercase font-semibold text-blue-600 dark:text-[#60a5fa]">Quick Placement Rule</div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          Use <strong>CRUD / State-in-Place</strong> by default for standard applications. Add <strong>Transactional Outbox / CDC</strong> when you only need reliable event publishing to Kafka or OpenSearch. Reach for <strong>Event Sourcing + CQRS + Snapshots</strong> only when immutable history, temporal queries, or strict auditability justify the extra operational complexity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Storage Landscape & Look-Alike Terms -->
+    <section id="s2" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">01</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">02</span>
         The Storage Landscape &amp; Look-Alike Terms
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -155,10 +251,10 @@
       </div>
     </section>
 
-    <!-- Section 2: Structured vs Semi-Structured vs Unstructured -->
-    <section id="s2" class="space-y-5 scroll-mt-20">
+    <!-- Section 3: Structured vs Semi-Structured vs Unstructured -->
+    <section id="s3" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">02</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">03</span>
         Structured vs. Semi-Structured vs. Unstructured Data
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -191,10 +287,10 @@
 { "_id": "prod_2", "title": "MacBook Pro", "price": 1999.00, "specs": { "chip": "M4", "ramGb": 24 } }</code></pre>
     </section>
 
-    <!-- Section 3: Key-Value (K/V) Databases -->
-    <section id="s3" class="space-y-5 scroll-mt-20">
+    <!-- Section 4: Key-Value (K/V) Databases -->
+    <section id="s4" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">03</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">04</span>
         Key-Value (K/V) Databases
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -220,10 +316,10 @@
       </div>
     </section>
 
-    <!-- Section 4: Document Databases / Document Stores -->
-    <section id="s4" class="space-y-5 scroll-mt-20">
+    <!-- Section 5: Document Databases / Document Stores -->
+    <section id="s5" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">04</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">05</span>
         Document Databases / Document Stores
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -282,10 +378,10 @@
       </div>
     </section>
 
-    <!-- Section 5: Object Storage -->
-    <section id="s5" class="space-y-5 scroll-mt-20">
+    <!-- Section 6: Object Storage -->
+    <section id="s6" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">05</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">06</span>
         Object Storage (AWS S3 / GCS / Azure Blob)
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -308,10 +404,10 @@
       </div>
     </section>
 
-    <!-- Section 6: Search & Analytics Engines -->
-    <section id="s6" class="space-y-5 scroll-mt-20">
+    <!-- Section 7: Search & Analytics Engines -->
+    <section id="s7" class="space-y-5 scroll-mt-20">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">06</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">07</span>
         Search &amp; Analytics Engines (OpenSearch / Elasticsearch)
       </h2>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -340,10 +436,10 @@
       </p>
     </section>
 
-    <!-- Section 7: Other NoSQL Families -->
-    <section id="s7" class="space-y-4 scroll-mt-20 pb-8">
+    <!-- Section 8: Other NoSQL Families -->
+    <section id="s8" class="space-y-4 scroll-mt-20 pb-8">
       <h2 class="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">07</span>
+        <span class="text-sm font-mono text-blue-600 dark:text-[#60a5fa]">08</span>
         Other NoSQL Families (Next to Explore)
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
@@ -365,11 +461,9 @@
       </div>
     </section>
 
-  
-          
       <nav id="module-pager" aria-label="Section Navigation" class="flex items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-[#243047]">
         <button type="button" id="mod-prev-btn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-[#243047] bg-white dark:bg-[#131926] hover:bg-slate-100 dark:hover:bg-[#1a2234] text-sm font-medium disabled:opacity-40">&larr; Previous</button>
-        <span id="mod-pager-info" class="text-xs font-mono text-slate-500 dark:text-slate-400">Section 1 of 7</span>
+        <span id="mod-pager-info" class="text-xs font-mono text-slate-500 dark:text-slate-400">Section 1 of 8</span>
         <button type="button" id="mod-next-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 dark:bg-[#60a5fa] dark:hover:bg-blue-400 dark:text-[#0b0f17] text-white text-sm font-semibold disabled:opacity-40">Next &rarr;</button>
       </nav>
 
@@ -399,7 +493,7 @@
 
   <script>
     (function () {
-      var SECTION_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+      var SECTION_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
       var activeId = SECTION_IDS[0];
       var hash = (window.location.hash || '').replace(/^#/, '');
       if (SECTION_IDS.indexOf(hash) !== -1) activeId = hash;
