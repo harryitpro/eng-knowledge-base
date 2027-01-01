@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSearch Foundations: Taxonomy &amp; Flow</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            hub: {
+              bg: '#0b0f17',
+              surface: '#131926',
+              elevated: '#1a2234',
+              border: '#243047',
+              primary: '#60a5fa',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Base Dark Mode Theme */
+    html, body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Technical Background Grid */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(96, 165, 250, 0.07), transparent 40%),
+        radial-gradient(circle at 88% 45%, rgba(168, 85, 247, 0.06), transparent 42%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+    }
+
+    /* SVG Flow Diagram Styles */
+    .flow-edge {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .flow-edge-dashed {
+      stroke-dasharray: 6 5;
+      animation: dashMarch 1.4s linear infinite;
+    }
+
+    @keyframes dashMarch {
+      to { stroke-dashoffset: -22; }
+    }
+
+    .diagram-node {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .diagram-node .node-box {
+      fill: #0f1624;
+      stroke: #2a3954;
+      stroke-width: 1.4;
+      transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+    }
+
+    .diagram-node:hover .node-box {
+      fill: #182338;
+      stroke: #60a5fa;
+      filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.25));
+    }
+
+    .diagram-node.active-node .node-box {
+      fill: #1a2740;
+      stroke: #f8fafc;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 14px rgba(96, 165, 250, 0.42));
+    }
+
+    .dimmed {
+      opacity: 0.14 !important;
+    }
+
+    .particle {
+      filter: drop-shadow(0 0 5px currentColor);
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-method { color: #34d399; font-weight: 600; }
+    .tok-url { color: #60a5fa; }
+    .tok-key { color: #93c5fd; }
+    .tok-str { color: #fde68a; }
+    .tok-num { color: #c084fc; }
+    .tok-bool { color: #fb7185; }
+    .tok-comment { color: #64748b; font-style: italic; }
+
+    /* Single-Page View Mode */
+    .spa-section {
+      display: none;
+      animation: fadeInView 0.18s ease-out;
+    }
+    .spa-section.is-active {
+      display: block;
+    }
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sidebar Navigation Active State */
+    .sidebar-link {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .sidebar-link.active {
+      background-color: rgba(96, 165, 250, 0.12);
+      color: #60a5fa;
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    .sidebar-link.active .sidebar-num {
+      background-color: rgba(96, 165, 250, 0.22);
+      color: #60a5fa;
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #243047; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334566; }
+  </style>
+</head>
+<body class="tech-grid min-h-screen antialiased">
+
+  <!-- Mobile Top Section Bar (visible below lg) -->
+  <div class="lg:hidden sticky top-0 z-30 border-b border-[#243047] bg-[#0b0f17]/95 backdrop-blur-md px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-[#60a5fa] shrink-0"></span>
+      <span class="font-mono text-xs font-semibold text-slate-200 truncate">OpenSearch Foundations</span>
+    </div>
+    <button
+      id="mobile-sidebar-toggle"
+      type="button"
+      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#243047] bg-[#131926] text-xs font-mono text-slate-200 hover:border-[#60a5fa]/50 transition cursor-pointer"
+      aria-expanded="false"
+      aria-controls="doc-sidebar"
+    >
+      <svg class="w-3.5 h-3.5 text-[#60a5fa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+      </svg>
+      <span>Contents</span>
+    </button>
+  </div>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Left Sticky Sidebar Menu -->
+    <aside
+      id="doc-sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 lg:z-20 h-screen w-64 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-[#243047] bg-[#0e1420]/95 backdrop-blur-md flex flex-col"
+      aria-label="Document navigation"
+    >
+      <div class="px-5 py-5 border-b border-[#243047] flex items-start justify-between gap-2">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-400">Tech Foundations</div>
+          <div class="mt-1 text-sm font-bold text-white leading-snug">OpenSearch Foundations</div>
+          <div class="mt-0.5 font-mono text-[11px] text-slate-400">Taxonomy &amp; Flow · 4 Sections</div>
+        </div>
+        <button
+          id="mobile-sidebar-close"
+          type="button"
+          class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a2234]"
+          aria-label="Close contents menu"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <div>
+          <div class="px-2.5 mb-2 font-mono text-[10px] uppercase tracking-widest text-slate-500">On This Page</div>
+          <div class="space-y-1">
+            <a href="#view-overview" data-nav-section="view-overview" class="sidebar-link active flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 hover:text-white hover:bg-[#1a2234]">
+              <span class="sidebar-num w-5 h-5 rounded-md bg-[#131926] border border-[#243047] flex items-center justify-center font-mono text-[10px] text-slate-400 shrink-0">00</span>
+              <span class="truncate">Overview</span>
+            </a>
+            <a href="#section-taxonomy" data-nav-section="section-taxonomy" class="sidebar-link flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 hover:text-white hover:bg-[#1a2234]">
+              <span class="sidebar-num w-5 h-5 rounded-md bg-[#131926] border border-[#243047] flex items-center justify-center font-mono text-[10px] text-slate-400 shrink-0">01</span>
+              <span class="truncate">4-Pillar Taxonomy</span>
+            </a>
+            <a href="#section-flow" data-nav-section="section-flow" class="sidebar-link flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 hover:text-white hover:bg-[#1a2234]">
+              <span class="sidebar-num w-5 h-5 rounded-md bg-[#131926] border border-[#243047] flex items-center justify-center font-mono text-[10px] text-slate-400 shrink-0">02</span>
+              <span class="truncate">Write &amp; Read Flow</span>
+            </a>
+            <a href="#section-usage" data-nav-section="section-usage" class="sidebar-link flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 hover:text-white hover:bg-[#1a2234]">
+              <span class="sidebar-num w-5 h-5 rounded-md bg-[#131926] border border-[#243047] flex items-center justify-center font-mono text-[10px] text-slate-400 shrink-0">03</span>
+              <span class="truncate">Query DSL &amp; Ops</span>
+            </a>
+            <a href="#section-guidance" data-nav-section="section-guidance" class="sidebar-link flex items-center gap-2.5 px-2.5 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 hover:text-white hover:bg-[#1a2234]">
+              <span class="sidebar-num w-5 h-5 rounded-md bg-[#131926] border border-[#243047] flex items-center justify-center font-mono text-[10px] text-slate-400 shrink-0">04</span>
+              <span class="truncate">When to Use vs. Avoid</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-[#243047]/80">
+          <div class="px-2.5 mb-2 font-mono text-[10px] uppercase tracking-widest text-slate-500">Quick Filters</div>
+          <div class="space-y-1 text-[11px] font-mono">
+            <button type="button" data-jump-tax="cluster" class="w-full text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-[#60a5fa] hover:bg-[#1a2234] transition cursor-pointer">→ Cluster &amp; Node Roles</button>
+            <button type="button" data-jump-tax="storage" class="w-full text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-[#1a2234] transition cursor-pointer">→ Storage &amp; Shards</button>
+            <button type="button" data-jump-tax="search" class="w-full text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-emerald-300 hover:bg-[#1a2234] transition cursor-pointer">→ Text Analysis</button>
+            <button type="button" data-jump-tax="lifecycle" class="w-full text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-[#1a2234] transition cursor-pointer">→ Refresh / Flush / ISM</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="px-5 py-3.5 border-t border-[#243047] text-[10px] font-mono text-slate-500">
+        Engine: Apache Lucene · NRT
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="flex-1 min-w-0">
+      <div id="page-top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-14">
+
+    <section id="view-overview" class="spa-section is-active space-y-6">
+    <!-- =================================================================== -->
+    <!-- PAGE HEADER                                                         -->
+    <!-- =================================================================== -->
+    <header class="border-b border-[#243047] pb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/10 border border-[#60a5fa]/35 text-[#60a5fa] font-mono text-[11px] uppercase tracking-[0.14em] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
+        Tech Foundations · Search &amp; Analytics
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        OpenSearch Foundations: Taxonomy &amp; Flow
+      </h1>
+      <p class="mt-3 text-base text-slate-400 max-w-3xl leading-relaxed">
+        A vendor-neutral reference covering OpenSearch cluster taxonomy, storage internals, distributed write/read execution flows, and practical Query DSL patterns for full-text search, faceted filtering, and log analytics.
+      </p>
+
+      <!-- Quick Architecture Strip -->
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="rounded-xl bg-[#131926] border border-[#243047] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#60a5fa]">Core Engine</div>
+          <div class="mt-1 font-semibold text-slate-100">Apache Lucene Segments</div>
+        </div>
+        <div class="rounded-xl bg-[#131926] border border-[#243047] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400">Data Model</div>
+          <div class="mt-1 font-semibold text-slate-100">Typed JSON Documents</div>
+        </div>
+        <div class="rounded-xl bg-[#131926] border border-[#243047] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-purple-400">Query API</div>
+          <div class="mt-1 font-semibold text-slate-100">REST + Query DSL</div>
+        </div>
+        <div class="rounded-xl bg-[#131926] border border-[#243047] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-amber-400">Visibility</div>
+          <div class="mt-1 font-semibold text-slate-100">Near Real-Time (NRT)</div>
+        </div>
+      </div>
+    </header>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <button type="button" data-nav-section="section-taxonomy" class="text-left rounded-2xl bg-[#131926] border border-[#243047] hover:border-[#60a5fa]/50 p-5 transition cursor-pointer">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#60a5fa]">01 · Taxonomy</div>
+          <div class="mt-1 text-base font-semibold text-white">4-Pillar OpenSearch Taxonomy</div>
+          <div class="mt-1 text-xs text-slate-400">Cluster roles, storage hierarchy, text analysis, and lifecycle ops.</div>
+        </button>
+        <button type="button" data-nav-section="section-flow" class="text-left rounded-2xl bg-[#131926] border border-[#243047] hover:border-purple-400/50 p-5 transition cursor-pointer">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-purple-400">02 · Flow Diagram</div>
+          <div class="mt-1 text-base font-semibold text-white">Write &amp; Read Flow</div>
+          <div class="mt-1 text-xs text-slate-400">Interactive dual-lane animated SVG diagram with node inspector.</div>
+        </button>
+        <button type="button" data-nav-section="section-usage" class="text-left rounded-2xl bg-[#131926] border border-[#243047] hover:border-emerald-400/50 p-5 transition cursor-pointer">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">03 · Operations</div>
+          <div class="mt-1 text-base font-semibold text-white">Query DSL &amp; Ops Guide</div>
+          <div class="mt-1 text-xs text-slate-400">Mappings, _bulk indexing, bool queries, and aggregations.</div>
+        </button>
+        <button type="button" data-nav-section="section-guidance" class="text-left rounded-2xl bg-[#131926] border border-[#243047] hover:border-amber-400/50 p-5 transition cursor-pointer">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-amber-400">04 · Guidance</div>
+          <div class="mt-1 text-base font-semibold text-white">When to Use vs. Avoid</div>
+          <div class="mt-1 text-xs text-slate-400">Fit assessment across search, analytics, OLTP, and metrics.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: FILTERABLE 4-PILLAR OPENSEARCH TAXONOMY                  -->
+    <!-- =================================================================== -->
+    <section id="section-taxonomy" class="spa-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-[#60a5fa] mb-1">Section 01</div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">4-Pillar OpenSearch Taxonomy</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Filter the core concepts across cluster roles, storage hierarchy, text indexing internals, and lifecycle operations.
+          </p>
+        </div>
+
+        <!-- Pillar Filter Buttons -->
+        <div
+          class="inline-flex flex-wrap items-center gap-1.5 bg-[#131926] border border-[#243047] rounded-xl p-1"
+          role="group"
+          aria-label="Filter taxonomy pillars"
+        >
+          <button type="button" data-tax-filter="all" class="tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40 transition cursor-pointer">All</button>
+          <button type="button" data-tax-filter="cluster" class="tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Cluster</button>
+          <button type="button" data-tax-filter="storage" class="tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Storage</button>
+          <button type="button" data-tax-filter="search" class="tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Search</button>
+          <button type="button" data-tax-filter="lifecycle" class="tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer">Lifecycle</button>
+        </div>
+      </div>
+
+      <div id="taxonomy-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Pillar 1: Cluster & Node Roles -->
+        <article data-tax-category="cluster" class="tax-card rounded-2xl bg-[#131926] border border-[#243047] hover:border-[#60a5fa]/50 transition p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#243047]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-[#60a5fa]/15 border border-[#60a5fa]/35 flex items-center justify-center text-[#60a5fa] font-mono text-xs font-bold">01</span>
+              <h3 class="text-base font-semibold text-white">Cluster &amp; Node Roles</h3>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#60a5fa]/10 text-[#60a5fa] border border-[#60a5fa]/25">Cluster</span>
+          </div>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="text-slate-400 font-mono text-[10.5px] uppercase border-b border-[#243047]">
+                  <th class="pb-2 pr-3 font-medium">Node Role</th>
+                  <th class="pb-2 font-medium">Responsibility</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#243047]/60 text-slate-300">
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono text-[#60a5fa] whitespace-nowrap">Cluster Manager</td>
+                  <td class="py-2.5">Manages cluster state, node membership, index creation, and shard allocation (deploy 3 dedicated nodes for quorum).</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono text-[#60a5fa] whitespace-nowrap">Data Node</td>
+                  <td class="py-2.5">Holds primary and replica shards, executes indexing, CRUD, full-text queries, and aggregations.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono text-[#60a5fa] whitespace-nowrap">Ingest Node</td>
+                  <td class="py-2.5">Runs pre-indexing transformation pipelines (parse, enrich, normalize, drop/rename fields) before writing to shards.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono text-[#60a5fa] whitespace-nowrap">Coordinating Node</td>
+                  <td class="py-2.5">Acts as a smart request router: scatters search/bulk requests to relevant shards and gathers/merges final results.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Pillar 2: Storage & Data Hierarchy -->
+        <article data-tax-category="storage" class="tax-card rounded-2xl bg-[#131926] border border-[#243047] hover:border-purple-500/50 transition p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#243047]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-purple-300 font-mono text-xs font-bold">02</span>
+              <h3 class="text-base font-semibold text-white">Storage &amp; Data Hierarchy</h3>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-400/25">Storage</span>
+          </div>
+          <p class="mt-3 text-xs text-slate-400">
+            Data is addressed logically at the index level and persisted physically as immutable Lucene segments inside shards:
+          </p>
+          <div class="mt-3 space-y-2 font-mono text-xs">
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0b0f17] border border-[#243047]">
+              <span class="text-purple-300 font-semibold w-28 shrink-0">Index</span>
+              <span class="text-slate-300 font-sans">Logical namespace grouping documents with a shared schema/mapping (often behind an alias).</span>
+            </div>
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0b0f17] border border-[#243047] ml-3">
+              <span class="text-[#60a5fa] font-semibold w-28 shrink-0">Document</span>
+              <span class="text-slate-300 font-sans">Single JSON record containing typed fields (<code class="font-mono text-slate-100">text</code>, <code class="font-mono text-slate-100">keyword</code>, <code class="font-mono text-slate-100">date</code>, <code class="font-mono text-slate-100">integer</code>).</span>
+            </div>
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0b0f17] border border-[#243047] ml-6">
+              <span class="text-emerald-300 font-semibold w-28 shrink-0">Primary Shard</span>
+              <span class="text-slate-300 font-sans">Owning Apache Lucene instance that validates and executes every write first.</span>
+            </div>
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0b0f17] border border-[#243047] ml-6">
+              <span class="text-teal-300 font-semibold w-28 shrink-0">Replica Shard</span>
+              <span class="text-slate-300 font-sans">Redundant copy placed on a different node for high availability and parallel read scaling.</span>
+            </div>
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0b0f17] border border-[#243047] ml-9">
+              <span class="text-amber-300 font-semibold w-28 shrink-0">Lucene Segment</span>
+              <span class="text-slate-300 font-sans">Immutable inverted-index file on disk; deletes mark tombstones until background merge.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 3: Text Analysis & Indexing Internals -->
+        <article data-tax-category="search" class="tax-card rounded-2xl bg-[#131926] border border-[#243047] hover:border-emerald-500/50 transition p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#243047]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 font-mono text-xs font-bold">03</span>
+              <h3 class="text-base font-semibold text-white">Text Analysis &amp; Indexing Internals</h3>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">Search</span>
+          </div>
+
+          <!-- Analyzer Chain -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span class="px-2.5 py-1.5 rounded-lg bg-[#0b0f17] border border-[#243047] text-slate-200">Char Filter</span>
+            <span class="text-emerald-400">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-[#0b0f17] border border-[#243047] text-slate-200">Tokenizer</span>
+            <span class="text-emerald-400">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-[#0b0f17] border border-[#243047] text-slate-200">Token Filter</span>
+            <span class="text-emerald-400">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200">Inverted Index</span>
+          </div>
+
+          <dl class="mt-4 space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <dt class="font-mono text-emerald-300 font-semibold">Inverted Index</dt>
+              <dd class="mt-1 text-slate-300">Maps normalized terms to posting lists of document IDs and term positions for fast full-text search and BM25 relevance scoring.</dd>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <dt class="font-mono text-[#60a5fa] font-semibold">Doc Values</dt>
+              <dd class="mt-1 text-slate-300">On-disk columnar store generated at index time for fast sorting, aggregations, and scripts on non-analyzed fields (<code class="font-mono text-slate-100">keyword</code>, numerics).</dd>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <dt class="font-mono text-amber-300 font-semibold">Translog (WAL)</dt>
+              <dd class="mt-1 text-slate-300">Append-only write-ahead log recording uncommitted operations so writes survive node crashes before the next Lucene commit/flush.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Pillar 4: Operational & Lifecycle Concepts -->
+        <article data-tax-category="lifecycle" class="tax-card rounded-2xl bg-[#131926] border border-[#243047] hover:border-amber-500/50 transition p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#243047]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300 font-mono text-xs font-bold">04</span>
+              <h3 class="text-base font-semibold text-white">Operational &amp; Lifecycle Concepts</h3>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-400/25">Lifecycle</span>
+          </div>
+
+          <div class="mt-4 space-y-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <div class="font-mono text-amber-300 font-semibold">Refresh (Near Real-Time · default 1s)</div>
+              <div class="mt-1 text-slate-300">Moves the in-memory indexing buffer into a new Lucene segment in the OS filesystem cache, making documents searchable without an expensive fsync.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <div class="font-mono text-emerald-300 font-semibold">Flush (Durability Commit)</div>
+              <div class="mt-1 text-slate-300">Executes a full Lucene commit (fsync to disk) and truncates the Translog once all pending operations are safely persisted.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <div class="font-mono text-[#60a5fa] font-semibold">Segment Merge</div>
+              <div class="mt-1 text-slate-300">Background compaction combining many small immutable segments into larger ones while permanently purging tombstoned deletes.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0b0f17] border border-[#243047]">
+              <div class="font-mono text-purple-300 font-semibold">ISM / ILM (Index State Management)</div>
+              <div class="mt-1 text-slate-300 flex flex-wrap items-center gap-1.5">
+                Automates rollover &amp; retention policies:
+                <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 font-mono text-[10.5px]">Hot</span>
+                <span>→</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[10.5px]">Warm</span>
+                <span>→</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#60a5fa]/15 text-[#60a5fa] font-mono text-[10.5px]">Cold</span>
+                <span>→</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 font-mono text-[10.5px]">Delete</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: INTERACTIVE ANIMATED DUAL-LANE SVG FLOW DIAGRAM          -->
+    <!-- =================================================================== -->
+    <section id="section-flow" class="spa-section space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest text-purple-400 mb-1">Section 02</div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">Interactive Write &amp; Read Flow Diagram</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Animated execution trace of the <span class="text-[#60a5fa]">Write / Indexing Path</span> and the <span class="text-purple-300">Read / Search Path</span>. Click any node to inspect details.
+          </p>
+        </div>
+
+        <!-- Playback, Mode Filter & Speed Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-play-pause"
+            type="button"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#60a5fa]/15 hover:bg-[#60a5fa]/25 border border-[#60a5fa]/40 text-[#60a5fa] text-xs font-medium transition cursor-pointer"
+            aria-pressed="false"
+          >
+            <svg id="svg-pause" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <svg id="svg-play" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 5.5v13l11-6.5-11-6.5z" />
+            </svg>
+            <span id="txt-play-pause">Pause</span>
+          </button>
+
+          <div class="inline-flex rounded-lg bg-[#131926] border border-[#243047] p-0.5 text-xs font-mono" role="group" aria-label="Flow mode filter">
+            <button type="button" data-flow="both" class="flow-mode-btn px-2.5 py-1 rounded-md bg-slate-700 text-white font-semibold cursor-pointer">Both</button>
+            <button type="button" data-flow="write" class="flow-mode-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-[#60a5fa] cursor-pointer">Write Path</button>
+            <button type="button" data-flow="read" class="flow-mode-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-purple-300 cursor-pointer">Read Path</button>
+          </div>
+
+          <div class="inline-flex rounded-lg bg-[#131926] border border-[#243047] p-0.5 text-xs font-mono" role="group" aria-label="Animation speed">
+            <button type="button" data-speed="0.5" class="speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer">0.5x</button>
+            <button type="button" data-speed="1" class="speed-btn px-2.5 py-1 rounded-md bg-slate-700 text-[#60a5fa] font-semibold cursor-pointer">1x</button>
+            <button type="button" data-speed="2" class="speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer">2x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#131926] border border-[#243047] overflow-hidden shadow-[0_20px_55px_rgba(0,0,0,0.5)]">
+        <div class="w-full overflow-x-auto">
+          <svg
+            id="os-flow-svg"
+            viewBox="0 0 1240 500"
+            class="w-full min-w-[920px] h-auto block select-none"
+            role="img"
+            aria-label="OpenSearch Dual-Lane Write and Read Architecture Flow Diagram"
+          >
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#60a5fa" />
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399" />
+              </marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a855f7" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- WRITE LANE -->
+            <g class="lane-bg" data-flow="write">
+              <rect x="20" y="20" width="1200" height="220" rx="14" fill="rgba(96, 165, 250, 0.045)" stroke="rgba(96, 165, 250, 0.28)" stroke-width="1.2" />
+              <rect x="20" y="20" width="5" height="220" rx="2.5" fill="#60a5fa" />
+              <text x="38" y="46" fill="#93c5fd" font-size="11.5" font-weight="700" letter-spacing="0.08em" class="font-mono">
+                WRITE / INDEXING FLOW · CLIENT/BULK → PRIMARY (TRANSLOG + BUFFER) → REFRESH → REPLICAS → FLUSH
+              </text>
+            </g>
+
+            <!-- READ LANE -->
+            <g class="lane-bg" data-flow="read">
+              <rect x="20" y="262" width="1200" height="218" rx="14" fill="rgba(168, 85, 247, 0.045)" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.2" />
+              <rect x="20" y="262" width="5" height="218" rx="2.5" fill="#a855f7" />
+              <text x="38" y="288" fill="#d8b4fe" font-size="11.5" font-weight="700" letter-spacing="0.08em" class="font-mono">
+                READ / SEARCH FLOW · SEARCH DSL → COORDINATING → SCATTER → BM25/AGGS → GATHER TOP-K → RESPONSE
+              </text>
+            </g>
+
+            <!-- Dynamic Layers -->
+            <g id="flow-edges"></g>
+            <g id="flow-particles"></g>
+            <g id="flow-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Click-to-Inspect Node Detail Panel -->
+        <div id="node-inspector" class="border-t border-[#243047] bg-[#0e1524] px-5 py-4">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex items-center gap-2">
+                <span id="insp-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#60a5fa]/15 text-[#60a5fa] border border-[#60a5fa]/35">
+                  Node Inspector
+                </span>
+                <h3 id="insp-title" class="text-sm font-semibold text-white">Click any node in the diagram above</h3>
+              </div>
+              <p id="insp-role" class="text-xs text-slate-300 leading-relaxed">
+                Explore each stage's role, internal mechanics, and key tuning considerations.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs shrink-0 md:w-[460px]">
+              <div class="rounded-lg bg-[#0b0f17] border border-[#243047] p-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Internal Mechanics</div>
+                <div id="insp-action" class="mt-1 text-slate-200">—</div>
+              </div>
+              <div class="rounded-lg bg-[#0b0f17] border border-[#243047] p-2.5">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-amber-400">Key Tuning / Pitfall</div>
+                <div id="insp-pitfall" class="mt-1 text-slate-200">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: TABBED QUERY DSL & OPERATIONS GUIDE                      -->
+    <!-- =================================================================== -->
+    <section id="section-usage" class="spa-section space-y-6">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-400 mb-1">Section 03</div>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Query DSL &amp; Operations Guide</h2>
+        <p class="text-sm text-slate-400 mt-1">
+          Practical four-step REST workflow: define explicit mappings, bulk-index documents, execute bool queries, and compute aggregations.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#131926] border border-[#243047] overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#243047] bg-[#0e1524]">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Query DSL tabs">
+            <button type="button" data-tab="template" role="tab" aria-selected="true" class="dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40 cursor-pointer">
+              1. Template &amp; Mapping
+            </button>
+            <button type="button" data-tab="bulk" role="tab" aria-selected="false" class="dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent cursor-pointer">
+              2. _bulk Indexing
+            </button>
+            <button type="button" data-tab="search" role="tab" aria-selected="false" class="dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent cursor-pointer">
+              3. Bool Search DSL
+            </button>
+            <button type="button" data-tab="aggs" role="tab" aria-selected="false" class="dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent cursor-pointer">
+              4. Aggregations
+            </button>
+          </div>
+
+          <button
+            id="btn-copy-code"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1a2234] hover:bg-slate-700 border border-[#243047] text-slate-200 text-xs font-mono transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-[#60a5fa]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-[#090d16] overflow-x-auto">
+          <pre class="text-xs sm:text-[13px] leading-relaxed font-mono"><code id="dsl-code-content"></code></pre>
+        </div>
+        <div class="px-4 py-2.5 border-t border-[#243047] bg-[#0e1524] text-[11px] font-mono text-slate-400" id="dsl-caption"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: WHEN TO USE VS. WHEN TO AVOID OPENSEARCH                 -->
+    <!-- =================================================================== -->
+    <section id="section-guidance" class="spa-section space-y-4 pb-6">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-widest text-amber-400 mb-1">Section 04</div>
+        <h2 class="text-2xl font-bold text-white tracking-tight">When to Use vs. When to Avoid</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-emerald-500/5 border border-emerald-500/30 p-5">
+          <div class="flex items-center gap-2 text-emerald-300 font-semibold text-sm mb-3">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <span>When to Use OpenSearch</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+            <li><strong class="text-slate-100">Full-text search &amp; relevance:</strong> Tokenized queries, phrase matching, synonyms, fuzziness, and BM25 ranking.</li>
+            <li><strong class="text-slate-100">Faceted filtering &amp; discovery:</strong> Multi-attribute filters with fast bucket counts across product or content catalogs.</li>
+            <li><strong class="text-slate-100">Log &amp; event search:</strong> Near real-time keyword triage over semi-structured JSON logs with flexible schemas.</li>
+            <li><strong class="text-slate-100">Hybrid / semantic search:</strong> Combining lexical BM25 scores with vector / k-NN embedding similarity.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-amber-500/5 border border-amber-500/30 p-5">
+          <div class="flex items-center gap-2 text-amber-300 font-semibold text-sm mb-3">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <span>When to Avoid (Choose Another Store)</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside leading-relaxed">
+            <li><strong class="text-slate-100">System of record / ACID transactions:</strong> Prefer relational DBs (PostgreSQL/MySQL) for strict multi-row consistency.</li>
+            <li><strong class="text-slate-100">Heavy SQL joins &amp; OLAP analytics:</strong> Use columnar warehouses or analytical engines (e.g., ClickHouse) instead.</li>
+            <li><strong class="text-slate-100">High-cardinality numeric metrics:</strong> Use a dedicated TSDB (e.g., Prometheus) rather than indexing raw metrics as JSON.</li>
+            <li><strong class="text-slate-100">Frequent single-field updates:</strong> Immutable Lucene segments require rewriting entire documents on update.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <!-- Single-Page Prev / Next Navigation -->
+        <div id="spa-pager" class="pt-6 border-t border-[#243047] flex items-center justify-between gap-3">
+          <button id="spa-prev-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#243047] bg-[#131926] hover:border-[#60a5fa]/50 text-xs font-mono text-slate-200 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+            ← <span id="spa-prev-label">Prev</span>
+          </button>
+          <span id="spa-page-indicator" class="font-mono text-[11px] text-slate-500">1 / 5</span>
+          <button id="spa-next-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#60a5fa]/40 bg-[#60a5fa]/15 hover:bg-[#60a5fa]/25 text-xs font-mono text-[#60a5fa] disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+            <span id="spa-next-label">Next</span> →
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. Taxonomy Pillar Filtering
+       * ========================================================= */
+      document.querySelectorAll('.tax-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.taxFilter;
+          document.querySelectorAll('.tax-filter-btn').forEach((b) => {
+            b.className = 'tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer';
+          });
+          btn.className = 'tax-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40 transition cursor-pointer';
+
+          document.querySelectorAll('.tax-card').forEach((card) => {
+            const visible = filter === 'all' || card.dataset.taxCategory === filter;
+            card.classList.toggle('hidden', !visible);
+          });
+        });
+      });
+
+      /* =========================================================
+       * 2. Dual-Lane Animated SVG Flow Diagram
+       * ========================================================= */
+      const NODES = [
+        // WRITE / INDEXING FLOW
+        {
+          id: 'w-client', x: 42, y: 84, w: 150, h: 78, flow: 'write', accent: '#60a5fa',
+          badge: 'CLIENT', title: 'Client / Bulk API', subtitle: 'POST /_bulk',
+          role: 'Applications or log shippers transmit JSON documents individually or in batched NDJSON _bulk requests.',
+          action: 'Streams HTTP PUT/POST payloads targeting an index name or write alias.',
+          pitfall: 'Batch writes in 5–15 MB chunks rather than single-doc requests to avoid saturating indexing queues.'
+        },
+        {
+          id: 'w-coord', x: 234, y: 84, w: 158, h: 78, flow: 'write', accent: '#60a5fa',
+          badge: 'COORDINATING', title: 'Coordinating Node', subtitle: 'Hash route _id',
+          role: 'Receives the write request, runs optional Ingest Pipelines, and routes each document to its owning primary shard.',
+          action: 'Computes hash(routing || _id) % primary_shards to locate the exact owning Primary Shard.',
+          pitfall: 'Load-balance across multiple nodes so one coordinator does not become a CPU/network bottleneck.'
+        },
+        {
+          id: 'w-primary', x: 434, y: 74, w: 184, h: 98, flow: 'write', accent: '#60a5fa',
+          badge: 'PRIMARY SHARD', title: 'Primary Shard', subtitle: 'Translog + RAM Buffer',
+          role: 'Validates mappings, appends the operation to the disk-backed Translog (WAL) for durability, and indexes into the in-memory Lucene buffer.',
+          action: 'Writes sequentially to Translog and parses text into memory structures for the next refresh.',
+          pitfall: 'High JVM heap pressure or slow disk I/O for Translog fsyncs directly stalls indexing throughput.'
+        },
+        {
+          id: 'w-refresh', x: 660, y: 74, w: 164, h: 98, flow: 'write', accent: '#34d399',
+          badge: 'REFRESH (1s)', title: 'Refresh', subtitle: 'Lucene Segment (NRT)',
+          role: 'Moves documents from the in-memory buffer into a new immutable Lucene segment in the OS page cache, making them searchable.',
+          action: 'Opens a new IndexReader on the segment so Near Real-Time searches see fresh documents.',
+          pitfall: 'Too-frequent refreshes create thousands of tiny segments; raise refresh_interval (e.g., 30s) for bulk loads.'
+        },
+        {
+          id: 'w-replica', x: 866, y: 84, w: 162, h: 78, flow: 'write', accent: '#34d399',
+          badge: 'SYNC COPY', title: 'Replica Shards', subtitle: 'HA + read scaling',
+          role: 'Replicates indexed operations in parallel to all in-sync replica shards on other nodes before acknowledging the client.',
+          action: 'Runs the same buffer/Translog pipeline on replica nodes and confirms success.',
+          pitfall: 'Each replica adds CPU and storage overhead during writes; balance HA needs against indexing cost.'
+        },
+        {
+          id: 'w-flush', x: 1068, y: 84, w: 132, h: 78, flow: 'write', accent: '#fbbf24',
+          badge: 'DURABILITY', title: 'Flush', subtitle: 'Lucene commit',
+          role: 'Performs a full Lucene commit (fsyncing segments to durable disk storage) and truncates the old Translog.',
+          action: 'Guarantees recovery without replaying large Translog files after node restarts.',
+          pitfall: 'Triggered automatically by Translog size/age; avoid forcing manual flushes on every batch.'
+        },
+
+        // READ / SEARCH FLOW
+        {
+          id: 'r-client', x: 42, y: 332, w: 150, h: 78, flow: 'read', accent: '#a855f7',
+          badge: 'QUERY DSL', title: 'Client Search DSL', subtitle: 'POST /_search',
+          role: 'Sends structured Query DSL specifying full-text queries, cached filters, sort order, and aggregations.',
+          action: 'Issues HTTP search requests against an index, pattern (app-logs-*), or read alias.',
+          pitfall: 'Always place exact checks (term, range) inside filter context so they bypass BM25 scoring and cache.'
+        },
+        {
+          id: 'r-coord', x: 234, y: 332, w: 158, h: 78, flow: 'read', accent: '#a855f7',
+          badge: 'COORDINATOR', title: 'Coordinating Node', subtitle: 'Scatter & Gather',
+          role: 'Selects healthy primary or replica shard copies (via adaptive replica selection) and initiates the two-phase search.',
+          action: 'Fans out the Query Phase to one copy of every shard in the target index(es).',
+          pitfall: 'Deep pagination (large from + size) multiplies coordinator heap usage; use search_after instead.'
+        },
+        {
+          id: 'r-scatter', x: 434, y: 322, w: 184, h: 98, flow: 'read', accent: '#a855f7',
+          badge: 'QUERY PHASE', title: 'Scatter to Shards', subtitle: 'Primary / Replica',
+          role: 'Each participating shard searches its immutable Lucene segments in parallel across the cluster.',
+          action: 'Evaluates Inverted Index postings and Doc Values locally on each shard.',
+          pitfall: 'Over-sharding forces every query to coordinate too many small shards, hurting tail latency.'
+        },
+        {
+          id: 'r-score', x: 660, y: 322, w: 164, h: 98, flow: 'read', accent: '#a855f7',
+          badge: 'LOCAL EXEC', title: 'Local Scoring', subtitle: 'BM25 + Local Aggs',
+          role: 'Computes local BM25 relevance scores, collects the local Top-K document IDs, and builds partial aggregation buckets.',
+          action: 'Returns lightweight priority queue entries (doc ID + score) without full JSON _source.',
+          pitfall: 'Keep shard sizes balanced (typically 10–50 GB) so one slow shard does not delay the entire query.'
+        },
+        {
+          id: 'r-gather', x: 866, y: 332, w: 162, h: 78, flow: 'read', accent: '#34d399',
+          badge: 'REDUCE + FETCH', title: 'Gather & Merge', subtitle: 'Top-K + _source',
+          role: 'Merges local Top-K queues into global ranked order, combines partial aggs, and fetches _source only for winning doc IDs.',
+          action: 'Sends targeted multi-GET requests exclusively to the shards owning the final page.',
+          pitfall: 'Use _source filtering when documents are large to minimize network and JSON deserialization cost.'
+        },
+        {
+          id: 'r-resp', x: 1068, y: 332, w: 132, h: 78, flow: 'read', accent: '#34d399',
+          badge: 'HTTP 200', title: 'Response', subtitle: 'Hits + Aggs JSON',
+          role: 'Delivers the assembled search response containing ranked hits, total hit metadata, and final merged aggregations.',
+          action: 'Streams JSON back to the calling application, API gateway, or dashboard.',
+          pitfall: 'Set track_total_hits: false when exact counts above 10,000 are unnecessary to speed up queries.'
+        },
+      ];
+
+      const EDGES = [
+        // Write path
+        { from: 'w-client', to: 'w-coord', flow: 'write', color: '#60a5fa', marker: 'arr-blue', label: 'POST /_bulk' },
+        { from: 'w-coord', to: 'w-primary', flow: 'write', color: '#60a5fa', marker: 'arr-blue', label: 'hash route' },
+        { from: 'w-primary', to: 'w-refresh', flow: 'write', color: '#34d399', marker: 'arr-emerald', label: '1s refresh' },
+        { from: 'w-refresh', to: 'w-replica', flow: 'write', color: '#34d399', marker: 'arr-emerald', label: 'sync copy' },
+        { from: 'w-replica', to: 'w-flush', flow: 'write', color: '#fbbf24', marker: 'arr-amber', label: 'commit', dashed: true },
+
+        // Read path
+        { from: 'r-client', to: 'r-coord', flow: 'read', color: '#a855f7', marker: 'arr-purple', label: 'DSL' },
+        { from: 'r-coord', to: 'r-scatter', flow: 'read', color: '#a855f7', marker: 'arr-purple', label: 'scatter' },
+        { from: 'r-scatter', to: 'r-score', flow: 'read', color: '#a855f7', marker: 'arr-purple', label: 'local exec' },
+        { from: 'r-score', to: 'r-gather', flow: 'read', color: '#34d399', marker: 'arr-emerald', label: 'Top-K IDs' },
+        { from: 'r-gather', to: 'r-resp', flow: 'read', color: '#34d399', marker: 'arr-emerald', label: 'JSON' },
+      ];
+
+      const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
+      const edgesG = document.getElementById('flow-edges');
+      const particlesG = document.getElementById('flow-particles');
+      const nodesG = document.getElementById('flow-nodes');
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== undefined) el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      const particles = [];
+
+      EDGES.forEach((edge) => {
+        const a = nodeMap[edge.from];
+        const b = nodeMap[edge.to];
+        const x1 = a.x + a.w;
+        const y1 = a.y + a.h * 0.5;
+        const x2 = b.x;
+        const y2 = b.y + b.h * 0.5;
+        const dx = Math.max(12, (x2 - x1) * 0.45);
+        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        const pathEl = svgEl('path', {
+          d,
+          class: `flow-edge ${edge.dashed ? 'flow-edge-dashed' : ''}`,
+          stroke: edge.color,
+          'stroke-width': edge.dashed ? '1.8' : '2.2',
+          'stroke-opacity': '0.78',
+          'marker-end': `url(#${edge.marker})`,
+          'data-flow': edge.flow,
+        });
+        edgesG.appendChild(pathEl);
+
+        const lbl = svgEl('text', {
+          x: (x1 + x2) * 0.5,
+          y: (y1 + y2) * 0.5 - 10,
+          'text-anchor': 'middle',
+          fill: edge.color,
+          'font-size': '9.4',
+          'font-weight': '600',
+          class: 'font-mono flow-edge-label',
+          'data-flow': edge.flow,
+        });
+        lbl.textContent = edge.label;
+        edgesG.appendChild(lbl);
+
+        // Animated glowing particles
+        for (let i = 0; i < 2; i++) {
+          const dot = svgEl('circle', {
+            r: '3.6',
+            fill: edge.color,
+            class: 'particle',
+            'data-flow': edge.flow,
+            style: `color:${edge.color}`,
+          });
+          particlesG.appendChild(dot);
+          particles.push({ el: dot, pathEl, offset: i * 0.5, speed: 0.36 });
+        }
+      });
+
+      NODES.forEach((n) => {
+        const g = svgEl('g', {
+          id: `dnode-${n.id}`,
+          class: 'diagram-node',
+          'data-flow': n.flow,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${n.title}: ${n.subtitle}`,
+        });
+
+        g.appendChild(svgEl('rect', {
+          x: n.x, y: n.y, width: n.w, height: n.h, rx: 10,
+          class: 'node-box',
+          style: `stroke:${n.accent}66`,
+        }));
+        g.appendChild(svgEl('rect', {
+          x: n.x + 1, y: n.y + 1, width: n.w - 2, height: 3.5, rx: 2,
+          fill: n.accent, opacity: '0.9',
+        }));
+
+        const badge = svgEl('text', {
+          x: n.x + 11, y: n.y + 21,
+          fill: n.accent, 'font-size': '8.8', 'font-weight': '700', class: 'font-mono',
+        });
+        badge.textContent = n.badge;
+        g.appendChild(badge);
+
+        const title = svgEl('text', {
+          x: n.x + 11, y: n.y + 43,
+          fill: '#f8fafc', 'font-size': '13', 'font-weight': '600',
+        });
+        title.textContent = n.title;
+        g.appendChild(title);
+
+        const sub = svgEl('text', {
+          x: n.x + 11, y: n.y + 62,
+          fill: '#94a3b8', 'font-size': '10', class: 'font-mono',
+        });
+        sub.textContent = n.subtitle;
+        g.appendChild(sub);
+
+        g.addEventListener('click', () => inspectNode(n.id));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            inspectNode(n.id);
+          }
+        });
+
+        nodesG.appendChild(g);
+      });
+
+      function inspectNode(id) {
+        const n = nodeMap[id];
+        if (!n) return;
+        document.querySelectorAll('.diagram-node').forEach((el) => el.classList.remove('active-node'));
+        document.getElementById(`dnode-${id}`).classList.add('active-node');
+
+        const badge = document.getElementById('insp-badge');
+        badge.textContent = `${n.flow === 'write' ? 'WRITE PATH' : 'READ PATH'} · ${n.badge}`;
+        badge.className = n.flow === 'write'
+          ? 'font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#60a5fa]/15 text-[#60a5fa] border border-[#60a5fa]/35'
+          : 'font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/35';
+
+        document.getElementById('insp-title').textContent = n.title;
+        document.getElementById('insp-role').textContent = n.role;
+        document.getElementById('insp-action').textContent = n.action;
+        document.getElementById('insp-pitfall').textContent = n.pitfall;
+      }
+
+      // Animation Loop
+      let playing = true;
+      let speed = 1;
+      let simTime = 0;
+      let lastFrame = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
+        if (playing) simTime += dt * speed;
+        for (const p of particles) {
+          const len = p.pathEl.getTotalLength();
+          if (!len) continue;
+          const pt = p.pathEl.getPointAtLength(((simTime * p.speed + p.offset) % 1) * len);
+          p.el.setAttribute('cx', pt.x.toFixed(1));
+          p.el.setAttribute('cy', pt.y.toFixed(1));
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // Controls
+      document.getElementById('btn-play-pause').addEventListener('click', () => {
+        playing = !playing;
+        document.getElementById('btn-play-pause').setAttribute('aria-pressed', String(!playing));
+        document.getElementById('svg-pause').classList.toggle('hidden', !playing);
+        document.getElementById('svg-play').classList.toggle('hidden', playing);
+        document.getElementById('txt-play-pause').textContent = playing ? 'Pause' : 'Play';
+      });
+
+      document.querySelectorAll('.flow-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.flow;
+          document.querySelectorAll('.flow-mode-btn').forEach((b) => {
+            b.className = 'flow-mode-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer';
+          });
+          btn.className = 'flow-mode-btn px-2.5 py-1 rounded-md bg-slate-700 text-white font-semibold cursor-pointer';
+
+          document.querySelectorAll('[data-flow]').forEach((el) => {
+            const dim = mode !== 'both' && el.getAttribute('data-flow') !== mode;
+            el.classList.toggle('dimmed', dim);
+          });
+        });
+      });
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            b.className = 'speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer';
+          });
+          btn.className = 'speed-btn px-2.5 py-1 rounded-md bg-slate-700 text-[#60a5fa] font-semibold cursor-pointer';
+        });
+      });
+
+      // Default selection on load
+      inspectNode('w-primary');
+
+      /* =========================================================
+       * 3. Tabbed Query DSL Viewer with Syntax Highlighting & Copy
+       * ========================================================= */
+      const SNIPPETS = {
+        template: {
+          caption: 'PUT _index_template/app-logs-template — Explicit mappings prevent dynamic field explosion.',
+          raw: `PUT _index_template/app-logs-template
+{
+  "index_patterns": ["app-logs-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 3,
+      "number_of_replicas": 1,
+      "refresh_interval": "5s"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":  { "type": "date" },
+        "service":     { "type": "keyword" },
+        "level":       { "type": "keyword" },
+        "status_code": { "type": "integer" },
+        "message": {
+          "type": "text",
+          "fields": {
+            "raw": { "type": "keyword", "ignore_above": 256 }
+          }
+        }
+      }
+    }
+  }
+}`
+        },
+        bulk: {
+          caption: 'POST /app-logs-2026.12/_bulk — NDJSON format alternating action metadata and document source.',
+          raw: `POST /app-logs-2026.12/_bulk
+{ "index": { "_id": "evt-1001" } }
+{ "@timestamp": "2026-12-31T21:15:00Z", "service": "checkout-api", "level": "ERROR", "status_code": 503, "message": "upstream payment timeout" }
+{ "index": { "_id": "evt-1002" } }
+{ "@timestamp": "2026-12-31T21:15:02Z", "service": "catalog-api",  "level": "INFO",  "status_code": 200, "message": "search index warm complete" }`
+        },
+        search: {
+          caption: 'POST /app-logs-*/_search — Combines scored full-text matching (must/should) with cached exact filters (filter).',
+          raw: `POST /app-logs-*/_search
+{
+  "size": 20,
+  "query": {
+    "bool": {
+      "must": [
+        { "match": { "message": "payment timeout" } }
+      ],
+      "filter": [
+        { "term":  { "level": "ERROR" } },
+        { "range": { "@timestamp": { "gte": "now-1h" } } }
+      ],
+      "should": [
+        { "term": { "service": "checkout-api" } }
+      ]
+    }
+  },
+  "sort": [
+    { "_score": "desc" },
+    { "@timestamp": "desc" }
+  ]
+}`
+        },
+        aggs: {
+          caption: 'POST /app-logs-*/_search — Zero-hit aggregation query bucketing ERROR logs by 5-minute intervals and service.',
+          raw: `POST /app-logs-*/_search
+{
+  "size": 0,
+  "query": {
+    "term": { "level": "ERROR" }
+  },
+  "aggs": {
+    "errors_over_time": {
+      "date_histogram": {
+        "field": "@timestamp",
+        "fixed_interval": "5m"
+      },
+      "aggs": {
+        "by_service": {
+          "terms": {
+            "field": "service",
+            "size": 10
+          }
+        }
+      }
+    }
+  }
+}`
+        }
+      };
+
+      function highlightDsl(text) {
+        const escaped = text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+        return escaped.split('\n').map((line) => {
+          const reqMatch = line.match(/^(GET|POST|PUT|DELETE|HEAD)\s+(.+)$/);
+          if (reqMatch) {
+            return `<span class="tok-method">${reqMatch[1]}</span> <span class="tok-url">${reqMatch[2]}</span>`;
+          }
+          return line
+            .replace(/"([^"]+)"(\s*:)/g, '<span class="tok-key">"$1"</span>$2')
+            .replace(/:\s*"([^"]*)"/g, ': <span class="tok-str">"$1"</span>')
+            .replace(/\b(true|false|null)\b/g, '<span class="tok-bool">$1</span>')
+            .replace(/(:\s*)(-?\d+(?:\.\d+)?)\b/g, '$1<span class="tok-num">$2</span>');
+        }).join('\n');
+      }
+
+      const codeEl = document.getElementById('dsl-code-content');
+      const captionEl = document.getElementById('dsl-caption');
+      let currentRawCode = '';
+
+      function showTab(key) {
+        const entry = SNIPPETS[key];
+        if (!entry) return;
+        currentRawCode = entry.raw;
+        codeEl.innerHTML = highlightDsl(entry.raw);
+        captionEl.textContent = entry.caption;
+
+        document.querySelectorAll('.dsl-tab').forEach((btn) => {
+          const active = btn.dataset.tab === key;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-[#60a5fa]/20 text-[#60a5fa] border border-[#60a5fa]/40 cursor-pointer'
+            : 'dsl-tab px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent cursor-pointer';
+        });
+      }
+
+      document.querySelectorAll('.dsl-tab').forEach((btn) => {
+        btn.addEventListener('click', () => showTab(btn.dataset.tab));
+      });
+      showTab('template');
+
+      // Copy button using document.execCommand('copy') for reliable iframe compatibility
+      const btnCopy = document.getElementById('btn-copy-code');
+      const copyLabel = document.getElementById('copy-label');
+      btnCopy.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = currentRawCode;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1500);
+        } catch (err) {
+          copyLabel.textContent = 'Failed';
+          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1500);
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* =========================================================
+       * 4. Single-Page Mode by Sidebar Menu Item
+       * ========================================================= */
+      const sidebar = document.getElementById('doc-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleBtn = document.getElementById('mobile-sidebar-toggle');
+      const closeBtn = document.getElementById('mobile-sidebar-close');
+      const prevBtn = document.getElementById('spa-prev-btn');
+      const nextBtn = document.getElementById('spa-next-btn');
+      const prevLabel = document.getElementById('spa-prev-label');
+      const nextLabel = document.getElementById('spa-next-label');
+      const pageIndicator = document.getElementById('spa-page-indicator');
+
+      const PAGE_ORDER = [
+        { id: 'view-overview', label: '00 Overview' },
+        { id: 'section-taxonomy', label: '01 4-Pillar Taxonomy' },
+        { id: 'section-flow', label: '02 Write & Read Flow' },
+        { id: 'section-usage', label: '03 Query DSL & Ops' },
+        { id: 'section-guidance', label: '04 When to Use vs. Avoid' },
+      ];
+      let currentPageIdx = 0;
+
+      function setSidebarOpen(open) {
+        if (!sidebar) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        if (backdrop) backdrop.classList.toggle('hidden', !open);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      if (toggleBtn) toggleBtn.addEventListener('click', () => setSidebarOpen(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => setSidebarOpen(false));
+      if (backdrop) backdrop.addEventListener('click', () => setSidebarOpen(false));
+
+      function showPage(id) {
+        const idx = PAGE_ORDER.findIndex((p) => p.id === id);
+        if (idx === -1) return;
+        currentPageIdx = idx;
+
+        document.querySelectorAll('.spa-section').forEach((sec) => {
+          sec.classList.toggle('is-active', sec.id === id);
+        });
+        document.querySelectorAll('.sidebar-link[data-nav-section]').forEach((link) => {
+          link.classList.toggle('active', link.dataset.navSection === id);
+        });
+
+        if (prevBtn) {
+          prevBtn.disabled = idx === 0;
+          prevLabel.textContent = idx > 0 ? PAGE_ORDER[idx - 1].label : 'Start';
+        }
+        if (nextBtn) {
+          nextBtn.disabled = idx === PAGE_ORDER.length - 1;
+          nextLabel.textContent = idx < PAGE_ORDER.length - 1 ? PAGE_ORDER[idx + 1].label : 'End';
+        }
+        if (pageIndicator) {
+          pageIndicator.textContent = `${idx + 1} / ${PAGE_ORDER.length}`;
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setSidebarOpen(false);
+      }
+
+      document.querySelectorAll('[data-nav-section]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showPage(el.dataset.navSection);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tax]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.jumpTax;
+          showPage('section-taxonomy');
+          const filterBtn = document.querySelector(`.tax-filter-btn[data-tax-filter="${cat}"]`);
+          if (filterBtn) filterBtn.click();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (currentPageIdx > 0) showPage(PAGE_ORDER[currentPageIdx - 1].id);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (currentPageIdx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[currentPageIdx + 1].id);
+        });
+      }
+
+      showPage('view-overview');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified Event, Observability &amp; Tracking Architecture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #060b16;
+      --bg-panel: #0c1526;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 72%, rgba(167, 139, 250, 0.08), transparent 45%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+    }
+
+    .edge-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .edge-dashed {
+      stroke-dasharray: 6 5;
+      animation: dashMarch 1.4s linear infinite;
+    }
+
+    @keyframes dashMarch {
+      to { stroke-dashoffset: -22; }
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .node-card {
+      fill: #0f1a30;
+      stroke: rgba(148, 163, 184, 0.28);
+      stroke-width: 1.4;
+      transition: stroke 0.2s ease, filter 0.2s ease, fill 0.2s ease;
+    }
+
+    .node-group:hover .node-card {
+      fill: #152442;
+      stroke: #38bdf8;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.25));
+    }
+
+    .node-group.selected .node-card {
+      fill: #16284a;
+      stroke: #f8fafc;
+      stroke-width: 2.1;
+      filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.45));
+    }
+
+    .dimmed {
+      opacity: 0.14 !important;
+    }
+
+    .hidden-kibana {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.25s ease;
+    }
+
+    .particle-dot {
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #091120; }
+    ::-webkit-scrollbar-thumb { background: #233554; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334c78; }
+  </style>
+</head>
+<body class="tech-grid min-h-screen flex flex-col">
+  <!-- Top Header & Interactive Controls -->
+  <header class="border-b border-slate-800/90 bg-[#081020]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1540px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">Vendor-Neutral Architecture Spec</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-50 mt-0.5">
+          Unified Event, Observability &amp; Tracking Architecture
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Direct observability paths contrasted with Kafka-backed real-time tracking &amp; offline warehouse analytics
+        </p>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Metrics / PromQL
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-400/30 text-sky-300">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>Logs / ClickHouse &amp; Loki
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-400/30 text-purple-300">
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span>Real-Time Tracking (Kafka)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-400/30 text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>Offline Warehouse
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-yellow-500/10 border border-dashed border-yellow-300/60 text-yellow-200">
+          <span class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></span>Kibana (Tentative)
+        </span>
+      </div>
+    </div>
+
+    <!-- Interactive Control Bar -->
+    <div class="border-t border-slate-800/70 bg-[#0b1324]/95">
+      <div class="max-w-[1540px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Play/Pause & Speed -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-play-pause"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition cursor-pointer"
+            aria-pressed="false"
+          >
+            <svg id="icon-pause" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <svg id="icon-play" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 5.5v13l11-6.5-11-6.5z" />
+            </svg>
+            <span id="label-play-pause">Pause</span>
+          </button>
+
+          <div class="inline-flex items-center rounded-lg bg-slate-900/90 border border-slate-700/80 p-0.5 text-xs font-mono" role="group" aria-label="Animation speed">
+            <button data-speed="0.5" class="speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-100 transition cursor-pointer">0.5x</button>
+            <button data-speed="1" class="speed-btn px-2.5 py-1 rounded-md bg-slate-700/80 text-sky-300 font-semibold transition cursor-pointer">1x</button>
+            <button data-speed="2" class="speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-100 transition cursor-pointer">2x</button>
+          </div>
+        </div>
+
+        <!-- Lane Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lane filters">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-400/50 transition cursor-pointer">All</button>
+          <button data-filter="metrics" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-emerald-400/50 transition cursor-pointer">Metrics</button>
+          <button data-filter="logs" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-sky-400/50 transition cursor-pointer">Logs/ClickHouse</button>
+          <button data-filter="tracking-rt" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-purple-400/50 transition cursor-pointer">Real-Time Tracking</button>
+          <button data-filter="tracking-offline" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-amber-400/50 transition cursor-pointer">Offline Warehouse</button>
+        </div>
+
+        <!-- Tentative Kibana Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            id="btn-kibana-toggle"
+            type="button"
+            aria-pressed="true"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-dashed border-yellow-400/60 text-yellow-200 text-xs font-mono hover:bg-yellow-500/25 transition cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-yellow-300" id="kibana-dot"></span>
+            <span>Show Tentative Kibana: ON</span>
+          </button>
+          <span class="hidden 2xl:inline text-[11px] font-mono text-slate-400">Click any node to inspect</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Diagram Canvas -->
+  <main class="flex-1 max-w-[1540px] w-full mx-auto px-4 sm:px-6 py-5">
+    <div class="rounded-2xl border border-slate-800/90 bg-[#091120]/90 shadow-[0_20px_60px_rgba(0,0,0,0.55)] overflow-hidden">
+      <div class="w-full overflow-x-auto">
+        <svg
+          id="arch-svg"
+          viewBox="0 0 1480 1070"
+          class="w-full min-w-[1080px] h-auto block select-none"
+          role="img"
+          aria-label="Unified Event, Observability and Tracking Architecture Diagram"
+        >
+          <defs>
+            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399" />
+            </marker>
+            <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24" />
+            </marker>
+            <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a855f7" />
+            </marker>
+            <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fb7185" />
+            </marker>
+            <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fde047" />
+            </marker>
+
+            <filter id="glow-kafka" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- LANE 1: OBSERVABILITY — METRICS (NO KAFKA) -->
+          <g class="lane-bg" data-lane="metrics">
+            <rect x="24" y="20" width="1432" height="162" rx="14" fill="rgba(16, 185, 129, 0.04)" stroke="rgba(52, 211, 153, 0.28)" stroke-width="1.2" />
+            <rect x="24" y="20" width="6" height="162" rx="3" fill="#34d399" />
+            <text x="46" y="45" fill="#6ee7b7" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 1 — OBSERVABILITY · METRICS
+            </text>
+            <rect x="1186" y="28" width="248" height="22" rx="11" fill="rgba(16, 185, 129, 0.14)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1" />
+            <text x="1202" y="43" fill="#6ee7b7" font-size="10.5" font-weight="600" class="font-mono">No Kafka needed (direct scrape)</text>
+          </g>
+
+          <!-- LANE 2: OBSERVABILITY — RAW LOGS / EVENTS (NO KAFKA) -->
+          <g class="lane-bg" data-lane="logs">
+            <rect x="24" y="198" width="1432" height="176" rx="14" fill="rgba(56, 189, 248, 0.04)" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.2" />
+            <rect x="24" y="198" width="6" height="176" rx="3" fill="#38bdf8" />
+            <text x="46" y="223" fill="#7dd3fc" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 2 — MONITORING-ONLY LOGS &amp; EVENTS · CLICKHOUSE &amp; LOKI
+            </text>
+            <rect x="1186" y="206" width="248" height="22" rx="11" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" />
+            <text x="1202" y="221" fill="#7dd3fc" font-size="10.5" font-weight="600" class="font-mono">No Kafka needed (direct push)</text>
+          </g>
+
+          <!-- LANE 1: OBSERVABILITY — METRICS -->
+          <g class="lane-bg" data-lane="metrics">
+            <rect x="24" y="20" width="1432" height="162" rx="14" fill="rgba(16, 185, 129, 0.04)" stroke="rgba(52, 211, 153, 0.28)" stroke-width="1.2" />
+            <rect x="24" y="20" width="6" height="162" rx="3" fill="#34d399" />
+            <text x="46" y="45" fill="#6ee7b7" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 1 — OBSERVABILITY · METRICS
+            </text>
+            <rect x="1220" y="28" width="214" height="22" rx="11" fill="rgba(16, 185, 129, 0.14)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1" />
+            <text x="1236" y="43" fill="#6ee7b7" font-size="10.5" font-weight="600" class="font-mono">Direct scrape / pull</text>
+          </g>
+
+          <!-- LANE 2: MONITORING-ONLY LOGS & EVENTS -->
+          <g class="lane-bg" data-lane="logs">
+            <rect x="24" y="198" width="1432" height="176" rx="14" fill="rgba(56, 189, 248, 0.04)" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.2" />
+            <rect x="24" y="198" width="6" height="176" rx="3" fill="#38bdf8" />
+            <text x="46" y="223" fill="#7dd3fc" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 2 — MONITORING-ONLY LOGS &amp; EVENTS · CLICKHOUSE &amp; LOKI
+            </text>
+            <rect x="1220" y="206" width="214" height="22" rx="11" fill="rgba(56, 189, 248, 0.14)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" />
+            <text x="1236" y="221" fill="#7dd3fc" font-size="10.5" font-weight="600" class="font-mono">Netty / RxJava edge push</text>
+          </g>
+
+          <!-- LANE 3: TRACKING PLATFORM — REAL-TIME STREAM (KAFKA INVOLVED) -->
+          <g class="lane-bg" data-lane="tracking-rt">
+            <rect x="24" y="392" width="1432" height="228" rx="14" fill="rgba(168, 85, 247, 0.05)" stroke="rgba(168, 85, 247, 0.32)" stroke-width="1.2" />
+            <rect x="24" y="392" width="6" height="228" rx="3" fill="#a855f7" />
+            <text x="46" y="417" fill="#d8b4fe" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 3 — REAL-TIME TRACKING &amp; AI
+            </text>
+            <rect x="1164" y="400" width="270" height="22" rx="11" fill="rgba(168, 85, 247, 0.16)" stroke="rgba(168, 85, 247, 0.48)" stroke-width="1" />
+            <text x="1180" y="415" fill="#e9d5ff" font-size="10.5" font-weight="600" class="font-mono">Kafka in the middle · Low-latency AI/ML</text>
+          </g>
+
+          <!-- LANE 4: TRACKING PLATFORM — OFFLINE ANALYTICS -->
+          <g class="lane-bg" data-lane="tracking-offline">
+            <rect x="24" y="638" width="1432" height="178" rx="14" fill="rgba(251, 191, 36, 0.04)" stroke="rgba(251, 191, 36, 0.28)" stroke-width="1.2" />
+            <rect x="24" y="638" width="6" height="178" rx="3" fill="#fbbf24" />
+            <text x="46" y="663" fill="#fde68a" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              LANE 4 — OFFLINE ANALYTICS · DATA WAREHOUSE
+            </text>
+            <rect x="1164" y="646" width="270" height="22" rx="11" fill="rgba(251, 191, 36, 0.14)" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1" />
+            <text x="1180" y="661" fill="#fde68a" font-size="10.5" font-weight="600" class="font-mono">Batch ETL · Lakehouse Datasets</text>
+          </g>
+
+          <!-- DOWNSTREAM APPLICATION READ CLIENTS -->
+          <g class="lane-bg" data-lane="clients">
+            <rect x="24" y="834" width="1432" height="214" rx="14" fill="rgba(11, 19, 36, 0.85)" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.2" />
+            <text x="46" y="861" fill="#cbd5e1" font-size="12" font-weight="700" letter-spacing="0.08em" class="font-mono">
+              DOWNSTREAM OBSERVABILITY QUERY BOUNDARY
+            </text>
+            <rect x="430" y="845" width="320" height="22" rx="11" fill="rgba(148, 163, 184, 0.12)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1" />
+            <text x="444" y="860" fill="#cbd5e1" font-size="10.5" font-weight="600" class="font-mono">
+              Programmatic read-only LogQL access
+            </text>
+          </g>
+
+          <!-- Dynamic SVG Layers -->
+          <g id="edges-layer"></g>
+          <g id="particles-layer"></g>
+          <g id="nodes-layer"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Compact Architecture Summary Cards -->
+    <section class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs text-slate-400">
+      <div class="rounded-xl border border-slate-800/90 bg-[#0b1426]/85 p-3.5">
+        <div class="font-mono text-[10.5px] uppercase tracking-wider text-emerald-400 mb-1">Metrics (PromQL)</div>
+        App pods expose <code class="text-slate-200">/metrics</code> scraped directly by Prometheus TSDB and queried in Grafana via PromQL.
+      </div>
+      <div class="rounded-xl border border-slate-800/90 bg-[#0b1426]/85 p-3.5">
+        <div class="font-mono text-[10.5px] uppercase tracking-wider text-sky-400 mb-1">Logs &amp; Events (Netty/RxJava)</div>
+        Node/Filebeat DaemonSet pushes through <strong class="text-slate-200">Netty / RxJava Ingress Collector</strong> into <strong class="text-slate-200">ClickHouse (SQL)</strong> and <strong class="text-slate-200">Loki (LogQL)</strong> for Grafana.
+      </div>
+      <div class="rounded-xl border border-slate-800/90 bg-[#0b1426]/85 p-3.5">
+        <div class="font-mono text-[10.5px] uppercase tracking-wider text-purple-400 mb-1">Real-Time Tracking</div>
+        Server-side &amp; client-side beacons enter Apache Kafka and Flink enrichment to drive personalization, AI, and optional Kibana views.
+      </div>
+      <div class="rounded-xl border border-slate-800/90 bg-[#0b1426]/85 p-3.5">
+        <div class="font-mono text-[10.5px] uppercase tracking-wider text-amber-400 mb-1">Offline Analytics</div>
+        Kafka/batch ETL transforms tracking streams into data warehouse &amp; lakehouse datasets for BI, attribution, and model training.
+      </div>
+    </section>
+  </main>
+
+  <!-- Click-to-Inspect Side Drawer -->
+  <aside
+    id="inspector-drawer"
+    class="fixed top-4 right-4 bottom-4 w-[calc(100vw-2rem)] sm:w-[400px] z-40 rounded-2xl border border-slate-700/90 bg-[#0c162b]/95 backdrop-blur-xl shadow-[0_24px_70px_rgba(0,0,0,0.8)] translate-x-[115%] opacity-0 pointer-events-none transition-all duration-250 flex flex-col"
+    aria-live="polite"
+  >
+    <div class="p-5 flex-1 overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="drawer-lane-badge" class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">
+            LANE
+          </span>
+          <h2 id="drawer-title" class="text-lg font-semibold text-slate-50 mt-2">Node Title</h2>
+          <p id="drawer-subtitle" class="text-xs font-mono text-slate-400 mt-0.5">Subtitle</p>
+        </div>
+        <button
+          id="drawer-close"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition cursor-pointer"
+          aria-label="Close inspector"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-800">
+        <h3 class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Role in Architecture</h3>
+        <p id="drawer-role" class="text-sm text-slate-200 leading-relaxed"></p>
+      </div>
+
+      <dl class="mt-5 grid grid-cols-1 gap-3 text-xs">
+        <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3">
+          <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Protocol / Query Language</dt>
+          <dd id="drawer-protocol" class="mt-1 text-sky-300 font-mono text-xs font-medium"></dd>
+        </div>
+        <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3">
+          <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Storage Mechanism</dt>
+          <dd id="drawer-storage" class="mt-1 text-slate-100 font-medium"></dd>
+        </div>
+        <div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3">
+          <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Pipeline Notes</dt>
+          <dd id="drawer-kafka" class="mt-1 font-mono text-xs font-semibold"></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="px-5 py-3 border-t border-slate-800 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+      <span>Click another node to compare</span>
+      <span class="text-slate-400">ESC to close</span>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const NODES = [
+        // --- LANE 1: OBSERVABILITY — METRICS ---
+        {
+          id: 'metrics-pods',
+          x: 48, y: 66, w: 300, h: 92,
+          lane: 'metrics', accent: '#34d399', badge: 'APP PODS',
+          title: 'App Pods (/metrics)',
+          subtitle: 'Micrometer / OpenMetrics exporter',
+          role: 'Application services maintain in-memory counters, gauges, and histograms using low-cardinality allowlisted labels and expose them on an HTTP /metrics endpoint.',
+          protocol: 'HTTP GET /metrics (OpenMetrics / Prometheus text)',
+          storage: 'In-memory MeterRegistry snapshots (ephemeral)',
+          kafka: 'Direct HTTP scrape endpoint.',
+          kafkaColor: 'text-emerald-300',
+        },
+        {
+          id: 'prometheus-tsdb',
+          x: 520, y: 66, w: 340, h: 92,
+          lane: 'metrics', accent: '#34d399', badge: 'TSDB ENGINE',
+          title: 'Prometheus TSDB Engine',
+          subtitle: 'Clustered scrape / pull storage',
+          role: 'Periodically pulls numeric time-series from app pods, writes to a local WAL, and compacts blocks into a clustered time-series database for fast range queries.',
+          protocol: 'Pull Scrape → PromQL',
+          storage: 'TSDB blocks + Write-Ahead Log (WAL)',
+          kafka: 'Direct pull-based time-series storage.',
+          kafkaColor: 'text-emerald-300',
+        },
+        {
+          id: 'grafana-metrics',
+          x: 1030, y: 66, w: 398, h: 92,
+          lane: 'metrics', accent: '#34d399', badge: 'PROMQL · ALERTS',
+          title: 'Grafana Dashboards',
+          subtitle: 'SLOs, rates, error budgets & alerting',
+          role: 'Executes PromQL queries against Prometheus TSDB to render operational dashboards and evaluate real-time alerting rules.',
+          protocol: 'PromQL (HTTP Query API)',
+          storage: 'Stateless query & visualization tier',
+          kafka: 'Queries Prometheus TSDB directly.',
+          kafkaColor: 'text-emerald-300',
+        },
+
+        // --- LANE 2: MONITORING-ONLY LOGS & EVENTS ---
+        {
+          id: 'logs-filebeat',
+          x: 48, y: 244, w: 238, h: 106,
+          lane: 'logs', accent: '#38bdf8', badge: 'DAEMONSET',
+          title: 'Node/Filebeat DaemonSet',
+          subtitle: 'Tails pod request.log',
+          role: 'One agent per Kubernetes node tails container log files from node disk (e.g., request.log), tracking file offsets across pod restarts without per-pod sidecar overhead.',
+          protocol: 'Beats / HTTP Push',
+          storage: 'Local inode & offset registry file',
+          kafka: 'Forwards directly to Netty / RxJava Ingress Collector.',
+          kafkaColor: 'text-sky-300',
+        },
+        {
+          id: 'log-gateway',
+          x: 344, y: 244, w: 242, h: 106,
+          lane: 'logs', accent: '#38bdf8', badge: 'EDGE COLLECTOR',
+          title: 'Netty / RxJava Ingress Collector',
+          subtitle: 'Non-blocking parse, batch & route',
+          role: 'High-concurrency, non-blocking Java edge collector for monitoring-only logs and events. Handles request parsing, schema normalization, backpressure-aware batching, and parallel routing directly to ClickHouse and Loki.',
+          protocol: 'HTTP Push / ClickHouse Insert & Loki Push API',
+          storage: 'Transient in-memory reactive buffer only',
+          kafka: 'Direct dual-sink fan-out to ClickHouse & Loki.',
+          kafkaColor: 'text-sky-300',
+        },
+        {
+          id: 'clickhouse-logs',
+          x: 642, y: 228, w: 288, h: 64,
+          lane: 'logs', accent: '#38bdf8', badge: 'SQL · OLAP',
+          title: 'ClickHouse Event & Log Store',
+          subtitle: 'High-cardinality SQL slicing',
+          role: 'Columnar analytical database storing structured monitoring-only logs and events for fast, high-cardinality filtering, aggregations, and SQL dashboards in Grafana.',
+          protocol: 'SQL (ClickHouse HTTP / Native TCP)',
+          storage: 'ClickHouse MergeTree columnar parts',
+          kafka: 'Receives direct collector inserts.',
+          kafkaColor: 'text-sky-300',
+        },
+        {
+          id: 'loki-store',
+          x: 642, y: 300, w: 288, h: 64,
+          lane: 'logs', accent: '#38bdf8', badge: 'LOGQL · STREAM',
+          title: 'Log Stream Store (Loki)',
+          subtitle: 'Compressed chunks + TSDB index',
+          role: 'Horizontally scalable log aggregation store that indexes stream labels and persists compressed log chunks in cloud object storage for raw log inspection.',
+          protocol: 'LogQL (HTTP / gRPC)',
+          storage: 'Object Storage (S3/GCS) + TSDB Index',
+          kafka: 'Decoupled push/query API.',
+          kafkaColor: 'text-sky-300',
+        },
+        {
+          id: 'grafana-logs',
+          x: 1002, y: 244, w: 426, h: 106,
+          lane: 'logs', accent: '#38bdf8', badge: 'SQL · LOGQL',
+          title: 'Grafana Observability Dashboards',
+          subtitle: 'ClickHouse SQL & Loki LogQL',
+          role: 'Unified observability UI executing SQL queries against ClickHouse for high-cardinality event analytics and LogQL queries against Loki for raw log triage.',
+          protocol: 'SQL (ClickHouse) & LogQL (Loki)',
+          storage: 'Stateless UI / read client',
+          kafka: 'Reads directly from ClickHouse & Loki.',
+          kafkaColor: 'text-sky-300',
+        },
+
+        // --- LANE 3: TRACKING PLATFORM — REAL-TIME STREAM (KAFKA INVOLVED) ---
+        {
+          id: 'tracking-sources',
+          x: 48, y: 444, w: 222, h: 146,
+          lane: 'tracking-rt', accent: '#a855f7', badge: 'DUAL SOURCES',
+          title: 'Tracking Sources',
+          subtitle: 'Server-Side + Client-Side',
+          role: 'Server-side tracking records authoritative content/modules served. Client-side SDKs emit page views, clicks, and viewport/viewpoint impression events.',
+          protocol: 'HTTPS sendBeacon / Async SDK API',
+          storage: 'Client batch buffer / async emit queue',
+          kafka: 'Feeds Collector API → Kafka.',
+          kafkaColor: 'text-purple-300',
+        },
+        {
+          id: 'tracking-collector',
+          x: 314, y: 454, w: 210, h: 126,
+          lane: 'tracking-rt', accent: '#a855f7', badge: 'COLLECTOR API',
+          title: 'Tracking Platform Collector',
+          subtitle: 'Validate · Strip PII · Route',
+          role: 'Stateless edge collector that terminates TLS, validates schemas, attaches server metadata/timestamps, scrubs PII, and publishes Avro/Protobuf events to Kafka.',
+          protocol: 'HTTPS → Kafka Producer (Avro)',
+          storage: 'Stateless edge ingress (no durable store)',
+          kafka: 'Kafka: Required (produces to cluster).',
+          kafkaColor: 'text-purple-300',
+        },
+        {
+          id: 'apache-kafka',
+          x: 570, y: 440, w: 222, h: 154,
+          lane: 'tracking-rt', accent: '#a855f7', badge: 'CENTRAL BUS',
+          title: 'Apache Kafka Cluster',
+          subtitle: 'Partitions · ISR · Replay log',
+          role: 'Durable, distributed commit log that absorbs flash-sale bursts, preserves partition ordering, enables offset replay, and fans out one event stream to multiple consumers.',
+          protocol: 'Kafka Producer / Consumer API',
+          storage: 'Partitioned log segments + ISR replicas',
+          kafka: 'Kafka: Core Broker Tier.',
+          kafkaColor: 'text-purple-300',
+          glow: true,
+        },
+        {
+          id: 'rt-flink',
+          x: 840, y: 454, w: 210, h: 126,
+          lane: 'tracking-rt', accent: '#a855f7', badge: 'STREAM PROC',
+          title: 'Stream Processing',
+          subtitle: 'Enrich · Dedupe · Bot Filter',
+          role: 'Joins server-side served events with client-side viewport impressions, deduplicates mobile retries, filters bots/crawlers, and enriches session context in real time.',
+          protocol: 'Kafka Streams / Apache Flink',
+          storage: 'RocksDB checkpointed window state',
+          kafka: 'Kafka: Required (consumes & emits topics).',
+          kafkaColor: 'text-purple-300',
+        },
+        {
+          id: 'rt-ai',
+          x: 1098, y: 438, w: 170, h: 158,
+          lane: 'tracking-rt', accent: '#a855f7', badge: 'AI / ML',
+          title: 'Personalization & AI',
+          subtitle: 'Online scoring & features',
+          role: 'Consumes clean, real-time behavioral streams to update session features, trigger recommendations, and power online ranking and AI models.',
+          protocol: 'Stream Consumer / Feature API',
+          storage: 'Online Feature Store',
+          kafka: 'Kafka: Required (consumer group).',
+          kafkaColor: 'text-purple-300',
+        },
+        {
+          id: 'rt-kibana',
+          x: 1298, y: 446, w: 136, h: 142,
+          lane: 'tracking-rt', accent: '#fde047', badge: 'TENTATIVE',
+          title: 'Kibana',
+          subtitle: 'RT viz (tentative)',
+          role: 'Optional/tentative visualization layer for inspecting real-time tracking streams. Toggle off if not part of your target stack.',
+          protocol: 'Search DSL / Stream Viz',
+          storage: 'Reads real-time indexed streams',
+          kafka: 'Optional downstream visualization.',
+          kafkaColor: 'text-yellow-200',
+          dashed: true,
+          kibana: true,
+        },
+
+        // --- LANE 4: TRACKING PLATFORM — OFFLINE ANALYTICS ---
+        {
+          id: 'offline-etl',
+          x: 570, y: 682, w: 256, h: 106,
+          lane: 'tracking-offline', accent: '#fbbf24', badge: 'BATCH / ETL',
+          title: 'Batch ETL / Transform',
+          subtitle: 'Kafka Connect · Spark · Compaction',
+          role: 'Reads historical partitions from Apache Kafka, compacts small files into columnar Parquet, applies attribution joins, and loads analytics tables on schedule.',
+          protocol: 'Kafka Connect / Spark / SQL',
+          storage: 'Staging object storage (Parquet)',
+          kafka: 'Kafka: Sinks from broker topics.',
+          kafkaColor: 'text-amber-300',
+        },
+        {
+          id: 'offline-stores',
+          x: 892, y: 682, w: 280, h: 106,
+          lane: 'tracking-offline', accent: '#fbbf24', badge: 'WAREHOUSE',
+          title: 'Data Warehouse / Lakehouse',
+          subtitle: 'Iceberg / Parquet Datasets',
+          role: 'Governed long-term warehouse and lakehouse datasets holding cleaned, partitioned tracking records for historical analysis and attribution.',
+          protocol: 'SQL / Trino / Spark',
+          storage: 'Apache Iceberg / Parquet on Object Storage',
+          kafka: 'Downstream analytical store.',
+          kafkaColor: 'text-amber-300',
+        },
+        {
+          id: 'offline-bi',
+          x: 1228, y: 682, w: 204, h: 106,
+          lane: 'tracking-offline', accent: '#fbbf24', badge: 'BI & TRAINING',
+          title: 'BI & Model Training',
+          subtitle: 'Cohorts, attribution & ML',
+          role: 'Powers executive BI dashboards, A/B experiment readouts, attribution modeling, and offline training datasets for recommendation and ranking models.',
+          protocol: 'SQL / Spark / Python Notebooks',
+          storage: 'Read-only consumer of warehouse',
+          kafka: 'Batch warehouse queries.',
+          kafkaColor: 'text-amber-300',
+        },
+
+        // --- DOWNSTREAM READ CLIENT ---
+        {
+          id: 'client-loki',
+          x: 996, y: 886, w: 436, h: 132,
+          lane: 'clients', accent: '#34d399', badge: 'READ-ONLY CLIENT',
+          title: 'App Log Query Client → Loki',
+          subtitle: 'Via Log Egress Gateway (LogQL)',
+          role: 'Application services programmatically fetch raw logs and events matching a namespace using LogQL through the Log Egress Gateway.',
+          protocol: 'LogQL Instant Query (HTTP)',
+          storage: 'Grafana Loki (TSDB + Object Storage)',
+          kafka: 'Read-only LogQL query boundary.',
+          kafkaColor: 'text-emerald-300',
+        },
+      ];
+
+      const EDGES = [
+        // Lane 1: Metrics
+        { id: 'e-m1', from: 'metrics-pods', to: 'prometheus-tsdb', lane: 'metrics', color: '#34d399', marker: 'arrow-emerald', label: 'scrape / pull' },
+        // Lane 2: Raw Logs & Events (ClickHouse + Loki)
+        { id: 'e-l1', from: 'logs-filebeat', to: 'log-gateway', lane: 'logs', color: '#38bdf8', marker: 'arrow-sky', label: 'tail + push' },
+        { id: 'e-l2a', from: 'log-gateway', to: 'clickhouse-logs', lane: 'logs', color: '#38bdf8', marker: 'arrow-sky', label: 'SQL insert' },
+        { id: 'e-l2b', from: 'log-gateway', to: 'loki-store', lane: 'logs', color: '#38bdf8', marker: 'arrow-sky', label: 'Loki Push' },
+        { id: 'e-l3a', from: 'clickhouse-logs', to: 'grafana-logs', lane: 'logs', color: '#38bdf8', marker: 'arrow-sky', label: 'SQL' },
+        { id: 'e-l3b', from: 'loki-store', to: 'grafana-logs', lane: 'logs', color: '#38bdf8', marker: 'arrow-sky', label: 'LogQL' },
+
+        // Lane 3: Tracking Real-Time
+        { id: 'e-t1', from: 'tracking-sources', to: 'tracking-collector', lane: 'tracking-rt', color: '#a855f7', marker: 'arrow-violet', label: 'beacon / SDK' },
+        { id: 'e-t2', from: 'tracking-collector', to: 'apache-kafka', lane: 'tracking-rt', color: '#a855f7', marker: 'arrow-violet', label: 'Avro' },
+        { id: 'e-t3', from: 'apache-kafka', to: 'rt-flink', lane: 'tracking-rt', color: '#a855f7', marker: 'arrow-violet', label: 'RT stream' },
+        { id: 'e-t4', from: 'rt-flink', to: 'rt-ai', lane: 'tracking-rt', color: '#a855f7', marker: 'arrow-violet', label: 'enriched' },
+        { id: 'e-t5', from: 'rt-ai', to: 'rt-kibana', lane: 'tracking-rt', color: '#fde047', marker: 'arrow-yellow', label: 'viz?', dashed: true, kibana: true },
+
+        // Lane 4: Tracking Offline (branching down from Kafka)
+        { id: 'e-o1', from: 'apache-kafka', to: 'offline-etl', lane: 'tracking-offline', color: '#fbbf24', marker: 'arrow-amber', label: 'consume / sink', curve: 'vertical' },
+        { id: 'e-o2', from: 'offline-etl', to: 'offline-stores', lane: 'tracking-offline', color: '#fbbf24', marker: 'arrow-amber', label: 'Parquet / ETL' },
+        { id: 'e-o3', from: 'offline-stores', to: 'offline-bi', lane: 'tracking-offline', color: '#fbbf24', marker: 'arrow-amber', label: 'SQL' },
+
+        // Read-only dashed link from Loki down to App Log Query Client
+        { id: 'e-c1', from: 'loki-store', to: 'client-loki', lane: 'logs', color: '#34d399', marker: 'arrow-emerald', label: 'LogQL read', curve: 'right-bus', dashed: true },
+      ];
+
+      const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
+      const edgesLayer = document.getElementById('edges-layer');
+      const particlesLayer = document.getElementById('particles-layer');
+      const nodesLayer = document.getElementById('nodes-layer');
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== undefined) el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function computeEdgePath(edge) {
+        const a = nodeMap[edge.from];
+        const b = nodeMap[edge.to];
+        if (edge.curve === 'vertical') {
+          const x1 = a.x + a.w * 0.5;
+          const y1 = a.y + a.h;
+          const x2 = b.x + b.w * 0.43;
+          const y2 = b.y;
+          return `M ${x1} ${y1} L ${x2} ${y2}`;
+        }
+        if (edge.curve === 'right-bus') {
+          const x1 = a.x + a.w * 0.5;
+          const y1 = a.y + a.h;
+          const x2 = b.x + b.w * 0.5;
+          const y2 = b.y;
+          const busX = 1446;
+          return `M ${x1} ${y1} L ${x1} 366 L ${busX} 366 L ${busX} 826 L ${x2} 826 L ${x2} ${y2}`;
+        }
+        const x1 = a.x + a.w;
+        const y1 = a.y + a.h * 0.5;
+        const x2 = b.x;
+        const y2 = b.y + b.h * 0.5;
+        const dx = Math.max(20, (x2 - x1) * 0.45);
+        return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      }
+
+      const particleSpecs = [];
+
+      EDGES.forEach((edge) => {
+        const d = computeEdgePath(edge);
+        const pathEl = svgEl('path', {
+          id: edge.id,
+          d,
+          class: `edge-path ${edge.kibana ? 'kibana-element' : ''} ${edge.dashed ? 'edge-dashed' : ''}`,
+          stroke: edge.color,
+          'stroke-width': edge.dashed ? '1.6' : '2.2',
+          'stroke-opacity': edge.dashed ? '0.72' : '0.68',
+          'marker-end': `url(#${edge.marker})`,
+          'data-lane': edge.lane,
+        });
+        edgesLayer.appendChild(pathEl);
+
+        // Label placement
+        const a = nodeMap[edge.from];
+        const b = nodeMap[edge.to];
+        let lx = (a.x + a.w + b.x) * 0.5;
+        let ly = (a.y + a.h * 0.5 + b.y + b.h * 0.5) * 0.5 - 8;
+        if (edge.curve === 'vertical') {
+          lx = a.x + a.w * 0.5 + 52;
+          ly = (a.y + a.h + b.y) * 0.5 + 4;
+        } else if (edge.curve === 'right-bus') {
+          lx = 1446;
+          ly = 600;
+        }
+
+        const labelText = svgEl('text', {
+          x: lx,
+          y: ly,
+          'text-anchor': 'middle',
+          fill: edge.color,
+          'font-size': '9.8',
+          'font-weight': '600',
+          class: `font-mono edge-label ${edge.kibana ? 'kibana-element' : ''}`,
+          'data-lane': edge.lane,
+          opacity: '0.9',
+        });
+        labelText.textContent = edge.label;
+        edgesLayer.appendChild(labelText);
+
+        // Particles
+        const count = edge.curve === 'right-bus' ? 3 : 2;
+        for (let i = 0; i < count; i++) {
+          const dot = svgEl('circle', {
+            r: edge.kibana ? '3.1' : '3.8',
+            fill: edge.color,
+            class: `particle-dot ${edge.kibana ? 'kibana-element' : ''}`,
+            'data-lane': edge.lane,
+            style: `color:${edge.color}`,
+          });
+          particlesLayer.appendChild(dot);
+          particleSpecs.push({
+            el: dot,
+            pathEl,
+            offset: i / count,
+            speed: edge.curve === 'right-bus' ? 0.09 : 0.25,
+          });
+        }
+      });
+
+      // Render Nodes
+      NODES.forEach((node) => {
+        const g = svgEl('g', {
+          id: `node-${node.id}`,
+          class: `node-group ${node.kibana ? 'kibana-element' : ''}`,
+          'data-lane': node.lane,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${node.title}: ${node.subtitle}`,
+        });
+
+        g.appendChild(svgEl('rect', {
+          x: node.x, y: node.y, width: node.w, height: node.h, rx: 12,
+          class: 'node-card',
+          style: `stroke:${node.accent}70; ${node.dashed ? 'stroke-dasharray:6 5;' : ''}`,
+          filter: node.glow ? 'url(#glow-kafka)' : undefined,
+        }));
+
+        g.appendChild(svgEl('rect', {
+          x: node.x + 1, y: node.y + 1, width: node.w - 2, height: 4, rx: 3,
+          fill: node.accent, opacity: '0.88',
+        }));
+
+        const badgeW = Math.min(node.w - 24, node.badge.length * 6.8 + 16);
+        g.appendChild(svgEl('rect', {
+          x: node.x + 12, y: node.y + 14, width: badgeW, height: 17, rx: 5,
+          fill: `${node.accent}22`, stroke: `${node.accent}66`, 'stroke-width': '0.9',
+        }));
+
+        const badgeText = svgEl('text', {
+          x: node.x + 20, y: node.y + 25.8,
+          fill: node.accent, 'font-size': '9.2', 'font-weight': '700', class: 'font-mono',
+        });
+        badgeText.textContent = node.badge;
+        g.appendChild(badgeText);
+
+        const titleText = svgEl('text', {
+          x: node.x + 12, y: node.y + 52,
+          fill: '#f8fafc', 'font-size': node.w < 160 ? '13' : '14', 'font-weight': '600',
+        });
+        titleText.textContent = node.title;
+        g.appendChild(titleText);
+
+        const subText = svgEl('text', {
+          x: node.x + 12, y: node.y + 71,
+          fill: '#94a3b8', 'font-size': '10.6', class: 'font-mono',
+        });
+        if (node.h >= 78) {
+          subText.textContent = node.subtitle;
+          g.appendChild(subText);
+        }
+
+        if (node.h >= 120) {
+          g.appendChild(svgEl('line', {
+            x1: node.x + 12, y1: node.y + 88, x2: node.x + node.w - 12, y2: node.y + 88,
+            stroke: 'rgba(148,163,184,0.16)', 'stroke-width': '1',
+          }));
+
+          const metaText = svgEl('text', {
+            x: node.x + 12, y: node.y + 108,
+            fill: '#cbd5e1', 'font-size': '10.2', class: 'font-mono',
+          });
+          if (node.kafka.startsWith('Kafka: Required')) {
+            metaText.textContent = 'Kafka: Required';
+            g.appendChild(metaText);
+          } else if (node.kafka.startsWith('Kafka: Core')) {
+            metaText.textContent = 'Kafka: Core Bus';
+            g.appendChild(metaText);
+          }
+        }
+
+        g.addEventListener('click', () => selectNode(node.id));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectNode(node.id);
+          }
+        });
+
+        nodesLayer.appendChild(g);
+      });
+
+      // Animation Loop
+      let isPlaying = true;
+      let speedMultiplier = 1;
+      let activeFilter = 'all';
+      let showKibana = true;
+      let simTime = 0;
+      let lastFrame = performance.now();
+
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
+        if (isPlaying) simTime += dt * speedMultiplier;
+
+        for (const p of particleSpecs) {
+          const len = p.pathEl.getTotalLength();
+          if (!len) continue;
+          const pt = p.pathEl.getPointAtLength(((simTime * p.speed + p.offset) % 1) * len);
+          p.el.setAttribute('cx', pt.x.toFixed(1));
+          p.el.setAttribute('cy', pt.y.toFixed(1));
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      // Controls
+      const btnPlayPause = document.getElementById('btn-play-pause');
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+      const labelPlayPause = document.getElementById('label-play-pause');
+
+      btnPlayPause.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        btnPlayPause.setAttribute('aria-pressed', String(!isPlaying));
+        iconPause.classList.toggle('hidden', !isPlaying);
+        iconPlay.classList.toggle('hidden', isPlaying);
+        labelPlayPause.textContent = isPlaying ? 'Pause' : 'Play';
+      });
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speedMultiplier = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            b.className = 'speed-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-100 transition cursor-pointer';
+          });
+          btn.className = 'speed-btn px-2.5 py-1 rounded-md bg-slate-700/80 text-sky-300 font-semibold transition cursor-pointer';
+        });
+      });
+
+      function applyFilters() {
+        const items = document.querySelectorAll('.node-group, .edge-path, .edge-label, .particle-dot, .lane-bg');
+        items.forEach((el) => {
+          const lane = el.getAttribute('data-lane');
+          const isKibana = el.classList.contains('kibana-element');
+          let visible = true;
+
+          if (activeFilter !== 'all') {
+            if (activeFilter === 'logs') {
+              visible = lane === 'logs' || lane === 'clients';
+            } else if (activeFilter === 'tracking-offline') {
+              visible = lane === 'tracking-offline' || lane === 'tracking-rt';
+            } else {
+              visible = lane === activeFilter;
+            }
+          }
+
+          el.classList.toggle('dimmed', !visible);
+          if (isKibana) el.classList.toggle('hidden-kibana', !showKibana);
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/80 text-slate-300 border border-slate-700/80 hover:border-sky-400/50 transition cursor-pointer';
+          });
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-400/50 transition cursor-pointer';
+          applyFilters();
+        });
+      });
+
+      const btnKibana = document.getElementById('btn-kibana-toggle');
+      const kibanaDot = document.getElementById('kibana-dot');
+      btnKibana.addEventListener('click', () => {
+        showKibana = !showKibana;
+        btnKibana.setAttribute('aria-pressed', String(showKibana));
+        btnKibana.querySelector('span:last-child').textContent = `Show Tentative Kibana: ${showKibana ? 'ON' : 'OFF'}`;
+        kibanaDot.classList.toggle('opacity-30', !showKibana);
+        applyFilters();
+      });
+
+      // Inspector Drawer
+      const drawer = document.getElementById('inspector-drawer');
+      const drawerClose = document.getElementById('drawer-close');
+      const laneLabels = {
+        metrics: 'Lane 1 · Observability Metrics',
+        logs: 'Lane 2 · Observability Raw Logs',
+        'tracking-rt': 'Lane 3 · Tracking Real-Time',
+        'tracking-offline': 'Lane 4 · Tracking Offline Analytics',
+        clients: 'Downstream Read Client',
+      };
+
+      function selectNode(nodeId) {
+        const node = nodeMap[nodeId];
+        if (!node) return;
+        document.querySelectorAll('.node-group').forEach((g) => g.classList.remove('selected'));
+        const target = document.getElementById(`node-${nodeId}`);
+        if (target) target.classList.add('selected');
+
+        document.getElementById('drawer-lane-badge').textContent = laneLabels[node.lane] || node.lane;
+        document.getElementById('drawer-title').textContent = node.title;
+        document.getElementById('drawer-subtitle').textContent = node.subtitle;
+        document.getElementById('drawer-role').textContent = node.role;
+        document.getElementById('drawer-protocol').textContent = node.protocol;
+        document.getElementById('drawer-storage').textContent = node.storage;
+
+        const kafkaEl = document.getElementById('drawer-kafka');
+        kafkaEl.textContent = node.kafka;
+        kafkaEl.className = `mt-1 font-mono text-xs font-semibold ${node.kafkaColor || 'text-slate-200'}`;
+
+        drawer.classList.remove('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('translate-x-[115%]', 'opacity-0', 'pointer-events-none');
+        document.querySelectorAll('.node-group').forEach((g) => g.classList.remove('selected'));
+      }
+
+      drawerClose.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+</body>
+</html>
