@@ -550,6 +550,30 @@
           <span class="inspector-badge">Glossary + Live SVG</span>
         </div>
 
+        <div class="callout-banner" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <strong style="font-size:14.5px;">When Do We Need Kafka? (3 Core Rules)</strong>
+            <p style="margin-top:4px;font-size:13px;color:inherit;opacity:0.92;">Use Kafka when your event stream needs <strong>fan-out</strong>, <strong>low-latency continuous flow</strong>, or <strong>durable replay/buffering</strong>. Otherwise, a direct HTTP/gRPC call, collector, or simple queue is usually simpler.</p>
+          </div>
+          <div class="concept-grid cols-3" style="gap:10px;">
+            <div class="concept-box" style="background:var(--surface);border-color:var(--border-subtle);padding:12px 14px;">
+              <h4 style="color:var(--primary);font-size:13px;">1. Multiple Consumers (Fan-Out)</h4>
+              <p style="font-size:12.5px;">One stream of events feeds several independent systems at the same time (e.g., OpenSearch, SIEM, billing, analytics) without coupling the producer to each consumer.</p>
+            </div>
+            <div class="concept-box" style="background:var(--surface);border-color:var(--border-subtle);padding:12px 14px;">
+              <h4 style="color:var(--accent-stream);font-size:13px;">2. Real-Time Continuous Flow</h4>
+              <p style="font-size:12.5px;">Consumers need to react as events arrive (milliseconds to seconds) instead of waiting for periodic batch jobs or polling.</p>
+            </div>
+            <div class="concept-box" style="background:var(--surface);border-color:var(--border-subtle);padding:12px 14px;">
+              <h4 style="color:var(--positive);font-size:13px;">3. Replay &amp; Burst Buffering</h4>
+              <p style="font-size:12.5px;">Downstream indexers or services may spike, go down, or need to reprocess old events from an earlier offset (e.g., after a parser fix). Kafka acts as a durable shock absorber.</p>
+            </div>
+          </div>
+          <p style="font-size:12px;color:inherit;opacity:0.9;margin:0;">
+            <strong>Rule of thumb for logs &amp; monitoring:</strong> If you only have <em>real-time + 1 consumer</em>, a direct shipper (e.g., Filebeat / OpenTelemetry Collector &rarr; OpenSearch) is usually enough. Add Kafka once you have <strong>multiple consumers</strong> and/or need <strong>durable replay &amp; burst buffering</strong>.
+          </p>
+        </div>
+
         <p>Unlike traditional delete-on-read message brokers, <strong>Apache Kafka</strong> appends records to a <strong>durable log on disk</strong> kept for a configured retention window. Consumers <strong>pull</strong> records, track their own <strong>offset</strong>, and can replay historical data. Start here to master the core components and how they communicate.</p>
 
         <div class="anim-stage" id="kfk-flow-anim" data-flow="all" role="region" aria-label="Animated Kafka Component Communication Diagram">
