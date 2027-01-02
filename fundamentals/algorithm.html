@@ -981,6 +981,142 @@
         padding: 12px 14px 84px !important;
       }
     }
+  
+    /* === Embedded Interactive Animated Demos (Added) === */
+    .anim-demo {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .anim-demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .anim-demo-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anim-demo-title .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--positive);
+      display: inline-block;
+    }
+    .anim-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .anim-tab {
+      appearance: none;
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .anim-tab.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .anim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .anim-btn {
+      appearance: none;
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .anim-btn:hover { background: var(--surface-dim); border-color: var(--border-strong); }
+    .anim-btn.primary {
+      background: var(--primary); color: #0b0f17; border-color: transparent;
+    }
+    .anim-stage {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .anim-cell {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      font-family: var(--ff-mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .anim-cell.hi-blue { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); transform: translateY(-2px); }
+    .anim-cell.hi-amber { border-color: var(--warning); background: var(--warning-bg); color: var(--on-surface); transform: scale(1.06); }
+    .anim-cell.hi-green { border-color: var(--positive); background: var(--positive-bg); color: var(--on-surface); transform: scale(1.08); }
+    .anim-cell.hi-red { border-color: var(--danger); background: var(--danger-bg); color: var(--on-surface); }
+    .anim-cell.hi-dim { opacity: 0.35; }
+    .anim-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .anim-lbl { font-family: var(--ff-mono); font-size: 9.5px; color: var(--primary); min-height: 12px; font-weight: 700; }
+    .anim-status {
+      font-family: var(--ff-mono);
+      font-size: 11.8px;
+      color: var(--on-surface-variant);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+    .anim-bar-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 110px;
+    }
+    .anim-bar {
+      width: 22px; border-radius: 5px 5px 0 0; background: var(--primary); opacity: 0.7; transition: all 0.2s ease;
+    }
+    .anim-bar.is-wall-sel { background: var(--warning); opacity: 1; }
+    .anim-bar.is-best { background: var(--positive); opacity: 1; }
+    .anim-mini-grid { display: grid; gap: 3px; }
+    .anim-gcell {
+      width: 26px; height: 26px; border-radius: 5px; font-family: var(--ff-mono); font-size: 11px;
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+      border: 1px solid var(--border-subtle); background: var(--surface-dim); color: var(--on-surface-muted);
+      transition: all 0.18s ease;
+    }
+    .anim-gcell.land { background: var(--positive-bg); border-color: var(--positive); color: var(--positive); }
+    .anim-gcell.sunk { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
+    .anim-gcell.rotten { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .anim-gcell.fresh { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+
   </style>
 </head>
 <body>
@@ -1092,6 +1228,26 @@
           <span class="inspector-badge">8 Core Structures</span>
         </div>
 
+        <div class="anim-demo" id="demo-m1">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Array · Stack (LIFO) · Queue (FIFO)</span>
+            <div class="anim-tabs">
+              <button type="button" class="anim-tab is-active" data-m1="stack">Stack (LIFO)</button>
+              <button type="button" class="anim-tab" data-m1="queue">Queue (FIFO)</button>
+              <button type="button" class="anim-tab" data-m1="array">Array O(1)</button>
+            </div>
+          </div>
+          <div class="anim-controls">
+            <input type="text" id="m1-val" class="viz-input" value="42" style="width:72px;font-family:var(--ff-mono);min-height:30px;padding:3px 10px;" aria-label="Value" />
+            <button type="button" class="anim-btn primary" id="m1-push">Push / Add</button>
+            <button type="button" class="anim-btn" id="m1-pop">Pop / Remove</button>
+            <button type="button" class="anim-btn" id="m1-reset">Reset</button>
+          </div>
+          <div class="anim-stage" id="m1-stage"></div>
+          <div class="anim-status" id="m1-status">Stack ready. Last-In, First-Out (LIFO).</div>
+        </div>
+
+
         <div class="ds-grid">
           <div class="ds-card">
             <h4>Array</h4>
@@ -1175,6 +1331,20 @@
           </div>
           <span class="inspector-badge">Stack · Queue · Heap · BST · Graph BFS/DFS</span>
         </div>
+
+        <div class="anim-demo" id="demo-m2">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Min-Heap Sift-Up / Poll</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m2-offer">Offer Random</button>
+              <button type="button" class="anim-btn" id="m2-poll">Poll Min</button>
+              <button type="button" class="anim-btn" id="m2-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="m2-stage"></div>
+          <div class="anim-status" id="m2-status">Min-Heap root (index 0) always holds the smallest value.</div>
+        </div>
+
 
         <div class="tab-bar" role="tablist" aria-label="Java data structure implementations">
           <button type="button" class="btn is-active" data-impl-tab="stack" aria-selected="true">Stack</button>
@@ -1581,6 +1751,26 @@ public class SimpleGraph {
             <h2>1. Two Pointers</h2>
             <span class="badge">Linear Scans &amp; Symmetry</span>
           </div>
+
+          <div class="anim-demo" id="demo-m5">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Two Pointers</span>
+              <div class="anim-tabs">
+                <button type="button" class="anim-tab is-active" data-m5="twosum2">1.1 Two Sum II</button>
+                <button type="button" class="anim-tab" data-m5="water">1.2 Container Water</button>
+                <button type="button" class="anim-tab" data-m5="zeroes">1.3 Move Zeroes</button>
+                <button type="button" class="anim-tab" data-m5="pal">1.4 Palindrome</button>
+              </div>
+            </div>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m5-step">Step &rarr;</button>
+              <button type="button" class="anim-btn" id="m5-play">Auto Play</button>
+              <button type="button" class="anim-btn" id="m5-reset">Reset</button>
+            </div>
+            <div class="anim-stage" id="m5-stage"></div>
+            <div class="anim-status" id="m5-status">Ready.</div>
+          </div>
+
           <p>Use Two Pointers when working with a linear structure (array, string, or linked list) where comparing or scanning from both ends—or moving two indices at different paces—eliminates nested loops.</p>
           <ul>
             <li><strong>When to use:</strong> Sorted arrays, palindrome checks, partitioning/in-place swaps, or finding pairs/triplets with a target condition.</li>
@@ -1790,6 +1980,25 @@ public class SimpleGraph {
             <h2>2. Sliding Window</h2>
             <span class="badge">Contiguous Subarrays &amp; Substrings</span>
           </div>
+
+          <div class="anim-demo" id="demo-m6">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Sliding Window</span>
+              <div class="anim-tabs">
+                <button type="button" class="anim-tab is-active" data-m6="uniq">2.1 Longest Unique</button>
+                <button type="button" class="anim-tab" data-m6="minlen">2.2 Min Subarray Sum</button>
+                <button type="button" class="anim-tab" data-m6="maxk">2.3 Max Sum Size K</button>
+              </div>
+            </div>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m6-step">Step &rarr;</button>
+              <button type="button" class="anim-btn" id="m6-play">Auto Play</button>
+              <button type="button" class="anim-btn" id="m6-reset">Reset</button>
+            </div>
+            <div class="anim-stage" id="m6-stage"></div>
+            <div class="anim-status" id="m6-status">Ready.</div>
+          </div>
+
           <p>Use a Sliding Window to track a contiguous subarray or substring <code>[left, right]</code> as the right edge expands and the left edge contracts only when a window constraint is violated or optimized.</p>
           <ul>
             <li><strong>When to use:</strong> Subarray/substring sums, longest/shortest valid contiguous window, or fixed-size window aggregates.</li>
@@ -1901,6 +2110,24 @@ public int lengthOfLongestSubstring(String s) {
             <h2>3. Hash Map / Frequency Counting &amp; Prefix Sums</h2>
             <span class="badge">O(1) Lookups &amp; Cumulative Ranges</span>
           </div>
+
+          <div class="anim-demo" id="demo-m7">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Hash Map &amp; Prefix Sums</span>
+              <div class="anim-tabs">
+                <button type="button" class="anim-tab is-active" data-m7="prefix">3.1 Subarray Sum = K</button>
+                <button type="button" class="anim-tab" data-m7="twosum">3.4 Two Sum (HashMap)</button>
+              </div>
+            </div>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m7-step">Step &rarr;</button>
+              <button type="button" class="anim-btn" id="m7-play">Auto Play</button>
+              <button type="button" class="anim-btn" id="m7-reset">Reset</button>
+            </div>
+            <div class="anim-stage" id="m7-stage"></div>
+            <div class="anim-status" id="m7-status">Ready.</div>
+          </div>
+
           <p>Use Hash Maps and Prefix Sums when you need O(1) average lookups, occurrence counts, grouping by canonical keys, or range-sum queries without recomputing from scratch.</p>
           <ul>
             <li><strong>When to use:</strong> Duplicate/frequency checks, anagram/grouping problems, complement lookups ("seen before"), or subarray sum/count queries.</li>
@@ -2113,6 +2340,19 @@ public class TwoSumTwoPointers {
             <h2>4. Top-K / Heap (PriorityQueue)</h2>
             <span class="badge">Streaming Order &amp; K-Best</span>
           </div>
+
+          <div class="anim-demo" id="demo-m8">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Top-K Min-Heap (K = 3)</span>
+              <div class="anim-controls">
+                <button type="button" class="anim-btn primary" id="m8-step">Process Next Element &rarr;</button>
+                <button type="button" class="anim-btn" id="m8-reset">Reset</button>
+              </div>
+            </div>
+            <div class="anim-stage" id="m8-stage"></div>
+            <div class="anim-status" id="m8-status">Ready. Stream: [7, 2, 9, 4, 11, 5, 8]</div>
+          </div>
+
           <p>Use a Heap (<code>PriorityQueue</code> in Java) whenever you repeatedly need the minimum, maximum, or top/bottom <code>K</code> elements while streaming or scanning data.</p>
           <ul>
             <li><strong>When to use:</strong> Top-<code>K</code> frequent/largest/closest items, merging sorted streams, or scheduling/running-median problems.</li>
@@ -2244,6 +2484,23 @@ public ListNode mergeKLists(ListNode[] lists) {
             <h2>5. BFS &amp; DFS (Trees, Grids, and Graphs)</h2>
             <span class="badge">Traversal, Paths &amp; Components</span>
           </div>
+
+          <div class="anim-demo" id="demo-m9">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Grid DFS &amp; Multi-Source BFS</span>
+              <div class="anim-tabs">
+                <button type="button" class="anim-tab is-active" data-m9="islands">5.1 Number of Islands</button>
+                <button type="button" class="anim-tab" data-m9="oranges">5.3 Rotting Oranges</button>
+              </div>
+            </div>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m9-step">Step Wave &rarr;</button>
+              <button type="button" class="anim-btn" id="m9-reset">Reset Grid</button>
+            </div>
+            <div class="anim-stage" id="m9-stage"></div>
+            <div class="anim-status" id="m9-status">Ready.</div>
+          </div>
+
           <p>Use Breadth-First Search (BFS) and Depth-First Search (DFS) when exploring hierarchical structures (trees), 2D matrices/grids, or relational networks/graphs.</p>
           <ul>
             <li><strong>When to use:</strong> Shortest path in an <strong>unweighted</strong> graph/grid (BFS, level-by-level), connected components, cycle detection, topological ordering, or exhaustive path/state exploration (DFS).</li>
@@ -2415,6 +2672,24 @@ public int orangesRotting(int[][] grid) {
             <h2>6. Binary Search (Sorted Arrays &amp; Search Space)</h2>
             <span class="badge">Monotonicity &amp; Log-Time Cut</span>
           </div>
+
+          <div class="anim-demo" id="demo-m10">
+            <div class="anim-demo-head">
+              <span class="anim-demo-title"><span class="dot"></span>Interactive Animated Demo — Binary Search Variants</span>
+              <div class="anim-tabs">
+                <button type="button" class="anim-tab is-active" data-m10="rotated">6.1 Rotated Array</button>
+                <button type="button" class="anim-tab" data-m10="koko">6.3 Koko Bananas</button>
+              </div>
+            </div>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="m10-step">Step &rarr;</button>
+              <button type="button" class="anim-btn" id="m10-play">Auto Play</button>
+              <button type="button" class="anim-btn" id="m10-reset">Reset</button>
+            </div>
+            <div class="anim-stage" id="m10-stage"></div>
+            <div class="anim-status" id="m10-status">Ready.</div>
+          </div>
+
           <p>Use Binary Search whenever you can discard half of the remaining candidates at each step—either because an array is sorted/rotated or because a feasibility predicate is <strong>monotonic</strong> (<code>false, false, ..., true, true</code>).</p>
           <ul>
             <li><strong>When to use:</strong> Sorted/rotated search, finding first/last position, or <strong>"minimize the maximum / maximize the minimum"</strong> problems ("binary search on the answer").</li>
@@ -3182,6 +3457,320 @@ private boolean canFinish(int[] piles, int h, int speed) {
       }, '*');
     } catch (_) {}
   }
+})();
+</script>
+
+
+<script>
+(function () {
+  // ===== Module 1: Data Structures Playground =====
+  let m1Mode = 'stack';
+  let m1Data = [10, 20, 30];
+  function renderM1(msg) {
+    const st = document.getElementById('m1-stage');
+    if (!st) return;
+    st.innerHTML = m1Data.length
+      ? m1Data.map((v, i) => {
+          const isTop = m1Mode === 'stack' && i === m1Data.length - 1;
+          const isFront = m1Mode === 'queue' && i === 0;
+          const lbl = m1Mode === 'array' ? '[' + i + ']' : (isTop ? 'TOP' : (isFront ? 'FRONT' : ''));
+          const cls = isTop || isFront ? 'hi-blue' : '';
+          return '<div class="anim-wrap"><div class="anim-cell ' + cls + '">' + v + '</div><span class="anim-lbl">' + lbl + '</span></div>';
+        }).join('')
+      : '<span class="mono" style="font-size:12px;color:var(--on-surface-muted)">(empty)</span>';
+    if (msg) document.getElementById('m1-status').textContent = msg;
+  }
+  document.querySelectorAll('[data-m1]').forEach(b => b.addEventListener('click', () => {
+    m1Mode = b.getAttribute('data-m1');
+    document.querySelectorAll('[data-m1]').forEach(x => x.classList.toggle('is-active', x === b));
+    m1Data = [10, 20, 30];
+    renderM1(m1Mode === 'stack' ? 'Stack (LIFO): push/pop at TOP.' : m1Mode === 'queue' ? 'Queue (FIFO): enqueue back, dequeue FRONT.' : 'Array: O(1) indexed access.');
+  }));
+  document.getElementById('m1-push')?.addEventListener('click', () => {
+    const v = document.getElementById('m1-val').value || Math.floor(Math.random() * 90 + 10);
+    m1Data.push(v);
+    document.getElementById('m1-val').value = String(Math.floor(Math.random() * 90 + 10));
+    renderM1('Added ' + v + ' (size = ' + m1Data.length + ').');
+  });
+  document.getElementById('m1-pop')?.addEventListener('click', () => {
+    if (!m1Data.length) return renderM1('Already empty.');
+    const removed = m1Mode === 'queue' ? m1Data.shift() : m1Data.pop();
+    renderM1('Removed ' + removed + ' (size = ' + m1Data.length + ').');
+  });
+  document.getElementById('m1-reset')?.addEventListener('click', () => { m1Data = [10, 20, 30]; renderM1('Reset to [10, 20, 30].'); });
+  renderM1();
+
+  // ===== Module 2: Min-Heap Demo =====
+  let heap = [5, 12, 8, 20, 17];
+  function renderM2(hiIdx, msg) {
+    const st = document.getElementById('m2-stage');
+    if (!st) return;
+    st.innerHTML = heap.map((v, i) =>
+      '<div class="anim-wrap"><div class="anim-cell ' + (i === hiIdx ? 'hi-amber' : (i === 0 ? 'hi-green' : '')) + '">' + v + '</div><span class="anim-lbl">' + (i === 0 ? 'MIN[0]' : '[' + i + ']') + '</span></div>'
+    ).join('');
+    if (msg) document.getElementById('m2-status').textContent = msg;
+  }
+  document.getElementById('m2-offer')?.addEventListener('click', () => {
+    const val = Math.floor(Math.random() * 30) + 1;
+    heap.push(val);
+    let i = heap.length - 1;
+    while (i > 0) {
+      const p = Math.floor((i - 1) / 2);
+      if (heap[i] >= heap[p]) break;
+      [heap[i], heap[p]] = [heap[p], heap[i]];
+      i = p;
+    }
+    renderM2(i, 'offer(' + val + ') -> sifted up to index ' + i + '.');
+  });
+  document.getElementById('m2-poll')?.addEventListener('click', () => {
+    if (!heap.length) return renderM2(-1, 'Heap is empty.');
+    const min = heap[0], last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      let i = 0;
+      while (true) {
+        let l = 2*i+1, r = 2*i+2, s = i;
+        if (l < heap.length && heap[l] < heap[s]) s = l;
+        if (r < heap.length && heap[r] < heap[s]) s = r;
+        if (s === i) break;
+        [heap[i], heap[s]] = [heap[s], heap[i]];
+        i = s;
+      }
+    }
+    renderM2(0, 'poll() removed min = ' + min + '.');
+  });
+  document.getElementById('m2-reset')?.addEventListener('click', () => { heap = [5, 12, 8, 20, 17]; renderM2(-1, 'Reset Min-Heap.'); });
+  renderM2(-1);
+
+  // ===== Helper for Auto-Play =====
+  function makeStepper(stepFn, btnId) {
+    let t = null;
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (t) { clearInterval(t); t = null; btn.textContent = 'Auto Play'; return; }
+      btn.textContent = 'Pause';
+      t = setInterval(() => {
+        if (!stepFn()) { clearInterval(t); t = null; btn.textContent = 'Auto Play'; }
+      }, 650);
+    });
+  }
+
+  // ===== Module 5: Two Pointers =====
+  let m5Mode = 'twosum2', m5L = 0, m5R = 0, m5Arr = [], m5Done = false, m5Best = 0;
+  function initM5() {
+    m5Done = false; m5Best = 0;
+    if (m5Mode === 'twosum2') { m5Arr = [2, 7, 11, 15]; m5L = 0; m5R = 3; }
+    else if (m5Mode === 'water') { m5Arr = [1, 8, 6, 2, 5, 4, 8, 3, 7]; m5L = 0; m5R = 8; }
+    else if (m5Mode === 'zeroes') { m5Arr = [0, 1, 0, 3, 12]; m5L = 0; m5R = 0; }
+    else { m5Arr = ['r','a','c','e','c','a','r']; m5L = 0; m5R = 6; }
+    renderM5('Ready — press Step to trace.');
+  }
+  function renderM5(msg) {
+    const st = document.getElementById('m5-stage');
+    if (!st) return;
+    if (m5Mode === 'water') {
+      st.innerHTML = m5Arr.map((h, i) => {
+        const cls = (i === m5L || i === m5R) ? 'is-wall-sel' : '';
+        const lbl = i === m5L ? 'L' : (i === m5R ? 'R' : h);
+        return '<div class="anim-bar-col"><div class="anim-bar ' + cls + '" style="height:' + (h * 10 + 8) + 'px"></div><span class="anim-lbl">' + lbl + '</span></div>';
+      }).join('');
+    } else {
+      st.innerHTML = m5Arr.map((v, i) => {
+        let cls = '', lbl = '';
+        if (m5Mode === 'zeroes') {
+          if (i === m5L) { cls = 'hi-amber'; lbl = 'W'; }
+          if (i === m5R) { cls = 'hi-blue'; lbl = lbl ? 'W/R' : 'R'; }
+        } else {
+          if (i === m5L) { cls = m5Done ? 'hi-green' : 'hi-blue'; lbl = 'L'; }
+          if (i === m5R) { cls = m5Done ? 'hi-green' : 'hi-amber'; lbl = lbl ? 'L/R' : 'R'; }
+        }
+        return '<div class="anim-wrap"><div class="anim-cell ' + cls + '">' + v + '</div><span class="anim-lbl">' + lbl + '</span></div>';
+      }).join('');
+    }
+    document.getElementById('m5-status').textContent = msg;
+  }
+  function stepM5() {
+    if (m5Done) return false;
+    if (m5Mode === 'twosum2') {
+      const target = 9, sum = m5Arr[m5L] + m5Arr[m5R];
+      if (sum === target) { m5Done = true; renderM5('Found! ' + m5Arr[m5L] + ' + ' + m5Arr[m5R] + ' = 9 -> 1-based [' + (m5L+1) + ', ' + (m5R+1) + '].'); return false; }
+      if (sum < target) { renderM5('sum=' + sum + ' < 9 -> L++'); m5L++; } else { renderM5('sum=' + sum + ' > 9 -> R--'); m5R--; }
+      return true;
+    } else if (m5Mode === 'water') {
+      if (m5L >= m5R) { m5Done = true; renderM5('Done! Max area = ' + m5Best + '.'); return false; }
+      const area = (m5R - m5L) * Math.min(m5Arr[m5L], m5Arr[m5R]);
+      m5Best = Math.max(m5Best, area);
+      const msg = 'L=' + m5L + ', R=' + m5R + ' -> area=' + area + ' (best=' + m5Best + ')';
+      if (m5Arr[m5L] < m5Arr[m5R]) m5L++; else m5R--;
+      renderM5(msg); return true;
+    } else if (m5Mode === 'zeroes') {
+      if (m5R >= m5Arr.length) { m5Done = true; renderM5('Done! [' + m5Arr.join(', ') + ']'); return false; }
+      if (m5Arr[m5R] !== 0) {
+        [m5Arr[m5L], m5Arr[m5R]] = [m5Arr[m5R], m5Arr[m5L]];
+        renderM5('Non-zero at R=' + m5R + ' -> swapped with W=' + m5L);
+        m5L++;
+      } else { renderM5('Zero at R=' + m5R + ' -> skip'); }
+      m5R++; return true;
+    } else {
+      if (m5L >= m5R) { m5Done = true; renderM5('Palindrome verified: true!'); return false; }
+      if (m5Arr[m5L] !== m5Arr[m5R]) { m5Done = true; renderM5('Mismatch -> false'); return false; }
+      renderM5("'" + m5Arr[m5L] + "' == '" + m5Arr[m5R] + "' -> converge inward");
+      m5L++; m5R--; return true;
+    }
+  }
+  document.querySelectorAll('[data-m5]').forEach(b => b.addEventListener('click', () => {
+    m5Mode = b.getAttribute('data-m5');
+    document.querySelectorAll('[data-m5]').forEach(x => x.classList.toggle('is-active', x === b));
+    initM5();
+  }));
+  document.getElementById('m5-step')?.addEventListener('click', stepM5);
+  document.getElementById('m5-reset')?.addEventListener('click', initM5);
+  makeStepper(stepM5, 'm5-play');
+  initM5();
+
+  // ===== Module 6: Sliding Window =====
+  let m6Mode = 'uniq', m6Idx = 0;
+  const m6UniqStr = 'abcabcbb', m6Nums = [2, 3, 1, 2, 4, 3];
+  function renderM6(l, r, msg) {
+    const arr = m6Mode === 'uniq' ? m6UniqStr.split('') : m6Nums;
+    document.getElementById('m6-stage').innerHTML = arr.map((v, i) => {
+      const inWin = i >= l && i <= r;
+      const lbl = i === l && i === r ? 'L/R' : (i === l ? 'L' : (i === r ? 'R' : ''));
+      return '<div class="anim-wrap"><div class="anim-cell ' + (inWin ? 'hi-blue' : 'hi-dim') + '">' + v + '</div><span class="anim-lbl">' + lbl + '</span></div>';
+    }).join('');
+    document.getElementById('m6-status').textContent = msg;
+  }
+  function stepM6() {
+    if (m6Mode === 'uniq') {
+      const frames = [[0,0,'a -> len 1'],[0,1,'ab -> len 2'],[0,2,'abc -> len 3 (best=3)'],[1,3,'dup a -> shrink L=1 (bca)'],[2,4,'dup b -> shrink L=2 (cab)'],[3,5,'dup c -> shrink L=3 (abc)'],[5,6,'dup b -> shrink L=5 (cb)'],[7,7,'dup b -> shrink L=7 (b). Best=3']];
+      if (m6Idx >= frames.length) return false;
+      const f = frames[m6Idx++]; renderM6(f[0], f[1], f[2]); return m6Idx < frames.length;
+    } else if (m6Mode === 'minlen') {
+      const frames = [[0,0,'sum=2 (<7)'],[0,1,'sum=5 (<7)'],[0,2,'sum=6 (<7)'],[0,3,'sum=8 >=7 (len 4)'],[1,4,'sum=10 >=7 (len 4)'],[3,4,'sum=6 -> add 3'],[3,5,'sum=9 >=7 (len 3)'],[4,5,'sum=7 >=7 (BEST len=2!)']];
+      if (m6Idx >= frames.length) return false;
+      const f = frames[m6Idx++]; renderM6(f[0], f[1], f[2]); return m6Idx < frames.length;
+    } else {
+      const frames = [[0,2,'Window [2,3,1] sum=6 (best=6)'],[1,3,'Slide [3,1,2] sum=6 (best=6)'],[2,4,'Slide [1,2,4] sum=7 (best=7)'],[3,5,'Slide [2,4,3] sum=9 (BEST=9!)']];
+      if (m6Idx >= frames.length) return false;
+      const f = frames[m6Idx++]; renderM6(f[0], f[1], f[2]); return m6Idx < frames.length;
+    }
+  }
+  document.querySelectorAll('[data-m6]').forEach(b => b.addEventListener('click', () => {
+    m6Mode = b.getAttribute('data-m6'); m6Idx = 0;
+    document.querySelectorAll('[data-m6]').forEach(x => x.classList.toggle('is-active', x === b));
+    stepM6();
+  }));
+  document.getElementById('m6-step')?.addEventListener('click', stepM6);
+  document.getElementById('m6-reset')?.addEventListener('click', () => { m6Idx = 0; stepM6(); });
+  makeStepper(stepM6, 'm6-play');
+  stepM6();
+
+  // ===== Module 7: Hash Map & Prefix Sums =====
+  let m7Mode = 'prefix', m7Idx = 0;
+  function stepM7() {
+    const arr = m7Mode === 'prefix' ? [1, 2, 3, -1, 2] : [2, 7, 11, 15];
+    const frames = m7Mode === 'prefix'
+      ? [[0,'prefix=1, need 1-3=-2 (0). map={0:1,1:1}'],[1,'prefix=3, need 3-3=0 (1!). count=1, map={0:1,1:1,3:1}'],[2,'prefix=6, need 6-3=3 (1!). count=2, map={0:1,1:1,3:1,6:1}'],[3,'prefix=5, need 5-3=2 (0). count=2'],[4,'prefix=7, need 7-3=4 (0). Done: total=2']]
+      : [[0,'i=0 val=2, need 7. Not in map. put(2->0)'],[1,'i=1 val=7, need 2. FOUND at 0! return [0, 1]']];
+    if (m7Idx >= frames.length) return false;
+    const [hi, msg] = frames[m7Idx++];
+    document.getElementById('m7-stage').innerHTML = arr.map((v, i) =>
+      '<div class="anim-wrap"><div class="anim-cell ' + (i === hi ? 'hi-green' : (i < hi ? 'hi-blue' : '')) + '">' + v + '</div><span class="anim-lbl">[' + i + ']</span></div>'
+    ).join('');
+    document.getElementById('m7-status').textContent = msg;
+    return m7Idx < frames.length;
+  }
+  document.querySelectorAll('[data-m7]').forEach(b => b.addEventListener('click', () => {
+    m7Mode = b.getAttribute('data-m7'); m7Idx = 0;
+    document.querySelectorAll('[data-m7]').forEach(x => x.classList.toggle('is-active', x === b));
+    stepM7();
+  }));
+  document.getElementById('m7-step')?.addEventListener('click', stepM7);
+  document.getElementById('m7-reset')?.addEventListener('click', () => { m7Idx = 0; stepM7(); });
+  makeStepper(stepM7, 'm7-play');
+  stepM7();
+
+  // ===== Module 8: Top-K Min-Heap =====
+  const m8Stream = [7, 2, 9, 4, 11, 5, 8];
+  let m8Pos = 0, m8Heap = [];
+  function renderM8(msg) {
+    document.getElementById('m8-stage').innerHTML = m8Heap.length
+      ? m8Heap.map((v, i) => '<div class="anim-wrap"><div class="anim-cell ' + (i === 0 ? 'hi-amber' : 'hi-green') + '">' + v + '</div><span class="anim-lbl">' + (i === 0 ? 'MIN' : 'TOP') + '</span></div>').join('')
+      : '<span class="mono" style="font-size:12px;color:var(--on-surface-muted)">Heap empty — press Process Next Element</span>';
+    document.getElementById('m8-status').textContent = msg;
+  }
+  document.getElementById('m8-step')?.addEventListener('click', () => {
+    if (m8Pos >= m8Stream.length) return renderM8('Done! Top 3 largest: [' + m8Heap.join(', ') + '] (Kth largest = ' + m8Heap[0] + ').');
+    const v = m8Stream[m8Pos++];
+    m8Heap.push(v); m8Heap.sort((a,b) => a - b);
+    let msg = 'offer(' + v + ')';
+    if (m8Heap.length > 3) { const e = m8Heap.shift(); msg += ' -> size > 3, evicted min ' + e; }
+    renderM8(msg + ' | Heap: [' + m8Heap.join(', ') + ']');
+  });
+  document.getElementById('m8-reset')?.addEventListener('click', () => { m8Pos = 0; m8Heap = []; renderM8('Reset. Stream: [7, 2, 9, 4, 11, 5, 8]'); });
+  renderM8('Ready. Stream: [7, 2, 9, 4, 11, 5, 8]');
+
+  // ===== Module 9: Grid DFS & Multi-Source BFS =====
+  let m9Mode = 'islands', m9Step = 0;
+  function renderM9() {
+    const st = document.getElementById('m9-stage');
+    if (m9Mode === 'islands') {
+      const g = [['1','1','0','0'],['1','0','0','1'],['0','0','1','1']];
+      const wave = m9Step === 0 ? [] : (m9Step === 1 ? ['0,0','0,1','1,0'] : ['0,0','0,1','1,0','1,3','2,2','2,3']);
+      st.innerHTML = '<div class="anim-mini-grid" style="grid-template-columns:repeat(4,26px)">' +
+        g.flatMap((row, r) => row.map((c, col) => {
+          const sunk = wave.includes(r+','+col);
+          return '<div class="anim-gcell ' + (sunk ? 'sunk' : (c === '1' ? 'land' : '')) + '">' + (sunk ? '✓' : c) + '</div>';
+        })).join('') + '</div>';
+      document.getElementById('m9-status').textContent = m9Step === 0 ? 'Initial grid: 2 islands.' : (m9Step === 1 ? 'DFS #1 sank island 1.' : 'DFS #2 sank island 2. Total = 2.');
+    } else {
+      const base = [[2,1,1],[1,1,0],[0,1,2]];
+      const t = m9Step;
+      st.innerHTML = '<div class="anim-mini-grid" style="grid-template-columns:repeat(3,26px)">' +
+        base.flatMap((row, r) => row.map((v, c) => {
+          const d = Math.min(r + c, (2 - r) + (2 - c));
+          const isRot = v === 2 || (v === 1 && d <= t);
+          return '<div class="anim-gcell ' + (v === 0 ? '' : (isRot ? 'rotten' : 'fresh')) + '">' + (v === 0 ? '·' : (isRot ? 'R' : 'F')) + '</div>';
+        })).join('') + '</div>';
+      document.getElementById('m9-status').textContent = t === 0 ? 'Minute 0: 2 rotten sources seeded.' : (t === 1 ? 'Minute 1: adjacent fresh oranges rot.' : 'Minute 2: all reachable oranges rotten!');
+    }
+  }
+  document.querySelectorAll('[data-m9]').forEach(b => b.addEventListener('click', () => {
+    m9Mode = b.getAttribute('data-m9'); m9Step = 0;
+    document.querySelectorAll('[data-m9]').forEach(x => x.classList.toggle('is-active', x === b));
+    renderM9();
+  }));
+  document.getElementById('m9-step')?.addEventListener('click', () => { m9Step = Math.min(2, m9Step + 1); renderM9(); });
+  document.getElementById('m9-reset')?.addEventListener('click', () => { m9Step = 0; renderM9(); });
+  renderM9();
+
+  // ===== Module 10: Binary Search Variants =====
+  let m10Mode = 'rotated', m10Idx = 0;
+  function stepM10() {
+    const arr = m10Mode === 'rotated' ? [4,5,6,7,0,1,2] : [1,2,3,4,5,6,7,8,9,10,11];
+    const frames = m10Mode === 'rotated'
+      ? [[0,6,3,'mid=3 (val=7). Right half [0,1,2] sorted; target=0 in right -> L=4'],[4,6,5,'mid=5 (val=1). target=0 < 1 -> R=4'],[4,4,4,'FOUND target=0 at index 4!']]
+      : [[0,10,5,'speed=6: hours=6<=8 -> works! Try slower (R=mid)'],[0,5,2,'speed=3: hours=10>8 -> too slow (L=mid+1)'],[3,5,4,'speed=5: hours=8<=8 -> works (R=4)'],[3,4,3,'speed=4: hours=8<=8 -> MIN SPEED = 4!']];
+    if (m10Idx >= frames.length) return false;
+    const [l, r, m, msg] = frames[m10Idx++];
+    document.getElementById('m10-stage').innerHTML = arr.map((v, i) => {
+      const cls = i === m ? 'hi-amber' : (i < l || i > r ? 'hi-dim' : (i === l || i === r ? 'hi-blue' : ''));
+      const lbl = i === m ? 'MID' : (i === l ? 'L' : (i === r ? 'R' : ''));
+      return '<div class="anim-wrap"><div class="anim-cell ' + cls + '" style="min-width:34px;height:36px">' + v + '</div><span class="anim-lbl">' + lbl + '</span></div>';
+    }).join('');
+    document.getElementById('m10-status').textContent = msg;
+    return m10Idx < frames.length;
+  }
+  document.querySelectorAll('[data-m10]').forEach(b => b.addEventListener('click', () => {
+    m10Mode = b.getAttribute('data-m10'); m10Idx = 0;
+    document.querySelectorAll('[data-m10]').forEach(x => x.classList.toggle('is-active', x === b));
+    stepM10();
+  }));
+  document.getElementById('m10-step')?.addEventListener('click', stepM10);
+  document.getElementById('m10-reset')?.addEventListener('click', () => { m10Idx = 0; stepM10(); });
+  makeStepper(stepM10, 'm10-play');
+  stepM10();
 })();
 </script>
 
