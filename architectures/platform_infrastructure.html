@@ -777,7 +777,130 @@
     @media (min-width: 1024px) {
       .header-controls .search-box { display: inline-flex !important; height: 30px !important; min-height: 30px !important; width: 150px !important; font-size: 12px !important; }
     }
-</style>
+
+    /* === Embedded Interactive Animated Demos (Added) === */
+    .anim-demo {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .anim-demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .anim-demo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anim-demo-title .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--positive);
+      display: inline-block;
+    }
+    .anim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    }
+    .anim-btn {
+      appearance: none;
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .anim-btn:hover { background: var(--surface-dim); border-color: var(--border-strong); }
+    .anim-btn.primary {
+      background: var(--primary); color: #0b0f17; border-color: transparent;
+    }
+    .anim-btn.is-sel {
+      background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary);
+    }
+    .anim-stage {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .anim-node {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      font-family: var(--ff-mono);
+      font-size: 11.2px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .anim-node.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+    .anim-node.ok {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .anim-node.warn {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .anim-node.purple {
+      border-color: var(--purple);
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+    .anim-node.teal {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+    .anim-arrow {
+      font-family: var(--ff-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--on-surface-muted);
+      transition: color 0.2s ease;
+    }
+    .anim-arrow.lit { color: var(--primary); }
+    .anim-status {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+
+  </style>
 </head>
 <body>
     <header class="top-header border-b border-slate-200 dark:border-[#243047] bg-white/90 dark:bg-[#0b0f17]/90 backdrop-blur-md">
@@ -862,6 +985,20 @@
           <span class="inspector-badge">2 Platform Sub-Layers</span>
         </div>
 
+        <div class="anim-demo" id="demo-pi-m1">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — 2 Platform Sub-Layers &amp; Registry Bridge</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-pim1="cicd">1. CI/CD Toolchain</button>
+              <button type="button" class="anim-btn" data-pim1="registry">Registry Bridge</button>
+              <button type="button" class="anim-btn" data-pim1="runtime">2. Runtime Substrate</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim1-stage"></div>
+          <div class="anim-status" id="pim1-status">Click a sub-layer to inspect how delivery and runtime stay decoupled.</div>
+        </div>
+
+
         <p>
           Your <strong>4-Axis Software Architecture Taxonomy</strong> describes how application code is structured, partitioned, and connected (monolith vs. microservices, REST vs. Kafka, AuthN/AuthZ, domain SLIs/SLOs). <strong>Platform / Infrastructure &amp; Ops</strong> sits underneath as <strong>two distinct sub-layers</strong> connected by an immutable artifact registry:
         </p>
@@ -914,6 +1051,20 @@
           </div>
           <span class="inspector-badge">GitHub · Jenkins · Actions · CD</span>
         </div>
+
+        <div class="anim-demo" id="demo-pi-m2">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — CI/CD Build, Register &amp; Release</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="pim2-step">Next Stage &rarr;</button>
+              <button type="button" class="anim-btn" id="pim2-play">Auto Play</button>
+              <button type="button" class="anim-btn" id="pim2-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim2-stage"></div>
+          <div class="anim-status" id="pim2-status">Step through: GitHub Event &rarr; CI Build &rarr; Registry &rarr; Staging &rarr; CD Rollout.</div>
+        </div>
+
 
         <p>
           <strong>GitHub</strong> hosts source code and emits webhook events that trigger <strong>CI</strong> (such as <strong>Jenkins</strong> or <strong>GitHub Actions</strong>) to build and test artifacts, push them to an <strong>image/artifact registry</strong>, and hand off to <strong>CD (Release Pipeline)</strong> to promote the immutable artifact to staging and production.
@@ -978,6 +1129,20 @@ jobs:
           <span class="inspector-badge">L4 / L7 Traffic Distribution</span>
         </div>
 
+        <div class="anim-demo" id="demo-pi-m3">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — L4 / L7 / API Gateway Spectrum</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-pim3="l4">L4 LB (TCP/UDP)</button>
+              <button type="button" class="anim-btn" data-pim3="l7">L7 Reverse Proxy</button>
+              <button type="button" class="anim-btn" data-pim3="gw">API Gateway / BFF</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim3-stage"></div>
+          <div class="anim-status" id="pim3-status">L4 Load Balancer forwards packets by IP + port only for maximum throughput.</div>
+        </div>
+
+
         <p>
           Load Balancers and Reverse Proxies sit on the boundary between <strong>Platform / Infrastructure</strong> and <strong>Software Architecture</strong>. Use this spectrum to keep responsibilities clear:
         </p>
@@ -1027,6 +1192,20 @@ jobs:
           </div>
           <span class="inspector-badge">Filters · Policies · PEP</span>
         </div>
+
+        <div class="anim-demo" id="demo-pi-m4">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — API Gateway Interceptor Chain (PEP)</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="pim4-ok">Valid Request (200)</button>
+              <button type="button" class="anim-btn" id="pim4-429">Rate Limited (429)</button>
+              <button type="button" class="anim-btn" id="pim4-401">Bad JWT (401)</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim4-stage"></div>
+          <div class="anim-status" id="pim4-status">Trace a request through TLS &rarr; WAF/Rate Limit &rarr; JWT &rarr; Route &rarr; Backend.</div>
+        </div>
+
 
         <p>
           Internally, an <strong>API Gateway</strong> works like a <strong>distributed, network-level Servlet <code>FilterChain</code></strong>: every request passes through a chain of single-responsibility interceptors (the <em>Chain of Responsibility</em> / <em>Pipe-and-Filter</em> pattern) before reaching backend services. Its <strong>pattern &amp; boundary</strong> belong in <a href="software_architecture_taxonomy.html#edge-composition">Software Architecture (Layer 4.4)</a>, while the <strong>deployed product, configs &amp; operations</strong> live here in Platform / Ops.
@@ -1117,6 +1296,19 @@ jobs:
           <span class="inspector-badge">VMs + Load Balancer</span>
         </div>
 
+        <div class="anim-demo" id="demo-pi-m5">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Classic VM + LB Round-Robin</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="pim5-send">Send Request</button>
+              <button type="button" class="anim-btn" id="pim5-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim5-stage"></div>
+          <div class="anim-status" id="pim5-status">Click "Send Request" to watch the Load Balancer distribute traffic across VM 1, VM 2, VM 3.</div>
+        </div>
+
+
         <p>
           Before container orchestration became common, the standard production pattern—and still one of the most widely used today—was installing the application directly onto multiple <strong>VMs</strong> behind a <strong>Load Balancer / Reverse Proxy</strong> (such as Nginx, Apache HTTPD, HAProxy, or AWS ALB). It solves the same availability and scaling problem as Kubernetes, just with fewer moving parts and tighter coupling to the underlying machines.
         </p>
@@ -1199,6 +1391,19 @@ jobs:
           </div>
           <span class="inspector-badge">OCI Stack</span>
         </div>
+
+        <div class="anim-demo" id="demo-pi-m6">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — OCI Build &amp; Push Flow</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-pim6="dockerfile">Dockerfile / BuildKit</button>
+              <button type="button" class="anim-btn" data-pim6="jib">Jib / Buildpacks</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim6-stage"></div>
+          <div class="anim-status" id="pim6-status">Both paths output the exact same immutable OCI container image.</div>
+        </div>
+
 
         <p>
           Modern platforms package applications as immutable <strong>OCI container images</strong> so the exact same binary and runtime dependencies run locally, in staging, and in production.
@@ -1284,6 +1489,19 @@ docker push ghcr.io/harryitpro/my-app:v1</code></pre>
           </div>
           <span class="inspector-badge">Cluster · Node · Pod · Container · Image</span>
         </div>
+
+        <div class="anim-demo" id="demo-pi-m7">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Rolling Update (v1 &rarr; v2) &amp; Rollback</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="pim7-step">Next Rollout Step &rarr;</button>
+              <button type="button" class="anim-btn" id="pim7-undo">Rollback (v1)</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim7-stage"></div>
+          <div class="anim-status" id="pim7-status">Click "Next Rollout Step" to trace zero-downtime replacement via ReplicaSets.</div>
+        </div>
+
 
         <p>
           Kubernetes abstracts physical and virtual machines (<strong>Nodes</strong>) into logical deployment units (<strong>Pods</strong>), running isolated application processes (<strong>Containers</strong>) built from immutable <strong>Images</strong>. In normal production practice: <strong>1 cluster</strong> has <strong>1 logical Control Plane</strong> and <strong>many Worker Nodes</strong>; <strong>1 Worker Node</strong> hosts <strong>multiple app Pods</strong>; and <strong>1 Pod</strong> runs <strong>1 image</strong> (most common) or <strong>closely coupled images</strong> (app + sidecar/initContainer).
@@ -1734,6 +1952,20 @@ spec:
           <span class="inspector-badge">Sensors · Alerting · Runtime Guards</span>
         </div>
 
+        <div class="anim-demo" id="demo-pi-m8">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Telemetry Pipeline by Stack Style</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-pim8="oss">OSS / K8s</button>
+              <button type="button" class="anim-btn" data-pim8="saas">Commercial SaaS</button>
+              <button type="button" class="anim-btn" data-pim8="aws">AWS-Native</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim8-stage"></div>
+          <div class="anim-status" id="pim8-status">OSS Stack: OpenTelemetry Collector &rarr; Prometheus/Loki/Tempo &rarr; Grafana &amp; Alertmanager.</div>
+        </div>
+
+
         <p>
           Conceptual design (<em>what</em> SLIs/SLOs, domain fallbacks, and idempotency mean) stays in <a href="software_architecture_taxonomy.html#mod-5">Modules 5–6 of the 4-Axis Taxonomy</a>. Operating the <strong>generic telemetry backend, alerting pipelines, and runtime enforcement tools</strong> belongs right here in Platform &amp; Ops:
         </p>
@@ -1790,6 +2022,20 @@ spec:
           </div>
           <span class="inspector-badge">Firebase &rarr; Cloud Run &rarr; K8s</span>
         </div>
+
+        <div class="anim-demo" id="demo-pi-m9">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Hosting Tier Progression</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-pim9="t1">Tier 1: Static/CDN</button>
+              <button type="button" class="anim-btn" data-pim9="t2">Tier 2: VM / Serverless</button>
+              <button type="button" class="anim-btn" data-pim9="t3">Tier 3: Kubernetes</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="pim9-stage"></div>
+          <div class="anim-status" id="pim9-status">Tier 1: Firebase Hosting / Cloudflare Pages — zero Docker or cluster management.</div>
+        </div>
+
 
         <div class="matrix-scroll">
           <table class="matrix-table">
@@ -2298,6 +2544,213 @@ spec:
     setTimeout(sync, 80);
     document.addEventListener('click', function () { setTimeout(sync, 40); });
   }
+})();
+</script>
+
+
+<script>
+(function () {
+  // Module 1: Boundary
+  const m1Msg = {
+    cicd: 'Sub-Layer 1 (CI/CD Toolchain): GitHub, Jenkins / Actions, and CD turn source code into versioned artifacts.',
+    registry: 'Bridge (Artifact / Image Registry): GHCR, Artifact Registry, ECR, or Docker Hub decouple delivery from runtime.',
+    runtime: 'Sub-Layer 2 (Runtime Substrate): VMs, containers, Kubernetes, LBs, and observability run those artifacts.'
+  };
+  function renderPiM1(k) {
+    document.getElementById('pim1-stage').innerHTML =
+      '<div class="anim-node ' + (k === 'cicd' ? 'active' : '') + '">CI/CD Toolchain<br><small>GitHub · Actions</small></div>' +
+      '<span class="anim-arrow ' + (k !== 'cicd' ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 'registry' ? 'warn' : '') + '">Image Registry<br><small>ghcr.io · ECR</small></div>' +
+      '<span class="anim-arrow ' + (k === 'runtime' ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 'runtime' ? 'ok' : '') + '">Runtime Infra<br><small>K8s · LB · OTel</small></div>';
+    document.getElementById('pim1-status').textContent = m1Msg[k];
+  }
+  document.querySelectorAll('[data-pim1]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pim1]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderPiM1(b.getAttribute('data-pim1'));
+  }));
+  renderPiM1('cicd');
+
+  // Module 2: CI/CD
+  let m2Step = 0, m2Timer = null;
+  const m2Stages = [
+    ['GitHub Event', 'Push / PR / Tag'],
+    ['CI Build', 'Test + Image'],
+    ['Registry', 'Push sha256'],
+    ['Staging', 'Smoke tests'],
+    ['CD Rollout', 'Rolling / Canary']
+  ];
+  function renderPiM2() {
+    document.getElementById('pim2-stage').innerHTML = m2Stages.map((s, i) => {
+      const cls = i === m2Step - 1 ? (i === 4 ? 'ok' : 'active') : (i < m2Step - 1 ? 'teal' : '');
+      return '<div class="anim-node ' + cls + '">' + s[0] + '<br><small>' + s[1] + '</small></div>';
+    }).join('<span class="anim-arrow lit">&rarr;</span>');
+    document.getElementById('pim2-status').textContent = m2Step === 0
+      ? 'Ready — click "Next Stage" or "Auto Play".'
+      : 'Stage ' + m2Step + '/5: ' + m2Stages[m2Step - 1][0] + ' (' + m2Stages[m2Step - 1][1] + ')';
+  }
+  document.getElementById('pim2-step')?.addEventListener('click', () => { m2Step = (m2Step % 5) + 1; renderPiM2(); });
+  document.getElementById('pim2-reset')?.addEventListener('click', () => {
+    if (m2Timer) { clearInterval(m2Timer); m2Timer = null; document.getElementById('pim2-play').textContent = 'Auto Play'; }
+    m2Step = 0; renderPiM2();
+  });
+  document.getElementById('pim2-play')?.addEventListener('click', function () {
+    if (m2Timer) { clearInterval(m2Timer); m2Timer = null; this.textContent = 'Auto Play'; return; }
+    this.textContent = 'Pause';
+    m2Timer = setInterval(() => { m2Step = (m2Step % 5) + 1; renderPiM2(); }, 800);
+  });
+  renderPiM2();
+
+  // Module 3: LB Spectrum
+  function renderPiM3(k) {
+    document.getElementById('pim3-stage').innerHTML =
+      '<div class="anim-node ' + (k === 'l4' ? 'active' : '') + '">L4 Load Balancer<br><small>IP + Port (NAT/DSR)</small></div>' +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 'l7' ? 'purple' : '') + '">L7 Reverse Proxy<br><small>nginx · httpd · ALB</small></div>' +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 'gw' ? 'ok' : '') + '">API Gateway / BFF<br><small>Auth · Rate Limit</small></div>';
+    document.getElementById('pim3-status').textContent =
+      k === 'l4' ? 'L4 LB (Pure Infra): TCP/UDP forwarding via IPVS/eBPF or NLB.' :
+      k === 'l7' ? 'L7 Reverse Proxy (Mostly Infra): TLS termination + HTTP path/header routing.' :
+      'API Gateway / BFF (Architecture): Coarse AuthN/AuthZ, quotas, and response shaping.';
+  }
+  document.querySelectorAll('[data-pim3]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pim3]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderPiM3(b.getAttribute('data-pim3'));
+  }));
+  renderPiM3('l4');
+
+  // Module 4: API Gateway Chain
+  function renderPiM4(mode) {
+    if (mode === 'ok') {
+      document.getElementById('pim4-stage').innerHTML =
+        '<div class="anim-node active">TLS ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node teal">WAF/Limit ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node purple">JWT ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">Backend (200)</div>';
+      document.getElementById('pim4-status').textContent = 'Valid request cleared every gateway policy and reached the backend -> 200 OK.';
+    } else if (mode === '429') {
+      document.getElementById('pim4-stage').innerHTML =
+        '<div class="anim-node active">TLS ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node warn">Rate Limit (429 STOP)</div><span class="anim-arrow">&times;</span>' +
+        '<div class="anim-node" style="opacity:0.4">JWT</div><span class="anim-arrow">&times;</span>' +
+        '<div class="anim-node" style="opacity:0.4">Backend</div>';
+      document.getElementById('pim4-status').textContent = 'Short-circuited at Rate Limit policy -> HTTP 429 Too Many Requests.';
+    } else {
+      document.getElementById('pim4-stage').innerHTML =
+        '<div class="anim-node active">TLS ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node teal">WAF/Limit ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node warn">JWT Invalid (401 STOP)</div><span class="anim-arrow">&times;</span>' +
+        '<div class="anim-node" style="opacity:0.4">Backend</div>';
+      document.getElementById('pim4-status').textContent = 'Short-circuited at JWT policy -> HTTP 401 Unauthorized.';
+    }
+  }
+  document.getElementById('pim4-ok')?.addEventListener('click', () => renderPiM4('ok'));
+  document.getElementById('pim4-429')?.addEventListener('click', () => renderPiM4('429'));
+  document.getElementById('pim4-401')?.addEventListener('click', () => renderPiM4('401'));
+  renderPiM4('ok');
+
+  // Module 5: Classic VM Round-Robin
+  let vmIdx = 0;
+  function renderPiM5(activeVm) {
+    document.getElementById('pim5-stage').innerHTML =
+      '<div class="anim-node active">Load Balancer<br><small>nginx / ALB</small></div>' +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      [1, 2, 3].map(n => '<div class="anim-node ' + (activeVm === n ? 'ok' : '') + '">VM ' + n + '<br><small>systemd / Tomcat</small></div>').join('');
+  }
+  document.getElementById('pim5-send')?.addEventListener('click', () => {
+    vmIdx = (vmIdx % 3) + 1;
+    renderPiM5(vmIdx);
+    document.getElementById('pim5-status').textContent = 'Request routed to VM ' + vmIdx + ' (round-robin pool).';
+  });
+  document.getElementById('pim5-reset')?.addEventListener('click', () => {
+    vmIdx = 0; renderPiM5(0);
+    document.getElementById('pim5-status').textContent = 'Reset. Click "Send Request".';
+  });
+  renderPiM5(0);
+
+  // Module 6: OCI Build Flow
+  function renderPiM6(k) {
+    if (k === 'dockerfile') {
+      document.getElementById('pim6-stage').innerHTML =
+        '<div class="anim-node active">Dockerfile</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node purple">BuildKit / Podman / Kaniko</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">OCI Image<br><small>linux/amd64</small></div>';
+      document.getElementById('pim6-status').textContent = 'Dockerfile / Containerfile path builds layered OCI images explicitly.';
+    } else {
+      document.getElementById('pim6-stage').innerHTML =
+        '<div class="anim-node active">pom.xml / Source</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node teal">Jib / Buildpacks / ko</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">OCI Image<br><small>linux/amd64</small></div>';
+      document.getElementById('pim6-status').textContent = 'Dockerfile-less builders package source directly into an OCI image.';
+    }
+  }
+  document.querySelectorAll('[data-pim6]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pim6]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderPiM6(b.getAttribute('data-pim6'));
+  }));
+  renderPiM6('dockerfile');
+
+  // Module 7: K8s Rolling Update
+  let k8Step = 0;
+  const k8States = [
+    [['v1', 'ok'], ['v1', 'ok'], 'Initial state: 2 Pods running v1.'],
+    [['v1', 'ok'], ['v2', 'warn'], 'Step 1/3: New ReplicaSet launches v2 Pod (readinessProbe pending).'],
+    [['v1', 'ok'], ['v2', 'ok'], 'Step 2/3: v2 ready! Added to EndpointSlice; draining one v1 Pod.'],
+    [['v2', 'ok'], ['v2', 'ok'], 'Step 3/3: Rollout complete! Both Pods on v2 (v1 ReplicaSet kept at 0).']
+  ];
+  function renderPiM7() {
+    const [p1, p2, msg] = k8States[k8Step];
+    document.getElementById('pim7-stage').innerHTML =
+      '<div class="anim-node active">Service / EndpointSlice</div>' +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ' + p1[1] + '">Pod A: ' + p1[0] + '</div>' +
+      '<div class="anim-node ' + p2[1] + '">Pod B: ' + p2[0] + '</div>';
+    document.getElementById('pim7-status').textContent = msg;
+  }
+  document.getElementById('pim7-step')?.addEventListener('click', () => { k8Step = (k8Step + 1) % 4; renderPiM7(); });
+  document.getElementById('pim7-undo')?.addEventListener('click', () => { k8Step = 0; renderPiM7(); document.getElementById('pim7-status').textContent = 'kubectl rollout undo -> instant rollback to v1!'; });
+  renderPiM7();
+
+  // Module 8: Observability Stack
+  function renderPiM8(k) {
+    const stacks = {
+      oss: ['OTel Collector', 'Prometheus · Loki · Tempo', 'Grafana · Alertmanager'],
+      saas: ['OpenTelemetry SDK', 'Datadog / Honeycomb', 'Built-in SLOs · PagerDuty'],
+      aws: ['ADOT (OTel)', 'CloudWatch · X-Ray', 'CloudWatch Alarms · SNS']
+    };
+    const s = stacks[k];
+    document.getElementById('pim8-stage').innerHTML =
+      '<div class="anim-node active">' + s[0] + '</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node purple">' + s[1] + '</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ok">' + s[2] + '</div>';
+    document.getElementById('pim8-status').textContent = k.toUpperCase() + ' Stack: ' + s.join(' -> ');
+  }
+  document.querySelectorAll('[data-pim8]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pim8]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderPiM8(b.getAttribute('data-pim8'));
+  }));
+  renderPiM8('oss');
+
+  // Module 9: Hosting Tiers
+  function renderPiM9(k) {
+    const info = {
+      t1: ['Tier 1: Static & CDN', 'Firebase Hosting · Cloudflare Pages', 'Zero Docker / Zero K8s ops'],
+      t2: ['Tier 2: VMs / Serverless', 'EC2 + LB · Cloud Run · Fargate', 'Low ops overhead for small/medium apps'],
+      t3: ['Tier 3: Full Orchestration', 'Kubernetes (GKE / EKS / AKS)', 'Bin-packing, GitOps & custom networking']
+    };
+    const s = info[k];
+    document.getElementById('pim9-stage').innerHTML =
+      '<div class="anim-node ' + (k === 't1' ? 'ok' : '') + '">' + info.t1[0] + '</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 't2' ? 'active' : '') + '">' + info.t2[0] + '</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ' + (k === 't3' ? 'purple' : '') + '">' + info.t3[0] + '</div>';
+    document.getElementById('pim9-status').textContent = s[0] + ': ' + s[1] + ' — ' + s[2] + '.';
+  }
+  document.querySelectorAll('[data-pim9]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pim9]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderPiM9(b.getAttribute('data-pim9'));
+  }));
+  renderPiM9('t1');
 })();
 </script>
 

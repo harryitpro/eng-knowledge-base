@@ -473,6 +473,124 @@
       main { padding: 20px 16px 48px; }
       .module-card { padding: 20px 16px; }
     }
+  
+    /* === Embedded Interactive Animated Demos (Added) === */
+    .anim-demo {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 17px;
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .anim-demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .anim-demo-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anim-demo-title .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--positive);
+      display: inline-block;
+    }
+    .anim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    }
+    .anim-btn {
+      appearance: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .anim-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .anim-btn.primary {
+      background: var(--accent); color: #fdf2f8; border-color: transparent;
+    }
+    .anim-btn.is-sel {
+      background: var(--java-soft); color: var(--java); border-color: var(--java);
+    }
+    .anim-stage {
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: 8px;
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+    }
+    .anim-node {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .anim-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #fdf2f8;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(225, 0, 152, 0.18);
+    }
+    .anim-node.java {
+      border-color: var(--java);
+      background: var(--java-soft);
+      color: #dbeafe;
+    }
+    .anim-node.ok {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: #ecfdf5;
+    }
+    .anim-node.bad {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #fef2f2;
+    }
+    .anim-arrow {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .anim-arrow.lit { color: var(--accent); }
+    .anim-status {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -506,6 +624,20 @@
         <h2>1. Core Taxonomy</h2>
         <span class="module-tag">Module 1 / 7</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m1">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — How the 3 GraphQL Layers Stack</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn is-sel" data-m1="spec">1. Specification</button>
+            <button type="button" class="anim-btn" data-m1="runtime">2. Runtime</button>
+            <button type="button" class="anim-btn" data-m1="api">3. API Surface</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m1-stage"></div>
+        <div class="anim-status" id="m1-status">Click a layer to see how the GraphQL Spec, Runtime, and API surface relate.</div>
+      </div>
+
       <p>Use the following definitions when describing GraphQL:</p>
       <table>
         <thead>
@@ -543,6 +675,20 @@
         <h2>2. Execution Lifecycle</h2>
         <span class="module-tag">Module 2 / 7</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m2">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Step Through the 4-Stage Execution Lifecycle</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn primary" id="m2-step">Next Stage &rarr;</button>
+            <button type="button" class="anim-btn" id="m2-play">Auto Play</button>
+            <button type="button" class="anim-btn" id="m2-reset">Reset</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m2-stage"></div>
+        <div class="anim-status" id="m2-status">Click "Next Stage" or "Auto Play" to trace a query from raw text to JSON response.</div>
+      </div>
+
       <p>Every GraphQL runtime processes an incoming operation through four sequential stages:</p>
       <div class="flow">
         <div class="flow-step"><strong>1. Parse</strong><br />Query text &rarr; AST</div>
@@ -566,6 +712,20 @@
         <h2>3. Schema &amp; Type System</h2>
         <span class="module-tag">Module 3 / 7</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m3">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — GraphQL Non-Nullability (!) Checker</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn is-sel" data-m3="[Order!]!">[Order!]!</button>
+            <button type="button" class="anim-btn" data-m3="[Order]!">[Order]!</button>
+            <button type="button" class="anim-btn" data-m3="[Order]">[Order]</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m3-stage"></div>
+        <div class="anim-status" id="m3-status">[Order!]! guarantees neither the list nor any element inside it can be null.</div>
+      </div>
+
       <p>The Schema Definition Language (SDL) defines the contract between client and server.</p>
       <div class="code-wrap">
         <button class="copy-btn" type="button">Copy</button>
@@ -617,6 +777,19 @@ input CreateOrderInput {
         <h2>4. Resolvers &amp; DataLoader</h2>
         <span class="module-tag">Module 4 / 7</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m4">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — N+1 Queries vs. DataLoader Batching</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn is-sel" id="m4-n1">Without DataLoader (N+1)</button>
+            <button type="button" class="anim-btn primary" id="m4-dl">With DataLoader (Batched)</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m4-stage"></div>
+        <div class="anim-status" id="m4-status">Compare resolving 4 users' orders: 5 DB queries vs. 2 batched DB queries.</div>
+      </div>
+
       <p>A resolver (called a <code>DataFetcher</code> in <code>graphql-java</code>) maps a single schema field to its backing data source.</p>
 
       <h3>JavaScript (<code>graphql-js</code>)</h3>
@@ -657,6 +830,20 @@ DataFetcher&lt;CompletableFuture&lt;List&lt;Order&gt;&gt;&gt; ordersFetcher = en
         <h2>5. GraphQL API vs. REST vs. RPC</h2>
         <span class="module-tag">Module 5 / 7</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m5">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Compare Request Flow: GraphQL vs. REST vs. gRPC</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn is-sel" data-m5="graphql">GraphQL</button>
+            <button type="button" class="anim-btn" data-m5="rest">REST</button>
+            <button type="button" class="anim-btn" data-m5="grpc">gRPC (RPC)</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m5-stage"></div>
+        <div class="anim-status" id="m5-status">GraphQL: 1 POST /graphql request fetches user + orders with exact selected fields.</div>
+      </div>
+
       <table>
         <thead>
           <tr>
@@ -706,6 +893,19 @@ DataFetcher&lt;CompletableFuture&lt;List&lt;Order&gt;&gt;&gt; ordersFetcher = en
         <h2>6. Demo App: Build a GraphQL Query API in Java (Netflix DGS)</h2>
         <span class="module-tag">Module 6 / 7 · dev.enghub.shop</span>
       </div>
+
+      <div class="anim-demo" id="demo-gql-m6">
+        <div class="anim-demo-head">
+          <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Netflix DGS Runtime Trace (dev.enghub.shop)</span>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn primary" id="m6-run">Run Query Animation</button>
+            <button type="button" class="anim-btn" id="m6-reset">Reset</button>
+          </div>
+        </div>
+        <div class="anim-stage" id="m6-stage"></div>
+        <div class="anim-status" id="m6-status">Click "Run Query Animation" to watch Spring Boot &rarr; DGS &rarr; DataLoader resolve ord-101 &amp; ord-102.</div>
+      </div>
+
       <p>This runnable 3-step demo builds a complete GraphQL API under <code>dev.enghub.shop</code> using <strong>Spring Boot 3.x</strong>, <strong>Java 21 Records</strong>, and <strong>Netflix DGS</strong>.</p>
 
       <div class="step-header">
@@ -1173,5 +1373,153 @@ public class CustomerDataLoader implements MappedBatchLoader&lt;String, Customer
       renderQuiz(false);
     })();
   </script>
+
+<script>
+(function () {
+  // Module 1: Core Taxonomy
+  const m1Info = {
+    spec: 'GraphQL Specification: transport-agnostic rules (syntax, SDL types, validation, execution).',
+    runtime: 'Runtime Implementation: graphql-java, graphql-js, or Apollo Server executes the spec.',
+    api: 'GraphQL API: Exposed over a single endpoint (typically HTTP POST /graphql).'
+  };
+  function renderM1(active) {
+    document.getElementById('m1-stage').innerHTML =
+      '<div class="anim-node ' + (active === 'spec' ? 'active' : '') + '">GraphQL Spec<br><small>Syntax &amp; Rules</small></div>' +
+      '<span class="anim-arrow ' + (active !== 'spec' ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (active === 'runtime' ? 'java' : '') + '">Runtime<br><small>graphql-java / js</small></div>' +
+      '<span class="anim-arrow ' + (active === 'api' ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (active === 'api' ? 'ok' : '') + '">API Surface<br><small>POST /graphql</small></div>';
+    document.getElementById('m1-status').textContent = m1Info[active];
+  }
+  document.querySelectorAll('[data-m1]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-m1]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderM1(b.getAttribute('data-m1'));
+  }));
+  renderM1('spec');
+
+  // Module 2: Execution Lifecycle
+  let m2Step = 0, m2Timer = null;
+  const m2Stages = [
+    ['1. Parse', 'Query text -> AST'],
+    ['2. Validate', 'Check vs. schema'],
+    ['3. Execute', 'Run resolvers'],
+    ['4. Format', 'JSON { data, errors }']
+  ];
+  function renderM2() {
+    document.getElementById('m2-stage').innerHTML = m2Stages.map((s, i) => {
+      const cls = i === m2Step - 1 ? (i === 3 ? 'ok' : 'active') : (i < m2Step - 1 ? 'java' : '');
+      return '<div class="anim-node ' + cls + '">' + s[0] + '<br><small>' + s[1] + '</small></div>';
+    }).join('<span class="anim-arrow lit">&rarr;</span>');
+    document.getElementById('m2-status').textContent = m2Step === 0
+      ? 'Ready — click "Next Stage" or "Auto Play".'
+      : 'Stage ' + m2Step + '/4: ' + m2Stages[m2Step - 1][0] + ' (' + m2Stages[m2Step - 1][1] + ')';
+  }
+  document.getElementById('m2-step')?.addEventListener('click', () => { m2Step = (m2Step % 4) + 1; renderM2(); });
+  document.getElementById('m2-reset')?.addEventListener('click', () => {
+    if (m2Timer) { clearInterval(m2Timer); m2Timer = null; document.getElementById('m2-play').textContent = 'Auto Play'; }
+    m2Step = 0; renderM2();
+  });
+  document.getElementById('m2-play')?.addEventListener('click', function () {
+    if (m2Timer) { clearInterval(m2Timer); m2Timer = null; this.textContent = 'Auto Play'; return; }
+    this.textContent = 'Pause';
+    m2Timer = setInterval(() => { m2Step = (m2Step % 4) + 1; renderM2(); }, 900);
+  });
+  renderM2();
+
+  // Module 3: Non-Nullability Checker
+  function renderM3(typeStr) {
+    const outerNull = !typeStr.endsWith('!');
+    const innerNull = !typeStr.includes('!');
+    const row = (label, ok) => '<div class="anim-node ' + (ok ? 'ok' : 'bad') + '">' + label + '<br><small>' + (ok ? 'ALLOWED' : 'ERROR') + '</small></div>';
+    document.getElementById('m3-stage').innerHTML =
+      row('[Order]', true) +
+      row('[Order, null]', innerNull) +
+      row('null', outerNull);
+    document.getElementById('m3-status').textContent = typeStr + ': ' +
+      (outerNull ? 'list may be null' : 'list cannot be null') + '; ' +
+      (innerNull ? 'elements may be null.' : 'elements cannot be null.');
+  }
+  document.querySelectorAll('[data-m3]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-m3]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderM3(b.getAttribute('data-m3'));
+  }));
+  renderM3('[Order!]!');
+
+  // Module 4: N+1 vs DataLoader
+  function renderM4(batched) {
+    if (batched) {
+      document.getElementById('m4-stage').innerHTML =
+        '<div class="anim-node java">Query 1<br><small>SELECT * FROM users</small></div>' +
+        '<span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">Query 2 (Batched)<br><small>WHERE user_id IN (1,2,3,4)</small></div>';
+      document.getElementById('m4-status').textContent = 'With DataLoader: 2 total queries regardless of N!';
+    } else {
+      document.getElementById('m4-stage').innerHTML =
+        '<div class="anim-node active">Q1: users</div>' +
+        '<span class="anim-arrow">&rarr;</span>' +
+        '<div class="anim-node bad">Q2: u1</div>' +
+        '<div class="anim-node bad">Q3: u2</div>' +
+        '<div class="anim-node bad">Q4: u3</div>' +
+        '<div class="anim-node bad">Q5: u4</div>';
+      document.getElementById('m4-status').textContent = 'Without DataLoader (N+1): 1 + 4 = 5 separate DB queries!';
+    }
+  }
+  document.getElementById('m4-n1')?.addEventListener('click', function () {
+    this.classList.add('is-sel'); document.getElementById('m4-dl').classList.remove('is-sel');
+    renderM4(false);
+  });
+  document.getElementById('m4-dl')?.addEventListener('click', function () {
+    this.classList.add('is-sel'); document.getElementById('m4-n1').classList.remove('is-sel');
+    renderM4(true);
+  });
+  renderM4(false);
+
+  // Module 5: GraphQL vs REST vs gRPC
+  function renderM5(kind) {
+    if (kind === 'graphql') {
+      document.getElementById('m5-stage').innerHTML =
+        '<div class="anim-node active">Client</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">POST /graphql<br><small>1 call · exact fields</small></div>';
+      document.getElementById('m5-status').textContent = 'GraphQL: Single endpoint, client chooses exact nested fields.';
+    } else if (kind === 'rest') {
+      document.getElementById('m5-stage').innerHTML =
+        '<div class="anim-node active">Client</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node java">GET /users/1</div>' +
+        '<div class="anim-node java">GET /users/1/orders</div>';
+      document.getElementById('m5-status').textContent = 'REST: Resource URLs, fixed payload, native HTTP caching.';
+    } else {
+      document.getElementById('m5-stage').innerHTML =
+        '<div class="anim-node active">Service A</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">GetUser(Protobuf)<br><small>HTTP/2 binary RPC</small></div>';
+      document.getElementById('m5-status').textContent = 'gRPC: Strongly typed IDL, low-latency internal service calls.';
+    }
+  }
+  document.querySelectorAll('[data-m5]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-m5]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderM5(b.getAttribute('data-m5'));
+  }));
+  renderM5('graphql');
+
+  // Module 6: Netflix DGS Runtime Trace
+  function renderM6(step) {
+    document.getElementById('m6-stage').innerHTML =
+      '<div class="anim-node ' + (step >= 1 ? 'active' : '') + '">POST /graphql</div>' +
+      '<span class="anim-arrow ' + (step >= 1 ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (step >= 2 ? 'java' : '') + '">@DgsQuery<br><small>orders(limit=2)</small></div>' +
+      '<span class="anim-arrow ' + (step >= 2 ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (step >= 3 ? 'ok' : '') + '">CustomerDataLoader<br><small>load({c-1, c-2})</small></div>';
+  }
+  document.getElementById('m6-run')?.addEventListener('click', () => {
+    renderM6(1); document.getElementById('m6-status').textContent = '1/3 Incoming POST /graphql parsed & validated.';
+    setTimeout(() => { renderM6(2); document.getElementById('m6-status').textContent = '2/3 OrderDataFetcher.orders() returned ord-101 & ord-102.'; }, 450);
+    setTimeout(() => { renderM6(3); document.getElementById('m6-status').textContent = '3/3 CustomerDataLoader batched {"c-1","c-2"} in 1 call!'; }, 950);
+  });
+  document.getElementById('m6-reset')?.addEventListener('click', () => {
+    renderM6(0); document.getElementById('m6-status').textContent = 'Reset. Click "Run Query Animation".';
+  });
+  renderM6(0);
+})();
+</script>
+
 </body>
 </html>

@@ -618,7 +618,131 @@
         display: flex !important;
       }
     }
-</style>
+
+    /* === Embedded Interactive Animated Demos (Added) === */
+    .anim-demo {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .anim-demo.creational { border-left-color: var(--creational); }
+    .anim-demo.structural { border-left-color: var(--structural); }
+    .anim-demo.behavioral { border-left-color: var(--behavioral); }
+    .anim-demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .anim-demo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anim-demo-title .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--positive);
+      display: inline-block;
+    }
+    .anim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    }
+    .anim-btn {
+      appearance: none;
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .anim-btn:hover { background: var(--surface-dim); border-color: var(--border-strong); }
+    .anim-btn.primary {
+      background: var(--primary); color: #0b0f17; border-color: transparent;
+    }
+    .anim-btn.is-sel {
+      background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary);
+    }
+    .anim-stage {
+      min-height: 74px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .anim-node {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface-dim);
+      color: var(--on-surface);
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .anim-node.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+    .anim-node.ok {
+      border-color: var(--creational);
+      background: var(--creational-bg);
+      color: var(--creational);
+    }
+    .anim-node.warn {
+      border-color: var(--behavioral);
+      background: var(--behavioral-bg);
+      color: var(--behavioral);
+    }
+    .anim-node.purple {
+      border-color: var(--structural);
+      background: var(--structural-bg);
+      color: var(--structural);
+    }
+    .anim-arrow {
+      font-family: var(--ff-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--on-surface-muted);
+      transition: color 0.2s ease;
+    }
+    .anim-arrow.lit { color: var(--primary); }
+    .anim-status {
+      font-family: var(--ff-mono);
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+      background: var(--surface-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+    .anim-stack {
+      display: flex; flex-direction: column-reverse; align-items: center; gap: 4px;
+    }
+
+  </style>
 </head>
 <body>
   <header class="top-header">
@@ -758,6 +882,19 @@
           </div>
           <span class="cat-badge creational">Creational</span>
         </div>
+
+        <div class="anim-demo creational" id="demo-singleton">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Same Instance per ApplicationContext</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="sg-call">Inject into Controller</button>
+              <button type="button" class="anim-btn" id="sg-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="sg-stage"></div>
+          <div class="anim-status" id="sg-status">Click "Inject into Controller" to see all controllers share the exact same PricingService@1a2b3c reference.</div>
+        </div>
+
         <p>Ensures a class has only one shared instance within a defined scope (JVM or container) and provides a global access point to it.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Stateless services, configuration holders, thread pools, and shared client pools (HTTP, DB DataSource).</div>
@@ -798,6 +935,21 @@ public class CheckoutController {
           </div>
           <span class="cat-badge creational">Creational</span>
         </div>
+
+        <div class="anim-demo creational" id="demo-factory">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Dynamic Channel Lookup</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-fm="email">email</button>
+              <button type="button" class="anim-btn" data-fm="sms">sms</button>
+              <button type="button" class="anim-btn" data-fm="push">push</button>
+              <button type="button" class="anim-btn primary" id="fm-run">Create &amp; Send</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="fm-stage"></div>
+          <div class="anim-status" id="fm-status">Select a channel and click "Create &amp; Send".</div>
+        </div>
+
         <p>Defines an interface/method for creating an object while letting subclasses or providers decide which concrete class to instantiate.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Complex initialization logic, hiding concrete implementations, or selecting implementations dynamically from config/runtime data.</div>
@@ -845,6 +997,19 @@ public class NotificationSenderFactory {
           </div>
           <span class="cat-badge creational">Creational</span>
         </div>
+
+        <div class="anim-demo creational" id="demo-abs-factory">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Switch Cloud Family via @Profile</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-af="aws">@Profile("aws")</button>
+              <button type="button" class="anim-btn" data-af="gcp">@Profile("gcp")</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="af-stage"></div>
+          <div class="anim-status" id="af-status">Active profile: aws — creates matched S3ObjectClient + S3Presigner family.</div>
+        </div>
+
         <p>Provides an interface for creating <em>families</em> of related or dependent objects without specifying their concrete classes.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>Factory Method vs. Abstract Factory</strong>Factory Method creates <strong>one product</strong>; Abstract Factory creates a <strong>matched suite of products</strong> (e.g., AWS vs. GCP storage + queue).</div>
@@ -889,6 +1054,19 @@ public class GcpStorageFactory implements CloudStorageFactory {
           </div>
           <span class="cat-badge creational">Creational</span>
         </div>
+
+        <div class="anim-demo creational" id="demo-builder">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Step-by-Step Fluent Builder</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="bd-step">Next Chain Call &rarr;</button>
+              <button type="button" class="anim-btn" id="bd-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="bd-stage"></div>
+          <div class="anim-status" id="bd-status">Step 0/4: Ready to build ResponseEntity step by step.</div>
+        </div>
+
         <p>Separates the construction of a complex object from its representation, enabling readable, step-by-step creation with optional parameters and immutability.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Objects with many optional fields (avoiding telescoping constructors), HTTP requests/responses, or immutable DTOs.</div>
@@ -927,6 +1105,19 @@ return ResponseEntity
           </div>
           <span class="cat-badge structural">Structural</span>
         </div>
+
+        <div class="anim-demo structural" id="demo-adapter">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Translate Domain Port to Stripe SDK</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="ad-run">Run charge($42.50)</button>
+              <button type="button" class="anim-btn" id="ad-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="ad-stage"></div>
+          <div class="anim-status" id="ad-status">Ready to adapt BigDecimal("42.50") -> 4250L cents.</div>
+        </div>
+
         <p>Converts the interface of a class or third-party SDK into another interface clients expect, letting incompatible components work together without modifying source code.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Wrapping legacy APIs, isolating third-party SDKs (Stripe, GitHub API, payment gateways), or Hexagonal Architecture ports &amp; adapters.</div>
@@ -971,6 +1162,21 @@ public class StripePaymentAdapter implements PaymentGateway {
           </div>
           <span class="cat-badge structural">Structural</span>
         </div>
+
+        <div class="anim-demo structural" id="demo-decorator">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Stack Decorators Dynamically</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn" id="dc-cache">+ Caching</button>
+              <button type="button" class="anim-btn" id="dc-log">+ Logging</button>
+              <button type="button" class="anim-btn primary" id="dc-call">Call rate("USD/CAD")</button>
+              <button type="button" class="anim-btn" id="dc-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="dc-stage"></div>
+          <div class="anim-status" id="dc-status">Base client only. Toggle decorators and call rate().</div>
+        </div>
+
         <p>Wraps an object dynamically inside another object implementing the <em>same interface</em> to layer extra behavior (caching, logging, buffering, compression) without subclass explosion.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>Decorator vs. Proxy</strong>Decorator <strong>stacks enhancements</strong> chosen by the caller; Proxy usually <strong>controls access</strong> or transparently adds cross-cutting concerns.</div>
@@ -1014,6 +1220,19 @@ public class CachingRateDecorator implements ExchangeRateClient {
           </div>
           <span class="cat-badge structural">Structural</span>
         </div>
+
+        <div class="anim-demo structural" id="demo-facade">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Single Entry Point Orchestrating 3 Subsystems</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="fc-run">placeOrder(req)</button>
+              <button type="button" class="anim-btn" id="fc-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="fc-stage"></div>
+          <div class="anim-status" id="fc-status">Controller calls only CheckoutFacade.placeOrder(req).</div>
+        </div>
+
         <p>Provides a single, simplified interface over a complex subsystem of classes, libraries, or microservices so callers only deal with one entry point.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Coordinating multiple services in one workflow (e.g., checkout calling inventory, payment, and email) or simplifying noisy low-level APIs.</div>
@@ -1055,6 +1274,19 @@ public class CheckoutFacade {
           </div>
           <span class="cat-badge structural">Structural</span>
         </div>
+
+        <div class="anim-demo structural" id="demo-proxy">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Spring AOP Proxy vs. Self-Invocation Gotcha</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="px-ext">External Call (via Proxy)</button>
+              <button type="button" class="anim-btn" id="px-self">this.method() (Bypass!)</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="px-stage"></div>
+          <div class="anim-status" id="px-status">Compare an external call through the Spring proxy vs. internal self-invocation.</div>
+        </div>
+
         <p>Provides a surrogate/placeholder object that stands in front of a real object to control access, defer creation, or run cross-cutting logic before and after method calls.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>How Spring Uses It</strong>When Spring sees <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code>, or <code>@PreAuthorize</code>, it injects a generated <strong>dynamic proxy</strong> wrapping your bean.</div>
@@ -1095,6 +1327,20 @@ public class UserAccountService {
           </div>
           <span class="cat-badge behavioral">Behavioral</span>
         </div>
+
+        <div class="anim-demo behavioral" id="demo-strategy">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Swap Discount Strategy at Runtime ($100.00)</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn is-sel" data-st="REGULAR">REGULAR (0%)</button>
+              <button type="button" class="anim-btn" data-st="VIP">VIP (15%)</button>
+              <button type="button" class="anim-btn" data-st="EMPLOYEE">EMPLOYEE (30%)</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="st-stage"></div>
+          <div class="anim-status" id="st-status">Active Strategy: REGULAR -> $100.00.</div>
+        </div>
+
         <p>Defines a family of interchangeable algorithms, encapsulates each one behind a common interface, and lets you swap them cleanly without giant <code>if/else</code> or <code>switch</code> blocks.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Multiple pricing/discount rules, sorting/ranking policies, export formats (CSV/PDF/JSON), or retry/backoff policies.</div>
@@ -1145,6 +1391,19 @@ public class PriceCalculator {
           </div>
           <span class="cat-badge behavioral">Behavioral</span>
         </div>
+
+        <div class="anim-demo behavioral" id="demo-observer">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Publish Event &amp; Notify All Subscribers</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="ob-pub">publishEvent(OrderPlacedEvent)</button>
+              <button type="button" class="anim-btn" id="ob-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="ob-stage"></div>
+          <div class="anim-status" id="ob-status">Ready to commit transaction and broadcast OrderPlacedEvent.</div>
+        </div>
+
         <p>Defines a one-to-many subscription dependency so when a subject changes state or publishes an event, all registered observers are notified automatically.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Decoupling side effects (send email, update search index, emit audit log) from core state transitions.</div>
@@ -1192,6 +1451,19 @@ public class AuditAndEmailListener {
           </div>
           <span class="cat-badge behavioral">Behavioral</span>
         </div>
+
+        <div class="anim-demo behavioral" id="demo-template">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — Fixed Skeleton + Custom RowMapper Hook</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="tm-run">Step Skeleton &rarr;</button>
+              <button type="button" class="anim-btn" id="tm-reset">Reset</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="tm-stage"></div>
+          <div class="anim-status" id="tm-status">JdbcTemplate owns steps 1, 2, 4. Your lambda only supplies step 3.</div>
+        </div>
+
         <p>Defines the fixed skeleton of an algorithm in a base class/template, while deferring specific customizable steps to subclasses or callback hooks.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>Multiple workflows sharing the exact same sequence (e.g., validate → transform → persist → audit) where only one or two steps differ.</div>
@@ -1226,6 +1498,19 @@ public List&lt;User&gt; findActiveUsers() {
           </div>
           <span class="cat-badge behavioral">Behavioral</span>
         </div>
+
+        <div class="anim-demo behavioral" id="demo-chain">
+          <div class="anim-demo-head">
+            <span class="anim-demo-title"><span class="dot"></span>Animated Demo — FilterChain Pass vs. Early Reject</span>
+            <div class="anim-controls">
+              <button type="button" class="anim-btn primary" id="ch-ok">Send Valid Request</button>
+              <button type="button" class="anim-btn" id="ch-deny">Send Unauthenticated (401)</button>
+            </div>
+          </div>
+          <div class="anim-stage" id="ch-stage"></div>
+          <div class="anim-status" id="ch-status">Watch the request travel through TraceId -> Auth -> Controller.</div>
+        </div>
+
         <p>Passes a request along an ordered chain of handlers. Each handler can inspect, transform, short-circuit (reject early), or forward the request to the next link in the chain.</p>
         <div class="meta-grid">
           <div class="meta-box"><strong>When to Use</strong>HTTP middleware pipelines, authentication/authorization checks, rate limiting, logging/tracing, and validation pipelines.</div>
@@ -1520,5 +1805,215 @@ public class TraceIdFilter extends OncePerRequestFilter {
       applyModuleView(false);
     })();
   </script>
+
+<script>
+(function () {
+  // 1. Singleton
+  let sgCount = 1;
+  function renderSG(msg) {
+    const names = Array.from({length: sgCount}, (_, i) => 'Ctrl' + (i + 1));
+    document.getElementById('sg-stage').innerHTML =
+      names.map(n => '<div class="anim-node">' + n + '</div>').join('<span class="anim-arrow lit">&rarr;</span>') +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ok">PricingService<br><small>@1a2b3c (SAME)</small></div>';
+    if (msg) document.getElementById('sg-status').textContent = msg;
+  }
+  document.getElementById('sg-call')?.addEventListener('click', () => {
+    sgCount = Math.min(4, sgCount + 1);
+    renderSG('Injected into Ctrl' + sgCount + ' — hashCode is still @1a2b3c (1 instance total).');
+  });
+  document.getElementById('sg-reset')?.addEventListener('click', () => { sgCount = 1; renderSG('Reset to 1 controller.'); });
+  renderSG();
+
+  // 2. Factory Method
+  let fmCh = 'email';
+  const fmMap = { email: 'EmailSender', sms: 'SmsSender', push: 'PushSender' };
+  function renderFM(lit, msg) {
+    document.getElementById('fm-stage').innerHTML =
+      '<div class="anim-node ' + (lit ? 'active' : '') + '">Factory.getSender("' + fmCh + '")</div>' +
+      '<span class="anim-arrow ' + (lit ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (lit ? 'ok' : '') + '">' + fmMap[fmCh] + '</div>';
+    if (msg) document.getElementById('fm-status').textContent = msg;
+  }
+  document.querySelectorAll('[data-fm]').forEach(b => b.addEventListener('click', () => {
+    fmCh = b.getAttribute('data-fm');
+    document.querySelectorAll('[data-fm]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderFM(false, 'Selected channel "' + fmCh + '". Click "Create & Send".');
+  }));
+  document.getElementById('fm-run')?.addEventListener('click', () => {
+    renderFM(true, 'Resolved ' + fmMap[fmCh] + ' from Spring Map<String, NotificationSender> and sent!');
+  });
+  renderFM(false);
+
+  // 3. Abstract Factory
+  function renderAF(prof) {
+    const isAws = prof === 'aws';
+    document.getElementById('af-stage').innerHTML =
+      '<div class="anim-node active">@Profile("' + prof + '")</div>' +
+      '<span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ok">' + (isAws ? 'S3ObjectClient' : 'GcsObjectClient') + '</div>' +
+      '<div class="anim-node ok">' + (isAws ? 'S3Presigner' : 'GcsSignedUrlPresigner') + '</div>';
+    document.getElementById('af-status').textContent = 'Active profile: ' + prof + ' — matched client family wired automatically.';
+  }
+  document.querySelectorAll('[data-af]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-af]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderAF(b.getAttribute('data-af'));
+  }));
+  renderAF('aws');
+
+  // 4. Builder
+  let bdStep = 0;
+  const bdParts = ['UriComponentsBuilder', '.queryParam("expand","items")', '.header("X-Trace-Id",id)', '.body(order) -> 201'];
+  function renderBD() {
+    document.getElementById('bd-stage').innerHTML = bdStep === 0
+      ? '<div class="anim-node">ResponseEntity.Builder</div>'
+      : bdParts.slice(0, bdStep).map((p, i) => '<div class="anim-node ' + (i === bdStep - 1 ? 'ok' : 'active') + '">' + p + '</div>').join('<span class="anim-arrow lit">&rarr;</span>');
+    document.getElementById('bd-status').textContent = 'Step ' + bdStep + '/4: ' + (bdStep === 0 ? 'Ready to build.' : bdParts[bdStep - 1]);
+  }
+  document.getElementById('bd-step')?.addEventListener('click', () => { bdStep = Math.min(4, bdStep + 1); renderBD(); });
+  document.getElementById('bd-reset')?.addEventListener('click', () => { bdStep = 0; renderBD(); });
+  renderBD();
+
+  // 5. Adapter
+  function renderAD(step) {
+    document.getElementById('ad-stage').innerHTML =
+      '<div class="anim-node ' + (step >= 1 ? 'active' : '') + '">PaymentGateway<br><small>charge($42.50)</small></div>' +
+      '<span class="anim-arrow ' + (step >= 1 ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (step >= 2 ? 'purple' : '') + '">StripePaymentAdapter<br><small>movePointRight(2)</small></div>' +
+      '<span class="anim-arrow ' + (step >= 2 ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (step >= 3 ? 'ok' : '') + '">StripeClient<br><small>createCharge(4250L)</small></div>';
+  }
+  document.getElementById('ad-run')?.addEventListener('click', () => {
+    renderAD(1); document.getElementById('ad-status').textContent = '1/3 Calling domain port PaymentGateway.charge(42.50)...';
+    setTimeout(() => { renderAD(2); document.getElementById('ad-status').textContent = '2/3 Adapter converting BigDecimal to 4250L cents...'; }, 400);
+    setTimeout(() => { renderAD(3); document.getElementById('ad-status').textContent = '3/3 StripeClient.createCharge(4250L, "USD") succeeded!'; }, 850);
+  });
+  document.getElementById('ad-reset')?.addEventListener('click', () => { renderAD(0); document.getElementById('ad-status').textContent = 'Reset.'; });
+  renderAD(0);
+
+  // 6. Decorator
+  let dcCache = false, dcLog = false;
+  function renderDC(msg) {
+    const layers = [];
+    if (dcLog) layers.push('<div class="anim-node purple">LoggingDecorator</div>');
+    if (dcCache) layers.push('<div class="anim-node active">CachingDecorator</div>');
+    layers.push('<div class="anim-node ok">BaseExchangeClient</div>');
+    document.getElementById('dc-stage').innerHTML = layers.join('<span class="anim-arrow lit">&rarr;</span>');
+    if (msg) document.getElementById('dc-status').textContent = msg;
+  }
+  document.getElementById('dc-cache')?.addEventListener('click', function () { dcCache = !dcCache; this.classList.toggle('is-sel', dcCache); renderDC('Caching decorator ' + (dcCache ? 'added.' : 'removed.')); });
+  document.getElementById('dc-log')?.addEventListener('click', function () { dcLog = !dcLog; this.classList.toggle('is-sel', dcLog); renderDC('Logging decorator ' + (dcLog ? 'added.' : 'removed.')); });
+  document.getElementById('dc-call')?.addEventListener('click', () => {
+    renderDC('Called rate("USD/CAD") through ' + ((dcCache ? 1 : 0) + (dcLog ? 1 : 0) + 1) + ' layer(s) -> 1.38');
+  });
+  document.getElementById('dc-reset')?.addEventListener('click', () => {
+    dcCache = false; dcLog = false;
+    document.getElementById('dc-cache').classList.remove('is-sel');
+    document.getElementById('dc-log').classList.remove('is-sel');
+    renderDC('Reset to base client.');
+  });
+  renderDC();
+
+  // 7. Facade
+  function renderFC(step) {
+    document.getElementById('fc-stage').innerHTML =
+      '<div class="anim-node ' + (step >= 1 ? 'active' : '') + '">CheckoutFacade</div>' +
+      '<span class="anim-arrow ' + (step >= 1 ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (step >= 1 ? 'ok' : '') + '">InventoryService</div>' +
+      '<div class="anim-node ' + (step >= 2 ? 'ok' : '') + '">PaymentGateway</div>' +
+      '<div class="anim-node ' + (step >= 3 ? 'ok' : '') + '">NotificationSender</div>';
+  }
+  document.getElementById('fc-run')?.addEventListener('click', () => {
+    renderFC(1); document.getElementById('fc-status').textContent = '1/3 Reserving inventory...';
+    setTimeout(() => { renderFC(2); document.getElementById('fc-status').textContent = '2/3 Charging payment...'; }, 400);
+    setTimeout(() => { renderFC(3); document.getElementById('fc-status').textContent = '3/3 Sending confirmation email -> Done!'; }, 850);
+  });
+  document.getElementById('fc-reset')?.addEventListener('click', () => { renderFC(0); document.getElementById('fc-status').textContent = 'Reset.'; });
+  renderFC(0);
+
+  // 8. Proxy
+  document.getElementById('px-ext')?.addEventListener('click', () => {
+    document.getElementById('px-stage').innerHTML =
+      '<div class="anim-node active">Caller</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node purple">Spring AOP Proxy<br><small>@Transactional ✓</small></div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ok">Target Bean</div>';
+    document.getElementById('px-status').textContent = 'External call passes through the Proxy — TX, @CacheEvict, @PreAuthorize ALL fire!';
+  });
+  document.getElementById('px-self')?.addEventListener('click', () => {
+    document.getElementById('px-stage').innerHTML =
+      '<div class="anim-node warn">this.deactivateUser()</div><span class="anim-arrow">&rarr;</span>' +
+      '<div class="anim-node">Target Bean<br><small>(Proxy SKIPPED!)</small></div>';
+    document.getElementById('px-status').textContent = 'Self-invocation bypasses the Spring proxy — annotations do NOT execute!';
+  });
+  document.getElementById('px-ext')?.click();
+
+  // 9. Strategy
+  const stRates = { REGULAR: ['1.00', '$100.00'], VIP: ['0.85', '$85.00'], EMPLOYEE: ['0.70', '$70.00'] };
+  function renderST(tier) {
+    const [mult, out] = stRates[tier];
+    document.getElementById('st-stage').innerHTML =
+      '<div class="anim-node active">PriceCalculator</div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node warn">' + tier + 'Strategy<br><small>× ' + mult + '</small></div><span class="anim-arrow lit">&rarr;</span>' +
+      '<div class="anim-node ok">' + out + '</div>';
+    document.getElementById('st-status').textContent = 'Active Strategy: ' + tier + ' -> ' + out + ' (no if/else required).';
+  }
+  document.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('is-sel', x === b));
+    renderST(b.getAttribute('data-st'));
+  }));
+  renderST('REGULAR');
+
+  // 10. Observer
+  function renderOB(lit) {
+    document.getElementById('ob-stage').innerHTML =
+      '<div class="anim-node ' + (lit ? 'active' : '') + '">OrderService<br><small>AFTER_COMMIT</small></div>' +
+      '<span class="anim-arrow ' + (lit ? 'lit' : '') + '">&rarr;</span>' +
+      '<div class="anim-node ' + (lit ? 'ok' : '') + '">EmailListener</div>' +
+      '<div class="anim-node ' + (lit ? 'ok' : '') + '">AuditListener</div>' +
+      '<div class="anim-node ' + (lit ? 'ok' : '') + '">SearchIndexer</div>';
+  }
+  document.getElementById('ob-pub')?.addEventListener('click', () => {
+    renderOB(true);
+    document.getElementById('ob-status').textContent = 'OrderPlacedEvent broadcast to all 3 @EventListener subscribers!';
+  });
+  document.getElementById('ob-reset')?.addEventListener('click', () => { renderOB(false); document.getElementById('ob-status').textContent = 'Reset.'; });
+  renderOB(false);
+
+  // 11. Template Method
+  let tmIdx = 0;
+  const tmSteps = ['1. Open Conn', '2. Execute SQL', '3. RowMapper Hook (Yours)', '4. Close Conn'];
+  function renderTM() {
+    document.getElementById('tm-stage').innerHTML = tmSteps.map((s, i) => {
+      const cls = i === tmIdx - 1 ? (i === 2 ? 'warn' : 'ok') : (i < tmIdx - 1 ? 'active' : '');
+      return '<div class="anim-node ' + cls + '">' + s + '</div>';
+    }).join('<span class="anim-arrow lit">&rarr;</span>');
+    document.getElementById('tm-status').textContent = tmIdx === 0 ? 'Click "Step Skeleton" to trace JdbcTemplate.' : 'Executing: ' + tmSteps[tmIdx - 1];
+  }
+  document.getElementById('tm-run')?.addEventListener('click', () => { tmIdx = (tmIdx % 4) + 1; renderTM(); });
+  document.getElementById('tm-reset')?.addEventListener('click', () => { tmIdx = 0; renderTM(); });
+  renderTM();
+
+  // 12. Chain of Responsibility
+  function renderCH(mode) {
+    if (mode === 'ok') {
+      document.getElementById('ch-stage').innerHTML =
+        '<div class="anim-node active">TraceIdFilter ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">AuthFilter ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node ok">Controller (200)</div>';
+      document.getElementById('ch-status').textContent = 'Valid request passed every filter in the chain -> HTTP 200 OK.';
+    } else {
+      document.getElementById('ch-stage').innerHTML =
+        '<div class="anim-node active">TraceIdFilter ✓</div><span class="anim-arrow lit">&rarr;</span>' +
+        '<div class="anim-node warn">AuthFilter (401 STOP)</div><span class="anim-arrow">&times;</span>' +
+        '<div class="anim-node" style="opacity:0.4">Controller</div>';
+      document.getElementById('ch-status').textContent = 'AuthFilter short-circuited the chain -> HTTP 401 Unauthorized (Controller never reached).';
+    }
+  }
+  document.getElementById('ch-ok')?.addEventListener('click', () => renderCH('ok'));
+  document.getElementById('ch-deny')?.addEventListener('click', () => renderCH('deny'));
+  renderCH('ok');
+})();
+</script>
+
 </body>
 </html>
