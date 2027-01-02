@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphQL Fundamentals — enghub.dev</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-dim: #162032;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #e10098;
+      --accent-soft: rgba(225, 0, 152, 0.14);
+      --java: #60a5fa;
+      --java-soft: rgba(96, 165, 250, 0.14);
+      --positive: #34d399;
+      --positive-soft: rgba(52, 211, 153, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --code-bg: #0b1120;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 276px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    nav h2 {
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .nav-link.is-active {
+      background: var(--accent-soft);
+      color: #f8fafc;
+      border-color: rgba(225, 0, 152, 0.45);
+      font-weight: 600;
+    }
+
+    .nav-meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-dim);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fdf2f8;
+      font-weight: 600;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      padding: 36px 48px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    h1 { font-size: 1.95rem; margin-bottom: 6px; }
+    h2 { font-size: 1.38rem; color: #f8fafc; }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; color: #f1f5f9; }
+    p, li { margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 14px; }
+
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin: 0; }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      animation: moduleFadeIn 0.25s ease;
+    }
+
+    .module-card.is-hidden {
+      display: none;
+    }
+
+    @keyframes moduleFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .module-tag {
+      font-size: 0.78rem;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+
+    .callout-java {
+      background: var(--java-soft);
+      border-left: 4px solid var(--java);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-dim);
+      color: #f8fafc;
+    }
+
+    .code-wrap { position: relative; }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      color: #f472b6;
+    }
+
+    pre code { color: #e2e8f0; }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--accent-soft); }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .flow-step {
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .arrow { color: var(--accent); font-weight: bold; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 8px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--java-soft);
+      color: var(--java);
+      border: 1px solid var(--java);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+    }
+
+    .pager-status {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Animated Quiz */
+    @keyframes quizSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes fadeExpand {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .quiz-badge.bump {
+      transform: scale(1.08);
+      border-color: var(--positive);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-dim);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--java));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-item {
+      background: var(--surface-dim);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      animation: quizSlideIn 0.35s ease both;
+    }
+
+    .quiz-item.is-answered { border-color: rgba(96, 165, 250, 0.45); }
+    .quiz-q { font-weight: 600; margin-bottom: 10px; color: #f8fafc; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: #ecfdf5;
+      font-weight: 600;
+      animation: pulseSuccess 0.38s ease;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #fef2f2;
+      animation: shakeWrong 0.32s ease;
+    }
+
+    .quiz-fb {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-size: 0.87rem;
+      color: var(--muted);
+      animation: fadeExpand 0.28s ease;
+    }
+
+    .quiz-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .grid-2 { grid-template-columns: 1fr; }
+      nav { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 20px 16px 48px; }
+      .module-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Module Navigation">
+    <h2>GraphQL Modules</h2>
+    <div class="nav-list" id="nav-list">
+      <a class="nav-link is-active" href="#mod-1" data-mod="mod-1"><span>1. Core Taxonomy</span><span>01</span></a>
+      <a class="nav-link" href="#mod-2" data-mod="mod-2"><span>2. Execution Lifecycle</span><span>02</span></a>
+      <a class="nav-link" href="#mod-3" data-mod="mod-3"><span>3. Schema &amp; Types</span><span>03</span></a>
+      <a class="nav-link" href="#mod-4" data-mod="mod-4"><span>4. Resolvers &amp; DataLoader</span><span>04</span></a>
+      <a class="nav-link" href="#mod-5" data-mod="mod-5"><span>5. GraphQL vs REST vs RPC</span><span>05</span></a>
+      <a class="nav-link" href="#mod-6" data-mod="mod-6"><span>6. Demo: Netflix DGS</span><span>06</span></a>
+      <a class="nav-link" href="#mod-7" data-mod="mod-7"><span>7. Animated Quiz</span><span>07</span></a>
+    </div>
+    <div class="nav-meta">
+      <button type="button" class="btn is-active" id="view-toggle-btn" aria-pressed="true">Mode: Single Module</button>
+    </div>
+  </nav>
+
+  <main>
+    <header>
+      <div>
+        <h1>GraphQL Fundamentals</h1>
+        <p class="subtitle">enghub.dev &middot; Modular single-page reference with Java Netflix DGS demo and animated quiz.</p>
+      </div>
+      <span class="module-tag" id="header-module-tag">Module 1 of 7</span>
+    </header>
+
+    <section class="module-card" id="mod-1">
+      <div class="module-head">
+        <h2>1. Core Taxonomy</h2>
+        <span class="module-tag">Module 1 / 7</span>
+      </div>
+      <p>Use the following definitions when describing GraphQL:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Accurate Term</th>
+            <th>Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Language &amp; Rules</strong></td>
+            <td>GraphQL Specification</td>
+            <td>An open specification maintained by the GraphQL Foundation defining query syntax, a strongly typed schema system, validation rules, and execution semantics.</td>
+          </tr>
+          <tr>
+            <td><strong>Execution</strong></td>
+            <td>GraphQL Runtime Implementation</td>
+            <td>A concrete library or server (for example, <code>graphql-js</code>, <code>graphql-java</code>, Apollo Server, or GraphQL Yoga) that parses, validates, and executes operations according to the specification.</td>
+          </tr>
+          <tr>
+            <td><strong>API Surface</strong></td>
+            <td>GraphQL API</td>
+            <td>An API designed around the GraphQL specification, typically exposed over a single transport endpoint (such as HTTP <code>POST /graphql</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <strong>Scope boundary:</strong> The GraphQL specification is transport-agnostic and storage-agnostic. It does not mandate HTTP, JSON, or a specific database. Those concerns belong to the server and runtime implementation.
+      </div>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-2">
+      <div class="module-head">
+        <h2>2. Execution Lifecycle</h2>
+        <span class="module-tag">Module 2 / 7</span>
+      </div>
+      <p>Every GraphQL runtime processes an incoming operation through four sequential stages:</p>
+      <div class="flow">
+        <div class="flow-step"><strong>1. Parse</strong><br />Query text &rarr; AST</div>
+        <span class="arrow">&rarr;</span>
+        <div class="flow-step"><strong>2. Validate</strong><br />AST checked against schema</div>
+        <span class="arrow">&rarr;</span>
+        <div class="flow-step"><strong>3. Execute</strong><br />Resolver tree runs</div>
+        <span class="arrow">&rarr;</span>
+        <div class="flow-step"><strong>4. Format</strong><br />Structured response returned</div>
+      </div>
+      <ul>
+        <li><strong>Parse:</strong> Converts the raw operation string into an Abstract Syntax Tree (AST).</li>
+        <li><strong>Validate:</strong> Verifies field names, argument types, and fragments against the schema before execution begins.</li>
+        <li><strong>Execute:</strong> Invokes the resolver function for each selected field and collects results into a tree matching the request shape.</li>
+        <li><strong>Format:</strong> Serializes the result with top-level <code>data</code> and, when failures occur, <code>errors</code> fields.</li>
+      </ul>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-3">
+      <div class="module-head">
+        <h2>3. Schema &amp; Type System</h2>
+        <span class="module-tag">Module 3 / 7</span>
+      </div>
+      <p>The Schema Definition Language (SDL) defines the contract between client and server.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>type Query {
+  user(id: ID!): User
+  orders(limit: Int = 10): [Order!]!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order!
+}
+
+type Subscription {
+  orderUpdated(id: ID!): Order!
+}
+
+type User {
+  id: ID!
+  name: String!
+  orders: [Order!]!
+}
+
+type Order {
+  id: ID!
+  totalCents: Int!
+  status: OrderStatus!
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+}
+
+input CreateOrderInput {
+  userId: ID!
+  totalCents: Int!
+}</code></pre>
+      </div>
+      <ul>
+        <li><strong>Root operation types:</strong> <code>Query</code> (reads), <code>Mutation</code> (writes), and <code>Subscription</code> (event streams).</li>
+        <li><strong>Non-nullability (<code>!</code>):</strong> Guarantees the field will not resolve to <code>null</code>.</li>
+        <li><strong>Lists (<code>[Order!]!</code>):</strong> Non-null list containing non-null <code>Order</code> elements.</li>
+      </ul>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-4">
+      <div class="module-head">
+        <h2>4. Resolvers &amp; DataLoader</h2>
+        <span class="module-tag">Module 4 / 7</span>
+      </div>
+      <p>A resolver (called a <code>DataFetcher</code> in <code>graphql-java</code>) maps a single schema field to its backing data source.</p>
+
+      <h3>JavaScript (<code>graphql-js</code>)</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>const resolvers = {
+  Query: {
+    user: (_parent, { id }, ctx) => ctx.users.findById(id),
+  },
+  User: {
+    orders: (user, _args, ctx) => ctx.ordersByUserLoader.load(user.id),
+  },
+};</code></pre>
+      </div>
+
+      <h3>Java (<code>graphql-java</code>)</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>DataFetcher&lt;User&gt; userFetcher = env -&gt; {
+  String id = env.getArgument("id");
+  return userRepository.findById(id);
+};
+
+DataFetcher&lt;CompletableFuture&lt;List&lt;Order&gt;&gt;&gt; ordersFetcher = env -&gt; {
+  User user = env.getSource();
+  DataLoader&lt;String, List&lt;Order&gt;&gt; loader = env.getDataLoader("ordersByUser");
+  return loader.load(user.getId());
+};</code></pre>
+      </div>
+
+      <div class="card">
+        <strong>N+1 problem &amp; DataLoader:</strong> Fetching a list of <em>N</em> users and resolving <code>user.orders</code> independently triggers 1 query for users plus <em>N</em> queries for orders. A per-request <code>DataLoader</code> batches and caches those keys into a single backend query.
+      </div>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-5">
+      <div class="module-head">
+        <h2>5. GraphQL API vs. REST vs. RPC</h2>
+        <span class="module-tag">Module 5 / 7</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>GraphQL API</th>
+            <th>REST</th>
+            <th>RPC (e.g., gRPC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Endpoints</strong></td>
+            <td>Single endpoint (e.g., <code>/graphql</code>)</td>
+            <td>Resource-based URLs (e.g., <code>/users/{id}</code>)</td>
+            <td>Service/method procedures (e.g., <code>GetUser</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Data Fetching</strong></td>
+            <td>Client selects exact fields in one request</td>
+            <td>Server defines fixed payload per resource</td>
+            <td>Fixed request and response messages</td>
+          </tr>
+          <tr>
+            <td><strong>Schema &amp; Typing</strong></td>
+            <td>Strongly typed SDL built into the spec</td>
+            <td>Optional external spec (OpenAPI)</td>
+            <td>Strongly typed IDL (e.g., Protocol Buffers)</td>
+          </tr>
+          <tr>
+            <td><strong>HTTP Caching</strong></td>
+            <td>Requires persisted queries or client/server caches</td>
+            <td>Uses standard HTTP caching semantics directly</td>
+            <td>Handled at application or proxy layer</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Fit</strong></td>
+            <td>UI clients needing flexible, nested data aggregation</td>
+            <td>Resource-oriented public APIs and cacheable reads</td>
+            <td>Low-latency internal service-to-service calls</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-6">
+      <div class="module-head">
+        <h2>6. Demo App: Build a GraphQL Query API in Java (Netflix DGS)</h2>
+        <span class="module-tag">Module 6 / 7 · dev.enghub.shop</span>
+      </div>
+      <p>This runnable 3-step demo builds a complete GraphQL API under <code>dev.enghub.shop</code> using <strong>Spring Boot 3.x</strong>, <strong>Java 21 Records</strong>, and <strong>Netflix DGS</strong>.</p>
+
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h3 style="margin: 0;">Add Netflix DGS Starter &amp; Configure Maven (<code>pom.xml</code>)</h3>
+      </div>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">Copy</button>
+        <pre><code>&lt;groupId&gt;dev.enghub&lt;/groupId&gt;
+&lt;artifactId&gt;shop-graphql-demo&lt;/artifactId&gt;
+&lt;version&gt;0.1.0-SNAPSHOT&lt;/version&gt;
+
+&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.netflix.graphql.dgs&lt;/groupId&gt;
+      &lt;artifactId&gt;graphql-dgs-platform-dependencies&lt;/artifactId&gt;
+      &lt;version&gt;10.0.4&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+
+&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.netflix.graphql.dgs&lt;/groupId&gt;
+    &lt;artifactId&gt;graphql-dgs-spring-graphql-starter&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+      </div>
+
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h3 style="margin: 0;">Define the Schema &amp; Java 21 Records</h3>
+      </div>
+      <div class="grid-2">
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code># src/main/resources/schema/schema.graphqls
+type Query {
+  order(id: ID!): Order
+  orders(status: OrderStatus, limit: Int = 20): [Order!]!
+}
+
+type Order {
+  id: ID!
+  customerId: ID!
+  status: OrderStatus!
+  totalAmount: Float!
+  customer: Customer!
+}
+
+type Customer {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+enum OrderStatus { PENDING, PAID, SHIPPED, CANCELLED }</code></pre>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>// DomainRecords.java
+package dev.enghub.shop.model;
+
+import java.math.BigDecimal;
+
+public enum OrderStatus {
+    PENDING, PAID, SHIPPED, CANCELLED
+}
+
+public record Order(
+    String id,
+    String customerId,
+    OrderStatus status,
+    BigDecimal totalAmount
+) {}
+
+public record Customer(
+    String id,
+    String name,
+    String email
+) {}</code></pre>
+        </div>
+      </div>
+
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h3 style="margin: 0;">Implement DGS DataFetcher &amp; Batched DataLoader</h3>
+      </div>
+      <div class="grid-2">
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>// OrderDataFetcher.java
+package dev.enghub.shop.graphql;
+
+import dev.enghub.shop.model.*;
+import com.netflix.graphql.dgs.*;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import org.dataloader.DataLoader;
+
+@DgsComponent
+public class OrderDataFetcher {
+
+    private static final List&lt;Order&gt; ORDERS = List.of(
+        new Order("ord-101", "c-1", OrderStatus.PAID, new BigDecimal("79.98")),
+        new Order("ord-102", "c-2", OrderStatus.SHIPPED, new BigDecimal("149.00"))
+    );
+
+    @DgsQuery
+    public Order order(@InputArgument String id) {
+        return ORDERS.stream()
+            .filter(o -&gt; o.id().equals(id))
+            .findFirst().orElse(null);
+    }
+
+    @DgsQuery
+    public List&lt;Order&gt; orders(@InputArgument OrderStatus status,
+                              @InputArgument Integer limit) {
+        int max = limit != null ? limit : 20;
+        return ORDERS.stream()
+            .filter(o -&gt; status == null || o.status() == status)
+            .limit(max).toList();
+    }
+
+    @DgsData(parentType = "Order", field = "customer")
+    public CompletableFuture&lt;Customer&gt; customer(DgsDataFetchingEnvironment dfe) {
+        Order order = dfe.getSource();
+        DataLoader&lt;String, Customer&gt; loader = dfe.getDataLoader(CustomerDataLoader.class);
+        return loader.load(order.customerId());
+    }
+}</code></pre>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>// CustomerDataLoader.java
+package dev.enghub.shop.graphql;
+
+import dev.enghub.shop.model.Customer;
+import com.netflix.graphql.dgs.DgsDataLoader;
+import org.dataloader.MappedBatchLoader;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionStage;
+import java.util.stream.Collectors;
+
+@DgsDataLoader(name = "customers")
+public class CustomerDataLoader implements MappedBatchLoader&lt;String, Customer&gt; {
+
+    private static final Map&lt;String, Customer&gt; DB = Map.of(
+        "c-1", new Customer("c-1", "Alex Rivera", "alex@enghub.dev"),
+        "c-2", new Customer("c-2", "Sam Chen", "sam@enghub.dev")
+    );
+
+    @Override
+    public CompletionStage&lt;Map&lt;String, Customer&gt;&gt; load(Set&lt;String&gt; keys) {
+        return CompletableFuture.supplyAsync(() -&gt;
+            keys.stream()
+                .filter(DB::containsKey)
+                .collect(Collectors.toMap(k -&gt; k, DB::get))
+        );
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <strong>Try the Query (Live Mock Simulator)</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <label class="toggle-chip"><input type="checkbox" id="sim-status" checked /> status</label>
+            <label class="toggle-chip"><input type="checkbox" id="sim-total" checked /> totalAmount</label>
+            <label class="toggle-chip"><input type="checkbox" id="sim-customer" checked /> customer { name }</label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <pre><code id="sim-req"></code></pre>
+          <pre><code id="sim-res"></code></pre>
+        </div>
+        <div class="callout-java">
+          <strong>DGS Execution Trace:</strong> <span id="sim-trace"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-card is-hidden" id="mod-7">
+      <div class="module-head">
+        <h2>7. Knowledge Check Quiz</h2>
+        <span class="module-tag">Module 7 / 7</span>
+      </div>
+      <div class="quiz-top">
+        <p style="margin:0;">Verify your understanding of the GraphQL specification, execution lifecycle, SDL, and the <code>dev.enghub.shop</code> demo.</p>
+        <span id="quiz-score-badge" class="quiz-badge">Score: 0 / 6</span>
+      </div>
+      <div class="quiz-progress-track" aria-hidden="true">
+        <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+      </div>
+      <div id="quiz-list"></div>
+      <div class="quiz-actions">
+        <button type="button" class="btn" id="reset-quiz-btn">Reset Quiz</button>
+      </div>
+    </section>
+
+    <div class="module-pager" id="module-pager">
+      <button type="button" class="btn" id="prev-mod-btn">&larr; Previous Module</button>
+      <span class="pager-status" id="pager-status">Module 1 of 7</span>
+      <button type="button" class="btn" id="next-mod-btn">Next Module &rarr;</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const MODULES = ['mod-1', 'mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'mod-7'];
+      let activeMod = MODULES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'mod-1';
+      let singleMode = true;
+
+      const viewToggleBtn = document.getElementById('view-toggle-btn');
+      const prevBtn = document.getElementById('prev-mod-btn');
+      const nextBtn = document.getElementById('next-mod-btn');
+      const pager = document.getElementById('module-pager');
+      const pagerStatus = document.getElementById('pager-status');
+      const headerTag = document.getElementById('header-module-tag');
+
+      function renderModules(scrollTop) {
+        const idx = MODULES.indexOf(activeMod);
+        MODULES.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('is-hidden', singleMode && id !== activeMod);
+        });
+        document.querySelectorAll('.nav-link').forEach(a => {
+          a.classList.toggle('is-active', a.dataset.mod === activeMod);
+        });
+        viewToggleBtn.textContent = singleMode ? 'Mode: Single Module' : 'Mode: All Modules';
+        viewToggleBtn.classList.toggle('is-active', singleMode);
+        viewToggleBtn.setAttribute('aria-pressed', String(singleMode));
+        pager.style.display = singleMode ? 'flex' : 'none';
+        prevBtn.disabled = idx <= 0;
+        nextBtn.disabled = idx >= MODULES.length - 1;
+        pagerStatus.textContent = `Module ${idx + 1} of ${MODULES.length}`;
+        headerTag.textContent = singleMode ? `Module ${idx + 1} of 7` : 'All 7 Modules';
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function selectModule(id, scrollTop) {
+        if (!MODULES.includes(id)) return;
+        activeMod = id;
+        try { history.replaceState(null, '', '#' + id); } catch (_) {}
+        renderModules(scrollTop);
+      }
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.dataset.mod;
+          if (!id) return;
+          if (singleMode) {
+            e.preventDefault();
+            selectModule(id, true);
+          } else {
+            activeMod = id;
+            renderModules(false);
+          }
+        });
+      });
+
+      viewToggleBtn.addEventListener('click', () => {
+        singleMode = !singleMode;
+        renderModules(false);
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const idx = MODULES.indexOf(activeMod);
+        if (idx > 0) selectModule(MODULES[idx - 1], true);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const idx = MODULES.indexOf(activeMod);
+        if (idx < MODULES.length - 1) selectModule(MODULES[idx + 1], true);
+      });
+
+      renderModules(false);
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pre = btn.nextElementSibling;
+          const code = pre ? pre.innerText : '';
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          }).catch(() => {});
+        });
+      });
+
+      // Live Mock Simulator
+      function updateSim() {
+        const showStatus = document.getElementById('sim-status').checked;
+        const showTotal = document.getElementById('sim-total').checked;
+        const showCust = document.getElementById('sim-customer').checked;
+
+        const fields = ['    id'];
+        if (showStatus) fields.push('    status');
+        if (showTotal) fields.push('    totalAmount');
+        if (showCust) fields.push('    customer {\n      name\n    }');
+
+        document.getElementById('sim-req').textContent =
+          `query RecentOrders {\n  orders(limit: 2) {\n${fields.join('\n')}\n  }\n}`;
+
+        const rows = [
+          { id: 'ord-101', status: 'PAID', totalAmount: 79.98, customer: { name: 'Alex Rivera' } },
+          { id: 'ord-102', status: 'SHIPPED', totalAmount: 149.0, customer: { name: 'Sam Chen' } }
+        ].map(o => {
+          const obj = { id: o.id };
+          if (showStatus) obj.status = o.status;
+          if (showTotal) obj.totalAmount = o.totalAmount;
+          if (showCust) obj.customer = o.customer;
+          return obj;
+        });
+
+        document.getElementById('sim-res').textContent = JSON.stringify({ data: { orders: rows } }, null, 2);
+        document.getElementById('sim-trace').textContent = showCust
+          ? '@DgsQuery orders(limit=2) -> @DgsData Order.customer -> CustomerDataLoader.load({"c-1","c-2"}) (2 queries total)'
+          : '@DgsQuery orders(limit=2) (1 query - customer DataLoader skipped)';
+      }
+
+      ['sim-status', 'sim-total', 'sim-customer'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', updateSim);
+      });
+      updateSim();
+
+      // Animated Quiz
+      const QUIZ = [
+        {
+          q: '1. Which statement accurately describes the GraphQL specification?',
+          opts: [
+            'It is a transport-agnostic specification defining query syntax, a type system, validation rules, and execution semantics.',
+            'It is a database engine that replaces SQL and NoSQL stores.',
+            'It requires HTTP POST and JSON for every implementation.'
+          ],
+          ans: 0,
+          exp: 'The GraphQL specification defines language syntax, schema types, validation, and execution semantics without mandating HTTP, JSON, or a specific database.'
+        },
+        {
+          q: '2. In the dev.enghub.shop demo, how does Netflix DGS relate to graphql-java?',
+          opts: [
+            'graphql-java executes the GraphQL spec; Netflix DGS wraps it with Spring Boot HTTP routing, annotations, and DataLoaders.',
+            'Netflix DGS replaces the GraphQL specification with REST endpoints.',
+            'They are separate names for the same database driver.'
+          ],
+          ans: 0,
+          exp: 'graphql-java is the core runtime implementation; Netflix DGS builds on top of it for Spring Boot integration.'
+        },
+        {
+          q: '3. What does [Order!]! mean in schema.graphqls?',
+          opts: [
+            'A non-null list containing non-null Order elements.',
+            'A nullable list of nullable Order elements.',
+            'A list restricted to a single Order item.'
+          ],
+          ans: 0,
+          exp: 'The inner ! marks each Order element non-null; the outer ! marks the list itself non-null.'
+        },
+        {
+          q: '4. Which annotation in OrderDataFetcher maps a method to a root Query field?',
+          opts: ['@DgsQuery', '@GetMapping', '@DgsDataLoader'],
+          ans: 0,
+          exp: '@DgsQuery inside a @DgsComponent class binds a Java method to a field on type Query.'
+        },
+        {
+          q: '5. How does CustomerDataLoader prevent the N+1 problem when loading 50 orders?',
+          opts: [
+            'It collects all 50 customer IDs and fetches them in one batched call (2 queries total instead of 51).',
+            'It runs 50 separate REST calls from the browser.',
+            'It caches every order permanently on disk.'
+          ],
+          ans: 0,
+          exp: 'DataLoader batches keys across the execution phase so the backend executes 1 orders query plus 1 batched customers query.'
+        },
+        {
+          q: '6. Which schema change is safe (non-breaking) for existing GraphQL clients?',
+          opts: [
+            'Adding a new nullable field such as trackingCode: String.',
+            'Removing an active field that clients still query.',
+            'Changing a nullable String field to non-null String!.'
+          ],
+          ans: 0,
+          exp: 'Adding a nullable field is additive and does not break existing client operations.'
+        }
+      ];
+
+      const answers = {};
+      function renderQuiz(bumpBadge) {
+        const list = document.getElementById('quiz-list');
+        list.innerHTML = '';
+        let score = 0;
+        const answeredCount = Object.keys(answers).length;
+
+        QUIZ.forEach((item, qi) => {
+          const picked = answers[qi];
+          if (picked === item.ans) score++;
+
+          const card = document.createElement('div');
+          card.className = 'quiz-item' + (picked !== undefined ? ' is-answered' : '');
+          card.style.animationDelay = (qi * 0.05) + 's';
+
+          const qEl = document.createElement('div');
+          qEl.className = 'quiz-q';
+          qEl.textContent = item.q;
+          card.appendChild(qEl);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'quiz-opts';
+          item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            if (picked !== undefined) {
+              if (oi === item.ans) btn.classList.add('is-correct');
+              else if (oi === picked) btn.classList.add('is-wrong');
+            }
+            btn.addEventListener('click', () => {
+              const wasCorrect = answers[qi] === item.ans;
+              answers[qi] = oi;
+              renderQuiz(!wasCorrect && oi === item.ans);
+            });
+            optsWrap.appendChild(btn);
+          });
+          card.appendChild(optsWrap);
+
+          if (picked !== undefined) {
+            const fb = document.createElement('div');
+            fb.className = 'quiz-fb';
+            fb.innerHTML = `<strong style="color:${picked === item.ans ? 'var(--positive)' : 'var(--danger)'};">${picked === item.ans ? 'Correct: ' : 'Not quite: '}</strong>${item.exp}`;
+            card.appendChild(fb);
+          }
+          list.appendChild(card);
+        });
+
+        const badge = document.getElementById('quiz-score-badge');
+        badge.textContent = `Score: ${score} / ${QUIZ.length}`;
+        if (bumpBadge) {
+          badge.classList.remove('bump');
+          void badge.offsetWidth;
+          badge.classList.add('bump');
+          setTimeout(() => badge.classList.remove('bump'), 280);
+        }
+
+        document.getElementById('quiz-progress-fill').style.width =
+          `${Math.round((answeredCount / QUIZ.length) * 100)}%`;
+      }
+
+      document.getElementById('reset-quiz-btn')?.addEventListener('click', () => {
+        Object.keys(answers).forEach(k => delete answers[k]);
+        renderQuiz(false);
+      });
+
+      renderQuiz(false);
+    })();
+  </script>
+</body>
+</html>

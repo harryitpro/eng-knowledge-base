@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Load Balancing with nginx &amp; Apache httpd — EngHub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --badge-bg: #e0e7ff;
+      --badge-text: #3730a3;
+      --callout-bg: #f0f9ff;
+      --callout-border: #0284c7;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --badge-bg: #1e3a8a;
+      --badge-text: #bfdbfe;
+      --callout-bg: #0c4a6e33;
+      --callout-border: #38bdf8;
+      --warn-bg: #78350f33;
+      --warn-border: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Persistent Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.65rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      padding: 0.38rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 190px;
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .btn {
+      padding: 0.38rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Layout Shell with Sidebar */
+    .layout {
+      max-width: 1220px;
+      margin: 1.75rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.25rem 0.6rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.25rem;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .side-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .side-link.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .side-num {
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.75;
+    }
+
+    .sidebar-footer {
+      margin-top: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.85rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .search-status {
+      display: none;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.85rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section.card.is-hidden-module,
+    section.card.hidden-by-search {
+      display: none;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.32rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    h2 .sec-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .mod-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    h3 { margin: 1.3rem 0 0.5rem; font-size: 1.05rem; }
+    p { margin: 0.6rem 0; }
+    ul, ol { margin: 0.5rem 0 0.75rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* Request Flow Diagram */
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.2rem 0;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-node.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .flow-arrow { color: var(--text-muted); font-weight: 700; font-size: 1rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    th, td {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-alt); font-weight: 600; }
+
+    /* Code Blocks */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0.75rem 0 1rem;
+      position: relative;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+    }
+
+    p code, li code, td code {
+      background: var(--surface-alt);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #334155; }
+
+    /* Callouts */
+    .callout {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--callout-border);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    /* Module Pager */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .pager-info {
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 1.75rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        margin-top: 1rem;
+      }
+      .sidebar {
+        position: static;
+      }
+      .hero, section.card {
+        padding: 1.25rem;
+      }
+      .search-box {
+        width: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview">
+        EngHub <span class="brand-tag">Edge &amp; Ops Guide</span>
+      </a>
+      <div class="nav-controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="Filter modules..." aria-label="Filter modules" />
+        <button id="viewModeBtn" class="btn is-active" type="button" aria-pressed="true">Single Module</button>
+        <button id="themeToggle" class="btn" type="button" aria-label="Toggle dark mode">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Module sidebar navigation">
+      <div class="sidebar-title">Modules (6)</div>
+      <a class="side-link is-active" href="#overview" data-mod="overview"><span>Overview &amp; Where It Fits</span><span class="side-num">01</span></a>
+      <a class="side-link" href="#internals" data-mod="internals"><span>How Load Balancing Works</span><span class="side-num">02</span></a>
+      <a class="side-link" href="#comparison" data-mod="comparison"><span>nginx vs. Apache httpd</span><span class="side-num">03</span></a>
+      <a class="side-link" href="#lab" data-mod="lab"><span>Mac mini Hands-On Lab</span><span class="side-num">04</span></a>
+      <a class="side-link" href="#httpd-config" data-mod="httpd-config"><span>Apache httpd Snippet</span><span class="side-num">05</span></a>
+      <a class="side-link" href="#troubleshooting" data-mod="troubleshooting"><span>Troubleshooting &amp; Next</span><span class="side-num">06</span></a>
+      <div class="sidebar-footer">
+        <a class="side-link" href="index.html"><span>&larr; EngHub Home</span></a>
+        <a class="side-link" href="software_architecture_taxonomy.html#edge-composition"><span>4.4 Edge &amp; Composition</span></a>
+      </div>
+    </aside>
+
+    <main id="top" class="content">
+      <div class="hero">
+        <div class="breadcrumb">
+          <a href="index.html">EngHub Home</a> &rsaquo;
+          <a href="software_architecture_taxonomy.html#edge-composition">Architecture Taxonomy (4.4 Edge &amp; Composition)</a> &rsaquo;
+          Load Balancing with nginx &amp; Apache httpd
+        </div>
+        <h1>Load Balancing with nginx &amp; Apache httpd</h1>
+        <p class="subtitle">
+          A modular companion covering Layer 4 and Layer 7 load balancer internals, <code>nginx</code> vs. Apache <code>httpd</code>, and a hands-on lab on <code>Harrys-Mac-mini.local</code>.
+        </p>
+      </div>
+
+      <div id="searchStatus" class="search-status"></div>
+
+      <!-- Module 1 -->
+      <section id="overview" class="card">
+        <h2><span><span class="sec-num">1.</span> Overview &amp; Where It Fits</span><span class="mod-badge">Module 1 / 6</span></h2>
+        <p>
+          In a distributed backend, a <strong>load balancer</strong> sits at the infrastructure edge, exposing one public address while spreading traffic across a pool of healthy backend servers. It works alongside an <strong>API Gateway</strong> (which enforces AuthN/AuthZ, rate limiting, quotas, and request transformation) and higher-level composition patterns like <strong>BFF</strong> and <strong>Federated GraphQL</strong>.
+        </p>
+
+        <div class="flow-diagram" aria-label="Typical request flow">
+          <div class="flow-node">User Agent<br /><small style="font-weight:400;color:var(--text-muted)">Browser / App / curl</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">Load Balancer<br /><small style="font-weight:400">L4 / L7 Distribution</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">API Gateway / Proxy<br /><small style="font-weight:400;color:var(--text-muted)">Policy &amp; Routing</small></div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">Backend Services<br /><small style="font-weight:400;color:var(--text-muted)">Tomcat / APIs / Static</small></div>
+        </div>
+
+        <h3>User Agent vs. Trusted Client-Type Identification</h3>
+        <p>
+          In architecture diagrams, <strong>User Agent</strong> refers to the <em>software client</em> acting on behalf of a user (Chrome, iOS/Android native app, <code>curl</code>, bots). While clients send an HTTP <code>User-Agent</code> header, it can be trivially forged—so backends distinguish client types using stronger signals:
+        </p>
+        <ul>
+          <li><strong>Dedicated endpoints / subdomains:</strong> e.g., <code>web-api.example.com</code> vs. <code>mobile-api.example.com</code> for clean routing to separate BFFs.</li>
+          <li><strong>API keys or OAuth 2.0 <code>client_id</code> claims:</strong> Signed JWT claims (<code>client_id</code> / <code>azp</code>) issued by your identity provider for quotas and per-app permissions.</li>
+          <li><strong>Cryptographic proof (high-trust APIs):</strong> <strong>mTLS</strong> for server-to-server partners, and <strong>Apple App Attest</strong> / <strong>Google Play Integrity</strong> for native mobile apps.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Taxonomy Link:</strong> For the high-level conceptual map, see
+          <a href="software_architecture_taxonomy.html#edge-composition" style="color:var(--accent);">Section 4.4 Edge &amp; Composition in <code>software_architecture_taxonomy.html</code></a>.
+        </div>
+      </section>
+
+      <!-- Module 2 -->
+      <section id="internals" class="card">
+        <h2><span><span class="sec-num">2.</span> How Load Balancing Is Implemented Under the Hood</span><span class="mod-badge">Module 2 / 6</span></h2>
+        <p>
+          Load balancer implementations split cleanly by OSI layer—and large production environments often chain both together:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>What It Inspects</th>
+                <th>Core Mechanisms</th>
+                <th>Typical Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>L4 (Transport)</strong><br />Packet Forwarder</td>
+                <td>IP addresses &amp; TCP/UDP ports only</td>
+                <td><strong>NAT</strong> (rewrites packet destination IP), <strong>DSR</strong> (Direct Server Return—backend replies directly to client), kernel-level packet steering via <strong>IPVS</strong> or <strong>eBPF/XDP</strong></td>
+                <td>AWS NLB, Linux IPVS, Cilium, Katran</td>
+              </tr>
+              <tr>
+                <td><strong>L7 (Application)</strong><br />Reverse Proxy</td>
+                <td>Full HTTP/HTTPS (URL path, host, headers, cookies)</td>
+                <td>Terminates client TCP/TLS connection, runs non-blocking event loop (<code>epoll</code>/<code>kqueue</code>), opens/reuses pooled upstream connections</td>
+                <td>nginx, HAProxy, Envoy, Apache httpd, AWS ALB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Essential Internal Subsystems</h3>
+        <ul>
+          <li><strong>Virtual IP (VIP):</strong> A single stable IP resolved by DNS and mapped to a dynamic pool of real backend IPs.</li>
+          <li><strong>Health Checker:</strong> Combines <em>active checks</em> (periodic TCP or <code>GET /healthz</code> probes) with <em>passive outlier detection</em> (ejecting backends returning repeated timeouts or <code>5xx</code> errors).</li>
+          <li><strong>Backend Pool &amp; Routing Algorithms:</strong> Round Robin, Weighted Round Robin, Least Connections, and IP Hash / Consistent Hashing for session affinity.</li>
+          <li><strong>HA for the Load Balancer Itself:</strong>
+            <em>Active–Passive</em> using <strong>VRRP / Keepalived</strong> (standby node takes over the VIP on failure), or
+            <em>Active–Active</em> using <strong>Anycast / BGP + ECMP</strong> (multiple nodes advertise the same IP and routers hash packets across them).
+          </li>
+        </ul>
+      </section>
+
+      <!-- Module 3 -->
+      <section id="comparison" class="card">
+        <h2><span><span class="sec-num">3.</span> Comparison: nginx vs. Apache httpd</span><span class="mod-badge">Module 3 / 6</span></h2>
+        <p>
+          Both <strong>nginx</strong> and <strong>Apache HTTP Server (<code>httpd</code>)</strong> can act as a web server, reverse proxy, and L7 load balancer. As of December 2026 (W3Techs), nginx holds ~<strong>29.2%</strong> and Apache ~<strong>19.8%</strong> of detectable websites—reflecting a generational shift rather than a complete replacement.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>nginx</th>
+                <th>Apache httpd</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Architecture</strong></td>
+                <td>Event-driven, non-blocking I/O loop; very low memory under high concurrency</td>
+                <td>Process/thread MPMs (e.g., <code>event</code>, <code>worker</code>, <code>prefork</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Reverse Proxy Role</strong></td>
+                <td><code>proxy_pass</code> with built-in HTTP/HTTPS proxying (and L4 via <code>stream</code>)</td>
+                <td><code>mod_proxy</code> + <code>mod_proxy_http</code> or <code>mod_proxy_ajp</code> (classic Tomcat pairing)</td>
+              </tr>
+              <tr>
+                <td><strong>Load Balancing Config</strong></td>
+                <td><code>upstream { ... }</code> block (Round Robin, <code>least_conn</code>, <code>ip_hash</code>, weights)</td>
+                <td><code>mod_proxy_balancer</code> with <code>lbmethod</code>: <code>byrequests</code>, <code>bytraffic</code>, <code>bybusyness</code>, <code>heartbeat</code></td>
+              </tr>
+              <tr>
+                <td><strong>Health Checks</strong></td>
+                <td>Passive checks built into OSS (<code>max_fails</code>, <code>fail_timeout</code>); active checks in NGINX Plus</td>
+                <td>Active health checks built into <code>mod_proxy_hcheck</code> (e.g., <code>hcmethod=GET hcuri=/health</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Sticky Sessions</strong></td>
+                <td><code>ip_hash</code> in OSS (cookie-based stickiness in NGINX Plus)</td>
+                <td>Built-in <code>stickysession=JSESSIONID|jsessionid</code> matching Tomcat's <code>jvmRoute</code></td>
+              </tr>
+              <tr>
+                <td><strong>Live Admin UI</strong></td>
+                <td>Config reload via <code>nginx -s reload</code></td>
+                <td>Built-in <code>/balancer-manager</code> web UI to drain/weight workers dynamically</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Enterprise Context:</strong> In classic <code>httpd</code> + Tomcat stacks, <code>httpd</code> terminates TLS, serves static assets, and proxies dynamic requests to Tomcat over HTTP or AJP (port <code>8009</code>). For new cloud-native deployments, teams usually reach for <strong>nginx</strong> (or Envoy / cloud LBs).
+        </div>
+      </section>
+
+      <!-- Module 4 -->
+      <section id="lab" class="card">
+        <h2><span><span class="sec-num">4.</span> Hands-On Lab: Mimic a Load Balancer on <code>Harrys-Mac-mini.local</code></span><span class="mod-badge">Module 4 / 6</span></h2>
+        <p>
+          You can simulate a full load-balanced setup using a <strong>single nginx installation</strong> listening on three ports: one public frontend load balancer (<code>:8080</code>) distributing traffic across two internal static backends (<code>127.0.0.1:8081</code> and <code>127.0.0.1:8082</code>).
+        </p>
+
+        <h3>Step 1 — SSH in and verify nginx config path</h3>
+        <pre><button class="copy-btn" type="button">Copy</button><code>ssh Harrys-Mac-mini.local
+nginx -t</code></pre>
+        <p>
+          On Apple Silicon Macs, configs typically live under <code>/opt/homebrew/etc/nginx/</code> (Intel Macs use <code>/usr/local/etc/nginx/</code>). Confirm <code>nginx -t</code> prints <code>syntax is ok</code> and <code>test is successful</code>.
+        </p>
+
+        <h3>Step 2 — Add <code>servers/lb-demo.conf</code></h3>
+        <p>
+          Create <code>/opt/homebrew/etc/nginx/servers/lb-demo.conf</code> (replacing <code>/path/to/your/site</code> with your static HTML directory):
+        </p>
+        <pre><button class="copy-btn" type="button">Copy</button><code># 1. Backend pool (defaults to Round Robin)
+upstream static_backends {
+    server 127.0.0.1:8081 max_fails=2 fail_timeout=10s;
+    server 127.0.0.1:8082 max_fails=2 fail_timeout=10s;
+}
+
+# 2. Frontend: Load Balancer
+server {
+    listen 8080;
+    server_name _;
+
+    location / {
+        proxy_pass http://static_backends;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+
+# 3. Internal Backend 1
+server {
+    listen 127.0.0.1:8081;
+    root /path/to/your/site;
+    index index.html;
+
+    add_header X-Backend "backend-1" always;
+}
+
+# 4. Internal Backend 2
+server {
+    listen 127.0.0.1:8082;
+    root /path/to/your/site;
+    index index.html;
+
+    add_header X-Backend "backend-2" always;
+}</code></pre>
+
+        <h3>Step 3 — Test and reload nginx</h3>
+        <pre><button class="copy-btn" type="button">Copy</button><code>nginx -t &amp;&amp; nginx -s reload</code></pre>
+
+        <h3>Step 4 — Verify Round Robin from your other Mac</h3>
+        <pre><button class="copy-btn" type="button">Copy</button><code>for i in {1..6}; do
+  curl -sI http://Harrys-Mac-mini.local:8080/ | grep -i X-Backend
+done</code></pre>
+        <p>Expected alternating output:</p>
+        <pre><code>X-Backend: backend-1
+X-Backend: backend-2
+X-Backend: backend-1
+X-Backend: backend-2
+X-Backend: backend-1
+X-Backend: backend-2</code></pre>
+
+        <h3>Step 5 — Mini-Experiments</h3>
+        <ul>
+          <li><strong>Weighted Round Robin:</strong> Change backend 1 to <code>server 127.0.0.1:8081 weight=3;</code>, reload nginx, and observe a 3:1 ratio.</li>
+          <li><strong>Simulated Failover:</strong> Add a dead backend (<code>server 127.0.0.1:8083 max_fails=2 fail_timeout=10s;</code>). nginx retries failed requests on a healthy backend and temporarily ejects port <code>8083</code> for 10 seconds.</li>
+          <li><strong>Visible Browser Test:</strong> Copy your HTML into <code>site-a/</code> and <code>site-b/</code> with a small banner in each and point <code>backend-1</code> / <code>backend-2</code> to those respective folders.</li>
+        </ul>
+      </section>
+
+      <!-- Module 5 -->
+      <section id="httpd-config" class="card">
+        <h2><span><span class="sec-num">5.</span> Equivalent Apache httpd Snippet (Tomcat Cluster)</span><span class="mod-badge">Module 5 / 6</span></h2>
+        <p>
+          For reference alongside traditional enterprise Java deployments, here is the equivalent configuration using <code>mod_proxy_balancer</code> with sticky sessions for Tomcat's <code>JSESSIONID</code>:
+        </p>
+        <pre><button class="copy-btn" type="button">Copy</button><code>&lt;Proxy "balancer://tomcat-cluster"&gt;
+    BalancerMember "http://127.0.0.1:8081" route=node1 loadfactor=1
+    BalancerMember "http://127.0.0.1:8082" route=node2 loadfactor=1
+    ProxySet lbmethod=byrequests
+    ProxySet stickysession=JSESSIONID|jsessionid
+&lt;/Proxy&gt;
+
+ProxyPass        "/" "balancer://tomcat-cluster/"
+ProxyPassReverse "/" "balancer://tomcat-cluster/"</code></pre>
+        <p>
+          If your environment uses AJP instead of HTTP, load <code>mod_proxy_ajp</code> and swap <code>http://</code> for <code>ajp://</code> on port <code>8009</code>.
+        </p>
+      </section>
+
+      <!-- Module 6 -->
+      <section id="troubleshooting" class="card">
+        <h2><span><span class="sec-num">6.</span> Quick Troubleshooting &amp; Next Steps</span><span class="mod-badge">Module 6 / 6</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom</th>
+                <th>Likely Cause</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>lb-demo.conf</code> seems ignored</td>
+                <td><code>nginx.conf</code> doesn't include <code>servers/*</code></td>
+                <td>Add <code>include servers/*;</code> inside the <code>http { ... }</code> block of <code>nginx.conf</code></td>
+              </tr>
+              <tr>
+                <td><code>502 Bad Gateway</code></td>
+                <td>Backend port not listening or blocked</td>
+                <td>Verify <code>nginx -t &amp;&amp; nginx -s reload</code> succeeded and check <code>error.log</code></td>
+              </tr>
+              <tr>
+                <td><code>404 Not Found</code></td>
+                <td>Incorrect <code>root</code> path or missing <code>index.html</code></td>
+                <td>Confirm absolute path to your static site folder and read permissions for nginx</td>
+              </tr>
+              <tr>
+                <td>Other Mac cannot reach <code>:8080</code></td>
+                <td>Frontend bound to <code>127.0.0.1</code> or macOS firewall</td>
+                <td>Keep frontend as <code>listen 8080;</code> (all interfaces) and allow nginx in macOS Firewall</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Next Steps to Extend This Lab:</strong> Add L7 path-based routing (e.g., <code>/api/</code> vs. <code>/</code>), configure an upstream <code>keepalive 32;</code> connection pool, or introduce a Spring Cloud Gateway container behind nginx to separate infrastructure load balancing from API policy.
+        </div>
+      </section>
+
+      <div class="pager" id="modulePager">
+        <button id="prevBtn" class="btn" type="button">&larr; Previous</button>
+        <span id="pagerInfo" class="pager-info">Module 1 of 6</span>
+        <button id="nextBtn" class="btn" type="button">Next &rarr;</button>
+      </div>
+
+      <footer>
+        Part of <strong>EngHub</strong> &middot;
+        <a href="software_architecture_taxonomy.html#edge-composition">Back to Architecture Taxonomy (4.4)</a> &middot;
+        <a href="#top">Back to top &uarr;</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const viewModeBtn = document.getElementById("viewModeBtn");
+      const searchInput = document.getElementById("searchInput");
+      const searchStatus = document.getElementById("searchStatus");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const pager = document.getElementById("modulePager");
+      const pagerInfo = document.getElementById("pagerInfo");
+
+      const sections = Array.from(document.querySelectorAll("section.card"));
+      const sideLinks = Array.from(document.querySelectorAll(".side-link[data-mod]"));
+      const moduleIds = sections.map(s => s.id);
+
+      let singleMode = true;
+      let activeId = moduleIds.includes(location.hash.slice(1)) ? location.hash.slice(1) : moduleIds[0];
+
+      // Dark mode with persistence
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+      const savedTheme = localStorage.getItem("enghub-theme");
+      applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark");
+
+      themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("enghub-theme", next);
+      });
+
+      function renderModules(doScroll) {
+        const searching = searchInput.value.trim().length > 0;
+        const showAll = !singleMode || searching;
+        const idx = moduleIds.indexOf(activeId);
+
+        sections.forEach(sec => {
+          if (showAll) {
+            sec.classList.remove("is-hidden-module");
+          } else {
+            sec.classList.toggle("is-hidden-module", sec.id !== activeId);
+          }
+        });
+
+        sideLinks.forEach(link => {
+          link.classList.toggle("is-active", link.getAttribute("data-mod") === activeId);
+        });
+
+        viewModeBtn.textContent = singleMode ? "Single Module" : "All Modules";
+        viewModeBtn.setAttribute("aria-pressed", String(singleMode));
+        viewModeBtn.classList.toggle("is-active", singleMode);
+
+        pager.style.display = showAll ? "none" : "flex";
+        prevBtn.disabled = idx <= 0;
+        nextBtn.disabled = idx >= moduleIds.length - 1;
+        pagerInfo.textContent = `Module ${idx + 1} of ${moduleIds.length}`;
+
+        if (doScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function selectModule(id, doScroll) {
+        if (!moduleIds.includes(id)) return;
+        activeId = id;
+        try { history.replaceState(null, "", "#" + id); } catch (_) {}
+        renderModules(doScroll);
+      }
+
+      sideLinks.forEach(link => {
+        link.addEventListener("click", e => {
+          const id = link.getAttribute("data-mod");
+          if (!id) return;
+          if (singleMode) {
+            e.preventDefault();
+            searchInput.value = "";
+            searchStatus.style.display = "none";
+            sections.forEach(s => s.classList.remove("hidden-by-search"));
+            selectModule(id, true);
+          } else {
+            activeId = id;
+            renderModules(false);
+          }
+        });
+      });
+
+      viewModeBtn.addEventListener("click", () => {
+        singleMode = !singleMode;
+        renderModules(false);
+      });
+
+      prevBtn.addEventListener("click", () => {
+        const idx = moduleIds.indexOf(activeId);
+        if (idx > 0) selectModule(moduleIds[idx - 1], true);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const idx = moduleIds.indexOf(activeId);
+        if (idx < moduleIds.length - 1) selectModule(moduleIds[idx + 1], true);
+      });
+
+      // Keyword filter across modules
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          sections.forEach(s => s.classList.remove("hidden-by-search"));
+          searchStatus.style.display = "none";
+          renderModules(false);
+          return;
+        }
+
+        let matches = 0;
+        sections.forEach(s => {
+          const hit = s.textContent.toLowerCase().includes(q);
+          s.classList.toggle("hidden-by-search", !hit);
+          if (hit) matches++;
+        });
+
+        searchStatus.style.display = "block";
+        searchStatus.textContent = matches === 0
+          ? `No modules match "${searchInput.value.trim()}".`
+          : `Showing ${matches} of ${sections.length} modules matching "${searchInput.value.trim()}".`;
+        renderModules(false);
+      });
+
+      // Copy buttons
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.nextElementSibling ? btn.nextElementSibling.innerText : "";
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          });
+        });
+      });
+
+      renderModules(false);
+    })();
+  </script>
+</body>
+</html>
